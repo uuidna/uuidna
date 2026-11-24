@@ -106,7 +106,16 @@ for (let round = 1; round <= ROUNDS; round++) {
     const derives = run('git diff --name-only origin/main...HEAD').out.split('\n')
       .some((f) => /^lean\/.*\.lean$|^src\/scripts\/(lean|gen)-.*\.ts$|^src\/theorems\/generated\.ts$/.test(f))
     if (derives) { console.log('land — the commits since origin change what derives the drain; deriving it once before the mint'); run('node dist/scripts/reconcile.js --derive-only') }
-    else console.log('land — seal moved; skip develop/reconcile — remint after drain commit (PUSH-PATH VERIFY)')
+    else {
+      console.log('land — seal moved; skip develop/reconcile — remint after drain commit (PUSH-PATH VERIFY)')
+      // THE COURT RECORD IS COMPUTED LAST, HERE TOO. reconcile runs trial-refusals after every other derivation because
+      // it reads them; this branch skips reconcile, then stages whatever derived records the working tree holds, which
+      // other runs (a site build, a gate's generators) wrote after the record was last computed. Three landings on
+      // 2026-11-24 each minted over a tree whose lean/refusal-trials.json no longer matched what the court computed
+      // from the records staged beside it, and leads.test refused each one an hour in. One recompute costs about a
+      // minute and makes the staged record agree with the staged inputs.
+      if (drainOnly || run('git status --porcelain').out.trim()) run('node dist/scripts/trial-refusals.js')
+    }
   } else {
     console.log('land — gate-receipt covers this tree; skip develop/lean (verify_beats_recompute_by_magnitudes)')
   }
