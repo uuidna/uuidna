@@ -1,7 +1,7 @@
 {
   "kind": "mcp-gap-census",
-  "records": 157,
-  "distinct": 1943,
+  "records": 159,
+  "distinct": 1945,
   "loadBearing": 200,
   "honest": "a gap recorded once is an escape nobody needed again; recorded more than once, the tree has stated the door is load-bearing. Only the repeated ones open a lead.",
   "gaps": [
@@ -4629,6 +4629,13 @@
       ]
     },
     {
+      "gap": "no door commits a merge in the qpu repository",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door commits a pathspec with a sealed citation",
       "hits": 1,
       "forms": [
@@ -5883,6 +5890,13 @@
     },
     {
       "gap": "no door merges peer Lean files into a local qpu worktree",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door merges the qpu repository's upstream branch",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"

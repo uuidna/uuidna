@@ -48,12 +48,12 @@ export const EDGE_SLICES: EdgeSlices = {
  ],
  "receipts": {
   "decode": {
-   "key": "25dc0786-622c-88ec-ab18-88619e8dffd0",
+   "key": "5d5366ea-8336-8335-91cc-12c57f5c26bd",
    "value": {
     "polarities": {
-     "minus": 29061,
-     "neutral": 14392,
-     "plus": 28956,
+     "minus": 29058,
+     "neutral": 14393,
+     "plus": 28958,
      "capacity": {
       "minus": 4,
       "neutral": 2,
@@ -64,7 +64,7 @@ export const EDGE_SLICES: EdgeSlices = {
        "ray": 0,
        "minus": 4182,
        "neutral": 2035,
-       "plus": 4142
+       "plus": 4143
       },
       {
        "ray": 1,
@@ -74,31 +74,31 @@ export const EDGE_SLICES: EdgeSlices = {
       },
       {
        "ray": 2,
-       "minus": 4238,
+       "minus": 4237,
        "neutral": 1985,
        "plus": 4036
       },
       {
        "ray": 3,
-       "minus": 4082,
-       "neutral": 2079,
-       "plus": 4092
+       "minus": 4081,
+       "neutral": 2080,
+       "plus": 4093
       },
       {
        "ray": 4,
        "minus": 4100,
        "neutral": 2120,
-       "plus": 4212
+       "plus": 4211
       },
       {
        "ray": 5,
        "minus": 4068,
        "neutral": 2120,
-       "plus": 4228
+       "plus": 4229
       },
       {
        "ray": 6,
-       "minus": 4158,
+       "minus": 4157,
        "neutral": 2023,
        "plus": 4142
       }
@@ -118,31 +118,31 @@ export const EDGE_SLICES: EdgeSlices = {
       },
       {
        "seed": 3,
-       "theorems": 7268
+       "theorems": 7267
       },
       {
        "seed": 4,
-       "theorems": 7307
+       "theorems": 7305
       },
       {
        "seed": 5,
-       "theorems": 7232
+       "theorems": 7233
       },
       {
        "seed": 6,
-       "theorems": 7288
+       "theorems": 7289
       },
       {
        "seed": 7,
-       "theorems": 7278
+       "theorems": 7277
       },
       {
        "seed": 8,
-       "theorems": 7156
+       "theorems": 7157
       },
       {
        "seed": 9,
-       "theorems": 7234
+       "theorems": 7235
       }
      ],
      "ratios": [
@@ -150,18 +150,18 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "polarity.minus-plus",
        "labelA": "minus theorems",
        "labelB": "plus theorems",
-       "a": 29061,
-       "b": 28956,
-       "forward": 1.004,
-       "reverse": 0.996,
+       "a": 29058,
+       "b": 28958,
+       "forward": 1.003,
+       "reverse": 0.997,
        "balanced": false
       },
       {
        "id": "polarity.neutral-rest",
        "labelA": "neutral",
        "labelB": "non-neutral",
-       "a": 14392,
-       "b": 58017,
+       "a": 14393,
+       "b": 58016,
        "forward": 0.248,
        "reverse": 4.031,
        "balanced": false
@@ -170,9 +170,9 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "polarity.capacity.minus",
        "labelA": "minus load",
        "labelB": "minus digits",
-       "a": 29061,
+       "a": 29058,
        "b": 4,
-       "forward": 7265.25,
+       "forward": 7264.5,
        "reverse": 0,
        "balanced": false
       },
@@ -180,14 +180,14 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "polarity.capacity.plus",
        "labelA": "plus load",
        "labelB": "plus digits",
-       "a": 28956,
+       "a": 28958,
        "b": 4,
-       "forward": 7239,
+       "forward": 7239.5,
        "reverse": 0,
        "balanced": false
       }
      ],
-     "receipt": "9bf0660e-220f-8d58-b03c-3821584d1c03"
+     "receipt": "33ac0fdf-22d6-8f46-a2ea-eb4b62374437"
     },
     "angles": {
      "dashStepDegrees": 60,
@@ -245,35 +245,35 @@ export const EDGE_SLICES: EdgeSlices = {
       },
       {
        "seed": 3,
-       "theorems": 7268
+       "theorems": 7267
       },
       {
        "seed": 4,
-       "theorems": 7307
+       "theorems": 7305
       },
       {
        "seed": 5,
-       "theorems": 7232
+       "theorems": 7233
       },
       {
        "seed": 6,
-       "theorems": 7288
+       "theorems": 7289
       },
       {
        "seed": 7,
-       "theorems": 7278
+       "theorems": 7277
       },
       {
        "seed": 8,
-       "theorems": 7156
+       "theorems": 7157
       },
       {
        "seed": 9,
-       "theorems": 7234
+       "theorems": 7235
       }
      ],
-     "fixed": 14392,
-     "nonFixed": 58017,
+     "fixed": 14393,
+     "nonFixed": 58016,
      "canonical": [
       {
        "seed": 0,
@@ -326,14 +326,14 @@ export const EDGE_SLICES: EdgeSlices = {
        "visited": 10
       }
      ],
-     "receipt": "5beb0a21-802f-859f-9ff4-8f6ddb277801"
+     "receipt": "49154b02-6919-8e92-b344-59a3e2eb8199"
     },
     "rosetta": {
      "rays": [
       {
        "ray": 0,
        "degrees": 0,
-       "theorems": 10359
+       "theorems": 10360
       },
       {
        "ray": 1,
@@ -343,27 +343,27 @@ export const EDGE_SLICES: EdgeSlices = {
       {
        "ray": 2,
        "degrees": 102,
-       "theorems": 10259
+       "theorems": 10258
       },
       {
        "ray": 3,
        "degrees": 154,
-       "theorems": 10253
+       "theorems": 10254
       },
       {
        "ray": 4,
        "degrees": 205,
-       "theorems": 10432
+       "theorems": 10431
       },
       {
        "ray": 5,
        "degrees": 257,
-       "theorems": 10416
+       "theorems": 10417
       },
       {
        "ray": 6,
        "degrees": 308,
-       "theorems": 10323
+       "theorems": 10322
       }
      ],
      "census": {
@@ -586,8 +586,8 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "rosetta.rays.spread",
        "labelA": "sparsest ray",
        "labelB": "densest ray",
-       "a": 10253,
-       "b": 10432,
+       "a": 10254,
+       "b": 10431,
        "forward": 0.983,
        "reverse": 1.017,
        "balanced": false
@@ -613,7 +613,7 @@ export const EDGE_SLICES: EdgeSlices = {
        "balanced": false
       }
      ],
-     "receipt": "407665dd-7701-8c49-91f4-69761acd8175"
+     "receipt": "928ea130-887c-8564-982f-ec2995a1569c"
     },
     "life": {
      "os": {
@@ -816,9 +816,9 @@ export const EDGE_SLICES: EdgeSlices = {
     },
     "audit": {
      "polarities": {
-      "minus": 29061,
-      "neutral": 14392,
-      "plus": 28956,
+      "minus": 29058,
+      "neutral": 14393,
+      "plus": 28958,
       "capacity": {
        "minus": 4,
        "neutral": 2,
@@ -829,7 +829,7 @@ export const EDGE_SLICES: EdgeSlices = {
         "ray": 0,
         "minus": 4182,
         "neutral": 2035,
-        "plus": 4142
+        "plus": 4143
        },
        {
         "ray": 1,
@@ -839,31 +839,31 @@ export const EDGE_SLICES: EdgeSlices = {
        },
        {
         "ray": 2,
-        "minus": 4238,
+        "minus": 4237,
         "neutral": 1985,
         "plus": 4036
        },
        {
         "ray": 3,
-        "minus": 4082,
-        "neutral": 2079,
-        "plus": 4092
+        "minus": 4081,
+        "neutral": 2080,
+        "plus": 4093
        },
        {
         "ray": 4,
         "minus": 4100,
         "neutral": 2120,
-        "plus": 4212
+        "plus": 4211
        },
        {
         "ray": 5,
         "minus": 4068,
         "neutral": 2120,
-        "plus": 4228
+        "plus": 4229
        },
        {
         "ray": 6,
-        "minus": 4158,
+        "minus": 4157,
         "neutral": 2023,
         "plus": 4142
        }
@@ -883,31 +883,31 @@ export const EDGE_SLICES: EdgeSlices = {
        },
        {
         "seed": 3,
-        "theorems": 7268
+        "theorems": 7267
        },
        {
         "seed": 4,
-        "theorems": 7307
+        "theorems": 7305
        },
        {
         "seed": 5,
-        "theorems": 7232
+        "theorems": 7233
        },
        {
         "seed": 6,
-        "theorems": 7288
+        "theorems": 7289
        },
        {
         "seed": 7,
-        "theorems": 7278
+        "theorems": 7277
        },
        {
         "seed": 8,
-        "theorems": 7156
+        "theorems": 7157
        },
        {
         "seed": 9,
-        "theorems": 7234
+        "theorems": 7235
        }
       ],
       "ratios": [
@@ -915,18 +915,18 @@ export const EDGE_SLICES: EdgeSlices = {
         "id": "polarity.minus-plus",
         "labelA": "minus theorems",
         "labelB": "plus theorems",
-        "a": 29061,
-        "b": 28956,
-        "forward": 1.004,
-        "reverse": 0.996,
+        "a": 29058,
+        "b": 28958,
+        "forward": 1.003,
+        "reverse": 0.997,
         "balanced": false
        },
        {
         "id": "polarity.neutral-rest",
         "labelA": "neutral",
         "labelB": "non-neutral",
-        "a": 14392,
-        "b": 58017,
+        "a": 14393,
+        "b": 58016,
         "forward": 0.248,
         "reverse": 4.031,
         "balanced": false
@@ -935,9 +935,9 @@ export const EDGE_SLICES: EdgeSlices = {
         "id": "polarity.capacity.minus",
         "labelA": "minus load",
         "labelB": "minus digits",
-        "a": 29061,
+        "a": 29058,
         "b": 4,
-        "forward": 7265.25,
+        "forward": 7264.5,
         "reverse": 0,
         "balanced": false
        },
@@ -945,14 +945,14 @@ export const EDGE_SLICES: EdgeSlices = {
         "id": "polarity.capacity.plus",
         "labelA": "plus load",
         "labelB": "plus digits",
-        "a": 28956,
+        "a": 28958,
         "b": 4,
-        "forward": 7239,
+        "forward": 7239.5,
         "reverse": 0,
         "balanced": false
        }
       ],
-      "receipt": "9bf0660e-220f-8d58-b03c-3821584d1c03"
+      "receipt": "33ac0fdf-22d6-8f46-a2ea-eb4b62374437"
      },
      "angles": {
       "dashStepDegrees": 60,
@@ -1010,35 +1010,35 @@ export const EDGE_SLICES: EdgeSlices = {
        },
        {
         "seed": 3,
-        "theorems": 7268
+        "theorems": 7267
        },
        {
         "seed": 4,
-        "theorems": 7307
+        "theorems": 7305
        },
        {
         "seed": 5,
-        "theorems": 7232
+        "theorems": 7233
        },
        {
         "seed": 6,
-        "theorems": 7288
+        "theorems": 7289
        },
        {
         "seed": 7,
-        "theorems": 7278
+        "theorems": 7277
        },
        {
         "seed": 8,
-        "theorems": 7156
+        "theorems": 7157
        },
        {
         "seed": 9,
-        "theorems": 7234
+        "theorems": 7235
        }
       ],
-      "fixed": 14392,
-      "nonFixed": 58017,
+      "fixed": 14393,
+      "nonFixed": 58016,
       "canonical": [
        {
         "seed": 0,
@@ -1091,14 +1091,14 @@ export const EDGE_SLICES: EdgeSlices = {
         "visited": 10
        }
       ],
-      "receipt": "5beb0a21-802f-859f-9ff4-8f6ddb277801"
+      "receipt": "49154b02-6919-8e92-b344-59a3e2eb8199"
      },
      "rosetta": {
       "rays": [
        {
         "ray": 0,
         "degrees": 0,
-        "theorems": 10359
+        "theorems": 10360
        },
        {
         "ray": 1,
@@ -1108,27 +1108,27 @@ export const EDGE_SLICES: EdgeSlices = {
        {
         "ray": 2,
         "degrees": 102,
-        "theorems": 10259
+        "theorems": 10258
        },
        {
         "ray": 3,
         "degrees": 154,
-        "theorems": 10253
+        "theorems": 10254
        },
        {
         "ray": 4,
         "degrees": 205,
-        "theorems": 10432
+        "theorems": 10431
        },
        {
         "ray": 5,
         "degrees": 257,
-        "theorems": 10416
+        "theorems": 10417
        },
        {
         "ray": 6,
         "degrees": 308,
-        "theorems": 10323
+        "theorems": 10322
        }
       ],
       "census": {
@@ -1351,8 +1351,8 @@ export const EDGE_SLICES: EdgeSlices = {
         "id": "rosetta.rays.spread",
         "labelA": "sparsest ray",
         "labelB": "densest ray",
-        "a": 10253,
-        "b": 10432,
+        "a": 10254,
+        "b": 10431,
         "forward": 0.983,
         "reverse": 1.017,
         "balanced": false
@@ -1378,7 +1378,7 @@ export const EDGE_SLICES: EdgeSlices = {
         "balanced": false
        }
       ],
-      "receipt": "407665dd-7701-8c49-91f4-69761acd8175"
+      "receipt": "928ea130-887c-8564-982f-ec2995a1569c"
      },
      "life": {
       "os": {
@@ -1621,18 +1621,18 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "polarity.minus-plus",
        "labelA": "minus theorems",
        "labelB": "plus theorems",
-       "a": 29061,
-       "b": 28956,
-       "forward": 1.004,
-       "reverse": 0.996,
+       "a": 29058,
+       "b": 28958,
+       "forward": 1.003,
+       "reverse": 0.997,
        "balanced": false
       },
       {
        "id": "polarity.neutral-rest",
        "labelA": "neutral",
        "labelB": "non-neutral",
-       "a": 14392,
-       "b": 58017,
+       "a": 14393,
+       "b": 58016,
        "forward": 0.248,
        "reverse": 4.031,
        "balanced": false
@@ -1641,9 +1641,9 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "polarity.capacity.minus",
        "labelA": "minus load",
        "labelB": "minus digits",
-       "a": 29061,
+       "a": 29058,
        "b": 4,
-       "forward": 7265.25,
+       "forward": 7264.5,
        "reverse": 0,
        "balanced": false
       },
@@ -1651,9 +1651,9 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "polarity.capacity.plus",
        "labelA": "plus load",
        "labelB": "plus digits",
-       "a": 28956,
+       "a": 28958,
        "b": 4,
-       "forward": 7239,
+       "forward": 7239.5,
        "reverse": 0,
        "balanced": false
       },
@@ -1691,8 +1691,8 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "rosetta.rays.spread",
        "labelA": "sparsest ray",
        "labelB": "densest ray",
-       "a": 10253,
-       "b": 10432,
+       "a": 10254,
+       "b": 10431,
        "forward": 0.983,
        "reverse": 1.017,
        "balanced": false
@@ -1801,8 +1801,8 @@ export const EDGE_SLICES: EdgeSlices = {
        "id": "sequence.fixed",
        "labelA": "fixed",
        "labelB": "non-fixed",
-       "a": 14392,
-       "b": 58017,
+       "a": 14393,
+       "b": 58016,
        "forward": 0.248,
        "reverse": 4.031,
        "balanced": false
@@ -1818,10 +1818,10 @@ export const EDGE_SLICES: EdgeSlices = {
        "balanced": false
       }
      ],
-     "fused": "2524fd0d-04ea-82e1-9437-6484fffa6977",
+     "fused": "2ec63352-63f2-8384-9761-de3774fc50c5",
      "honest": "Ratios, angles, polarities, and life DECODED — runSequence on every address, ±60° dash, 360/7° rosetta rays, uuidnaOS boot ground, living ledger, latent axioms, genesis chain. Folded order-invariant. Descriptive only."
     },
-    "fused": "4239a5de-f8b9-8a40-b959-a0df4f63ce79"
+    "fused": "135148d1-3b8a-83b6-aacb-9179cf5bb873"
    }
   }
  }

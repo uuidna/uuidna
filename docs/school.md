@@ -1500,7 +1500,7 @@ spends to learn what the tree already knows. Each row prices one opening questio
 | Question | Read (tokens) | Sealed call | Ratio | The door |
 | --- | ---: | ---: | ---: | --- |
 | how many theorems are sealed? | 6,146,815 | 6 | 1,024,469× | `theorems().length` |
-| what does the tree hold right now? | 6,174,658 | 225 | 27,442× | `npm run state` |
+| what does the tree hold right now? | 6,174,663 | 225 | 27,442× | `npm run state` |
 | which Alpine domains are ported? | 1,824,564 | 350 | 5,213× | `portsCensus()` |
 | is the tree green to release? | 1,223,859 | 65 | 18,828× | `leads-gate + gate-receipt --verify` |
 

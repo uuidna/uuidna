@@ -27637,18 +27637,18 @@ main	python3	3.14.10-r2	Q11j4SGGwdoFQpa9HvZqKmABzpYq0=	High-level scripting lang
 main	python3-dbg	3.14.10-r2	Q10V0lTeJ0eOz0MPK7bCwC5JK1oeg=	High-level scripting language (debug symbols)	!python3<3.14.10-r2 !python3>3.14.10-r2	
 main	python3-dev	3.14.10-r2	Q107Zfhv/QPctP7HnJ5EK8+IrvDtI=	High-level scripting language (development files)	python3=3.14.10-r2 pkgconfig	cmd:python-config=3.14.10-r2 cmd:python3-config=3.14.10-r2 cmd:python3.14-config=3.14.10-r2 pc:python-3.14-embed=3.14 pc:python-3.14=3.14 pc:python3-embed=3.14 pc:python3=3.14
 main	python3-doc	3.14.10-r2	Q1U9yO3m+4qxISuy2mTBmhYfosoBg=	High-level scripting language (documentation)		
-main	python3-extra	3.14.10-r2	Q1U9r0rRRXADE6nrm1UrTkRMXuQz4=	Python stdlib extension modules from Python upstream	python3-gdbm=3.14.10-r2 python3-ndbm=3.14.10-r2 python3-tkinter=3.14.10-r2 python3-uuid=3.14.10-r2 python3-zstd=3.14.10-r2	
-main	python3-gdbm	3.14.10-r2	Q1Vd0ictiovAXmILC7q6msogHt9Yg=	Python backend for GNU gdbm	so:libc.musl-x86_64.so.1 so:libgdbm.so.6	
+main	python3-extra	3.14.10-r3	Q1i7N41CneqTDDEL1YBBbPlcQwk/8=	Python stdlib extension modules from Python upstream	python3-gdbm=3.14.10-r3 python3-ndbm=3.14.10-r3 python3-tkinter=3.14.10-r3 python3-uuid=3.14.10-r3 python3-zstd=3.14.10-r3	
+main	python3-gdbm	3.14.10-r3	Q1/6EBF0u3Dumdv8Zmj98ZwarWVdU=	Python backend for GNU gdbm	so:libc.musl-x86_64.so.1 so:libgdbm.so.6	
 main	python3-idle	3.14.10-r2	Q1Hb/xfsy2weZ4/V6/luQdPRlpftM=	IDE for Python3 using Tkinter	libssl3>=3.3.0 libexpat>=2.9.0 python3-tkinter~3.14.10	cmd:idle3.14=3.14.10-r2 cmd:idle3=3.14.10-r2 cmd:idle=3.14.10-r2
-main	python3-ndbm	3.14.10-r2	Q1v+ShjfOlCh8udPDwuPtAj8y64fE=	Python stdlib extension module _dbm (dbm.ndbm)	so:libc.musl-x86_64.so.1 so:libgdbm_compat.so.4	
+main	python3-ndbm	3.14.10-r3	Q1V9/TzJgyOTTb4rbSxhxB3j858wo=	Python stdlib extension module _dbm (dbm.ndbm)	so:libc.musl-x86_64.so.1 so:libgdbm_compat.so.4	
 main	python3-pyc	3.14.10-r2	Q16+Iba1kjaysBWk39iZ2NymzXEgk=	High-level scripting language (install .pyc cache files)	python3-pycache-pyc0=3.14.10-r2 pyc	python3-tkinter-pyc=3.14.10-r2
 main	python3-pycache-pyc0	3.14.10-r2	Q1xQHXgMjKm/AtzihqsgN4def5OUY=	High-level scripting language (.pyc pycache files)		
 main	python3-pycache-pyc1	3.14.10-r2	Q1KqJrCHyhs2z50MZILOAV5X2//nw=	High-level scripting language (.opt-1.pyc pycache files)		
 main	python3-pycache-pyc2	3.14.10-r2	Q1pKHhJplDvFgrKzg2zwnxMu5Tt1M=	High-level scripting language (.opt-2.pyc pycache files)		
 main	python3-tests	3.14.10-r2	Q18UB/imt47Ot8VAr2mijBilFU/N4=	The test modules from the main python package	libssl3>=3.3.0 libexpat>=2.9.0	python3-tkinter-tests=3.14.10-r2
-main	python3-tkinter	3.14.10-r2	Q1543DVk1QophN3NBXexqD8G1q7V0=	A graphical user interface for the Python programming language	so:libc.musl-x86_64.so.1 so:libtcl8.6.so so:libtk8.6.so	
-main	python3-uuid	3.14.10-r2	Q1WIcCuVFYCQiGJMNgSZSOktRnj7s=	Python stdlib extension module _uuid	so:libc.musl-x86_64.so.1 so:libuuid.so.1	
-main	python3-zstd	3.14.10-r2	Q1GVO4KATRNk4n1TFLvbbeu7XeKLo=	Python stdlib extension module _zstd	so:libc.musl-x86_64.so.1 so:libzstd.so.1	
+main	python3-tkinter	3.14.10-r3	Q1j/J+JbMbEzK8+RiDHMPh5s1ErZU=	A graphical user interface for the Python programming language	so:libc.musl-x86_64.so.1 so:libtcl8.6.so so:libtk8.6.so	
+main	python3-uuid	3.14.10-r3	Q13/cMB39bFPgtJNy8oCECGEXOeb8=	Python stdlib extension module _uuid	so:libc.musl-x86_64.so.1 so:libuuid.so.1	
+main	python3-zstd	3.14.10-r3	Q1LPyBo6WZpF3Z0cXYta6a2bEZ9YI=	Python stdlib extension module _zstd	so:libc.musl-x86_64.so.1 so:libzstd.so.1	
 main	quagga	1.2.4-r11	Q1pvxZrQlgBD0VlGgMZJUnHUILAFk=	A free routing daemon replacing Zebra supporting RIP, OSPF, BGP and NHRP	iproute2 /bin/sh so:libc.musl-x86_64.so.1 so:libcares.so.2 so:libnetsnmp.so.45 so:libnetsnmpagent.so.45 so:libreadline.so.8	quagga-nhrp=1.2.4 cmd:bgp_btoa=1.2.4-r11 cmd:bgpd=1.2.4-r11 cmd:isisd=1.2.4-r11 cmd:nhrpd=1.2.4-r11 cmd:ospf6d=1.2.4-r11 cmd:ospfclient=1.2.4-r11 cmd:ospfd=1.2.4-r11 cmd:pimd=1.2.4-r11 cmd:ripd=1.2.4-r11 cmd:ripngd=1.2.4-r11 cmd:test_igmpv3_join=1.2.4-r11 cmd:vtysh=1.2.4-r11 cmd:watchquagga=1.2.4-r11 cmd:zebra=1.2.4-r11 so:libfpm_pb.so.0=0.0.0 so:libospf.so.0=0.0.0 so:libospfapiclient.so.0=0.0.0 so:libquagga_pb.so.0=0.0.0 so:libzebra.so.1=1.0.0
 main	quagga-dbg	1.2.4-r11	Q1a7XuzXVtB6RGxIq+e42SdX04dac=	A free routing daemon replacing Zebra supporting RIP, OSPF, BGP and NHRP (debug symbols)	!quagga<1.2.4-r11 !quagga>1.2.4-r11	
 main	quagga-dev	1.2.4-r11	Q13x9xzC41q5UH0bF5yp8HlMcUAxc=	A free routing daemon replacing Zebra supporting RIP, OSPF, BGP and NHRP (development files)	quagga=1.2.4-r11	
@@ -28668,9 +28668,9 @@ main	zsh-doc	5.9-r7	Q1txict/dKCR6+qBN9Y0g6fIPFulo=	Very advanced and programmabl
 main	zsh-pcre	5.9-r7	Q1TmLrK7klioyRDVknYrGd5sPUQ7Q=	PCRE module for ZSH	zsh=5.9-r7 so:libc.musl-x86_64.so.1 so:libpcre.so.1	
 main	zsh-vcs	5.9-r7	Q1MfBwciNGxIs2d1q3IhvJSGTGvyk=	Version Control Information module for ZSH (vcs_info)	zsh=5.9-r7	
 main	zsh-zftp	5.9-r7	Q1+XD9EQ+ZJ0/D6xA1x1R/AuFck/8=	Zftp Function System for ZSH	zsh=5.9-r7 so:libc.musl-x86_64.so.1	
-main	zstd	1.5.7-r2	Q1/zAAiCwX6J5eE8AgVUtbzMG/1N8=	Zstandard - Fast real-time compression algorithm	so:libc.musl-x86_64.so.1 so:libgcc_s.so.1 so:libstdc++.so.6 so:libzstd.so.1	cmd:pzstd=1.5.7-r2 cmd:unzstd=1.5.7-r2 cmd:zstd=1.5.7-r2 cmd:zstdcat=1.5.7-r2 cmd:zstdgrep=1.5.7-r2 cmd:zstdless=1.5.7-r2 cmd:zstdmt=1.5.7-r2
-main	zstd-dev	1.5.7-r2	Q1ICXEInoVl236RDkVQxs7wMiSfOU=	Zstandard - Fast real-time compression algorithm (development files)	zstd=1.5.7-r2 zstd-libs=1.5.7-r2 pkgconfig	pc:libzstd=1.5.7
-main	zstd-doc	1.5.7-r2	Q1rxc9T/2R7LHDorvZF46fEe+LZe4=	Zstandard - Fast real-time compression algorithm (documentation)		
-main	zstd-frugal	1.5.7-r2	Q1+gyQAMzB/ObnOGy0vvN+x7PiY8Q=	Zstandard - Fast real-time compression algorithm (frugal cli)	so:libc.musl-x86_64.so.1 so:libzstd.so.1	cmd:zstd-frugal=1.5.7-r2
-main	zstd-libs	1.5.7-r2	Q1lWnOOpfEEJ6OU93enz4b0nJhNUA=	Zstandard - Fast real-time compression algorithm (libraries)	so:libc.musl-x86_64.so.1	so:libzstd.so.1=1.5.7
-main	zstd-static	1.5.7-r2	Q1yq/izrQSf/xhg0S9F72FntbTsTI=	Zstandard - Fast real-time compression algorithm (static library)	zstd-dev	
+main	zstd	1.6.0-r0	Q16itYtjxW8uMgosJQk97Yj78m/2I=	Zstandard - Fast real-time compression algorithm	so:libc.musl-x86_64.so.1 so:libgcc_s.so.1 so:libstdc++.so.6 so:libzstd.so.1	cmd:pzstd=1.6.0-r0 cmd:unzstd=1.6.0-r0 cmd:zstd=1.6.0-r0 cmd:zstdcat=1.6.0-r0 cmd:zstdgrep=1.6.0-r0 cmd:zstdless=1.6.0-r0 cmd:zstdmt=1.6.0-r0
+main	zstd-dev	1.6.0-r0	Q18eUcbkPOZ8+4p7CQdfrE9ktrfq0=	Zstandard - Fast real-time compression algorithm (development files)	zstd=1.6.0-r0 zstd-libs=1.6.0-r0 pkgconfig	pc:libzstd=1.6.0
+main	zstd-doc	1.6.0-r0	Q1VbndUpwv/AoWfAbdIsoou+nQaqg=	Zstandard - Fast real-time compression algorithm (documentation)		
+main	zstd-frugal	1.6.0-r0	Q173pfiXIExN4vmNTQH+XHe5Il1lo=	Zstandard - Fast real-time compression algorithm (frugal cli)	so:libc.musl-x86_64.so.1 so:libzstd.so.1	cmd:zstd-frugal=1.6.0-r0
+main	zstd-libs	1.6.0-r0	Q1Q+NAy9czFBwMHjgYL1tuARK8SJg=	Zstandard - Fast real-time compression algorithm (libraries)	so:libc.musl-x86_64.so.1	so:libzstd.so.1=1.6.0
+main	zstd-static	1.6.0-r0	Q1whG7BZRSCL8cyExzHrdHc9m5GYU=	Zstandard - Fast real-time compression algorithm (static library)	zstd-dev	
