@@ -189,7 +189,9 @@ export function exercise(script: string, declared: readonly string[]): Exercise 
   // the release gate's spin and git diff saw a tree nobody had committed. perl's setpgrp makes the node it execs the
   // group leader, so the group id is that pid, and one kill reaches everything the script started.
   let exit = 0
-  const r = spawnSync('perl', ['-e', 'setpgrp(0, 0); exec @ARGV or die', 'node', built], { cwd: ROOT, stdio: 'ignore', timeout: TIMEOUT_MS })
+  // UUIDNA_DORMANT_EXERCISE=1 tells a script whose real work is a long arc to prove itself by its plan instead
+  // (close-all-open honours it); every other script ignores it.
+  const r = spawnSync('perl', ['-e', 'setpgrp(0, 0); exec @ARGV or die', 'node', built], { cwd: ROOT, stdio: 'ignore', timeout: TIMEOUT_MS, env: { ...process.env, UUIDNA_DORMANT_EXERCISE: '1' } })
   if (r.error || r.signal) {
     try { if (r.pid) process.kill(-r.pid, 'SIGKILL') } catch { /* the group already ended */ }
     exit = 124

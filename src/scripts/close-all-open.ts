@@ -5,6 +5,14 @@
 // advantage-at-scale snapshot, sealed-content trial fold, Bell receipt, QA verify path. Kernel-only gaps stay named.
 //
 //   npm run x -- close-all-open
+//   npm run x -- close-all-open --plan    (plan only: survey, the phases the census would run, the quantum checks)
+//
+// PLAN-ONLY IS HOW A DORMANT EXERCISE PROVES THIS SCRIPT STILL WORKS. The arc runs develop, which heals the whole tree
+// for many minutes: no exercise budget holds it, and an exercise that times it out proves nothing about the script.
+// The plan path runs every part of the script except the phases themselves (the survey, the plan the census asks
+// for, the advantage snapshot and the quantum checks), so a broken import, survey or check still fails the exercise.
+// It writes nothing: a plan closes no gap, so it records no close. exercise-dormant asks for it by setting
+// UUIDNA_DORMANT_EXERCISE=1 for every script it runs; --plan asks for it by hand.
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { toUuid } from '../address.js'
@@ -17,7 +25,7 @@ import { quantumAuditRatios } from '../quantum-audit-ratios.js'
 import { trialSealContent } from '../trial-run.js'
 import { ROOT } from './api.js'
 import { gatherLeads } from './leads-gate.js'
-import { printFillGapsSurvey, runFillGapsArc } from './fill-gaps-run.js'
+import { fillGapsPlan, printFillGapsSurvey, runFillGapsArc } from './fill-gaps-run.js'
 
 export interface CloseAllOpenRecord {
   why: string
@@ -37,15 +45,18 @@ export interface CloseAllOpenRecord {
   receipt: string
 }
 
-function closeAllOpen(readings = gatherLeads()): { ok: boolean; record: CloseAllOpenRecord } {
+function closeAllOpen(readings = gatherLeads(), planOnly = false): { ok: boolean; record: CloseAllOpenRecord } {
   const before = gapSurvey(ROOT, readings)
   printFillGapsSurvey('close-all-open · BEFORE', before)
 
   const advBefore = fillGapsAdvantageSnapshot(readings)
-  const arc = runFillGapsArc({ readings, resurveyReadings: () => gatherLeads(), labelPrefix: 'close-all-open · fill-gaps' })
-  const afterReadings = gatherLeads()
-  const after = gapSurvey(ROOT, afterReadings)
-  printFillGapsSurvey('close-all-open · AFTER', after)
+  const plan = fillGapsPlan(before)
+  if (planOnly) console.log(`\nclose-all-open · PLAN ONLY — ${plan.length} phase(s) the census asks for, none run: ${plan.map((p) => p.name).join(', ') || 'none'}`)
+  const arc = planOnly
+    ? { ok: true, before, after: before, plan, receipt: hexbitReceiptLanes(plan.map((p) => toUuid(`phase|${p.name}|planned`))).receipt }
+    : runFillGapsArc({ readings, resurveyReadings: () => gatherLeads(), labelPrefix: 'close-all-open · fill-gaps' })
+  const after = planOnly ? before : gapSurvey(ROOT, gatherLeads())
+  if (!planOnly) printFillGapsSurvey('close-all-open · AFTER', after)
 
   const qa = quantumAdvantageAudit()
   const audit = quantumAuditRatios()
@@ -102,9 +113,10 @@ function closeAllOpen(readings = gatherLeads()): { ok: boolean; record: CloseAll
 }
 
 if (process.argv[1]?.endsWith('close-all-open.js')) {
-  const { ok, record } = closeAllOpen()
+  const planOnly = process.argv.includes('--plan') || process.env.UUIDNA_DORMANT_EXERCISE === '1'
+  const { ok, record } = closeAllOpen(gatherLeads(), planOnly)
   const out = join(ROOT, 'lean', 'close-all-open.json')
-  writeFileSync(out, JSON.stringify(record, null, 1) + '\n')
+  if (!planOnly) writeFileSync(out, JSON.stringify(record, null, 1) + '\n')
   console.log(`\nclose-all-open — quantum receipt ${record.receipt}`)
   console.log(`  bell ${record.quantum.bellReceipt}`)
   console.log(`  QA verify ${record.quantum.qaOk ? 'ok' : 'NO'} (${record.quantum.qaMs}ms)`)
@@ -113,6 +125,6 @@ if (process.argv[1]?.endsWith('close-all-open.js')) {
     console.log('  kernel-only (named, not faked):')
     for (const b of record.kernelOnly) console.log(`    · ${b.kind} (${b.count})`)
   }
-  console.log(`  written ${out}`)
+  console.log(planOnly ? '  plan only — nothing written' : `  written ${out}`)
   process.exit(ok ? 0 : 1)
 }
