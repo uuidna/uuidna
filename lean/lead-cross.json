@@ -1,17 +1,19 @@
 {
  "kind": "lead-cross",
- "openLeads": 280,
+ "openLeads": 282,
  "clusters": [
   {
    "on": "commits",
-   "count": 6,
-   "coherence": 0.8294612794612793,
+   "count": 8,
+   "coherence": 0.7476656280227709,
    "leads": [
     "the tree escaped the MCP door 18 times for the same missing capability: no door commits a pathspec",
     "the tree escaped the MCP door 17 times for the same missing capability: no door commits a pathspec to git",
+    "the tree escaped the MCP door 3 times for the same missing capability: no door commits a change in the qpu repository",
     "the tree escaped the MCP door 2 times for the same missing capability: no door commits",
     "the tree escaped the MCP door 2 times for the same missing capability: no door commits a pathspec in another repository",
     "the tree escaped the MCP door 2 times for the same missing capability: no door commits the tree",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door commits the tree; a signed commit by pathspec is a git act, not a ledger computation",
     "the tree escaped the MCP door 2 times for the same missing capability: no door stages or commits the tree"
    ]
   },
@@ -285,17 +287,6 @@
    ]
   },
   {
-   "on": "ledger",
-   "count": 4,
-   "coherence": 0.40594541910331383,
-   "leads": [
-    "the tree escaped the MCP door 2 times for the same missing capability: no door commits the tree; a signed commit by pathspec is a git act, not a ledger computation",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door recounts ledger keys against distinct statements by an independent rule",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door shows the ledger file's shape at a past commit",
-    "the tree escaped the MCP door 2 times for the same missing capability: pre-flighting ledger piece sizes against qpu's heap bound"
-   ]
-  },
-  {
    "on": "witness",
    "count": 17,
    "coherence": 0.3942975073270353,
@@ -320,6 +311,16 @@
    ]
   },
   {
+   "on": "ledger",
+   "count": 3,
+   "coherence": 0.39278752436647174,
+   "leads": [
+    "the tree escaped the MCP door 2 times for the same missing capability: no door recounts ledger keys against distinct statements by an independent rule",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door shows the ledger file's shape at a past commit",
+    "the tree escaped the MCP door 2 times for the same missing capability: pre-flighting ledger piece sizes against qpu's heap bound"
+   ]
+  },
+  {
    "on": "sealed",
    "count": 2,
    "coherence": 0.28,
@@ -340,7 +341,7 @@
   },
   {
    "on": "lean",
-   "count": 48,
+   "count": 49,
    "coherence": 0.08277742723809428,
    "leads": [
     "two_routes_reach_four_hundred_and_thirty_two is alone in its principle \"THE COINS BALANCE\" (CoinsBalance.lean)",
@@ -381,6 +382,7 @@
     "the tree escaped the MCP door 2 times for the same missing capability: no door runs arbitrary Lean text against the bare kernel for a court investigator to check its own involution",
     "the tree escaped the MCP door 2 times for the same missing capability: no door serves a single lean/leads.json row by handle for a witness judgment",
     "the tree escaped the MCP door 2 times for the same missing capability: no door serves one lean/leads.json row by handle",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door shows how the kernel probe invokes lean",
     "the tree escaped the MCP door 2 times for the same missing capability: no MCP door reads a single lean/leads.json row by handle",
     "the tree escaped the MCP door 2 times for the same missing capability: prototype Lean for the observer and self-model theorems",
     "the tree escaped the MCP door 2 times for the same missing capability: read lead records by handle from lean/leads.json",
@@ -471,10 +473,10 @@
   "tree"
  ],
  "honest": "a cluster is leads sharing a distinctive word, which is evidence they ask for one capability. The NAME of a cluster is whichever shared word ranks first, with ties broken alphabetically, so the grouping is the claim and the name is not. A refutation candidate is NOT a settled refutation: nothing here closes a lead, because a wrongly closed lead is a false answer carrying a receipt.",
- "receipt": "b095c61d-2ab3-8292-846e-c704ac2e5cd8",
+ "receipt": "46eb49de-3159-8bc8-b5ff-f1d6a0eb7b88",
  "crossed": {
-  "sorted": "b095c61d-2ab3-8292-846e-c704ac2e5cd8",
-  "reversed": "b095c61d-2ab3-8292-846e-c704ac2e5cd8",
+  "sorted": "46eb49de-3159-8bc8-b5ff-f1d6a0eb7b88",
+  "reversed": "46eb49de-3159-8bc8-b5ff-f1d6a0eb7b88",
   "agrees": true
  }
 }

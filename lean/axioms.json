@@ -6,7 +6,7 @@
  "dependencySets": {
   "(none)": 72409
  },
- "asked": "ac2c88d5-7de8-8022-b3a6-e3f8314bdc20",
+ "asked": "6735bd14-b805-8911-8f71-76f2e861773e",
  "toolchain": "leanprover/lean4:v4.33.0",
  "wings": {
   "45bcb8b0.lean": {
@@ -666,7 +666,7 @@
    }
   },
   "CrossFormulas.lean": {
-   "asked": "0f73f957-0de6-8b42-b8c2-6dce74979510",
+   "asked": "a63efd84-e9f0-82bc-92a8-c76e951e1680",
    "verdict": {
     "the_generated_closure_partitions_into_three_kinds": [],
     "the_arithmetic_alphabet_partitions_by_its_own_algebra": [],
@@ -72379,7 +72379,7 @@
    }
   },
   "SiteBuild.lean": {
-   "asked": "9115e76b-07f0-87e8-8766-367dd077b369",
+   "asked": "5ea97ae4-be92-80c5-8d4c-e8efa1519f64",
    "verdict": {
     "render_retention_exceeds_the_container": [],
     "counting_beats_composing_by_six_magnitudes": [],
@@ -73884,10 +73884,10 @@
    }
   }
  },
- "receipt": "74250ed4-7668-859d-8ed5-8544c10043a6",
+ "receipt": "a52a2ee9-c4e6-8880-8209-0813dad53c13",
  "crossed": {
-  "sorted": "74250ed4-7668-859d-8ed5-8544c10043a6",
-  "reversed": "74250ed4-7668-859d-8ed5-8544c10043a6",
+  "sorted": "a52a2ee9-c4e6-8880-8209-0813dad53c13",
+  "reversed": "a52a2ee9-c4e6-8880-8209-0813dad53c13",
   "agrees": true
  }
 }

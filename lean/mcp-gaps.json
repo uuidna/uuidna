@@ -1,8 +1,8 @@
 {
   "kind": "mcp-gap-census",
-  "records": 145,
-  "distinct": 1934,
-  "loadBearing": 198,
+  "records": 157,
+  "distinct": 1943,
+  "loadBearing": 200,
   "honest": "a gap recorded once is an escape nobody needed again; recorded more than once, the tree has stated the door is load-bearing. Only the repeated ones open a lead.",
   "gaps": [
     {
@@ -378,6 +378,13 @@
     },
     {
       "gap": "court-wave investigator needs read-only lead text lookup by handle from lean/leads.json",
+      "hits": 3,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door commits a change in the qpu repository",
       "hits": 3,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -1161,6 +1168,13 @@
     },
     {
       "gap": "no door shows a qpu diff",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door shows how the kernel probe invokes lean",
       "hits": 2,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -4559,6 +4573,27 @@
       ]
     },
     {
+      "gap": "no door claims a file for a qpu wave cell; the claim path names the Lean textbook source",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door claims a file for a qpu wave cell: the claim is an atomic mkdir under /private/tmp/qpu-claims whose name holds the path",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door claims a Prose module file for a parallel cell (atomic mkdir lock under /private/tmp/qpu-claims)",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door classifies open leads by whether a kernel could decide them",
       "hits": 1,
       "forms": [
@@ -4591,13 +4626,6 @@
       "hits": 1,
       "forms": [
         "node --input-type=module -e`, `export"
-      ]
-    },
-    {
-      "gap": "no door commits a change in the qpu repository",
-      "hits": 1,
-      "forms": [
-        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -5889,6 +5917,13 @@
       ]
     },
     {
+      "gap": "no door names the lake scripts and targets of the qpu build file",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door names the scripts that spawn develop",
       "hits": 1,
       "forms": [
@@ -6044,6 +6079,13 @@
     },
     {
       "gap": "no door prints the involution wing for the mirrored seam law",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door prints the kernel probe module",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -8318,6 +8360,13 @@
       ]
     },
     {
+      "gap": "no door returns the line numbers of a textbook theorem in its Lean source",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door returns the merkaba lead's context or its sealed theorems",
       "hits": 1,
       "forms": [
@@ -8487,6 +8536,13 @@
     },
     {
       "gap": "no door runs generators in a local qpu worktree",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door runs one node:test file of a qpu UUID program whose folder is named lean",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -8942,6 +8998,13 @@
     },
     {
       "gap": "no door shows the dormant scripts' declared writes or what stamps the fold file",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door shows the env test",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"

@@ -1499,8 +1499,8 @@ spends to learn what the tree already knows. Each row prices one opening questio
 
 | Question | Read (tokens) | Sealed call | Ratio | The door |
 | --- | ---: | ---: | ---: | --- |
-| how many theorems are sealed? | 6,146,816 | 6 | 1,024,469× | `theorems().length` |
-| what does the tree hold right now? | 6,174,659 | 225 | 27,442× | `npm run state` |
+| how many theorems are sealed? | 6,146,815 | 6 | 1,024,469× | `theorems().length` |
+| what does the tree hold right now? | 6,174,658 | 225 | 27,442× | `npm run state` |
 | which Alpine domains are ported? | 1,824,564 | 350 | 5,213× | `portsCensus()` |
 | is the tree green to release? | 1,223,859 | 65 | 18,828× | `leads-gate + gate-receipt --verify` |
 
@@ -1518,7 +1518,7 @@ fetched only if someone actually wants it.
 | The message is about | Payload (bytes) | Address (bytes) | Not sent |
 | --- | ---: | ---: | ---: |
 | the whole Alpine catalogue | 7,298,258 | 16 | 456,141× |
-| the sealed ledger | 24,587,267 | 16 | 1,536,704× |
+| the sealed ledger | 24,587,263 | 16 | 1,536,703× |
 | the leads record | 98,670 | 16 | 6,166× |
 
 This is NOT compression. Nothing is made smaller — the bytes are simply not sent, and stay fetchable at request

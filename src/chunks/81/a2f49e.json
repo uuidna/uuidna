@@ -1,0 +1,12 @@
+{
+  "handle": "81a2f49e",
+  "address": "81a2f49e-263d-8b21-bef3-30aeb6d73b08",
+  "statement": "((498 * 100 < 767176) ∧ (1729 > 114)) ∧ ((114 * 14 ≤ 1674) ∧ (114 * 15 > 1674))",
+  "tactic": "decide",
+  "keys": [
+    "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure"
+  ],
+  "files": [
+    "CrossFormulas.lean"
+  ]
+}

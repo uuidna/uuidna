@@ -1,0 +1,12 @@
+{
+  "handle": "3224d124",
+  "address": "3224d124-e75f-8b20-b2f3-b27cec5679bc",
+  "statement": "((143709 * 5 < 767176) ∧ (143709 * 6 > 767176)) ∧ (143709 < 767176)",
+  "tactic": "decide",
+  "keys": [
+    "most_of_the_unstated_remainder_stays_inside_one_wing"
+  ],
+  "files": [
+    "CrossFormulas.lean"
+  ]
+}

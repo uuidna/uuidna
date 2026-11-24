@@ -1,15 +1,23 @@
 {
  "why": "The doors sessions asked for, ranked by how often they asked. Every refused ad-hoc command in this repository may proceed only by stating the gap it fills, and the hook appends that sentence to dist/evidence/mcp-gaps.jsonl, so this tree has been recording the list of doors it lacks in its own words. This reads that log. Each row is cross-formulated — what sessions ASK against what the catalogue SERVES, two surfaces that must agree — and each is DEMAND rather than absence, because a repeated ask can mean the asker missed a door that exists. Written by src/scripts/audit-door-demand.ts on every run, EMPTY INCLUDED: an absent file and an empty log are different facts.",
- "requests": 144,
- "distinct": 111,
+ "requests": 159,
+ "distinct": 123,
  "served": 257,
  "families": [
   {
    "verb": "commit",
-   "asks": 32
+   "asks": 36
   },
   {
    "verb": "ledger",
+   "asks": 4
+  },
+  {
+   "verb": "test",
+   "asks": 4
+  },
+  {
+   "verb": "theorem",
    "asks": 4
   },
   {
@@ -17,15 +25,7 @@
    "asks": 4
   },
   {
-   "verb": "theorem",
-   "asks": 3
-  },
-  {
    "verb": "doc",
-   "asks": 2
-  },
-  {
-   "verb": "test",
    "asks": 2
   },
   {
@@ -41,11 +41,11 @@
    "asks": 1
   }
  ],
- "unclassified": 94,
+ "unclassified": 102,
  "held": [
   {
    "verb": "commit",
-   "asks": 32,
+   "asks": 36,
    "samples": [
     "no door counts commits by Trial-Receipt trailer over git history for a settlement measurement",
     "no door recomputes the statement census at a past commit or from the raw lean files",
@@ -62,6 +62,24 @@
    ]
   },
   {
+   "verb": "test",
+   "asks": 4,
+   "samples": [
+    "no door shows which tests cover the changed modules",
+    "no door shows why the census example moves between generation and test",
+    "no door runs one node:test file of a qpu UUID program whose folder is named lean"
+   ]
+  },
+  {
+   "verb": "theorem",
+   "asks": 4,
+   "samples": [
+    "no door shows which lines of lean-ledger.ts print or count theorems",
+    "no door reads git history or sizes of the theorem ledger for a witness census",
+    "no door reads the shape of the theorem ledger source for a witness census"
+   ]
+  },
+  {
    "verb": "wing",
    "asks": 4,
    "samples": [
@@ -71,28 +89,11 @@
    ]
   },
   {
-   "verb": "theorem",
-   "asks": 3,
-   "samples": [
-    "no door shows which lines of lean-ledger.ts print or count theorems",
-    "no door reads git history or sizes of the theorem ledger for a witness census",
-    "no door reads the shape of the theorem ledger source for a witness census"
-   ]
-  },
-  {
    "verb": "doc",
    "asks": 2,
    "samples": [
     "no door counts generic negation words in Lean doc comments against discharge in the statement",
     "no door shows how the docs generator builds an entry"
-   ]
-  },
-  {
-   "verb": "test",
-   "asks": 2,
-   "samples": [
-    "no door shows which tests cover the changed modules",
-    "no door shows why the census example moves between generation and test"
    ]
   },
   {
@@ -120,15 +121,15 @@
  "open": 1,
  "leads": [
   {
-   "lead": "32 recorded ask(s) for a door that commits, against 257 doors served — sessions stated this gap 32 times in their own words and the catalogue answers it with nothing named for the verb. Sample: \"no door counts commits by Trial-Receipt trailer over git history for a settlement measurement\".",
+   "lead": "36 recorded ask(s) for a door that commits, against 257 doors served — sessions stated this gap 36 times in their own words and the catalogue answers it with nothing named for the verb. Sample: \"no door counts commits by Trial-Receipt trailer over git history for a settlement measurement\".",
    "status": "open",
    "owes": "either the door, named by the verb the asks use so the contract is written by demand rather than by taste, or the door these asks failed to find — a repeated ask can mean the asker missed what is already served, and only reading the sentences decides which"
   }
  ],
- "receipt": "3beb6649-42db-8c3a-88e4-9e9fa06aa03b",
+ "receipt": "2ff8aa85-ee77-8f76-a925-9682d1c6f0f6",
  "crossed": {
-  "sorted": "3beb6649-42db-8c3a-88e4-9e9fa06aa03b",
-  "reversed": "3beb6649-42db-8c3a-88e4-9e9fa06aa03b",
+  "sorted": "2ff8aa85-ee77-8f76-a925-9682d1c6f0f6",
+  "reversed": "2ff8aa85-ee77-8f76-a925-9682d1c6f0f6",
   "agrees": true
  }
 }

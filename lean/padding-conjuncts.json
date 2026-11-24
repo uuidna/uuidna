@@ -496,7 +496,7 @@
   {
    "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
    "file": "CrossFormulas.lean",
-   "conjunct": "(143713 < 767179)",
+   "conjunct": "(143709 < 767176)",
    "of": 2
   },
   {
@@ -7004,10 +7004,10 @@
    "of": 4
   }
  ],
- "receipt": "3706ac3d-95cc-8e47-8b3f-2822a1bece5f",
+ "receipt": "c742426a-dce7-861d-ba40-e36151df3315",
  "crossed": {
-  "sorted": "3706ac3d-95cc-8e47-8b3f-2822a1bece5f",
-  "reversed": "3706ac3d-95cc-8e47-8b3f-2822a1bece5f",
+  "sorted": "c742426a-dce7-861d-ba40-e36151df3315",
+  "reversed": "c742426a-dce7-861d-ba40-e36151df3315",
   "agrees": true
  }
 }
