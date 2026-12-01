@@ -25,7 +25,7 @@ const numberOf = (r: unknown): number => (typeof r === 'object' && r !== null &&
 const holdsOf = (r: unknown): boolean => (typeof r === 'object' && r !== null && 'holds' in r ? (r as { holds: unknown }).holds !== false : true)
 /** One edge: the family's first formula, called on its own signature. One carried value fills arity 0 or 1.
  *  A wider signature has the other amounts absent, so the formula is not called. */
-const edges = new Map<string, { value: number; holds: boolean; formula: string }>() // an edge computed once per family and value: the star walks the same edges many times
+const edges = new Map<string, { value: number; holds: boolean | null; formula: string }>() // an edge computed once per family and value: the star walks the same edges many times
 // A flowed value is bounded to a hexbit window (16 bits, four hex). A step can produce a huge number — fibFusion(72) is
 // ~5·10^14 — and feeding that to the next formula, which may do O(value) work, is a heat the flow must not pay. Beyond
 // the window the flow stops (the step does not hold) instead of handing the next family an explosive input: cool by
@@ -37,20 +37,20 @@ const callArgs = (arity: number, value: number): bigint[] | null => {
   if (arity === 1) return value > FLOWCAP ? null : [BigInt(value)]
   return null
 }
-const stepOf = (family: string, value: number): { value: number; holds: boolean; formula: string } => {
+const stepOf = (family: string, value: number): { value: number; holds: boolean | null; formula: string } => {
   const key = `${family}/${value}`
   const known = edges.get(key)
   if (known) return known
   const first = hexFamiliesOf().get(family)?.[0]
-  let out: { value: number; holds: boolean; formula: string }
+  let out: { value: number; holds: boolean | null; formula: string }
   const args = first ? callArgs(first.arity, value) : null
-  if (!first || !args) out = { value: 0, holds: false, formula: first?.name ?? '' }
+  if (!first || !args) out = { value: 0, holds: null, formula: first?.name ?? '' }   // no formula or no arguments: nothing decided
   else {
     try {
       const r = first.run(args)
       const v = numberOf(r)
       out = { value: Number.isSafeInteger(v) && v >= 0 ? v : 0, holds: holdsOf(r) && Number.isSafeInteger(v) && v >= 0, formula: first.name }
-    } catch { out = { value: 0, holds: false, formula: first.name } }
+    } catch { out = { value: 0, holds: null, formula: first.name } }   // the run threw: undecided
   }
   edges.set(key, out)
   return out
@@ -59,7 +59,7 @@ const flowOf = (a: number, b: number, c: number) => {
   const names = flowFamiliesOf()
   const path = [a, b, c].map((i) => names[i])
   const distinct = new Set(path).size === 3 && path.every(Boolean)
-  const steps: { family: string; value: number; holds: boolean; formula: string }[] = []
+  const steps: { family: string; value: number; holds: boolean | null; formula: string }[] = []
   let value = SEED
   for (const family of path) { if (!family) break; const s = stepOf(family, value); steps.push({ family, ...s }); value = s.value; if (!s.holds) break }
   return { path, distinct, steps, value: steps.length === 3 && steps.every((s) => s.holds) ? value : 0, holds: distinct && steps.length === 3 && steps.every((s) => s.holds) }
@@ -121,11 +121,11 @@ export class MerkabaFormulas {
     const formula = family ? hexFamiliesOf().get(family)?.[j] : undefined
     const n = names.length
     if (!family || !formula || s >= 2 * n) return f('merkaba-develop', 'develop(a, j, s)', 0, false, 'develop', [a, j, s], { rotations: 2 * n })
-    const at = (fam: string, value: number): { value: number; holds: boolean; formula: string } => {
+    const at = (fam: string, value: number): { value: number; holds: boolean | null; formula: string } => {
       if (fam !== family) return stepOf(fam, value)
       const args = callArgs(formula.arity, value)
-      if (!args) return { value: 0, holds: false, formula: formula.name }
-      try { const r = formula.run(args); const v = numberOf(r); return { value: Number.isSafeInteger(v) && v >= 0 ? v : 0, holds: holdsOf(r) && Number.isSafeInteger(v) && v >= 0, formula: formula.name } } catch { return { value: 0, holds: false, formula: formula.name } }
+      if (!args) return { value: 0, holds: null, formula: formula.name }
+      try { const r = formula.run(args); const v = numberOf(r); return { value: Number.isSafeInteger(v) && v >= 0 ? v : 0, holds: holdsOf(r) && Number.isSafeInteger(v) && v >= 0, formula: formula.name } } catch { return { value: 0, holds: null, formula: formula.name } }
     }
     const dir = s < n ? 1 : -1, start = s % n
     // SPLIT, NOT A SWEEP: a rotation of the rosetta is walked over a bounded hexbit window of the ring (hexbit^n = 64),
@@ -135,7 +135,7 @@ export class MerkabaFormulas {
     const window = minOf(n, L.hexbit ** L.n)
     const order = Array.from({ length: window }, (_, k) => names[(start + dir * k + n * n) % n]!)
     const familyAt = order.indexOf(family) // precomputed once, not an O(n) scan per step
-    let value = SEED, before: { holds: boolean } | undefined, given: number | undefined, composed = false
+    let value = SEED, before: { holds: boolean | null } | undefined, given: number | undefined, composed = false
     const meets: string[] = []
     const edges: string[] = []
     for (let i = 0; i < order.length; i++) {

@@ -142,15 +142,15 @@ export function measureMessage(message: QuantumMessage): string {
 /** verifyMessage(message) → check that the message's aura, quantum state, and fold are consistent with the plaintext and theorem. */
 export function verifyMessage(message: QuantumMessage): { valid: boolean; reason: string } {
   const address = sealedAddressOf(message.theoremKey)
-  if (address === undefined) return { valid: false, reason: `theorem ${message.theoremKey} not found` }
-  if (address !== message.theoremAddress) return { valid: false, reason: 'theorem address mismatch' }
+  if (address === undefined) return { valid: address !== undefined, reason: `theorem ${message.theoremKey} not found` }
+  if (address !== message.theoremAddress) return { valid: address === message.theoremAddress, reason: 'theorem address mismatch' }
 
   const expectedId = toUuid(message.plaintext + ':' + message.theoremKey)
-  if (expectedId !== message.id) return { valid: false, reason: 'message id does not match plaintext + theorem' }
+  if (expectedId !== message.id) return { valid: expectedId === message.id, reason: 'message id does not match plaintext + theorem' }
 
   const expectedAura = quantumAura(message.id)
   if (expectedAura.hue !== message.aura.hue || expectedAura.ray !== message.aura.ray) {
-    return { valid: false, reason: 'aura does not match content-address' }
+    return { valid: expectedAura.hue === message.aura.hue && expectedAura.ray === message.aura.ray, reason: 'aura does not match content-address' }
   }
 
   // the verdict is the conjunction of every check above, recomputed, never a typed true

@@ -1,6 +1,6 @@
 // laws — uuidna's standing invariants, IN uuidna (not in an agent's private notes) and each DEMONSTRATED, not
 // asserted: every law states what holds AND recomputes its `holds` from the actual gate that enforces it, so a reader
-// verifies the law rather than trusting the prose. A law with `holds:false` is a red gate. Folds to
+// verifies the law rather than trusting the prose. A law whose `holds` is false is a red gate. Folds to
 // one receipt anyone recomputes from the ledger. Integrity— a law here is only as true as its computed check.
 import { ledgerFacts, sealedCount } from './theorems/index.js'
 import { conformance } from './conformance.js'
@@ -22,7 +22,7 @@ import { leadsMissingFrom } from './leads-conservation.js'
  *  was given — not an agent's paraphrase in a private note */
 export interface Law { law: string; said?: string; enforcedBy: string; holds: boolean; detail: string; unmeasured?: string }
 /** `unmeasured` names the laws this surface could not measure (their gates, with the reason on each law) — such a law
- *  reports holds:false, never a silent true, and allHold stays false until a surface that can measure it answers */
+ *  reports a false holds, never a silent true, and allHold stays false until a surface that can measure it answers */
 export interface Laws { laws: Law[]; allHold: boolean; unmeasured: string[]; receipt: string }
 
 /** laws() → the standing development invariants, each with its ENFORCING gate and its recomputed `holds`. Demonstrated,

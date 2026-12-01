@@ -38,7 +38,7 @@ mcpFuseOf('involute', {
     const defaults = shorDefaultsOf()
     const n = integerOf(args.n) ?? BigInt(defaults.modulus)
     const a = integerOf(args.a) ?? BigInt(defaults.base)
-    if (n < 4n) return { kind: 'involute', n: String(n), status: 'refused', holds: false, next: ['the modulus must be at least 4'] }
+    if (n < 4n) return { kind: 'involute', n: String(n), status: 'refused', holds: null, next: ['the modulus must be at least 4'] }
     const g = bigGcdOf(a, n)
     if (g !== 1n) return { kind: 'involute', n: String(n), a: String(a), status: 'shared-factor', p: String(g), q: String(n / g), holds: g !== 1n && g !== n }
     const r = orderOf(a, n)

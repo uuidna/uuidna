@@ -77,31 +77,27 @@ export interface TheoremLink {
   face: number
   key: string
   hex: string | null
-  /** the receipt address of the door's Lean check that reported the hex (qpu's lean tool); null with the hex */
-  hexReceipt: string | null
   deps: readonly string[] | null
   ledgerAddress: string | null
   door: string | null
 }
-type AlgebraRow = { hex?: unknown; hexReceipt?: unknown; deps?: unknown }
+/** the fields of a theorem row in qpu's index format (lean/tools/Theorems.lean): key, module, hex, statement, tex, axioms,
+ *  deps — one format in both trees, read here and never re-derived */
+type AlgebraRow = { hex?: unknown; deps?: unknown; axioms?: unknown }
 /** Lean → hex: the 32-hex-digit term hash Lean emits for this theorem, or null while the ledger row carries none */
 export const leanHexOf = (key: string): string | null => {
   const hex = (theoremFor(key) as AlgebraRow | undefined)?.hex
   return typeof hex === 'string' && /^[0-9a-f]{32}$/.test(hex) ? hex : null
 }
-/** the surrounding theorems: the kernel dependencies Lean records for this theorem. A row Lean answered (it carries a
- *  hex) and lists no deps has none, so []; a row Lean never answered is undecided, so null */
+/** the surrounding theorems: the kernel dependencies Lean's index records for this theorem (qpu's `deps`), or null
+ *  while the row carries none — undecided, never an empty list standing in for "none" */
 export const leanDepsOf = (key: string): readonly string[] | null => {
-  if (leanHexOf(key) === null) return null
   const deps = (theoremFor(key) as AlgebraRow | undefined)?.deps
-  if (deps === undefined) return []
   return Array.isArray(deps) && deps.every((d) => typeof d === 'string') ? deps as string[] : null
 }
 export function theoremLinkOf(face: number, key: string): TheoremLink {
   const ledgerAddress = sealedAddressOf(key) ?? null
-  const hex = leanHexOf(key)
-  const receipt = (theoremFor(key) as AlgebraRow | undefined)?.hexReceipt
-  return { face, key, hex, hexReceipt: hex !== null && typeof receipt === 'string' ? receipt : null, deps: leanDepsOf(key), ledgerAddress, door: ledgerAddress === null ? null : hexbitDoorOf(ledgerAddress).door }
+  return { face, key, hex: leanHexOf(key), deps: leanDepsOf(key), ledgerAddress, door: ledgerAddress === null ? null : hexbitDoorOf(ledgerAddress).door }
 }
 let _keysByHex: Map<string, Set<string>> | null = null
 /** hex → Lean: the sealed keys whose Lean term hash is this hex (equal terms in different wings share one). Built once

@@ -44,7 +44,7 @@ import { theorems, statementCensus, editorialState, publicationStatus, pairsGaps
 import { MCP_CATALOG, MCP_LISTED } from '../mcp.js'
 import { ROOT, foldOf } from './api.js'
 import { contextGaps } from './context-budget.js'   // the per-request toll of being connected — reported here, blocked in the guard
-import { legalGaps, incompleteGaps, proseGaps, tautologyGaps, dryGaps, coherentGaps, absenceGaps, pipeGaps, actionsGaps, vacuousGaps, negationGaps, leanNegationGaps, drainGaps, precedeGaps, frozenGaps, foldersGaps, importGaps, blocksGaps, countsGaps, expectedGaps, censusGaps, linesGaps, scriptsGaps, mirrorGaps, lanesGaps, pagesGaps, commentsGaps, citationsGaps, literalGaps, binaryGaps, orphanGaps, unitGaps, hexbitGaps, markupGaps, nameGaps, deadkeyGaps, staleGaps, constantGaps, thresholdGaps, lfsGaps} from './one-receipt.js'
+import { legalGaps, incompleteGaps, proseGaps, tautologyGaps, dryGaps, coherentGaps, absenceGaps, pipeGaps, actionsGaps, vacuousGaps, negationGaps, leanNegationGaps, drainGaps, precedeGaps, frozenGaps, foldersGaps, importGaps, blocksGaps, countsGaps, expectedGaps, censusGaps, linesGaps, scriptsGaps, mirrorGaps, lanesGaps, pagesGaps, commentsGaps, citationsGaps, literalGaps, verdictLiteralGaps, binaryGaps, orphanGaps, unitGaps, hexbitGaps, markupGaps, nameGaps, deadkeyGaps, staleGaps, constantGaps, thresholdGaps, lfsGaps} from './one-receipt.js'
 
 const git = (cmd: string): string => { try { return execSync(`git ${cmd}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() } catch { return '' } }
 
@@ -57,14 +57,14 @@ const dirty = git('status --porcelain').split('\n').filter(Boolean)
 const ax = JSON.parse(readFileSync(join(ROOT, 'lean', 'axioms.json'), 'utf8')) as { audited: number; axiomFree: number; offenders?: Record<string, string[]> }
 const t = theorems()
 const census = statementCensus()
-// the rows the kernel has not yet been asked for its term hex (term-hex): undecided rows, counted so they are named
+// the rows that carry no Lean index row in qpu's format yet (hex, deps, axioms): undecided, counted so they are named
 const hexless = t.filter((x) => typeof (x as { hex?: unknown }).hex !== 'string').length
 
 // the fast finders — the same ones the guard blocks on, run here to REPORT rather than to gate
 const finders: [string, number][] = [
   ['legal', legalGaps().gaps.length], ['prose', proseGaps().gaps.length],
   ['dry', dryGaps().gaps.length], ['linear', linearGaps().length], ['memo', memoGaps().length], ['coherent', (await coherentGaps()).length], ['absence', absenceGaps().length],
-  ['pipes', pipeGaps().length], ['actions', actionsGaps().length], ['vacuous', vacuousGaps().length], ['tautology', tautologyGaps().length], ['lfs', lfsGaps().length], ['citations', citationsGaps().length], ['literal', literalGaps().length], ['binary', binaryGaps().length], ['orphan', orphanGaps().length], ['unit', unitGaps().length], ['hexbit', hexbitGaps().length], ['incomplete', incompleteGaps().length], ['markup', markupGaps().length], ['name', nameGaps().length], ['deadkey', deadkeyGaps().length], ['constant', constantGaps().length],
+  ['pipes', pipeGaps().length], ['actions', actionsGaps().length], ['vacuous', vacuousGaps().length], ['tautology', tautologyGaps().length], ['lfs', lfsGaps().length], ['citations', citationsGaps().length], ['literal', literalGaps().length], ['verdict', verdictLiteralGaps().length], ['binary', binaryGaps().length], ['orphan', orphanGaps().length], ['unit', unitGaps().length], ['hexbit', hexbitGaps().length], ['incomplete', incompleteGaps().length], ['markup', markupGaps().length], ['name', nameGaps().length], ['deadkey', deadkeyGaps().length], ['constant', constantGaps().length],
   ['negation', negationGaps().length], ['lean-negation', leanNegationGaps().length], ['drain', drainGaps().length], ['precede', precedeGaps().length], ['frozen', frozenGaps().length], ['stale', staleGaps().length],
   ['leak', leakGaps().length], ['underreach', underreachGaps().length], ['claim-balance', claimBalanceGaps().length], ['ledger-drain', ledgerDrainGaps().length], ['axiom-reach', axiomReachGaps().length], ['deposit-grade', depositGaps().length], ['geometry-exact', geometryGaps().length],
   ['folders', foldersGaps().length], ['imports', importGaps().length], ['blocks', blocksGaps().length], ['scripts', scriptsGaps().length], ['landing', landingGaps([...sourceGraph().keys()]).length], ['leads', leadsGuardGaps().length],['impossibility', impossibilityGaps([...sourceGraph().keys()], impossibilityBaseline()).length], ['stamp', stampGaps().length], ['attestation', attestationGaps([...sourceGraph().keys()]).length], ['accounting', accountingGaps().length], ['prose-provenance', proseProvenanceGaps().length], ['meaning-sources', meaningSourceGaps().length], ['mcpcite', mcpCitationGaps().length], ['ratchet', ratchetGaps(RATCHETS).length], ['mirror', mirrorGaps().length], ['involution', involutionGaps().length], ['threshold', thresholdGaps().length], ['lanes', lanesGaps().length], ['pages', pagesGaps().length], ['comments', commentsGaps().length],
@@ -138,7 +138,6 @@ const next =
   // axioms`, which BUILDS first — the bare `node dist/scripts/lean-axioms.js` audits whatever dist happens to
   // hold, which is the stale-denominator trap; it now refuses rather than answering, so naming it here would be
   // handing the operator a command that stops.
-  : hexless > 0 ? `npm run lean   # ${hexless} of ${t.length} theorem(s) carry no Lean term hex — the kernel has not been asked (term-hex)`
   : ax.audited !== t.length ? 'npm run axioms   # the axiom witness does not cover the ledger'
   : dirty.length ? 'npm run reconcile   # the tree is dirty; the drain regenerates and stages what it owns'
   : behind > 0 && ahead > 0 ? 'git pull --no-rebase   # diverged; the derived layer merges by recomputation (merge=derived)'

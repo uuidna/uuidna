@@ -414,7 +414,7 @@ export const SYNTHESIS_BLUEPRINTS: IntegrationBlueprint[] = [
       expected_output: {
         generated_code: "def fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)",
         tokens: 20,
-        valid: true
+        valid: null   // undecided until the reference implementation runs the sample
       },
       reference_implementation: "CodeT5"
     },

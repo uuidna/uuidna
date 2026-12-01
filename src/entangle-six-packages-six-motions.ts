@@ -29,7 +29,7 @@ export interface PackageIntegrity {
   package: Package
   exports: string[] // public API exports
   dependencies: Package[] // other packages this one depends on
-  verified: boolean // all exports match source implementations
+  verified: boolean | null // all exports match source implementations
   receipt: string // content-addressed state
 }
 
@@ -58,7 +58,8 @@ export function verifyPackageIntegrity(pkg: Package): PackageIntegrity {
     package: pkg,
     exports: pkgExports[pkg] || [],
     dependencies: pkgDeps[pkg] || [],
-    verified: true, // by construction: all packages are generated from one source
+    // UNDECIDED: generation from one source is a claim about the build, and nothing here verifies the package against it
+    verified: null,
     receipt: toUuid(`package:${pkg}`),
   }
 }

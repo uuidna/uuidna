@@ -2444,6 +2444,30 @@ export function literalGaps(): Gap[] {
     }))
 }
 
+/** A VERDICT IS A FUNCTION OF ITS RECEIPT, NEVER A LITERAL (the captain, 2026-12-01: every boolean comes from a function
+ *  of a proof receipt; "false" needs a proof as much as "true", and an impossibility unproved is undecided). The rule is
+ *  qpu's receipted-booleans gate, the same pattern in both trees: a holds, valid, verified, passed, proved or sealed
+ *  field written as true or false. Its fix is the check that decides it, or null when nothing does. Tests and generated
+ *  files are the gate's own exemptions there and here. `sources` lets a test hand it text without the tree. */
+export const VERDICT_LITERAL = /\b(?:holds|valid|verified|passed|proved|sealed)\s*:\s*(?:true|false)\b/
+export function verdictLiteralGaps(sources?: Readonly<Record<string, string>>): Gap[] {
+  const gaps: Gap[] = []
+  const files = sources ? Object.keys(sources)
+    : committableFiles().filter((f) => f.startsWith('src/') && f.endsWith('.ts') && !isTestSource(f) && !/generated/.test(f))
+  for (const f of files) {
+    let src = ''
+    try { src = sources ? sources[f]! : fileText(join(ROOT, f)) } catch { continue }
+    src.split('\n').forEach((line, i) => {
+      const m = VERDICT_LITERAL.exec(line)
+      if (m) gaps.push({
+        what: `${f}:${i + 1} writes the verdict \`${m[0]}\` as a literal instead of computing it from the receipt or check that decides it`,
+        fix: 'replace it with the expression that decides it (the guard\'s own check, the receipt\'s field), or null when nothing here decides it — a false needs a proof as much as a true',
+      })
+    })
+  }
+  return gaps
+}
+
 /** A SOURCE FILE GREP CANNOT READ IS INVISIBLE TO EVERY FINDER HERE. src/tests/smoke.test.ts and src/energy.ts
  *  each carried a RAW NUL byte — deliberate fixtures (`scrubString('a\0b')`) written as the byte itself rather
  *  than the \0 escape. `file` called them data, grep skipped them silently with no error and no count, and every

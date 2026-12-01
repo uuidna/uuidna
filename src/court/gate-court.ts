@@ -41,7 +41,8 @@ export type GateCall = {
   params: number[]
   hex: string | null
   value: number
-  holds: boolean
+  /** the gate formula's verdict; null when its run threw and nothing was decided */
+  holds: boolean | null
   rawNext: unknown
   definition?: string
 }

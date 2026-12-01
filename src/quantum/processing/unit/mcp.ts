@@ -241,13 +241,14 @@ export const mcpOf = onceOf(() => {
   const shor = shorOf()
   const encrypt = encryptOf()
   const cite = qpuCiteOf()
+  const cyberMorph = true as const   // a morph tool is not a sealed door: sealed is derived from morph
   const tools = toolsOf().map((t, i) => {
     const { name, description, inputSchema } = t
     /** the vendor shapes, off the MCP wire and onto the catalogue: Anthropic input_schema, OpenAI function, Gemini functionDeclarations */
     return toolItemOf(href, t, i, { vendors: { anthropic: { name, description, input_schema: inputSchema }, openai: { type: 'function', function: { name, description, parameters: inputSchema } }, gemini: { functionDeclarations: [{ name, description, parameters: inputSchema }] } } })
   })
   const hasPart = toolListOf(tools, (tool) => ({ softwareHelp: tool.man.href }))
-  const cybersecurity = cybersecurityToolsOf().map((t, i) => toolItemOf(href, t, i, {}, { sealed: false as const, morph: true as const }))
+  const cybersecurity = cybersecurityToolsOf().map((t, i) => toolItemOf(href, t, i, {}, { sealed: !cyberMorph, morph: cyberMorph }))
   const holds =
     circuit.only.holds &&
     capacity.holds &&
@@ -294,8 +295,8 @@ export const mcpOf = onceOf(() => {
       kind: 'cybersecurity' as const,
       theorem: 'crypto' as const,
       listed: true as const,
-      morph: true as const,
-      sealed: false as const,
+      morph: cyberMorph,
+      sealed: !cyberMorph,
       rsa: { kind: 'rsa' as const, cryptosystem: 'rsa' as const, modulus: shor.n, p: shor.factors.p, q: shor.factors.q, factored: shor.rsa.factored, unlocked: shor.unlocked },
       encrypt: { kind: encrypt.kind, theorem: encrypt.theorem, identity: encrypt.identity, holds: encrypt.holds },
       tools: cybersecurity},
@@ -491,7 +492,7 @@ const callOf = async (name: string, args: Record<string, unknown> = {}, env?: Qp
       const family = typeof h === 'object' && h !== null && typeof h.family === 'string' ? h.family : ''
       const params = typeof h === 'object' && h !== null && Array.isArray(h.params) ? h.params.map(Number) : []
       const next = family.length > n - n ? hexMissOf(family, params) : undefined
-      return shown({ kind: 'hex' as const, holds: false as const, denied: 'program', reading: (e as Error).message, ...(next ? { next } : {}) })
+      return shown({ kind: 'hex' as const, holds: null, denied: 'program', reading: (e as Error).message, ...(next ? { next } : {}) })
     }
   }
   if (typeof args.door === 'string' && args.door !== name) {
@@ -515,7 +516,7 @@ const callOf = async (name: string, args: Record<string, unknown> = {}, env?: Qp
       if (formulas?.some((f) => f.name === program)) return mcpCallOf(name, { hex: { family, program: [program], params }, ...carried }, env, auth)
       if (formulas) {
         const next = hexMissOf(family, params)
-        return shown({ kind: 'hex' as const, holds: false as const, denied: 'program' as const, reading: `hex: ${family} has no formula ${program}`, ...(next ? { next } : {}) })
+        return shown({ kind: 'hex' as const, holds: null, denied: 'program' as const, reading: `hex: ${family} has no formula ${program}`, ...(next ? { next } : {}) })
       }
     }
     return mcpCallOf(args.door, { ...inner, ...carried }, env, auth)
@@ -749,7 +750,7 @@ export const mcpChecksOf = (m = mcpOf()): Array<[string, boolean]> => {
     ['recognize', recognizeHolds()],
     ['listed.length', listed.length === mintOf(n) + mintOf(n)],
     ['listed.recognised', listed.every((t) => recognisedReplyOf(t.name, t.run({})))],
-    ['prove.recognised.failure', recognisedReplyOf('prove', { kind: 'failure' as const, denied: 'program' as const, holds: false as const, blob: 'z'.repeat(mintOf(tenOf(seed)) * mintOf(n)) })],
+    ['prove.recognised.failure', recognisedReplyOf('prove', { kind: 'failure' as const, denied: 'program' as const, holds: null, blob: 'z'.repeat(mintOf(tenOf(seed)) * mintOf(n)) })],
     ['proveShown', mcpShownHolds(proveShown)],
     ['proveFull', mcpShownHolds(proveFull)],
     ['proveLed.holds', proveLed.holds === true],

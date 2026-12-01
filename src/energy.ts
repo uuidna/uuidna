@@ -79,10 +79,9 @@ const bracketOf = (quantity: string, unit: string, nLo: bigint, dLo: bigint, nHi
     `${low} <= ${high}`,
   ]
   const approx = low === high ? dec(low, 1n, 0) : `${dec(nLo, dLo, places)} .. ${dec(nHi, dHi, places)}`
-  const b: Bracket = { quantity, unit, low: low.toString(), high: high.toString(), witness, holds: false, approx }
-  // `holds` is the VERIFIER's answer— so a bracket can never be
+  // `holds` is the VERIFIER's answer — so a bracket can never be
   // published claiming to hold while verifyBracket, the thing anyone else would run, says otherwise.
-  return { ...b, holds: verifyBracket(b) }
+  return { quantity, unit, low: low.toString(), high: high.toString(), witness, holds: verifyBracket({ witness, low: low.toString(), high: high.toString() }), approx }
 }
 
 /** An exactly-known integer, bracketed to itself so every reported quantity carries the same proof shape. */
@@ -103,7 +102,7 @@ const ORD_WITNESS = /^(-?\d+) <= (-?\d+)$/
  *  The two stated bounds are bound POSITIONALLY (witness[0] establishes `low`, witness[2] establishes `high`), because
  *  a mere "some witness mentions this number" test is satisfiable by the neighbouring tightness witnesses — moving
  *  `low` up by one lands on the `low + 1` witness and passes, which is exactly the silent edit this must catch. */
-export function verifyBracket(b: Bracket): boolean {
+export function verifyBracket(b: Pick<Bracket, 'witness' | 'low' | 'high'>): boolean {
   if (!b || !Array.isArray(b.witness) || b.witness.length < 3) return false
   for (const w of b.witness) {
     const ord = ORD_WITNESS.exec(w)

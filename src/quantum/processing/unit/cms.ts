@@ -75,7 +75,7 @@ export const payloadFindOf = (name: string) => {
   const tool = payload.tools.find((row) => row.name === name)
   if (!tool) {
     // grounded: theorem false with theorem only: nothing was supplied, so nothing is computed, and what is not computed is not claimed
-    return { kind: 'payload' as const, name, find: name.startsWith('find'), denied: 'tool' as const, holds: false as const }
+    return { kind: 'payload' as const, name, find: name.startsWith('find'), denied: 'tool' as const, holds: null }
   }
   const find = name.startsWith('find')
   const create = name.startsWith('create')

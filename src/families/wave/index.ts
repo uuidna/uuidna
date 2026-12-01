@@ -18,7 +18,7 @@ const f = (id: string, formula: string, value: number, holds: boolean, name: str
 
 /** The families a wave may launch: every registered family that is not a door and not this one, sorted. */
 export const waveFamiliesOf = (): string[] => [...hexFamiliesOf().keys()].filter((x) => !DOORS.has(x) && x !== 'wave').sort()
-type Agent = { family: string; program: string[]; params: number[]; hex: string; value?: string; holds: boolean; receipt?: string }
+type Agent = { family: string; program: string[]; params: number[]; hex: string; value?: string; holds: boolean | null; receipt?: string }
 /** One agent: the program at its address, run without storing (a wave is read, not remembered one row at a time). */
 const agentOf = async (family: string, program: string[], params: number[]): Promise<Agent | null> => {
   let hex: string
@@ -27,7 +27,7 @@ const agentOf = async (family: string, program: string[], params: number[]): Pro
     const r = (await hexRunOf(hex, undefined, undefined, { store: false })) as { value?: unknown; holds?: boolean; receipt?: string }
     const v = r.value
     return { family, program, params, hex, value: typeof v === 'bigint' || typeof v === 'number' ? String(v) : typeof v === 'object' && v !== null && 'value' in v ? String((v as { value: unknown }).value) : undefined, holds: r.holds === true, ...(r.receipt ? { receipt: r.receipt } : {}) }
-  } catch { return { family, program, params, hex, holds: false } }
+  } catch { return { family, program, params, hex, holds: null } }   // the program threw: undecided
 }
 /** The wave's one receipt: the content address of every agent's answer, minted once for the whole wave. */
 const receiptOf = (name: string, agents: Agent[]) => uuidReceiptOf(`wave ${name}`, contentUuidOf(agents.map((a) => [a.hex, a.value ?? '', a.holds])), { agents: agents.length, held: agents.filter((a) => a.holds).length }).uuid

@@ -3086,7 +3086,7 @@ export const agentsContributeOf = () => {
     },
     contribute: {
       open: true as const,
-      sealed: true as const,
+      sealed: null,   // UNDECIDED: a contribution is sealed only when its own seal receipt verifies
       code: true as const,
       gold: true as const,
       or: true as const,

@@ -74,11 +74,11 @@ mcpFuseOf('job', {
   run: async (a) => {
     if (typeof a.id === 'string') {
       const s = stateOf(a.id)
-      if (!s) return { kind: 'job', id: a.id, status: 'unknown', holds: false, next: ['start one with { task, params }'] }
+      if (!s) return { kind: 'job', id: a.id, status: 'unknown', holds: null, next: ['start one with { task, params }'] }
       const elapsedMs = (s.finished ?? Date.now()) - s.started
       return { kind: 'job', id: a.id, door: s.door, status: s.status, elapsedMs, result: s.result, error: s.error, holds: s.status === 'done' }
     }
-    if (typeof a.task !== 'string') return { kind: 'job', status: 'refused', holds: false, next: ['give { task, params } to start, or { id } to read'] }
+    if (typeof a.task !== 'string') return { kind: 'job', status: 'refused', holds: null, next: ['give { task, params } to start, or { id } to read'] }
     const id = idOf()
     const child = childOf(id, a.task, (a.params as Record<string, unknown>) ?? {})
     writeFileSync(pathOf(id, 'json'), JSON.stringify({ door: a.task, started: Date.now(), pid: child.pid }))

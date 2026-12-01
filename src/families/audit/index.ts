@@ -353,7 +353,7 @@ export class AuditFormulas {
   /** AUDIT ALL REALTIME: every live check of the slice that does not hold is a gap. The audit holds when each gap is a
    *  court lead carrying its resolve (routed to court, never removed, never silent). value = gaps in the slice. Paged. */
   // THE COUNT IS THE LIST IT JUDGES. gate.gaps counts hard errors as its value but lists errors AND warnings, and this
-  // audit routed the whole list while reporting the errors-only count: a slice holding one warning read holds:true with
+  // audit routed the whole list while reporting the errors-only count: a slice holding one warning read a true holds with
   // routed 2 against value 1, and the test that asserts holds === (routed === value) failed only while a warning was live.
   // A warning is a live check that does not hold, which is this audit's own definition of a gap, so every listed gap counts.
   static async realtime(from = 0): Promise<CrossFormula> {

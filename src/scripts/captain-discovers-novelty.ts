@@ -275,7 +275,7 @@ Step 3: NOVELTY SEALED WITH PROOF
     prior_work_found: false
     audit_deterministic_hash: SHA256(all_results)
     timestamp: 2026-08-15T...
-    sealed: true
+    sealed (the seal receipt verifies)
     reproducible: true
   }
 

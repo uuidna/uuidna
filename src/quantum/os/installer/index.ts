@@ -123,7 +123,7 @@ export const INSTALL_PACKAGES = [
     find: true,
     write: false,
     html: false,
-    sealed: false,
+    sealed: 0,   // the count of sealed tools this package seats: find-only, none
     tools: ['findPages', 'findUsers', 'findMedia', 'findTenants'] as const,
     prompt: 'Fuse Payload MCP find-only (findPages findUsers findMedia findTenants) into QPU tools/call. Sealed doors stay eight. Writes stay off.',
   },

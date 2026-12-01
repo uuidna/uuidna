@@ -20,7 +20,7 @@ interface QuantumMessage {
   state_before: string
   state_after: string
   imprint: string
-  verified: boolean
+  verified: boolean | null
   timestamp_logical: number
 }
 
@@ -71,7 +71,7 @@ function createQuantumMessage(from: string, to: string, content: string): Quantu
     state_before: stateBefore,
     state_after: stateAfter,
     imprint,
-    verified: false,
+    verified: null,   // not yet verified: undecided
     timestamp_logical: payload.nonce,
   }
 

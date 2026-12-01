@@ -200,14 +200,14 @@ export const worker = {
         : servedResponse(servedOf(p, build))
     // The public-door aliases (/mcp, /cite, /qpu.css) — served directly by the unit, not through Payload.
     if (PUBLIC_DOORS[path as keyof typeof PUBLIC_DOORS]) return handToPayload()
-    if (path === '/health') return jsonOf({ status: 'healthy', holds: true })
+    if (path === '/health') return jsonOf({ status: 'healthy', holds: null })   // liveness decides no claim: /ready carries proveHolds()
     if (path === '/ready') return jsonOf({ status: 'ready', version: packageVersion, holds: proveHolds() })
     if (path === '/receipts' || path.startsWith('/receipts/')) {
       const all = receiptStreamsOf()
       const stream = path.slice('/receipts/'.length)
       if (path === '/receipts') return pageOrServed('/receipts', () => ({ ...all, streams: all.streams.map(({ recent, ...head }) => head) }), { title: '@uuidna/qpu — receipts', description: 'Every quantum-receipt stream — head, length, chain and whether it holds.' })
       const row = all.streams.find((s) => s.stream === stream)
-      return row ? pageOrServed(path, () => row, { title: `@uuidna/qpu — receipts ${stream}`, description: `The ${stream} quantum-receipt stream and its recent receipts.` }) : jsonOf({ kind: 'receipts' as const, stream, length: n - n, holds: false as const }, lost)
+      return row ? pageOrServed(path, () => row, { title: `@uuidna/qpu — receipts ${stream}`, description: `The ${stream} quantum-receipt stream and its recent receipts.` }) : jsonOf({ kind: 'receipts' as const, stream, length: n - n, holds: null }, lost)
     }
     if (path === '/metrics') return pageOrServed('/metrics', () => ({ mint: qpuMintReceiptOf(), foreign: foreignReadsOf(), receipts: RECEIPTS.length, served: servedLedgerOf().length }), { title: '@uuidna/qpu — metrics', description: 'Mint receipt, foreign reads, and the receipt and served-ledger counts.' })
     if (path === `/${unit.fuse.lean}`) {
@@ -278,7 +278,7 @@ export const worker = {
         const job = serverJobs.find((row) => row.id === id)
         if (job) return jsonOf({ ...job, stored: false as const })
         // grounded: theorem false with theorem only: nothing was supplied, so nothing is computed, and what is not computed is not claimed
-        return jsonOf({ kind: 'result' as const, id, holds: false as const, denied: 'job' as const, why: 'jobs are not stored; the result is returned inline with the submit, and an id lives only as long as the isolate that ran it' }, lost)
+        return jsonOf({ kind: 'result' as const, id, holds: null, denied: 'job' as const, why: 'jobs are not stored; the result is returned inline with the submit, and an id lives only as long as the isolate that ran it' }, lost)
       }
       // the job-server catalog is static per deploy: ETag + 304 so a free wave re-reading it revalidates instead of re-sending.
       return servedResponse(servedOf('/server', () => serverMcpOf()))
@@ -310,7 +310,7 @@ export const worker = {
         const rpc = await subRpcOf(body, networkToolsOf(), networkHref)
         if (rpc) return jsonOf(rpc)
         const send = networkToolsOf().find((t) => t.name === 'net_send')
-        return jsonOf(send ? await send.run(body) : { holds: false as const })
+        return jsonOf(send ? await send.run(body) : { holds: null })
       }
       return jsonOf(networkMcpOf())
     }

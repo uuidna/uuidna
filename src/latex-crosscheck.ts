@@ -3,7 +3,7 @@
 // WHY A PAIR AND NOT A CHECK. A surface that agrees with itself is not corroboration, and this tree has paid for
 // that lesson repeatedly. On 2026-09-20 it paid again in the purest form: a theorem was proved by the kernel into
 // lean/Relativity.lean and was absent from src/theorems/generated.ts, from lean/axioms.json and from the paper —
-// and the axiom witness read holds:true throughout, because the ledger and the audit agreed with each other while
+// and the axiom witness read a true holds throughout, because the ledger and the audit agreed with each other while
 // both were missing the same theorem. Two surfaces sharing an input witness nothing about that input BY
 // CONSTRUCTION — a shared error reaches both readings identically, so their agreement carries no information about
 // it. So this reads three

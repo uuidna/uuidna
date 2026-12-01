@@ -28,16 +28,16 @@ mcpFuseOf('shadcn', {
     const item = typeof a.item === 'string' ? a.item.trim() : ''
     const style = typeof a.style === 'string' && STYLES.includes(a.style) ? a.style : 'new-york'
     if (!/^[a-z0-9-]+$/.test(item)) {
-      return { kind: 'shadcn', holds: false, command: 'npx shadcn@latest add <item>', next: ['give { item } as a registry item name, e.g. table'] }
+      return { kind: 'shadcn', holds: null, command: 'npx shadcn@latest add <item>', next: ['give { item } as a registry item name, e.g. table'] }
     }
     const url = `${REGISTRY}/${style}/${item}.json`
     let body: RegistryItem
     try {
       const r = await fetch(url, { headers: { accept: 'application/json' } })
-      if (!r.ok) return { kind: 'shadcn', item, style, url, holds: false, status: r.status, next: [`no item named ${item} in the ${style} style: check the name, or try style default`] }
+      if (!r.ok) return { kind: 'shadcn', item, style, url, holds: r.ok, status: r.status, next: [`no item named ${item} in the ${style} style: check the name, or try style default`] }
       body = (await r.json()) as RegistryItem
     } catch (e) {
-      return { kind: 'shadcn', item, style, url, holds: false, error: String((e as Error).message), next: ['the shadcn registry is not reachable from this host: retry when the network is back'] }
+      return { kind: 'shadcn', item, style, url, holds: null, error: String((e as Error).message), next: ['the shadcn registry is not reachable from this host: retry when the network is back'] }
     }
     return {
       kind: 'shadcn',

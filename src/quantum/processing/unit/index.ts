@@ -542,7 +542,7 @@ export const mcpFusedOf = () => [...FUSED_TOOLS].map(([name, t]) => ({ name, des
  */
 export const dataLiveOf = async (env?: QpuEnv, from = n - n, take = facesOf().faces) => {
   const door = FUSED_TOOLS.get('data')
-  if (!door) return { kind: 'data-live' as const, sources: n - n, agree: n - n, differ: [] as string[], unreachable: [] as string[], rows: [] as { label: string; agrees: boolean; reading: unknown }[], holds: false }
+  if (!door) return { kind: 'data-live' as const, sources: n - n, agree: n - n, differ: [] as string[], unreachable: [] as string[], rows: [] as { label: string; agrees: boolean; reading: unknown }[], holds: null }
   const listed = (await door.run({ source: 'all' }, env)) as { sources?: { source: string; args: Record<string, unknown>; label: string; checks: string }[] }
   const all = listed.sources ?? []
   // a slice per call, faces at a time: no one call reads every source
@@ -3072,17 +3072,19 @@ export const recognizeOf = (value: unknown): unknown => {
  * @evidence recognizeHolds
  */
 export const recognizeHolds = (value?: unknown): boolean => {
+  // the sample is a circuit reply, so its verdicts are the circuit receipt's own, never typed
+  const sampleHolds = circuitOf().only.holds
   const span = recognitionSpanOf()
   const reply = recognitionReplyOf()
   const fat = value ?? {
     kind: 'recognize' as const,
-    holds: true as const,
+    holds: sampleHolds,
     device: 'exact-amplitudes' as const,
     fused: span,
     next: span + span,
-    only: { holds: true as const, entangle: true as const },
-    circuit: { holds: true as const, device: 'exact-amplitudes' as const, only: { holds: true as const } },
-    lean: { holds: true as const, source: 'x'.repeat(reply) },
+    only: { holds: sampleHolds, entangle: true as const },
+    circuit: { holds: sampleHolds, device: 'exact-amplitudes' as const, only: { holds: sampleHolds } },
+    lean: { holds: sampleHolds, source: 'x'.repeat(reply) },
     blob: 'y'.repeat(reply),
   }
   const text = JSON.stringify(fat)
@@ -3093,7 +3095,7 @@ export const recognizeHolds = (value?: unknown): boolean => {
   const shown = JSON.stringify(led)
   const nested = bag.lean as { holds?: unknown } | undefined
   const circuit = bag.circuit as { only?: { holds?: unknown }; holds?: unknown } | undefined
-  const small = recognizeOf({ holds: true as const }) as Record<string, unknown>
+  const small = recognizeOf({ holds: sampleHolds }) as Record<string, unknown>
   const smallRecognition = small.recognition as { kind?: unknown } | undefined
   const smallLeads = smallRecognition?.kind === 'recognition' && small.holds === true && Object.keys(small)[n - n] === 'recognition'
   return (
@@ -3671,6 +3673,8 @@ export const purposeOf = (
   sequence = qpuSequenceOf(),
   capacity = capacityOf(),
 ) => {
+  // a morph tool is not a sealed door: sealed is derived from morph, the one fact both fields state
+  const cyberMorph = true as const
   const nature = {
     kind: 'nature' as const,
     platform: circuit.register.kind,
@@ -3717,8 +3721,8 @@ export const purposeOf = (
       holds: encryptHolds(),
     },
     tools: cryptoToolNames,
-    sealed: false as const,
-    morph: true as const,
+    sealed: !cyberMorph,
+    morph: cyberMorph,
     holds:
       shor.holds &&
       shor.device === nature.platform &&
@@ -4286,11 +4290,11 @@ export const messageOf = (send?: { lane?: unknown; body?: unknown }) => {
   // the heap byte cap applies to EVERY body, binary or not: an "amplitudes" key must not let a 20 KB body skip it
   // (Wave XIII — the cap used to be gated on !isBinary, so any body with that key bypassed it unauthenticated).
   if (jsonBytesOf(stored) > found * lanes) {
-    return { ...catalog, accepted: false as const, denied: 'heap' as const, lane, hop, holds: false as const }
+    return { ...catalog, accepted: false as const, denied: 'heap' as const, lane, hop, holds: null }
   }
   if (isBinary && amplitudeCount > 2 ** 33) {
     // Binary limit: theorem quantum bounds the amplitude count by mintOf(bits + seed) = 2^(32+1) = 2^33
-    return { ...catalog, accepted: false as const, denied: 'amplitude' as const, lane, hop, holds: false as const }
+    return { ...catalog, accepted: false as const, denied: 'amplitude' as const, lane, hop, holds: null }
   }
   const uuid = uuidImprintOf(lane, fused, lanes, messageLanes[hop]!.length)
   const imprint = uuid.replace(/-/g, '')
@@ -4936,7 +4940,7 @@ export const storageMaintainOf = async (env?: QpuEnv, auth?: string | null) => {
   // A WRITE PATH: maintain repairs and drops storage. Without this gate it rewrote and deleted for any caller. Fail closed,
   // the same bearer the other writes require.
   if (!storageWriteAllowedOf(env, auth))
-    return { '@context': contextOf(), '@type': 'Action' as const, '@id': `${storageHref}#maintain`, url: storageHref, kind: 'maintain' as const, denied: 'storage maintenance needs Authorization: Bearer QPU_WRITE_TOKEN', repaired: n - n, remaining: n - n, orphans: n - n, holds: false }
+    return { '@context': contextOf(), '@type': 'Action' as const, '@id': `${storageHref}#maintain`, url: storageHref, kind: 'maintain' as const, denied: 'storage maintenance needs Authorization: Bearer QPU_WRITE_TOKEN', repaired: n - n, remaining: n - n, orphans: n - n, holds: null }
   const faces = facesOf()
   const store = storageStoreOf(env)
   // db/* is the Payload document database, not public storage — excluded from the public catalog/monitor (names and health).
@@ -5102,7 +5106,7 @@ export const storageOf = async (
   // NO PUBLIC STORAGE OF THE DATABASE. The Payload document database shares this KV/R2 keyspace under db/* (db/payload/*
   // holds users documents with hash, salt and apiKey). Those are Payload's, reached only through Payload's access control —
   // never read, listed or written through this door. Deny the whole db/ prefix here for every method.
-  if (key.startsWith('db/')) return { ...meta, '@id': `${storageHref}/${key}`, url: `${storageHref}/${key}`, key, holds: false as const, denied: 'payload' as const }
+  if (key.startsWith('db/')) return { ...meta, '@id': `${storageHref}/${key}`, url: `${storageHref}/${key}`, key, holds: null, denied: 'payload' as const }
   const unlinkOf = async (link: string, row: { address: string; occupancy: string }) => {
     const inodeKey = storageAddressKeyOf(row.occupancy, row.address)
     const inode = await store.get(inodeKey)
@@ -5127,14 +5131,14 @@ export const storageOf = async (
    * read and an authenticated write is the split this unit seals, and an unauthenticated write is refused by
    * that theorem rather than by a preference. The byte ceiling is tenOf(n + n) and the seats are faces, both
    * fixed by theorem clay, so a caller can derive the limit from the geometry instead of discovering it. */
-  if (key.length === n - n) return { ...meta, holds: false as const, denied: 'key' as const }
+  if (key.length === n - n) return { ...meta, holds: null, denied: 'key' as const }
   const href = `${storageHref}/${key}`
   // A SERVICE BINDING IS ITS OWN CREDENTIAL (the captain, 2026-09-14: deposits through the MCP door, "no token on host").
   // via: 'binding' is set only by the QpuDeposit RPC entrypoint in worker.js, which Cloudflare lets no public request
   // reach — every HTTP call site above builds this input field by field and never passes it. So a write through the
   // binding needs no bearer token, and every public write still does.
   if (storageWriteOf(method) && input.via !== 'binding' && !storageWriteAllowedOf(env, input.auth)) {
-    return { ...meta, '@id': href, url: href, key, holds: false as const, denied: 'auth' as const, auth: 'Bearer QPU_WRITE_TOKEN' as const }
+    return { ...meta, '@id': href, url: href, key, holds: null, denied: 'auth' as const, auth: 'Bearer QPU_WRITE_TOKEN' as const }
   }
   if (method === 'DELETE') {
     const prior = await store.get(key)
@@ -5156,13 +5160,13 @@ export const storageOf = async (
       await store.del(key)
       return { ...meta, '@id': href, url: href, key, deleted: true as const, inode: prior.address, nlink: n - n, freed: true as const, holds: meta.holds }
     }
-    if (isInodeDoc(prior)) return { ...meta, '@id': href, url: href, key, holds: false as const, denied: 'nlink' as const, nlink: prior.nlink }
+    if (isInodeDoc(prior)) return { ...meta, '@id': href, url: href, key, holds: null, denied: 'nlink' as const, nlink: prior.nlink }
     await store.del(key)
     return { ...meta, '@id': href, url: href, key, deleted: true as const, holds: meta.holds }
   }
   if (method === 'PUT' || method === 'POST') {
     const stored = jsonOf(input.value)
-    if (jsonBytesOf(stored) > tenOf(n + n)) return { ...meta, '@id': href, key, holds: false as const, denied: 'heap' as const }
+    if (jsonBytesOf(stored) > tenOf(n + n)) return { ...meta, '@id': href, key, holds: null, denied: 'heap' as const }
     const occupancy = storageOccupancyOf(key)
     const address = storageAddressOf(stored)
     const inodeKey = storageAddressKeyOf(occupancy, address)
@@ -5205,7 +5209,7 @@ export const storageOf = async (
         '@id': href,
         url: href,
         key,
-        holds: false as const,
+        holds: null,
         denied: 'slots' as const,
         placement: String((error as Error)?.message ?? error),
       }
@@ -5525,7 +5529,7 @@ export const networkToolsOf = (): QpuSubTool[] => {
         const door = path.split('?')[n - n] ?? ''
         if (allowed().includes(door) === false) {
           // grounded: theorem cern with theorem involution: the named host is the only door, and a hop leaves and returns to its own seat
-          return { kind: 'fetch' as const, holds: false as const, denied: 'hostEscape' as const, hostEscape: true as const }
+          return { kind: 'fetch' as const, holds: null, denied: 'hostEscape' as const, hostEscape: true as const }
         }
         const fields = { kind: 'fetch' as const, path: door, href: `${unit.origin}${door === '/' ? '' : door}`, named: true as const }
         const hostEscape = !networkFetchHolds(fields, allowed())
@@ -5721,7 +5725,7 @@ export const serverToolsOf = (): QpuSubTool[] => {
         const id = typeof a.id === 'number' ? a.id : serverSeq
         const job = serverJobs.find((row) => row.id === id)
         // grounded: theorem false with theorem only: nothing was supplied, so nothing is computed, and what is not computed is not claimed
-        if (!job) return { kind: 'result' as const, holds: false as const, denied: 'job' as const }
+        if (!job) return { kind: 'result' as const, holds: null, denied: 'job' as const }
         return { kind: 'result' as const, ...job }
       }},
     {
@@ -6015,20 +6019,20 @@ const unlockedOf = (name: string, heap: Map<string, unknown>, args: unknown, dep
   const method = typeof bag.method === 'string' ? bag.method : ''
   if (name === 'eval' || name === 'fn') {
     const program = opOf(bag.run)
-    if (!program) return { holds: false as const, denied: 'js' as const,
+    if (!program) return { holds: null, denied: 'js' as const,
   }
     return runOpOf(program, heap, name === 'fn' ? (bag.args ?? args) : args, depth + seed)
   }
   if (name === 'fs' || name === 'disk') {
     if (method === 'list' || method === 'keys') return [...sandboxDisk.keys()]
     const path = pathOf(bag.path ?? bag.key)
-    if (path.length === n - n) return { holds: false as const, denied: 'path' as const,
+    if (path.length === n - n) return { holds: null, denied: 'path' as const,
   }
     if (method === 'read' || method === 'get') return sandboxDisk.has(path) ? sandboxDisk.get(path) : null
     if (method === 'del' || method === 'rm') return sandboxDisk.delete(path)
     if (bag.value !== undefined || bag.body !== undefined || method === 'write' || method === 'put') {
       const stored = jsonOf(bag.body ?? bag.value)
-      if (jsonBytesOf(stored) > found * facesOf().faces) return { holds: false as const, denied: 'heap' as const }
+      if (jsonBytesOf(stored) > found * facesOf().faces) return { holds: null, denied: 'heap' as const }
       sandboxDisk.set(path, stored)
       return stored
     }
@@ -6061,7 +6065,7 @@ const unlockedOf = (name: string, heap: Map<string, unknown>, args: unknown, dep
       if (bag.body !== undefined || bag.lane !== undefined) return messageOf({ lane: bag.lane, body: bag.body })
       return messageOf()
     }
-    return { holds: false as const, denied: 'fetch' as const,
+    return { holds: null, denied: 'fetch' as const,
   }
   }
   if (name === 'process') {
@@ -6076,7 +6080,7 @@ const unlockedOf = (name: string, heap: Map<string, unknown>, args: unknown, dep
   }
   if (name === 'import' || name === 'require') {
     const mod = typeof bag.name === 'string' ? bag.name : pathOf(bag.path)
-    if (mod.length === n - n) return { holds: false as const, denied: 'mod' as const }
+    if (mod.length === n - n) return { holds: null, denied: 'mod' as const }
     if (bag.value !== undefined || method === 'put') {
       const stored = jsonOf(bag.value)
       sandboxMods.set(mod, stored)
@@ -6084,16 +6088,16 @@ const unlockedOf = (name: string, heap: Map<string, unknown>, args: unknown, dep
     }
     if (sandboxMods.has(mod)) return sandboxMods.get(mod)
     if (mod === unit.kind || mod === `@uuidna/${unit.kind}`) return { href: unit.href, origin: unit.origin,hostEscape: false as const }
-    return { holds: false as const, denied: 'mod' as const,
+    return { holds: null, denied: 'mod' as const,
   }
   }
   if (name === 'worker') {
     const program = opOf(bag.run)
-    if (!program) return { holds: false as const, denied: 'worker' as const,
+    if (!program) return { holds: null, denied: 'worker' as const,
   }
     return runOpOf(program, new Map(heap), bag.args ?? args, depth + seed)
   }
-  return { holds: false as const, denied: 'unlocked' as const,
+  return { holds: null, denied: 'unlocked' as const,
   }
 }
 
@@ -6107,12 +6111,12 @@ const runOpOf = (op: QpuOp, heap: Map<string, unknown>, args: unknown, depth: nu
   const cube = cubeOf()
   const faces = facesOf()
   // grounded: theorem cube with theorem clay: the width is fixed by the geometry and the seats by 2x7 coins making 1+6 coils, so the bound is derivable and not chosen
-  if (depth > mintOf(n)) return { holds: false as const, denied: 'depth' as const }
+  if (depth > mintOf(n)) return { holds: null, denied: 'depth' as const }
   // THE PRODUCT, NOT JUST EACH LEVEL. depth and repeat-times are each bounded, but nested repeats multiply (8^8), so one
   // total-operation budget — mintOf(faces), a lattice value — is shared across the whole recursion and bounds the
   // product. Without it an unauthenticated forge spec spins for ~10s (Wave XIII DoS). A legit program is far under it.
   const b = budget ?? { n: mintOf(faces.faces) }
-  if (b.n-- <= n - n) return { holds: false as const, denied: 'budget' as const }
+  if (b.n-- <= n - n) return { holds: null, denied: 'budget' as const }
   const valueOf = (inner: unknown): unknown => {
     if (typeof inner === 'number') return inner
     const nested = opOf(inner)
@@ -6136,19 +6140,19 @@ const runOpOf = (op: QpuOp, heap: Map<string, unknown>, args: unknown, depth: nu
     const slotName = typeof op.name === 'string' && op.name.length > n - n ? op.name : typeof bag.name === 'string' ? bag.name : ''
     const door = quantumDoorOf(slotName)
     // grounded: theorem false with theorem only: nothing was supplied, so nothing is computed, and what is not computed is not claimed
-    return door === undefined ? { holds: false as const, denied: 'quantum' as const } : door
+    return door === undefined ? { holds: null, denied: 'quantum' as const } : door
   }
   if (op.op === 'mint') {
     const k = mintKOf(valueOf(op.k))
     // grounded: theorem false with theorem only: nothing was supplied, so nothing is computed, and what is not computed is not claimed
-    return k === undefined ? { holds: false as const, denied: 'mint' as const } : mintOf(k)
+    return k === undefined ? { holds: null, denied: 'mint' as const } : mintOf(k)
   }
   if (op.op === 'add' || op.op === 'mul') {
     const left = safeNatOf(valueOf(op.left))
     const right = safeNatOf(valueOf(op.right))
-    if (left === undefined || right === undefined) return { holds: false as const, denied: op.op }
+    if (left === undefined || right === undefined) return { holds: null, denied: op.op }
     const value = op.op === 'add' ? left + right : left * right
-    return Number.isSafeInteger(value) ? value : { holds: false as const, denied: op.op }
+    return Number.isSafeInteger(value) ? value : { holds: null, denied: op.op }
   }
   if (op.op === 'eq') return jsonOf(valueOf(op.left)) === jsonOf(valueOf(op.right)) || JSON.stringify(valueOf(op.left)) === JSON.stringify(valueOf(op.right))
   if (op.op === 'keys') return [...heap.keys()]
@@ -6158,7 +6162,7 @@ const runOpOf = (op: QpuOp, heap: Map<string, unknown>, args: unknown, depth: nu
     const raw = Array.isArray(op.body) ? op.body : op.body ? [op.body] : fromArgs
     const body = raw.map((step) => opOf(step)).filter((step): step is QpuOp => step !== undefined)
     // grounded: theorem cube with theorem clay: the width is fixed by the geometry and the seats by 2x7 coins making 1+6 coils, so the bound is derivable and not chosen
-    if (body.length > faces.faces) return { holds: false as const, denied: 'seq' as const }
+    if (body.length > faces.faces) return { holds: null, denied: 'seq' as const }
     let last: unknown = null
     for (const step of body) last = runOpOf(step, heap, args, depth + seed, b)
     return last
@@ -6171,26 +6175,26 @@ const runOpOf = (op: QpuOp, heap: Map<string, unknown>, args: unknown, depth: nu
   if (op.op === 'repeat') {
     const times = mintKOf(valueOf(op.n))
     // grounded: theorem cube with theorem clay: the width is fixed by the geometry and the seats by 2x7 coins making 1+6 coils, so the bound is derivable and not chosen
-    if (times === undefined || times > mintOf(n) || !op.body || Array.isArray(op.body)) return { holds: false as const, denied: 'repeat' as const }
+    if (times === undefined || times > mintOf(n) || !op.body || Array.isArray(op.body)) return { holds: null, denied: 'repeat' as const }
     let last: unknown = null
     for (let i = n - n; i < times; i++) last = runOpOf(op.body, heap, args, depth + seed, b)
     return last
   }
   const keyValue = typeof op.key === 'string' ? op.key : valueOf(op.key)
   // grounded: theorem clay with theorem false: a key addresses a seat, and an absent address computes nothing
-  if (typeof keyValue !== 'string' || keyValue.length > cube.bits || keyValue.length === n - n) return { holds: false as const, denied: 'key' as const }
+  if (typeof keyValue !== 'string' || keyValue.length > cube.bits || keyValue.length === n - n) return { holds: null, denied: 'key' as const }
   if (op.op === 'get') return heap.has(keyValue) ? heap.get(keyValue) : null
   if (op.op === 'has') return heap.has(keyValue)
   if (op.op === 'del') return heap.delete(keyValue)
   if (op.op === 'put') {
     const stored = jsonOf(valueOf(op.value))
     // grounded: theorem cube with theorem clay: the width is fixed by the geometry and the seats by 2x7 coins making 1+6 coils, so the bound is derivable and not chosen
-    if (jsonBytesOf(stored) > found * faces.faces || heap.size >= cube.bits && !heap.has(keyValue)) return { holds: false as const, denied: 'heap' as const }
+    if (jsonBytesOf(stored) > found * faces.faces || heap.size >= cube.bits && !heap.has(keyValue)) return { holds: null, denied: 'heap' as const }
     heap.set(keyValue, stored)
     return stored
   }
   // grounded: theorem false with theorem only: nothing was supplied, so nothing is computed, and what is not computed is not claimed
-  return { holds: false as const, denied: 'op' as const }
+  return { holds: null, denied: 'op' as const }
 }
 
 const forgeNameOf = (team: 'read' | 'call', idea: string) => `${team}_${idea}`
@@ -6355,7 +6359,7 @@ export const forgeOf = (args: Record<string, unknown> = {}) => {
     return {
       kind: 'sandbox' as const,
       name,
-      holds: false as const,
+      holds: null,
       // grounded: theorem names with theorem involution: a name the unit seeded is reserved, and the reply carries the free seat across the swap
       denied: reserved.length > n - n ? reserved : 'forge',
       // The hop is offered only where there is one: a reserved name has a free seat across the involution, an
@@ -7330,7 +7334,7 @@ export const callOfUuid = (uuid: string) => {
   const index = parseInt(bare.slice(UUID_SIXTEEN + seed, UUID_SIXTEEN + UUID_FOUR), HEX_RADIX)
   const surface = combinatorialSurfacesOf().find((s) => combinatorialDoorHexOf(s) === hex)
   if (surface === undefined) {
-    return { kind: 'combinatorial-call' as const, uuid: String(uuid), hex, door: null, index, left: null, right: null, verified: false }
+    return { kind: 'combinatorial-call' as const, uuid: String(uuid), hex, door: null, index, left: null, right: null, verified: null }
   }
   const left = surface.lefts[floorOf(index / surface.rights.length)] ?? null
   const right = surface.rights[index % surface.rights.length] ?? null
@@ -7620,12 +7624,12 @@ export const citationsLiveOf = async (from = n - n, read = citationsOf()) => {
    * to put in a published package. One at a time inside the shared deadline costs a few seconds and asks the
    * service the way it asked to be asked. */
   const rows: {
-    source: string; doi?: string; live: boolean; status: number; title?: string; agrees: boolean; holds: boolean; why: string
+    source: string; doi?: string; live: boolean; status: number; title?: string; agrees: boolean; holds: boolean | null; why: string
   }[] = []
   for (const row of window)
     rows.push(
       await (async () => {
-      const miss = { source: row.source, doi: row.doi, live: false as const, status: lost, title: undefined as string | undefined, agrees: false, holds: false }
+      const miss = { source: row.source, doi: row.doi, live: false as const, status: lost, title: undefined as string | undefined, agrees: false, holds: null }
       if (row.doi === undefined) return { ...miss, why: 'no identifier — the work predates DOIs, which is not a doubt about it' as const }
       const href = `https://api.crossref.org/works/${row.doi}`
       const request = new Request(href, { method: 'GET', headers: { accept: 'application/json' } })
@@ -8651,7 +8655,7 @@ export const cernFetchOf = async (href: string, signal: AbortSignal = foreignDea
     q: n - n,
     r: n - n,
     status: lost,
-    holds: false as const,
+    holds: null,
     // grounded: theorem cern with theorem involution: the named host is the only door, and a hop leaves and returns to its own seat
     denied: 'fetch' as const,
     hostEscape: false as const,
@@ -8762,7 +8766,7 @@ export const cernProjectFetchOf = async (href: string, signal: AbortSignal = for
     theorem: tetraDoor ? tetra.theorem : ('theorem cern' as const),
     tetra: tetraDoor,
     view: { lhc: false as const, opendata: false as const },
-    holds: false as const,
+    holds: null,
     // grounded: theorem cern with theorem involution: the named host is the only door, and a hop leaves and returns to its own seat
     denied: 'fetch' as const,
     hostEscape: false as const,
@@ -9259,7 +9263,7 @@ export const researchFetchOf = async (href: string, signal: AbortSignal = foreig
     json: false as const,
     status: lost,
     hits: n - n,
-    holds: false as const,
+    holds: null,
     // grounded: theorem cern with theorem involution: the named host is the only door, and a hop leaves and returns to its own seat
     denied: 'fetch' as const,
     hostEscape: allowed === undefined,
@@ -9667,7 +9671,7 @@ export const seatOf = onceOf(() => {
 /** install.json, served and written from one function so the host and the file cannot disagree (the README promised
  *  install.json and the host answered 404 until 2026-09-12). `hardware` is the boot recipe: Node serving the unit on an
  *  aarch64 or x86 box, a Raspberry Pi on Alpine, or the container; the boot serves only when tools/call prove returns
- *  holds: true there. Use installManifestOf() directly. */
+ *  a true holds there. Use installManifestOf() directly. */
 /** The one declaration of the port a booted unit serves on: boot.ts listens on $PORT, else this; the install manifest's
   * @wing agents
   * @kind function
@@ -10378,8 +10382,8 @@ const manPageOf = <T extends object>(name: string, man: T) => ({
 
 /** A tool name this server does not have. Read by the router into a JSON-RPC -32602 error; never answered with the
  * root document, which is a confident answer to a question nobody asked. */
-export type QpuUnknownTool = { kind: 'unknown'; tool: string; tools: string[]; holds: false }
-const unknownToolOf = (tool: string): QpuUnknownTool => ({ kind: 'unknown', tool, tools: mcpToolsListOf().map((t) => t.name), holds: false })
+export type QpuUnknownTool = { kind: 'unknown'; tool: string; tools: string[]; holds: null }
+const unknownToolOf = (tool: string): QpuUnknownTool => ({ kind: 'unknown', tool, tools: mcpToolsListOf().map((t) => t.name), holds: null })
 /**
  * Type guard for the reply to a tools/call that names no tool of this unit.
  * @wing agents
@@ -10753,7 +10757,7 @@ export const hexMissOf = (family: string, params: readonly number[] = []): { han
  */
 export const hexDecodeOf = (uuid: string) => {
   const m = /^([0-9a-f]{8})-([0-9a-f]{4})-([1-8])([0-9a-f]{3})-([89ab])([0-9a-f]{3})-([0-9a-f]{12})$/.exec(String(uuid).toLowerCase())
-  if (!m) return { kind: 'hex' as const, uuid, holds: false as const, denied: 'shape' as const }
+  if (!m) return { kind: 'hex' as const, uuid, holds: null, denied: 'shape' as const }
   const [, handle, s2, version, s3, variant, s4, s5] = m
   const family = [...hexFamiliesOf().keys()].find((f) => hexHandleOf(f) === handle)
   const formulas = family ? hexFamiliesOf().get(family)! : []
@@ -10862,7 +10866,7 @@ export const hexRunOf = async (uuid: string, referrer?: string, env?: QpuEnv, op
     if (options.store !== false) await qpuDocDbOf(env, 'hex').collection(d.handle).updateOne({ _id: row }, { $set: { family: d.family, program: d.program, value, holds, receipt, by: d.uuid } }, { upsert: true })
     return { ...d, ran: true as const, steps, value, holds, receipt, ...(next !== undefined ? { next } : {}) }
   } catch (e) {
-    return { ...d, ran: false as const, steps, error: e instanceof Error ? e.message : String(e), holds: false as const }
+    return { ...d, ran: false as const, steps, error: e instanceof Error ? e.message : String(e), holds: null }
   }
 }
 
@@ -11007,7 +11011,7 @@ const hexToolsOf = (hexEnv?: QpuEnv): QpuSubTool[] => {
         } catch (e) {
           const next = hexMissOf(family, params.map(Number))
           const reading = e instanceof Error ? e.message : String(e)
-          return { kind: 'hex' as const, holds: false as const, denied: 'program' as const, reading, ...(next ? { next } : {}) }
+          return { kind: 'hex' as const, holds: null, denied: 'program' as const, reading, ...(next ? { next } : {}) }
         }
       } },
     { name: see[2], description: 'Decode a hex-program UUID.', man: subManOf(see[2], 'Decode a hex program.', 'Family, formulas and params of a UUID.', hexHref, others(2)), inputSchema: schema, run: (a) => hexDecodeOf(String(a.uuid ?? '')) },
@@ -11024,7 +11028,7 @@ const hexToolsOf = (hexEnv?: QpuEnv): QpuSubTool[] => {
         return hexRunOf(qpuHexUuidOf({ family, program, params }), referrer, hexEnv)
       } catch (e) {
         const next = hexMissOf(family, params)
-        return { kind: 'hex' as const, holds: false as const, denied: 'program' as const, reading: e instanceof Error ? e.message : String(e), ...(next ? { next } : {}) }
+        return { kind: 'hex' as const, holds: null, denied: 'program' as const, reading: e instanceof Error ? e.message : String(e), ...(next ? { next } : {}) }
       }
     } },
   ]

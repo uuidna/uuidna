@@ -48,7 +48,7 @@ export interface Dispatch {
   witness: string
   verdict: Reveal['verdict']
   /** did all three conditions hold? Only a dispatched claim may be written out. */
-  passed: boolean
+  passed: boolean | null
   /** the sealed theorems the claim cites */
   cites: string[]
   /** cited keys that are NOT in the ledger — the one decidably-false case */
@@ -83,18 +83,18 @@ export function dispatch({ claim, witness }: Claimed): Dispatch {
   const base = { claim, witness, verdict: r.verdict, cites: r.cites, fabricated: r.fabricated }
 
   if (r.verdict === 'DRAINED') {
-    return { ...base, passed: false, message: null,
+    return { ...base, passed: r.fabricated.length === 0, message: null,
       reason: `DRAINED — the claim cites ${r.fabricated.join(', ')}, which ${r.fabricated.length === 1 ? 'is' : 'are'} not sealed in the ledger. A citation to a proof that does not exist verifies nothing.` }
   }
   if (!r.cites.includes(witness)) {
-    return { ...base, passed: false, message: null,
+    return { ...base, passed: r.cites.includes(witness), message: null,
       reason: `WITNESS NOT CITED — the claim is offered under theorem ${witness} but cites ${r.cites.length ? r.cites.join(', ') : 'no sealed theorem at all'}. A witness the claim does not cite is a citation attached from outside, which is the one thing an existence check cannot catch.` }
   }
   let message: QuantumMessage
   try {
     message = encodeMessage(claim, witness)
   } catch (e) {
-    return { ...base, passed: false, message: null,
+    return { ...base, passed: null, message: null,
       reason: `WITNESS NOT SEALED — no theorem ${witness} in the ledger (${e instanceof Error ? e.message : String(e)}).` }
   }
   // passed is recomputed from the checks above (DRAINED already returned): the witness cited, and the message encoded under it

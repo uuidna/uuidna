@@ -25,7 +25,7 @@ export type PaperRow = {
   path: string | null
   hex: string | null
   value: number | null
-  holds: boolean
+  holds: boolean | null
   next: number | string | null
   absent: string | null
   waited: 'dist' | null
@@ -50,7 +50,7 @@ const rowOf = (partial: Partial<PaperRow> & Pick<PaperRow, 'generator'>): PaperR
   path: null,
   hex: null,
   value: null,
-  holds: false,
+  holds: null,   // a row says nothing until its generator ran and wrote the file
   next: null,
   absent: null,
   waited: null,
@@ -147,7 +147,7 @@ export const papersOf = async (args: Record<string, unknown> = {}): Promise<{
     const ok = run.status === 0
     if (!ok) {
       const detail = (run.stderr || run.stdout || 'exit').trim().slice(0, 240)
-      rows.push(rowOf({ generator: script.generator, value: run.status, absent: detail || null }))
+      rows.push(rowOf({ generator: script.generator, value: run.status, absent: detail || null, holds: ok }))
       continue
     }
     for (const file of script.writes) {

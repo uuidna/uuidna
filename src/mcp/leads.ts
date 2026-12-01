@@ -30,7 +30,7 @@ export const routeOf = (lead: Lead) => {
 
 /** Every lead in the memory, routed. Crossed and standing leads are not open, so they carry no route. */
 export const leadsOf = () => {
-  if (MEMORY === undefined || !existsSync(MEMORY)) return { source: 'scripts/leads.memory.json', reached: false, leads: [] as Routed[], holds: false }
+  if (MEMORY === undefined || !existsSync(MEMORY)) return { source: 'scripts/leads.memory.json', reached: false, leads: [] as Routed[], holds: null }
   const memory = JSON.parse(readFileSync(MEMORY, 'utf8')) as { leads: Lead[] }
   const open: Routed[] = memory.leads.filter((l) => l.state === 'open').map((l) => ({ name: l.name, ...routeOf(l), lead: l.lead }))
   const counts = open.reduce<Record<string, number>>((acc, row) => ({ ...acc, [row.route]: (acc[row.route] ?? 0) + 1 }), {})

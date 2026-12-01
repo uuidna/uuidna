@@ -45,7 +45,7 @@ import { capacity } from '../os/host/index.js'
 import { contextGaps } from './context-budget.js'
 import { MCP_CATALOG, MCP_LISTED } from '../mcp.js'
 // the finders, imported rather than spawned — one process, one list (see FINDERS below)
-import { fold, legalGaps, proseGaps, tautologyGaps, dryGaps, countsGaps, expectedGaps, censusGaps, coherentGaps, absenceGaps, pipeGaps, actionsGaps, vacuousGaps, negationGaps, frozenGaps, stateGaps, drainGaps, precedeGaps, foldersGaps, importGaps, blocksGaps, linesGaps, staleGaps, scriptsGaps, mirrorGaps, lanesGaps, pagesGaps, commentsGaps, citationsGaps, literalGaps, binaryGaps, orphanGaps, unitGaps, hexbitGaps, markupGaps, incompleteGaps, nameGaps, deadkeyGaps, constantGaps, thresholdGaps, lfsGaps} from './one-receipt.js'
+import { fold, legalGaps, proseGaps, tautologyGaps, dryGaps, countsGaps, expectedGaps, censusGaps, coherentGaps, absenceGaps, pipeGaps, actionsGaps, vacuousGaps, negationGaps, frozenGaps, stateGaps, drainGaps, precedeGaps, foldersGaps, importGaps, blocksGaps, linesGaps, staleGaps, scriptsGaps, mirrorGaps, lanesGaps, pagesGaps, commentsGaps, citationsGaps, literalGaps, verdictLiteralGaps, binaryGaps, orphanGaps, unitGaps, hexbitGaps, markupGaps, incompleteGaps, nameGaps, deadkeyGaps, constantGaps, thresholdGaps, lfsGaps} from './one-receipt.js'
 
 // ── --quiet: PRINT WHAT THE CALLER ACTS ON, NOTHING ELSE. A clean run prints 6607 bytes and every caller in
 // practice pipes it through a grep for failures and the verdict — this session did exactly that on eight
@@ -228,6 +228,9 @@ const FINDERS: { name: string; run: () => Gap[] | Promise<Gap[]>; needsBuiltSite
   { name: 'citations', run: () => citationsGaps() },
   // A NAME IS NOT A PROOF: every conjunct comparing two bare literals means the key carries the claim alone.
   { name: 'literal', run: () => literalGaps() },
+  // A VERDICT IS A FUNCTION OF ITS RECEIPT: a holds/valid/verified/passed/proved/sealed written as true or false is refused in
+  // qpu by receipted-booleans and named here by the same pattern — compute it from what decides it, or null.
+  { name: 'verdict', run: () => verdictLiteralGaps() },
   // A DERIVATION IN A COMMENT IS A DERIVATION NOTHING CHECKS: a literal whose own comment states the arithmetic
   // that produces it should compute it instead, or the value and its reason drift apart in silence.
   { name: 'constant', run: () => constantGaps() },
@@ -331,7 +334,7 @@ const FINDERS: { name: string; run: () => Gap[] | Promise<Gap[]>; needsBuiltSite
   // to remember is a finder that reports nothing. Three surfaces derived along different paths (the kernel-verified
   // wings, the ledger every door serves, the published paper carrying its own recomputable address) and every place
   // they part company is named. It caught its own author first: a theorem proved into a wing and invisible to the
-  // ledger, while the axiom witness read holds:true because the ledger and the audit agreed with each other whilst
+  // ledger, while the axiom witness read a true holds because the ledger and the audit agreed with each other whilst
   // both were missing it. Two surfaces sharing an input cannot witness each other.
   { name: 'latex-crosscheck', run: (): Gap[] => {
     const c = latexCrosscheck(ROOT)

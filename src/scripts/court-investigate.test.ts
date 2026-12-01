@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { canonicalJson, toUuid } from '../address.js'
-import { callsIn, classifyCall, investigate, mayRecord, sinceByTool, ordersFor, resultOf, statementOf, type DrainedRecord, type CallInput, type Judges } from './court-investigate.js'
+import { callsIn, classifyCall, investigate, mayRecord, sinceByTool, ordersFor, resultOf, statementOf, classifyChainBreak, CHAIN_ORDER, type DrainedRecord, type CallInput, type Judges } from './court-investigate.js'
 
 // the judges a real run builds from the ledger, the gate and git — here they answer from the statement alone
 const judges: Judges = {
@@ -93,4 +93,24 @@ test('a transcript call carries its own time, so the gate in force when it was j
   const got = callsIn([f]).get(toUuid(canonicalJson(input)))
   assert.equal(got?.at, '2026-09-14T13:08:38.940Z')
   assert.equal(callsIn([f]).get(toUuid(canonicalJson({ prompt: 'other' }))), undefined)
+})
+
+// A CHAIN BREAK IS CLASSED FROM THE LOG ALONE: the race signature (a record chained to its own surface's earlier record
+// while another surface appended from the same tip) is explained; any other break stays open for a person.
+test('a chain break by two surfaces writing from one tip is a surface-race; any other break stays open', () => {
+  const rows = [
+    { seq: 14, surface: 'stdio', prev: 'a', link: 's14' },
+    { seq: 15, surface: 'claude-code', prev: 's14', link: 'c15' },
+    { seq: 15, surface: 'stdio', prev: 's14', link: 's15' },
+  ]
+  const race = classifyChainBreak(rows, 2)
+  assert.equal(race.explained, true)
+  assert.match(race.why, /^surface-race/)
+  const forged = classifyChainBreak([...rows.slice(0, 2), { seq: 15, surface: 'stdio', prev: 'nowhere', link: 's15' }], 2)
+  assert.equal(forged.explained, false, 'a predecessor no record of its own surface carries is not explained')
+  assert.equal(classifyChainBreak(rows, 0).explained, false)
+  assert.ok(CHAIN_ORDER.test('legal-audit chain at record 5379'))
+  // and the investigator claims chain-break orders as well as drained-tool orders
+  const order = { kind: 'audit', subject: 'legal-audit chain at record 5379', why: 'w', address: 'x' }
+  assert.deepEqual(ordersFor([order], [], 'me').toClaim, [order])
 })

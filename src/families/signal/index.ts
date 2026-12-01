@@ -8,7 +8,7 @@ export interface SecureSignal {
   payload: unknown
   dims: number
   hash: string
-  verified: boolean
+  verified: boolean | null
   timestamp?: number
 }
 
@@ -24,7 +24,7 @@ export interface SignalPath {
   dst: string
   dims: number
   hops: number
-  verified: boolean
+  verified: boolean | null
 }
 
 export interface SiftedKey {
@@ -95,7 +95,7 @@ export class QuantumSecureSignalling {
 
   static sign(data: unknown, key: QuantumKey): SecureSignal {
     const hash = foldOf(JSON.stringify({ payload: data, key: key.hash }))
-    return { id: `sig-${hash}`, payload: data, dims: key.bits.length, hash, verified: false }
+    return { id: `sig-${hash}`, payload: data, dims: key.bits.length, hash, verified: null }   // signed, not yet verified: undecided until verify runs
   }
 
   // INTEGRITY, NOT A CRYPTOGRAPHIC SIGNATURE (Wave XIII): this recomputes the 64-bit FNV-1a fold and compares it, so it

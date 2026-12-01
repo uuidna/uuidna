@@ -81,7 +81,7 @@ export function sinceByTool(lines: readonly Investigation[]): Record<string, num
 /** ordersFor(orders, lines, claimant) → the audit orders to claim now (nobody has) and the ones this claimant claimed
  *  earlier and never recorded (resumed). An order another claimant holds is theirs. */
 export function ordersFor(orders: readonly AuditOrder[], lines: readonly Investigation[], claimant: string): { toClaim: AuditOrder[]; resumed: AuditOrder[] } {
-  const audit = orders.filter((o) => o.kind === 'audit' && /^tool \S+$/.test(o.subject))
+  const audit = orders.filter((o) => o.kind === 'audit' && (/^tool \S+$/.test(o.subject) || CHAIN_ORDER.test(o.subject)))
   const done = new Set(lines.filter((l) => l.result).map((l) => l.address))
   const seen = new Set(lines.map((l) => l.address))
   const mine = new Set(lines.filter((l) => !l.result && l.claimedBy === claimant).map((l) => l.address))
@@ -89,6 +89,22 @@ export function ordersFor(orders: readonly AuditOrder[], lines: readonly Investi
     toClaim: audit.filter((o) => !seen.has(o.address)),
     resumed: audit.filter((o) => !done.has(o.address) && mine.has(o.address)),
   }
+}
+
+/** a chain-break order: trial-refusals names it by the index of the record where the legal-audit chain stops recomputing */
+export const CHAIN_ORDER = /^legal-audit chain at record (\d+)$/
+export interface ChainRecord { seq: number; surface: string; prev: string; link: string }
+/** classifyChainBreak(records, at) → why the chain breaks at index `at`, from the log alone. SURFACE-RACE: the breaking
+ *  record names as its predecessor an earlier record of its OWN surface, while the record just before it is another
+ *  surface's — two writers extended the chain from one tip at once (the race auditCallSaved's shared lock closes).
+ *  Anything else is not explained here and stays open for a person to read. */
+export function classifyChainBreak(records: readonly ChainRecord[], at: number): { explained: boolean; why: string } {
+  const r = records[at], before = records[at - 1]
+  if (!r || !before) return { explained: false, why: `no record at ${at} and before it in the log read` }
+  const own = records.slice(0, at - 1).reverse().find((x) => x.link === r.prev)
+  if (own && own.surface === r.surface && before.surface !== r.surface)
+    return { explained: true, why: `surface-race: record ${r.seq} (${r.surface}) chained to its own surface's record ${own.seq} while ${before.surface} had appended record ${before.seq} from the same tip; the shared writer lock (legal-audit auditCallSaved) closes it` }
+  return { explained: false, why: `record ${r.seq} (${r.surface}) names prev ${r.prev}, which is not an earlier record of its own surface beside another surface's append` }
 }
 
 const EXPLAINED = /^(declared|control|test-fixture|my-prompt-example|sealed-since=|pre-fix-gate=|law-down=)/
@@ -257,12 +273,24 @@ export async function investigateAudits(o: { claimant: string; transcripts: { fi
   const lawGate = mayRecord({ unexplained: [] }, L.allHold, L.laws.filter((l) => !l.holds).map((l) => l.enforcedBy))
   if (!lawGate.ok) return { ...report, refused: lawGate.why }
 
+  // CHAIN-BREAK ORDERS are classed from the log alone; an explained one is recorded, an unexplained one stays open
+  const chainOrders = orders.filter((x) => CHAIN_ORDER.test(x.subject))
+  const chainRecords = readLines<ChainRecord>(join(ROOT, 'dist', 'evidence', 'legal-audit.jsonl'))
+  const chainOpen: CallVerdict[] = []
+  for (const ord of chainOrders) {
+    const c = classifyChainBreak(chainRecords, Number(CHAIN_ORDER.exec(ord.subject)![1]))
+    if (c.explained && o.record) { appendFileSync(INV, JSON.stringify({ address: ord.address, kind: ord.kind, claimedBy: o.claimant, head, result: c.why }) + '\n'); report.recorded++ }
+    if (!c.explained) chainOpen.push({ seq: -1, tool: 'legal-audit chain', who: '', classes: ['UNEXPLAINED-CHAIN'], explained: false, context: c.why })
+  }
+  const toolOrders = orders.filter((x) => !CHAIN_ORDER.test(x.subject))
+  if (!toolOrders.length) return { ...report, unexplained: chainOpen, refused: chainOpen.length ? `${chainOpen.length} chain break(s) not explained by the log` : null }
+
   const { auditAction } = await import('../law-audit.js')
   const { sealedKeysIn } = await import('../refusal-trials.js')
   const baseline = [...lines].reverse().find((l) => l.head)?.head ?? head
   const atBase = ledgerKeysAt(baseline)
   const records = readLines<DrainedRecord>(join(ROOT, 'dist', 'evidence', 'legal-audit.jsonl'))
-  const tools = new Set(orders.map((x) => x.subject.replace(/^tool /, '')))
+  const tools = new Set(toolOrders.map((x) => x.subject.replace(/^tool /, '')))
   const calls = callsIn(o.transcripts.files, o.transcripts.mine)
   const times = new Set(records.filter((r) => !r.clean && tools.has(r.tool)).map((r) => calls.get(r.args)?.at).filter((at): at is string => !!at))
   const atCalls = [...new Set([...times].map((at) => git('rev-list', '-1', `--before=${at}`, head)).filter(Boolean))]
@@ -275,9 +303,10 @@ export async function investigateAudits(o: { claimant: string; transcripts: { fi
   }
   const inv = investigate(records, calls, tools, sinceByTool(lines), judges)
   const may = mayRecord(inv, true, [])
-  let recorded = 0
-  if (o.record && may.ok) for (const ord of orders) { appendFileSync(INV, JSON.stringify(resultOf(ord, o.claimant, head, inv.calls)) + '\n'); recorded++ }
-  return { ...report, calls: inv.calls, unexplained: inv.unexplained, recorded, refused: may.ok ? null : may.why }
+  let recorded = report.recorded
+  if (o.record && may.ok) for (const ord of toolOrders) { appendFileSync(INV, JSON.stringify(resultOf(ord, o.claimant, head, inv.calls)) + '\n'); recorded++ }
+  const unexplained = [...inv.unexplained, ...chainOpen]
+  return { ...report, calls: inv.calls, unexplained, recorded, refused: may.ok && !chainOpen.length ? null : may.ok ? `${chainOpen.length} chain break(s) not explained by the log` : may.why }
 }
 
 // ── CLI: `npm run x -- court-investigate [--claimant <id>] [--transcript <file>]… [--dry]` — exit 1 while an order stays

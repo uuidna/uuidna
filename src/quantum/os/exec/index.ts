@@ -1104,6 +1104,7 @@ export const HOST_APPLETS = ['state', 'prove', 'derive-all', 'gate-all', 'gate-r
 export type HostApplet = (typeof HOST_APPLETS)[number]
 const HOST_SCRIPT = (name: string): string => ['..', '..', '..', 'scripts', name].join('/')
 type HostApi = { streamStep: (label: string, cmd: string) => Promise<{ ok: boolean; out: string; tail: string }>; ROOT: string }
+type TreeState = import('../../../scripts/state.js').TreeState
 
 async function hostApplet(line: string, applet: HostApplet, args: string[]): Promise<ExecResult> {
   const result = (ok: boolean, output: string[], data: unknown): ExecResult =>
@@ -1112,13 +1113,18 @@ async function hostApplet(line: string, applet: HostApplet, args: string[]): Pro
   try { api = await import(HOST_SCRIPT('api.js')) as HostApi }
   catch (e) { return result(false, [`${applet}: this surface holds no tree — the house pipeline runs on the host (${String((e as Error)?.message ?? e).slice(0, 120)})`], { kind: 'host', held: false }) }
   if (applet === 'state') {
-    const { stateOf } = await import(HOST_SCRIPT('state.js')) as typeof import('../../../scripts/state.js')
-    const s = await stateOf()
-    return result(s.laws.broken.length === 0, [JSON.stringify(s, null, 1)], { kind: 'state', ...s })
+    // A FRESH PROCESS, never this one's module cache: a step before this one (prove) may have regenerated the ledger,
+    // and an in-process import would answer from the ledger this process loaded at its start
+    const r = await api.streamStep('quantum os · state', 'node dist/scripts/state.js')
+    const at = r.out.search(/^\{$/m)
+    let s: TreeState | null = null
+    try { s = at < 0 ? null : JSON.parse(r.out.slice(at)) as TreeState } catch { s = null }
+    if (!s) return result(false, [`state: no state was printed — ${r.tail}`], { kind: 'state', read: false })
+    return result(r.ok && s.laws.broken.length === 0, [JSON.stringify(s, null, 1)], { kind: 'state', ...s })
   }
   // every other host applet is one house script, streamed live and captured, its exit code the verdict
   const command: Record<Exclude<HostApplet, 'state'>, string> = {
-    // the kernel over every wing, then term-hex, then the ledger regenerated from what Lean answered
+    // the house's own Lean run: the kernel over every wing, then the ledger regenerated from what Lean accepted
     prove: 'npm run lean',
     'derive-all': `node dist/scripts/run.js derive-all --run ${args.join(' ')}`,
     'gate-all': 'node dist/scripts/gate-all.js',

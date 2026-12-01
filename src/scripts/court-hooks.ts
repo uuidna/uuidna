@@ -19,7 +19,7 @@
 import { mkdirSync, rmdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT, DRAIN_PATHS } from './api.js'
-import { resumeFromLog, auditCall, saveAudit } from '../legal-audit.js'
+import { auditCallSaved } from '../legal-audit.js'
 import { auditAction } from '../law-audit.js'
 import { sealedKeysIn } from '../refusal-trials.js'
 import { momentReadings } from './device-readings.js'
@@ -39,29 +39,15 @@ interface HookInput { hook_event_name?: string; session_id?: string; transcript_
 // statementOf — the statement an action makes — lives in court-investigate.ts: the hook audits a call on it, and the
 // investigator must recompute the gate on exactly the same statement, so there is one definition for both.
 
-const LOCK = join(ROOT, 'dist', 'evidence', 'legal-audit.lock')
-const withLock = async <T>(fn: () => T): Promise<T> => {
-  mkdirSync(join(ROOT, 'dist', 'evidence'), { recursive: true })
-  for (let tries = 0; ; tries++) {
-    try { mkdirSync(LOCK); break } catch {
-      if (tries > 400) throw new Error('court-hooks: the chain lock stayed held — another writer is stuck; nothing was recorded')
-      await new Promise((r) => setTimeout(r, 25))
-    }
-  }
-  try { return fn() } finally { rmdirSync(LOCK) }
-}
 
 const audit = async (call: HookInput): Promise<void> => {
   const tool = call.tool_name ?? 'unknown'
   const statement = statementOf(call.tool_input)
   const verdict = auditAction({ agent: `claude-code:${call.session_id ?? 'unknown'}`, tool, statement, cited: sealedKeysIn(statement) })
   const gate = { clean: verdict.clean, receipt: verdict.receipt, honesty: (verdict.honesty.binary === 0 ? 1 : 0) as 0 | 1 }
-  const record = await withLock(() => {
-    resumeFromLog(ROOT)
-    const r = auditCall('claude-code', tool, call.tool_input ?? null, call.tool_response ?? null, gate)
-    saveAudit(r, ROOT)
-    return r
-  })
+  // the one cross-surface writer lock the stdio server takes too (legal-audit auditCallSaved): a hook and a server can no
+  // longer both extend the chain from the same tip
+  const record = auditCallSaved('claude-code', tool, call.tool_input ?? null, call.tool_response ?? null, gate, ROOT)
   // qpu storage is read by anyone, so the deposit carries what the chained record carries — the addresses of the
   // input and output, never their values (a tool reads files and runs commands; its output is whatever it touched)
   const receipt = { record, verdict: { clean: verdict.clean, receipt: verdict.receipt, breaches: verdict.breaches.length }, readings: momentReadings() }

@@ -113,7 +113,7 @@ export const sandboxRunOf = (name: string, args: Record<string, unknown> = {}) =
   seedSandboxOf()
   const tool = sandboxTools.get(name)
   // grounded: theorem false with theorem only: nothing was supplied, so nothing is computed, and what is not computed is not claimed
-  if (!tool) return { holds: false as const, denied: 'tool' as const,
+  if (!tool) return { holds: null, denied: 'tool' as const,
     unlocked: true as const }
   if (args.man === true) return manPageOf(name, tool.man)
   const value = runOpOf(tool.run, sandboxHeap, jsonOf(args), n - n)

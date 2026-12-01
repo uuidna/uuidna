@@ -180,9 +180,10 @@ export async function handleSchool(request: Request, url: URL, env: SchoolEnv, c
     if (!ctx.read) return json({ error: 'this surface has no reader for qpu storage' }, 503)
     const value = await ctx.read(`${CERTIFICATE_STORAGE}/${address}`)
     const wantsJson = url.searchParams.get('format') === 'json' || (request.headers.get('accept') ?? '').includes('application/json')
-    if (!value || typeof value !== 'object') {
-      return wantsJson ? json({ address, holds: false, error: 'no certificate is stored at this address' }, 404)
-        : new Response(certificatePage({ holds: false, address, body: null, checks: [{ name: 'a certificate is stored at this address', holds: false }] }), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } })
+    const found = !!value && typeof value === 'object'
+    if (!found) {
+      return wantsJson ? json({ address, holds: found, error: 'no certificate is stored at this address' }, 404)
+        : new Response(certificatePage({ holds: found, address, body: null, checks: [{ name: 'a certificate is stored at this address', holds: found }] }), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } })
     }
     const stored = value as Record<string, unknown>
     const course = await courseOf(env, url.origin, typeof stored.course === 'string' ? stored.course : '')

@@ -39,8 +39,8 @@ mcpFuseOf('fusion', {
   },
   run: async (args) => {
     const items = itemsOf(args)
-    if (items.length === 0) return { kind: 'fusion', holds: false, next: ['give { x, phases } or { items: [{ x, phases }] }'] }
-    if (!theorem.fusion_tolerance()) return { kind: 'fusion', holds: false, next: ['theorem fusion_tolerance fails: the tolerance constant is wrong'] }
+    if (items.length === 0) return { kind: 'fusion', holds: null, next: ['give { x, phases } or { items: [{ x, phases }] }'] }
+    if (!theorem.fusion_tolerance()) return { kind: 'fusion', holds: theorem.fusion_tolerance(), next: ['theorem fusion_tolerance fails: the tolerance constant is wrong'] }
     const rows = items.map(checkOf)
     return { kind: 'fusion', tolerance: 'theorem fusion_tolerance', checked: rows.length, rows, holds: rows.every((r) => r.floor && r.holds) }
   },

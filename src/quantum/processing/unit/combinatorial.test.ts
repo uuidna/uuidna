@@ -122,7 +122,7 @@ test('a tampered address is refused in every field, and an unknown door is named
   // An address of a surface this unit does not compute is a fact about this unit, not a malformed uuid.
   const foreign = callOfUuid('00000000-ffff-8000-8000-000000000000')
   assert.equal(foreign.door, null)
-  assert.equal(foreign.verified, false)
+  assert.equal(foreign.verified, null, 'a surface this unit does not compute is not verified here: undecided, not false')
   assert.equal(foreign.hex, 'ffff')
 
   // but a string that is not an address at all is refused, and an off-axis combination is refused at mint

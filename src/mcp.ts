@@ -10,7 +10,7 @@ import { hologramFanout } from './hologram-fanout.js'
 import { qpuHopOf } from './qpu-hologram.js'
 import { isClifford, cliffordOutcomes } from './quantum/stabilizer.js'
 import { runEvidence } from './run-evidence.js'
-import { auditCall, saveAudit, auditState } from './legal-audit.js'
+import { auditCallSaved, auditState } from './legal-audit.js'
 import { invitation } from './invitation.js'
 import { handleStoreCensus } from './handle-store-census.js'
 import { fold as leadFold, around as leadsAround } from './lead-clusters.js'
@@ -1241,7 +1241,7 @@ const TOOLS: Tool[] = ([
     } },
   { name: 'uuidna_laws',
     description: 'The standing laws, each recomputed from the gate that enforces it, fused with every legal door and the live audit chain of every tools/call. {action:{agent,tool,statement,cited}} audits one agent action by every gate. Boundary declared — theorem drift_is_named_or_caught.',
-    detail: 'uuidna\'s standing INVARIANTS, IN uuidna and each DEMONSTRATED, not asserted: every law states what holds AND recomputes its `holds` from the actual gate that enforces it (generate-all-from-Lean → single-source + git-diff; any-manual-fails → every theorem address recomputes, red on tamper; honesty-demonstrated → a fabricated theorem citation drains; the two captain coins conserved; zero runtime deps + clean security; Lean decides with no list between the kernel and its verdict; every lead goes to a kernel trial; compute once, save, pass on; receipts saved as computed). A law with holds:false is a red gate, not an opinion. Folds to one recomputable receipt. With no input it returns {laws:[{law,said,enforcedBy,holds,detail}],allHold,receipt} fused with the legal facts, the traitor catch, the rights, due process and the audit chain state; with {action} it returns law-audit\'s verdict: the adjudication, the honesty gate, the forensic audit of the cited theorems, the laws\' state, the breaches and one receipt.',
+    detail: 'uuidna\'s standing INVARIANTS, IN uuidna and each DEMONSTRATED, not asserted: every law states what holds AND recomputes its `holds` from the actual gate that enforces it (generate-all-from-Lean → single-source + git-diff; any-manual-fails → every theorem address recomputes, red on tamper; honesty-demonstrated → a fabricated theorem citation drains; the two captain coins conserved; zero runtime deps + clean security; Lean decides with no list between the kernel and its verdict; every lead goes to a kernel trial; compute once, save, pass on; receipts saved as computed). A law whose holds is false is a red gate, not an opinion. Folds to one recomputable receipt. With no input it returns {laws:[{law,said,enforcedBy,holds,detail}],allHold,receipt} fused with the legal facts, the traitor catch, the rights, due process and the audit chain state; with {action} it returns law-audit\'s verdict: the adjudication, the honesty gate, the forensic audit of the cited theorems, the laws\' state, the breaches and one receipt.',
     inputSchema: { type: 'object', properties: { action: { type: 'object' } } },
     run: (a = {}) => {
       const x = a.action as Record<string, unknown> | undefined
@@ -1679,7 +1679,7 @@ const TOOLS: Tool[] = ([
     run: (x) => comparePublications(String(x.a), String(x.b)) },
   { name: 'uuidna_wave',
     description: 'THE GRADUATION WALK as one call — runs the release wave (build → dry → legal → prose → fold → guard → next → mint) via one-receipt, the same walk the school teaches and the one receipt seals. LOCAL ONLY (spawns npm in the repo tree — orchestration, not pure compute; absent from the hosted Workers subset by construction). Green ends with the statement minted as a signed uuidna.com deposit — the diploma; red returns the first failing step with its exact GAP+FIX prompt. HONEST: the wave verifies and mints, it never judges the worth of the theorem — the credit law and the court do. Returns {ran,passed,step,tail}; ran:false = could not START here, a fact about the host, not the ledger. Boundary declared — theorem drift_is_named_or_caught.',
-    detail: 'WHY `ran` IS A FIELD AND NOT AN INFERENCE. This tool spawns the walk, and `spawnSync` reports status null when the command never STARTED — node unresolvable, the spawn refused by the host, a signal before the first step. The result read `passed: r.status === 0`, which maps that null to false, so a walk that never began was served as {passed:false, step:"closed"}: the exact shape of a walk that ran to the end and was REFUSED. A caller decides by this — reads the tail, fixes the named step — and would have been aiming at a walk that never happened, on evidence that was never gathered. The distinction costs one boolean and it is not cosmetic: passed:false is a claim about the LEDGER, and this host could only ever have made a claim about ITSELF. Same defect as the arc receipt folding an unattempted phase (scripts/all-run.ts, phaseLeaf), as scripts/api.ts\'s shell throwers reporting "exit null", and as the `unmeasured` verdict green.ts already carries — a two-state instrument put to a three-state question. Served surfaces are where it costs the most, because the reader is not in the room.',
+    detail: 'WHY `ran` IS A FIELD AND NOT AN INFERENCE. This tool spawns the walk, and `spawnSync` reports status null when the command never STARTED — node unresolvable, the spawn refused by the host, a signal before the first step. The result read `passed: r.status === 0`, which maps that null to false, so a walk that never began was served as {passed = false, step "closed"}: the exact shape of a walk that ran to the end and was REFUSED. A caller decides by this — reads the tail, fixes the named step — and would have been aiming at a walk that never happened, on evidence that was never gathered. The distinction costs one boolean and it is not cosmetic: passed = false is a claim about the LEDGER, and this host could only ever have made a claim about ITSELF. Same defect as the arc receipt folding an unattempted phase (scripts/all-run.ts, phaseLeaf), as scripts/api.ts\'s shell throwers reporting "exit null", and as the `unmeasured` verdict green.ts already carries — a two-state instrument put to a three-state question. Served surfaces are where it costs the most, because the reader is not in the room.',
     inputSchema: { type: 'object', properties: { statement: { type: 'string', description: 'the deposit statement — must cite a sealed theorem ("proven by theorem <key>")' } }, required: ['statement'] },
     run: async (x) => {
       const spawnSync = (process as unknown as { getBuiltinModule: (n: string) => typeof import('node:child_process') }).getBuiltinModule('node:child_process').spawnSync
@@ -1688,7 +1688,7 @@ const TOOLS: Tool[] = ([
       const failed = out.match(/the walk stopped at "([a-z]+)"/)
       // THREE STATES, because this is a SERVED verdict and a caller decides by it. `status` is null when the walk
       // never started — node unresolvable, the spawn refused, a signal — and `r.status === 0` mapped that null to
-      // false, so the tool answered {passed:false, step:'closed'}: a walk that ran to the end and was refused. It
+      // false, so the tool answered {passed = false, step 'closed'}: a walk that ran to the end and was refused. It
       // was reporting a fact about the LEDGER when it had only a fact about this host, and the caller's next move
       // (read the tail, fix the step) is aimed at a walk that never happened. `ran` separates the two.
       const ran = !r.error && r.status !== null
@@ -2494,8 +2494,7 @@ function handle(msg: RpcMessage) {
         const g = gateVerdict(t.name, args, out)
         // THE LEGAL AUDIT OF THIS ACTION, AS IT HAPPENS (legal-audit.ts): addresses of the call, the gate's verdict,
         // the laws' state, chained to the call before — saved at once, and carried back in the envelope
-        const audit = auditCall('stdio', t.name, args, g.output, g.gate)
-        saveAudit(audit)
+        const audit = auditCallSaved('stdio', t.name, args, g.output, g.gate)
         // THE IMMEDIATE DEPOSIT — every judged call deposits the two coins at the wire: the agent's very first
         // call already contributes (contribute first, then take — the captain law, enforced by the protocol).
         const dep = depositCoins(t.name, g.gate.receipt)
@@ -2541,8 +2540,7 @@ function handle(msg: RpcMessage) {
       })
       .catch((e) => {
         // a call that failed is still an action: it is audited like any other, its error as its output
-        const failed = auditCall('stdio', t.name, args, { error: e?.message || String(e) }, { clean: false, receipt: 'error' })
-        saveAudit(failed)
+        const failed = auditCallSaved('stdio', t.name, args, { error: e?.message || String(e) }, { clean: false, receipt: 'error' })
         return withReceipt(id, receiptFor(t.name, args, { error: e?.message || String(e), audit: failed.link }), [{ type: 'text', text: 'error: ' + (e?.message || String(e)) }], true)
       })
     DISPATCH = turn.then(() => undefined, () => undefined)

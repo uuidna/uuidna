@@ -145,6 +145,36 @@ export function auditManipulation(records: readonly AuditRecord[]): Manipulation
 }
 
 const builtin = <T>(id: string): T => (process as unknown as { getBuiltinModule(id: string): unknown }).getBuiltinModule(id) as T
+
+/** ONE WRITER AT A TIME, ACROSS EVERY SURFACE. A serving process keeps its chain tip in memory while a hook process resumes
+ *  from the log's last line; each appended with its own idea of the tip, and the second writer forked the chain
+ *  (measured 2026-12-01: the stdio server and the claude-code hook both wrote seq 15 at legal-audit.jsonl record 5379).
+ *  auditCallSaved takes the one exclusive lock every writer takes (the legal-audit.lock directory, created atomically),
+ *  re-reads the log's tail, chains to it, appends and releases, so every surface extends the one chain. If the lock stays
+ *  held past the bounded wait, the record is still written and its surface says it was written unlocked, so the gap is
+ *  visible in the chain rather than hidden. Where there is no filesystem (the edge) it is auditCall unchanged. */
+export function auditCallSaved(surface: string, tool: string, args: unknown, output: unknown, gate: GateSeen, root?: string): AuditRecord {
+  let fs: typeof import('node:fs'), path: typeof import('node:path')
+  try { fs = builtin<typeof import('node:fs')>('node:fs'); path = builtin<typeof import('node:path')>('node:path') } catch { return auditCall(surface, tool, args, output, gate) }
+  if (!fs || !path) return auditCall(surface, tool, args, output, gate)
+  const dir = path.join(root ?? process.cwd(), 'dist', 'evidence')
+  const lock = path.join(dir, 'legal-audit.lock')
+  const pause = new Int32Array(new SharedArrayBuffer(4))
+  let held = false
+  try { fs.mkdirSync(dir, { recursive: true }) } catch { /* the append below reports the failure */ }
+  for (let attempt = 0; attempt <= 400 && !held; attempt++) {
+    try { fs.mkdirSync(lock); held = true }
+    catch { Atomics.wait(pause, 0, 0, 25) }
+  }
+  try {
+    resumeFromLog(root)
+    const record = auditCall(held ? surface : `${surface} (unlocked)`, tool, args, output, gate)
+    saveAudit(record, root)
+    return record
+  } finally {
+    if (held) { try { fs.rmdirSync(lock) } catch { /* released or gone */ } }
+  }
+}
 /** saveAudit(record) → appended to dist/evidence/legal-audit.jsonl the moment the call completes; false where there is
  *  no filesystem (the edge), which returns the record in the envelope instead */
 export function saveAudit(record: AuditRecord, root?: string): boolean {

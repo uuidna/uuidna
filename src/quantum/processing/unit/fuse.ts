@@ -255,7 +255,7 @@ export const apisLiveOf = async (from = n - n, howMany = facesOf().faces) => {
   const none = n - n
   const deadline = foreignDeadlineOf()
   const registry = 'https://api.apis.guru/v2/list.json'
-  const miss = { kind: 'apis' as const, live: false as const, registry, apis: none, sampled: none, rows: [] as { api: string; spec: string; live: boolean; methods: number }[], methods: [] as QpuMethod[], holds: false }
+  const miss = { kind: 'apis' as const, live: false as const, registry, apis: none, sampled: none, rows: [] as { api: string; spec: string; live: boolean; methods: number }[], methods: [] as QpuMethod[], holds: null }
   const listed = await foreignFetchOf(new Request(registry, { method: 'GET', headers: { accept: 'application/json' } }), deadline)
   if (!listed || listed.status !== found) return { ...miss, why: 'the registry did not answer — no APIs were discovered this run, which is not none existing' as const }
   const catalogue = (await listed.json().catch(() => undefined)) as undefined | Record<string, { preferred?: string; versions?: Record<string, { swaggerUrl?: string }> }>

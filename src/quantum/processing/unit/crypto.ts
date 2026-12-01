@@ -159,8 +159,8 @@ export const cybersecurityOf = onceOf(() => {
     table,
     tools,
     listed: true as const,
-    morph: true as const,
-    sealed: false as const,
+    morph: purpose.cybersecurity.morph,
+    sealed: !purpose.cybersecurity.morph,   // derived: a morph tool is not a sealed door
     holds,
   }
 })

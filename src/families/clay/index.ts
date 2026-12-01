@@ -222,7 +222,8 @@ export const claySealWaveOf = async (i: number) => {
           params,
           hex: null,
           value: 0,
-          holds: false,
+          // the run threw: nothing was decided, so the verdict is undecided rather than false
+          holds: null,
           rawNext: 'absent',
           definition: domain.kind,
         },
@@ -232,7 +233,7 @@ export const claySealWaveOf = async (i: number) => {
       return {
         hex: '',
         value: 0,
-        holds: false,
+        holds: null,
         params,
         rawNext: 'absent' as const,
         treeNext,

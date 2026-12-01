@@ -24,7 +24,7 @@ type Args = Record<string, unknown>
 // an unknown name is answered with every name that resolves it
 const fail = (why: string, extra: Record<string, unknown> = {}) => {
   const choices = Object.entries(extra).find(([, v]) => Array.isArray(v))
-  return { holds: false as const, denied: why, ...extra, resolve: choices ? `use one of the ${choices[0]}: ${(choices[1] as unknown[]).slice(0, 12).join(', ')}${(choices[1] as unknown[]).length > 12 ? ', …' : ''}` : `correct ${why}` }
+  return { holds: null, denied: why, ...extra, resolve: choices ? `use one of the ${choices[0]}: ${(choices[1] as unknown[]).slice(0, 12).join(', ')}${(choices[1] as unknown[]).length > 12 ? ', …' : ''}` : `correct ${why}` }
 }
 const receiptOf = (name: string, value: unknown, holds: boolean) => uuidReceiptOf(`fused ${name}`, contentUuidOf(value), { holds }).uuid
 const str = (x: unknown): string => (typeof x === 'string' ? x : '')
@@ -643,7 +643,7 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
     const content = named ? await payloadContentFoldOf(env, auth, named) : undefined
     const distance = content ? minOf(hammingOf(fold, content), HUE_BITS) : minOf(nibbleWeightOf(fold), HUE_BITS)
     const live = { formula, value, fold, hue: hueOf(distance), hex, holds: r.holds === true }
-    return { source, url: `${(qpuCiteOf() as { href: string }).href}/${hex}`, reading: live, expected: { holds: true }, agrees: r.holds === true }
+    return { source, url: `${(qpuCiteOf() as { href: string }).href}/${hex}`, reading: live, expected: { holds: 'the hex run holds' }, agrees: r.holds === true }
   }
   if (source === 'collisions') {
     // SO MUCH LEADS FROM HERE: the CERN Open Data catalogue — 66k records — read live and keyless. The verified record
@@ -1154,16 +1154,16 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
       get(`http://export.arxiv.org/api/query?search_query=${words.map((w) => `all:${encodeURIComponent(w)}`).join('+AND+')}&sortBy=submittedDate&sortOrder=ascending&start=${start}&max_results=${faces}`, 'application/atom+xml').then((r) => r.text()).catch(() => ''),
       (async () => {
         const key = (env as { PATENTSVIEW_API_KEY?: string } | undefined)?.PATENTSVIEW_API_KEY ?? (typeof process !== 'undefined' ? process.env.PATENTSVIEW_API_KEY : undefined)
-        if (!key) return { holds: false as const, lead: 'no PATENTSVIEW_API_KEY', patents: [] as { id: string; title: string; date: string }[] }
+        if (!key) return { holds: null, lead: 'no PATENTSVIEW_API_KEY', patents: [] as { id: string; title: string; date: string }[] }
         try {
           const q = encodeURIComponent(JSON.stringify({ _text_any: { patent_title: claim } }))
           const fl = encodeURIComponent(JSON.stringify(['patent_id', 'patent_title', 'patent_date']))
           const r = await fetch(`https://search.patentsview.org/api/v1/patent/?q=${q}&f=${fl}&o=${encodeURIComponent(JSON.stringify({ size: faces }))}`, { headers: { accept: 'application/json', 'X-Api-Key': key }, signal: AbortSignal.timeout(DEADLINE) })
-          if (!r.ok) return { holds: false as const, lead: `PatentsView answered ${r.status}`, patents: [] }
+          if (!r.ok) return { holds: r.ok, lead: `PatentsView answered ${r.status}`, patents: [] }
           const d = (await r.json()) as { patents?: { patent_id: string; patent_title: string; patent_date: string }[] }
           return { holds: r.ok, patents: (d.patents ?? []).map((p) => ({ id: p.patent_id, title: p.patent_title, date: p.patent_date })) }
         } catch (e) {
-          return { holds: false as const, lead: (e as Error).message, patents: [] as { id: string; title: string; date: string }[] }
+          return { holds: null, lead: (e as Error).message, patents: [] as { id: string; title: string; date: string }[] }
         }
       })(),
       apiSearchOf(words, faces, start).catch(() => null),
