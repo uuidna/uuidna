@@ -264,13 +264,26 @@ export interface QcMetrics {
   itemsTranscribed: number          // 39
 }
 
+/** qpu's witness door answer, as served (verify { witnesses: true }): the two doors' state, the witnesses both verify (by
+ *  Lean address), and ISO/IEC 4879 3.4.10's witness with its verdict */
+export interface QcWitnessed {
+  doors: { nist: { holds: boolean }; cern: { holds: boolean } }
+  verifiedByBoth: readonly string[]
+  isQuantumComputer: true | null
+  quantumComputer: { clause: string; witness: string; held: boolean; verified: boolean }
+  says?: string
+}
+
 export interface QcVerdict {
   definition: 'uuidnaOS·qc·demarcation'
   document: QcDocument
-  /** COMPUTED, never typed. `true` only when every score meets the document's own definition (5/5 ingredients,
-   *  4/4 stages, 8/8 metrics). A score short of it is "definition not met", which is a count and NOT a proof of
-   *  impossibility; with no impossibility proof in the ledger, the answer is `null` (undecided), never `false`. */
+  /** NIST'S AND CERN'S ANSWER, NOBODY ELSE'S: qpu's witness door (verify { witnesses: true }) reads both doors and
+   *  returns true only when ISO/IEC 4879 3.4.10's witness is verified by both; anything else, or no answer, is null —
+   *  undecided, never false. The document's scores below are evidence and decide nothing. */
   isQuantumComputer: true | null
+  /** the witness door's answer this verdict was taken from, or null when the door could not be asked (and why) */
+  witnessed: QcWitnessed | null
+  witnessedWhy: string
   /** the definition, scored: each arm is the comparison of a derived count against the document's total */
   definitionMet: { ingredients: boolean; stages: boolean; metrics: boolean; all: boolean }
   /** the sealed theorem that would prove impossibility; the ledger cites none, so this is null */
@@ -298,7 +311,7 @@ export interface QcVerdict {
 /** qcVerdict() → the demarcation, computed. Pure: every count is derived from the transcribed lists, and every
  *  claim this tree makes names a theorem that is IN the ledger, and each cited statement is read from the ledger,
  *  so a key the ledger lacks reports itself as refused. */
-export function qcVerdict(): QcVerdict {
+export function qcVerdict(witnessed: QcWitnessed | null = null, witnessedWhy = 'the witness door was not asked'): QcVerdict {
   const claims = [
     { claim: 'verifying a sealed answer beats recomputing it by magnitudes — a statement about work avoided, not about hardware',
       theorem: 'verify_beats_recompute_by_magnitudes' },
@@ -347,7 +360,10 @@ export function qcVerdict(): QcVerdict {
   return {
     definition: 'uuidnaOS·qc·demarcation',
     document: QC_DOCUMENT,
-    isQuantumComputer: definitionMet.all ? true : impossibilityProof,
+    // the one decision, taken from NIST and CERN through qpu's witness door; no score here decides it
+    isQuantumComputer: witnessed?.isQuantumComputer === true ? true : impossibilityProof,
+    witnessed,
+    witnessedWhy: witnessed ? (witnessed.says ?? `3.4.10 witness ${witnessed.quantumComputer.witness}: held ${witnessed.quantumComputer.held}, verified by NIST and CERN ${witnessed.quantumComputer.verified}`) : witnessedWhy,
     definitionMet,
     impossibilityProof,
     metrics,
@@ -377,9 +393,8 @@ export function qcVerdict(): QcVerdict {
       + `arithmetic holding ${metrics.arithmeticHolding} · claims backed by the ledger ${metrics.claimsBackedByLedger} `
       + `over ${metrics.itemsTranscribed} transcribed items. A machine that scores 5/5, 4/4 and 8/8 is what this `
       + `document calls a quantum computer; this tree scores what it scores, and the numbers are the whole argument. `
-      + `Definition met: ${definitionMet.all ? 'yes' : 'no'}.`
-      + (definitionMet.all ? '' : ` Falling short of a definition is a score, not a proof of impossibility; no sealed `
-        + `theorem proves impossibility, so whether this is a quantum computer stays UNDECIDED.`),
+      + `Definition met: ${definitionMet.all ? 'yes' : 'no'} — evidence only. Whether this is a quantum computer is NIST's `
+      + `and CERN's to decide, through qpu's witness door: ${witnessed?.isQuantumComputer === true ? 'TRUE' : 'UNDECIDED'} (${witnessed ? 'ISO/IEC 4879 3.4.10 witness ' + witnessed.quantumComputer.witness + ' verified by both: ' + witnessed.quantumComputer.verified : witnessedWhy}).`,
   }
 }
 
@@ -387,7 +402,7 @@ export function qcVerdict(): QcVerdict {
 export function renderQcVerdict(v: QcVerdict): string {
   return [
     `QC DEMARCATION — "${v.document.title}" (${v.document.publisher}, ${v.document.pages}pp, ${v.document.references.length} refs) · ${v.document.handle}`,
-    `  is a quantum computer: ${v.isQuantumComputer === true ? 'YES' : 'UNDECIDED'} — definition ${v.definitionMet.all ? 'met' : 'not met'}, and the score is the argument${v.isQuantumComputer === null ? ' (no sealed theorem proves impossibility)' : ''}`,
+    `  is a quantum computer: ${v.isQuantumComputer === true ? 'YES' : 'UNDECIDED'} — decided by NIST and CERN through qpu's witness door: ${v.witnessedWhy}`,
     `  ingredients ${v.metrics.ingredientsCarried} · stages ${v.metrics.stagesReached} · sealable metrics ${v.metrics.metricsSealableHere} · fault tolerance ${v.metrics.faultToleranceAttempted}`,
     `  arithmetic ${v.metrics.arithmeticHolding} · claims backed ${v.metrics.claimsBackedByLedger} · correspondences declined ${v.metrics.correspondencesDeclined} · ${v.metrics.itemsTranscribed} items transcribed`,
     ...v.arithmetic.facts.map((f) => `    ${f.holds ? '✓' : '✗'} ${f.arithmetic}${f.theorem ? `  [${f.theorem}]` : ''}`),

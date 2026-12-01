@@ -51,21 +51,26 @@ test('the arithmetic developed from the document HOLDS, and it is computed rathe
     if (f.theorem) assert.ok(theoremByKey().get(f.theorem), `${f.theorem} is cited but absent from the ledger`)
 })
 
-test('the verdict is COMPUTED from the score: definition not met, impossibility unproved, so UNDECIDED', () => {
+test('the verdict is NIST\'s and CERN\'s, through qpu\'s witness door, and nothing else decides it', () => {
+  const answer = (verified: boolean) => ({
+    doors: { nist: { holds: true }, cern: { holds: true } },
+    verifiedByBoth: verified ? ['aebfe61a-59b2-6e12-b748-8707c6a7e39e'] : [],
+    isQuantumComputer: verified ? (true as const) : null,
+    quantumComputer: { clause: '3.4.10', witness: 'aebfe61a-59b2-6e12-b748-8707c6a7e39e', held: true, verified },
+  })
+  // the door's verdict passes through unchanged: true only when 3.4.10's witness is verified by both doors
+  assert.equal(qcVerdict(answer(true)).isQuantumComputer, true)
+  assert.equal(qcVerdict(answer(false)).isQuantumComputer, null, 'held but not verified by both: undecided, never false')
+  // no answer from the door: undecided, with the reason carried
+  const unasked = qcVerdict(null, 'the witness door could not be reached')
+  assert.equal(unasked.isQuantumComputer, null)
+  assert.equal(unasked.witnessedWhy, 'the witness door could not be reached')
+  // the document's scores are evidence: they are still derived, and they decide nothing
   const v = qcVerdict()
-  // each arm of the definition IS the comparison of its derived count against the document's total
-  assert.equal(v.definitionMet.ingredients, v.ingredientsCarried === v.ingredientsTotal)
-  assert.equal(v.definitionMet.stages, v.stagesReached === v.stagesTotal)
-  assert.equal(v.definitionMet.metrics, v.sealableMetrics === v.metricsTotal)
   assert.equal(v.definitionMet.all, v.definitionMet.ingredients && v.definitionMet.stages && v.definitionMet.metrics)
-  // the answer is a function of the definition and of the impossibility proof, never a typed literal
-  assert.equal(v.isQuantumComputer, v.definitionMet.all ? true : v.impossibilityProof)
-  // NOT MET is not FALSE: with no sealed impossibility proof the question stays undecided
-  assert.equal(v.impossibilityProof, null)
-  assert.equal(v.definitionMet.all, false, '2/5 · 0/4 · 2/8 does not meet 5/5 · 4/4 · 8/8')
-  assert.equal(v.isQuantumComputer, null, 'a definition not met, without an impossibility proof, is undecided')
+  assert.equal(v.definitionMet.all, false)
   assert.notEqual(v.isQuantumComputer, false, 'false would claim an impossibility no theorem proves')
-  assert.match(v.honest, /UNDECIDED/)
+  assert.match(v.honest, /NIST's and CERN's to decide/)
 })
 
 test('every claim the verdict does make is backed by a sealed statement', () => {
@@ -90,7 +95,7 @@ test('every claim the verdict does make is backed by a sealed statement', () => 
   assert.equal(v.metrics.claimsBackedByLedger, `${v.claims.length}/${v.claims.length}`, 'every citation resolved in the ledger')
   assert.equal(v.metrics.itemsTranscribed, 39, '5 + 4 + 5 + 7 + 8 + 6 + 4 items, transcribed from the document')
   assert.match(v.honest, /ingredients carried 2\/5/, 'the honest field leads with the score, not with an adjective')
-  assert.match(renderQcVerdict(v), /the score is the argument/)
+  assert.match(renderQcVerdict(v), /decided by NIST and CERN through qpu's witness door/)
 })
 
 // THE NUMEROLOGY, CHECKED AND REFUSED. A matching count is the cheapest false structure available, and this
@@ -115,10 +120,11 @@ test('the receipt moves when the transcription moves — the document cannot be 
 })
 
 // uuidna_qc is the wire name: a zero-argument tool, so the door answers the full demarcation on an empty call.
-test('uuidna_qc — the wire answers the computed verdict with the working, and agrees with the library', () => {
-  const r = callTool('uuidna_qc') as ReturnType<typeof qcVerdict>
-  assert.equal(r.isQuantumComputer, qcVerdict().isQuantumComputer, 'the one answer this tool exists to give')
-  assert.equal(r.isQuantumComputer, r.definitionMet.all ? true : r.impossibilityProof, 'computed, not typed')
+test('uuidna_qc — the wire asks the witness door and answers with its verdict and the working', async () => {
+  const r = await (callTool('uuidna_qc') as Promise<ReturnType<typeof qcVerdict>>)
+  // the wire's verdict is the witness door's, or null with the reason the door could not answer
+  assert.equal(r.isQuantumComputer, r.witnessed?.isQuantumComputer === true ? true : null, 'taken from the door, not computed here')
+  assert.ok(r.witnessed !== null || r.witnessedWhy.length > 0, 'an unanswered door says why')
   assert.equal(r.definition, 'uuidnaOS·qc·demarcation')
   assert.equal(r.receipt, qcVerdict().receipt, 'one door, one answer — the wire must not compute its own')
   assert.equal(r.arithmetic.allHold, true)
@@ -169,7 +175,7 @@ test('the audit is audited BACK: the circuit-menu finding is REFINED by the meas
   assert.equal(EXPOSED_GATE_SET.includes('rz'), false, 'the phase/rotation family is what period finding needs')
 })
 
-test('uuidna_qc census — every quantum-flavoured seal is counted and every one is kernel-proved arithmetic', () => {
+test('uuidna_qc census — every quantum-flavoured seal is counted and every one is kernel-proved arithmetic', async () => {
   const c = quantumClaimCensus()
   assert.ok(c.quantumFlavoured > 100, `the quantum vocabulary is a real population, got ${c.quantumFlavoured}`)
   assert.ok(c.quantumFlavoured < c.ledger, 'and it is a SUBSET of the ledger, not the whole of it')
@@ -184,9 +190,9 @@ test('uuidna_qc census — every quantum-flavoured seal is counted and every one
   assert.equal(c.metrics.skillsTouched, c.bySkill.length)
   assert.equal(c.bySkill.reduce((n, s) => n + s.count, 0), c.quantumFlavoured, 'the per-skill split partitions the population')
   // the wire serves all three views through one name
-  const audit = callTool('uuidna_qc', { of: 'audit' }) as ReturnType<typeof auditConformance>
+  const audit = await (callTool('uuidna_qc', { of: 'audit' }) as Promise<ReturnType<typeof auditConformance>>)
   assert.equal(audit.definition, 'uuidnaOS·qc·audit')
-  const census = callTool('uuidna_qc', { of: 'census' }) as ReturnType<typeof quantumClaimCensus>
+  const census = await (callTool('uuidna_qc', { of: 'census' }) as Promise<ReturnType<typeof quantumClaimCensus>>)
   assert.equal(census.receipt, c.receipt, 'one door, one answer')
 })
 

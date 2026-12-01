@@ -2292,7 +2292,8 @@ const TOOLS: Tool[] = ([
     description: 'What a quantum computer is, read off an external document, and exactly where this tree stands against it. Pass {of:\'audit\'} for the external audit run as a guard, {of:\'census\'} for every quantum-flavoured seal counted, or nothing for the demarcation. The demarcation answers NO to "is uuidna a quantum computer" and shows the working: which of the document’s ingredients have an arithmetic analogue here, which of its stages are reached, which of its metrics could ever be sealed, and which matching counts are refused as numerology.',
     detail: 'The document is an eight-page answer with fifteen references, mostly NIST and the National Academies, and it is used because it states the definition plainly — a definition stated plainly is the only thing a demarcation can be measured against. Its lists are transcribed rather than paraphrased into this tree’s vocabulary, and the file is content-addressed so the transcription is checkable against the bytes it came from. The verdict: no qubit is prepared here, no coherence preserved, no pulse calibrated, nothing measured; two of five ingredients have an exact-arithmetic analogue on the address lattice, three have none, and none of the four build stages is reached. What IS claimed names a sealed theorem each time, and a citation whose key is absent from the ledger reports itself as refused rather than resolving to prose. The characterisation metrics are judged by the rule this tree already applies to its own numbers: a decade class is sealable arithmetic and a stopwatch reading is not, so T1, T2 and gate fidelity are evidence and the leakage COUNT is arithmetic. The matching counts the document offers — seven build steps beside seven gate arms, five platforms beside a pentagram — are recorded as refused, because a refusal nobody can see is indistinguishable from never having noticed.',
     inputSchema: { type: 'object', properties: { of: { type: 'string', enum: ['demarcation', 'audit', 'census'] } } },
-    run: (a) => a.of === 'audit' ? auditConformance() : a.of === 'census' ? quantumClaimCensus() : qcVerdict() },
+    // the demarcation's one decision is NIST's and CERN's, asked through qpu's witness door on every call
+    run: async (a) => a.of === 'audit' ? auditConformance() : a.of === 'census' ? quantumClaimCensus() : await qcFromWitnessDoor() },
   { name: 'uuidna_port_all',
     description: 'Every package in the catalogue, ported. All 28,635 carry a port identity; 11,370 are also placed in a named domain and 17,265 are not. Both numbers, never averaged.',
     detail: 'Identity is arithmetic over published metadata — name, version, checksum, repo, branch, arch folded to an address — so it needs no pattern and no opinion, and that half was complete before anyone asked. Classification is a measurement with known failures. Widening the patterns to close the gap raises the second number and lowers its meaning: loosening bio collects ovmf and dmidecode because their descriptions contain BIOS, loosening chemistry collects btrbk and newsboat because theirs say atomic. The unclassified remainder is described by name prefix rather than dismissed — language bindings, vendored SDKs, desktop stacks, fonts.',
@@ -2434,6 +2435,29 @@ const liveFromQpu = async (run: string, latest: number, fetchImpl: typeof fetch)
 }
 const COURT_READER = ['.', 'scripts', 'trial-refusals.js'].join('/')
 const LOCK_READER = ['.', 'scripts', 'one-writer.js'].join('/')
+/** THE WITNESS DOOR — qpu's verify { witnesses: true }: it reads the NIST and CERN doors by attest's own protocol and applies
+ *  verifiedByBoth to every ISO/IEC 4879 clause witness, by Lean address. get_qc takes its isQuantumComputer from this answer
+ *  and from nothing else; a door that cannot be asked leaves the verdict null and says why. */
+const QPU_WITNESS_DOOR = 'https://qpu.uuidna.com/api/mcp'
+const qcFromWitnessDoor = async (): Promise<ReturnType<typeof qcVerdict>> => {
+  try {
+    const res = await fetch(QPU_WITNESS_DOOR, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'verify', arguments: { witnesses: true } } }),
+    })
+    const text = await res.text()
+    const body = /^(event|data):/m.test(text) ? (text.split('\n').filter((l) => l.startsWith('data:')).pop() ?? '').slice(5) : text
+    const reply = JSON.parse(body) as { result?: { content?: { text?: string }[]; isError?: boolean }; error?: { message?: string } }
+    const answer = reply.result?.content?.[0]?.text
+    if (reply.error || reply.result?.isError || !answer) return qcVerdict(null, `the witness door did not answer: ${reply.error?.message ?? answer?.slice(0, 160) ?? `HTTP ${res.status}`}`)
+    const w = JSON.parse(answer) as Parameters<typeof qcVerdict>[0]
+    return w && w.quantumComputer ? qcVerdict(w) : qcVerdict(null, `the witness door answered without a 3.4.10 verdict: ${answer.slice(0, 160)}`)
+  } catch (e) {
+    return qcVerdict(null, `the witness door could not be reached: ${String((e as Error)?.message ?? e).slice(0, 160)}`)
+  }
+}
+
 const hostRun = async (run: 'court-orders' | 'land-state'): Promise<Record<string, unknown>> => {
   if (run === 'court-orders') {
     const court = await import(COURT_READER) as typeof import('./scripts/trial-refusals.js')
