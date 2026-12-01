@@ -97,7 +97,8 @@ export function dispatch({ claim, witness }: Claimed): Dispatch {
     return { ...base, passed: false, message: null,
       reason: `WITNESS NOT SEALED — no theorem ${witness} in the ledger (${e instanceof Error ? e.message : String(e)}).` }
   }
-  return { ...base, passed: true, message: summarise(message),
+  // passed is recomputed from the checks above (DRAINED already returned): the witness cited, and the message encoded under it
+  return { ...base, passed: r.cites.includes(witness) && message.theoremKey === witness, message: summarise(message),
     reason: `VERIFIED — witnessed by sealed theorem ${witness}, which the claim cites; encoded as a quantum message over ${message.quantum.qubits} qubits (${message.quantum.hexbits} hexbits). "Verified" is backing, never endorsement: it says the citation is sealed, not that the sentence is true.` }
 }
 

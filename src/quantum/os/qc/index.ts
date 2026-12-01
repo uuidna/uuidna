@@ -267,7 +267,14 @@ export interface QcMetrics {
 export interface QcVerdict {
   definition: 'uuidnaOS·qc·demarcation'
   document: QcDocument
-  isQuantumComputer: false
+  /** COMPUTED, never typed. `true` only when every score meets the document's own definition (5/5 ingredients,
+   *  4/4 stages, 8/8 metrics). A score short of it is "definition not met", which is a count and NOT a proof of
+   *  impossibility; with no impossibility proof in the ledger, the answer is `null` (undecided), never `false`. */
+  isQuantumComputer: true | null
+  /** the definition, scored: each arm is the comparison of a derived count against the document's total */
+  definitionMet: { ingredients: boolean; stages: boolean; metrics: boolean; all: boolean }
+  /** the sealed theorem that would prove impossibility; the ledger cites none, so this is null */
+  impossibilityProof: null
   /** the score, and the reason the verdict needs no adjective */
   metrics: QcMetrics
   /** what this tree DOES claim, each with the sealed theorem that backs it */
@@ -330,10 +337,19 @@ export function qcVerdict(): QcVerdict {
     ...claims.map((c) => toUuid(`qc-claim:${c.theorem}|${c.statement}`)),
   ])
   const door = hexbitDoorOf(receipt)
+  const ingredientsMet = carried === QC_INGREDIENTS.length
+  const stagesMet = reached === QC_ROUTE.length
+  const metricsMet = sealable === QC_CHARACTERISATION.length
+  const definitionMet = { ingredients: ingredientsMet, stages: stagesMet, metrics: metricsMet,
+    all: ingredientsMet && stagesMet && metricsMet }
+  // "not met" is a computed score; impossibility needs a sealed proof, none is cited, so the answer is undecided
+  const impossibilityProof = null
   return {
     definition: 'uuidnaOS·qc·demarcation',
     document: QC_DOCUMENT,
-    isQuantumComputer: false,
+    isQuantumComputer: definitionMet.all ? true : impossibilityProof,
+    definitionMet,
+    impossibilityProof,
     metrics,
     claims,
     refused: [
@@ -360,7 +376,10 @@ export function qcVerdict(): QcVerdict {
       + `metrics sealable here ${metrics.metricsSealableHere} · fault tolerance attempted ${metrics.faultToleranceAttempted} · `
       + `arithmetic holding ${metrics.arithmeticHolding} · claims backed by the ledger ${metrics.claimsBackedByLedger} `
       + `over ${metrics.itemsTranscribed} transcribed items. A machine that scores 5/5, 4/4 and 8/8 is what this `
-      + `document calls a quantum computer; this tree scores what it scores, and the numbers are the whole argument.`,
+      + `document calls a quantum computer; this tree scores what it scores, and the numbers are the whole argument. `
+      + `Definition met: ${definitionMet.all ? 'yes' : 'no'}.`
+      + (definitionMet.all ? '' : ` Falling short of a definition is a score, not a proof of impossibility; no sealed `
+        + `theorem proves impossibility, so whether this is a quantum computer stays UNDECIDED.`),
   }
 }
 
@@ -368,7 +387,7 @@ export function qcVerdict(): QcVerdict {
 export function renderQcVerdict(v: QcVerdict): string {
   return [
     `QC DEMARCATION — "${v.document.title}" (${v.document.publisher}, ${v.document.pages}pp, ${v.document.references.length} refs) · ${v.document.handle}`,
-    `  is a quantum computer: NO — and the score is the argument`,
+    `  is a quantum computer: ${v.isQuantumComputer === true ? 'YES' : 'UNDECIDED'} — definition ${v.definitionMet.all ? 'met' : 'not met'}, and the score is the argument${v.isQuantumComputer === null ? ' (no sealed theorem proves impossibility)' : ''}`,
     `  ingredients ${v.metrics.ingredientsCarried} · stages ${v.metrics.stagesReached} · sealable metrics ${v.metrics.metricsSealableHere} · fault tolerance ${v.metrics.faultToleranceAttempted}`,
     `  arithmetic ${v.metrics.arithmeticHolding} · claims backed ${v.metrics.claimsBackedByLedger} · correspondences declined ${v.metrics.correspondencesDeclined} · ${v.metrics.itemsTranscribed} items transcribed`,
     ...v.arithmetic.facts.map((f) => `    ${f.holds ? '✓' : '✗'} ${f.arithmetic}${f.theorem ? `  [${f.theorem}]` : ''}`),

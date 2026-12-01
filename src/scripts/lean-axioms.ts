@@ -92,8 +92,19 @@ const runLean = async (probe: string, leanPath: string, attempt = 0): Promise<{ 
 // 5.1 GB for 51.8 s, and ten at once swapped the host. Now the wing's .olean — saved by lean-gen when it proved the
 // wing, or here on the first ask — is imported: 0.20 s and 401 MB, 8 of 8 answers. The answer is the same kernel's
 // `#print axioms` over the same constants; only the re-computation is gone. A failed compile saves nothing.
-type Step = 'import' | 'compile'
+type Step = 'import' | 'compile' | 'door'
+// THE AXIOMS COME FROM THE MCP DOOR (the captain, 2026-12-01: "consolidate all lean into mcp"): the wing's door answer
+// (term-hex) carries the kernel's collectAxioms for every theorem it declares — the same answer #print axioms gives —
+// under the door's receipt, so the audit reads that saved answer instead of running a Lean process of its own.
 const auditFile = async (file: string, keys: string[]): Promise<{ verdict: Record<string, string[]>; peak: number | null; step: Step }> => {
+  const { askWing } = await import('./term-hex.js')
+  const w = await askWing(file)
+  const verdict: Record<string, string[]> = {}
+  for (const k of keys) if (w.rows[k]) verdict[k] = w.rows[k]!.axioms
+  return { verdict, peak: null, step: 'door' }
+}
+// the former local probe, kept for the record of what the door replaced; nothing calls it
+const auditFileLocally = async (file: string, keys: string[]): Promise<{ verdict: Record<string, string[]>; peak: number | null; step: Step }> => {
   const path = join(ROOT, 'lean', file)
   const olean = savedOleanOf(file, readFileSync(path, 'utf8'))
   const step: Step = existsSync(olean) ? 'import' : 'compile'

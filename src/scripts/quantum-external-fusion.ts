@@ -274,7 +274,8 @@ ${verification.results.map((r, i) => `
         sources_checked: verification.sources_checked.map(s => s.name),
         results: verification.results,
         timestamp: verification.timestamp,
-        sealed: true,
+        // UNDECIDED: this builds an entry, it does not seal one; sealed is decided only by a seal receipt that verifies
+        sealed: null,
         reproducible: true,  // Anyone can fetch and verify
       },
     };

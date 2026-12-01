@@ -152,7 +152,7 @@ export const papersOf = async (args: Record<string, unknown> = {}): Promise<{
     }
     for (const file of script.writes) {
       wrote.push(file)
-      rows.push(rowOf({ generator: script.generator, path: file, holds: true }))
+      rows.push(rowOf({ generator: script.generator, path: file, holds: ok && existsSync(path.resolve(ROOT, file)) }))
     }
   }
 

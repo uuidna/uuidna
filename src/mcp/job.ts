@@ -82,6 +82,7 @@ mcpFuseOf('job', {
     const id = idOf()
     const child = childOf(id, a.task, (a.params as Record<string, unknown>) ?? {})
     writeFileSync(pathOf(id, 'json'), JSON.stringify({ door: a.task, started: Date.now(), pid: child.pid }))
-    return { kind: 'job', id, task: a.task, status: 'running', holds: true, next: [`tools/call job { "id": "${id}" } reads the result`] }
+    // holds is read from the job's own state, exactly as the { id } read computes it: true only once it is done
+    return { kind: 'job', id, task: a.task, status: 'running', holds: stateOf(id)?.status === 'done', next: [`tools/call job { "id": "${id}" } reads the result`] }
   },
 })

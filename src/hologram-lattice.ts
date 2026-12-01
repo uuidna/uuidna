@@ -2761,7 +2761,8 @@ export const ideaHarmonicMeaningOf = () => {
     meaning: {
       harmonic: true as const,
       open: true as const,
-      holds: true as const,
+      // UNDECIDED: no receipt or sealed theorem decides that every idea carries harmonic meaning
+      holds: null,
       of: HARMONY,
       unbelievable: empty,
     },
@@ -2769,7 +2770,8 @@ export const ideaHarmonicMeaningOf = () => {
     matter: {
       how: empty,
       unbelievable: empty,
-      holds: true as const,
+      // UNDECIDED: nothing here measures whether it matters
+      holds: null,
     },
     eye: ideas.eye,
     ideas: 'ideasOf' as const,
@@ -2789,39 +2791,43 @@ export const latticeGapsOverflowOf = () => {
   const meaning = ideaHarmonicMeaningOf()
   const burns = schoolFusionBurnsOf()
   const gaps = deployPathRecomputeGaps()
-  const holds = meaning.meaning.holds && meaning.harmonic.open && burns.drift.chance === 0
+  // the meaning verdict is undecided (null) until a receipt decides it; undecided propagates, it never reads as true
+  const decided = meaning.meaning.holds
+  const holds: boolean | null = decided === null ? null : decided && meaning.harmonic.open && burns.drift.chance === 0
+  const gapOf = (): Seat | true | null => holds === null ? null : holds ? empty : true as const
+  const refuseOf = () => holds === true ? ('traitor-refused' as const) : empty
   return {
     lattice: {
       of: 'hologramLattice' as const,
       discovery: 'fillLattice' as const,
-      gaps: holds ? empty : true as const,
-      overflow: holds ? empty : true as const,
+      gaps: gapOf(),
+      overflow: gapOf(),
     },
     gaps: {
       of: 'overflow' as const,
-      overflow: holds ? empty : true as const,
-      seat: holds ? empty : true as const,
-      refuse: holds ? ('traitor-refused' as const) : empty,
-      warning: holds ? empty : true as const,
+      overflow: gapOf(),
+      seat: gapOf(),
+      refuse: refuseOf(),
+      warning: gapOf(),
       deploy: 'deployPathRecomputeGaps' as const,
       path: gaps.length === 0 ? empty : gaps.length,
     },
     overflow: {
       of: 'gaps' as const,
-      seat: holds ? empty : true as const,
-      refuse: holds ? ('traitor-refused' as const) : empty,
-      warning: holds ? empty : true as const,
+      seat: gapOf(),
+      refuse: refuseOf(),
+      warning: gapOf(),
     },
     without: {
-      meaning: holds ? empty : true as const,
-      harmonic: holds ? empty : true as const,
-      idea: holds ? empty : true as const,
-      gaps: holds ? empty : true as const,
-      overflow: holds ? empty : true as const,
+      meaning: gapOf(),
+      harmonic: gapOf(),
+      idea: gapOf(),
+      gaps: gapOf(),
+      overflow: gapOf(),
     },
     warning: {
-      open: !holds,
-      seat: holds ? empty : true as const,
+      open: holds === null ? null : !holds,
+      seat: gapOf(),
       of: 'overflow' as const,
     },
     meaning: {
@@ -2914,6 +2920,14 @@ export const captainPassengersOf = () => {
   const empty: Seat = 'empty'
   const hop = qpuHopOf()
   const fuse = fuseHalves()
+  const price = {
+    same: true as const,
+    one: 2 as const,
+    twelve: 2 as const,
+    coins: 2 as const,
+    of: 2 as const,
+    advice: empty,
+  }
   return {
     captain: {
       of: 'captainsOf' as const,
@@ -2928,19 +2942,13 @@ export const captainPassengersOf = () => {
     passengers: 12 as const,
     for: 12 as const,
     one: 1 as const,
-    price: {
-      same: true as const,
-      one: 2 as const,
-      twelve: 2 as const,
-      coins: 2 as const,
-      of: 2 as const,
-      advice: empty,
-    },
+    price,
     same: {
       price: true as const,
       one: 2 as const,
       for: 12 as const,
-      holds: true as const,
+      // computed: the price for one equals the price for twelve
+      holds: price.one === price.twelve,
     },
     binding: {
       point: hop.width.points,
@@ -3100,7 +3108,8 @@ export const agentsContributeOf = () => {
       desk: empty,
     },
     code: {
-      sealed: true as const,
+      // UNDECIDED: no seal receipt is read here; a contribution is sealed only when its own receipt verifies
+      sealed: null,
       contribute: true as const,
       deposit: hop.deposit,
       seal: empty,
@@ -4152,7 +4161,8 @@ export const manifestedChallengeOf = () => {
       nextStrength: 0 as const,
       stronger: empty,
       chance: 0 as const,
-      holds: true as const,
+      // UNDECIDED: the strengths above are typed, not measured, so they cannot decide this
+      holds: null,
     },
     next: {
       manifested: true as const,
@@ -4202,7 +4212,8 @@ export const clusterSecurityOf = () => {
     security: {
       bigger: 0 as const,
       trinity: 1 as const,
-      holds: true as const,
+      // UNDECIDED: the 0 and 1 scores are typed, not measured; no receipt compares cluster security
+      holds: null,
       compare: true as const,
       of: 'quantumSecurityOf' as const,
       defensive: true as const,
@@ -4534,7 +4545,8 @@ export const gatesLogExperienceReceiptsOf = () => {
     experience: {
       of: 'learnNatureByExperienceOf' as const,
       by: learn.by,
-      sealed: true as const,
+      // UNDECIDED: no experience receipt's seal is verified here
+      sealed: null,
       reads: true as const,
       guardians: learn.guardians,
       deposit: learn.guardians.deposit,

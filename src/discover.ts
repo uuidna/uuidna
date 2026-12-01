@@ -58,9 +58,10 @@ export function discover(vs: readonly Value[]): { survived: Relation[]; limp: Re
   const limp: Relation[] = []
   const seen = new Set<string>()
   for (const c of superposition(vs)) {
-    if (!c.test(base) || seen.has(c.form)) continue
+    const holds = c.test(base)
+    if (!holds || seen.has(c.form)) continue
     seen.add(c.form)
-    const r: Relation = { form: c.form, holds: true, rigid: rigid(c.test, vs) }
+    const r: Relation = { form: c.form, holds, rigid: rigid(c.test, vs) }
     ;(r.rigid ? survived : limp).push(r)
   }
   return { survived, limp, considered: seen.size }

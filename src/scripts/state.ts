@@ -39,6 +39,7 @@ import { sourceGraph } from '../test-paths.js'
 import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { theorems, statementCensus, editorialState, publicationStatus, pairsGaps, odometerNext, runSequence } from '../index.js'
 import { MCP_CATALOG, MCP_LISTED } from '../mcp.js'
 import { ROOT, foldOf } from './api.js'
@@ -47,12 +48,17 @@ import { legalGaps, incompleteGaps, proseGaps, tautologyGaps, dryGaps, coherentG
 
 const git = (cmd: string): string => { try { return execSync(`git ${cmd}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() } catch { return '' } }
 
+/** stateOf() → the whole state as one value: laws, ledger, sync, finders, court, news and THE NEXT EXACT COMMAND.
+ *  The quantum OS's `state` applet calls this (quantum/os/exec), and `next` asks it through that applet only. */
+export async function stateOf() {
 git('fetch origin --quiet')
 const [ahead, behind] = (git('rev-list --left-right --count main...origin/main') || '0\t0').split(/\s+/).map(Number)
 const dirty = git('status --porcelain').split('\n').filter(Boolean)
 const ax = JSON.parse(readFileSync(join(ROOT, 'lean', 'axioms.json'), 'utf8')) as { audited: number; axiomFree: number; offenders?: Record<string, string[]> }
 const t = theorems()
 const census = statementCensus()
+// the rows the kernel has not yet been asked for its term hex (term-hex): undecided rows, counted so they are named
+const hexless = t.filter((x) => typeof (x as { hex?: unknown }).hex !== 'string').length
 
 // the fast finders — the same ones the guard blocks on, run here to REPORT rather than to gate
 const finders: [string, number][] = [
@@ -132,6 +138,7 @@ const next =
   // axioms`, which BUILDS first — the bare `node dist/scripts/lean-axioms.js` audits whatever dist happens to
   // hold, which is the stale-denominator trap; it now refuses rather than answering, so naming it here would be
   // handing the operator a command that stops.
+  : hexless > 0 ? `npm run lean   # ${hexless} of ${t.length} theorem(s) carry no Lean term hex — the kernel has not been asked (term-hex)`
   : ax.audited !== t.length ? 'npm run axioms   # the axiom witness does not cover the ledger'
   : dirty.length ? 'npm run reconcile   # the tree is dirty; the drain regenerates and stages what it owns'
   : behind > 0 && ahead > 0 ? 'git pull --no-rebase   # diverged; the derived layer merges by recomputation (merge=derived)'
@@ -162,7 +169,7 @@ const broken = [
 
 const state = {
   laws: { drained: ed.drained, usable: ed.usable, licenseLawHolds: pub.licenseLawHolds, conforms: pub.conforms, version: pub.version, broken },
-  ledger: { theorems: t.length, axiomFree: ax.axiomFree, offenders: Object.keys(ax.offenders ?? {}).length, principles: new Set(t.map((x) => x.principle)).size, tools: MCP_CATALOG.length, distinct: census.distinct, renamings: census.renamings },
+  ledger: { theorems: t.length, termHex: t.length - hexless, hexless, axiomFree: ax.axiomFree, offenders: Object.keys(ax.offenders ?? {}).length, principles: new Set(t.map((x) => x.principle)).size, tools: MCP_CATALOG.length, distinct: census.distinct, renamings: census.renamings },
   sync: { ahead, behind, dirty: dirty.length },
   // ONLY THE GAPS ARE NEWS, and this file's own header says why: the unit of cost is the TURN, and 93% of it is
   // context re-read. Reporting all 56 finders by name cost 990 of state's 1491 bytes — two thirds of the most-
@@ -175,10 +182,18 @@ const state = {
   news: { open: news.open, unread: news.unread, sources: API_LEAD_READERS.length },
   next,
 }
-// --assert makes it a GATE as well as an answer: CI asks the same question the operator does, and a broken law
-// exits non-zero with its own name rather than a shell one-liner's opaque message.
-if (process.argv.includes('--assert') && broken.length) {
-  console.error('✗ state — ' + broken.length + ' law(s) broken: ' + broken.join('; '))
-  process.exit(1)
+return { ...state, receipt: foldOf({ ledger: JSON.stringify(state.ledger), sync: JSON.stringify(state.sync), finders: JSON.stringify(state.finders) }) }
 }
-console.log(JSON.stringify({ ...state, receipt: foldOf({ ledger: JSON.stringify(state.ledger), sync: JSON.stringify(state.sync), finders: JSON.stringify(state.finders) }) }, null, 1))
+export type TreeState = Awaited<ReturnType<typeof stateOf>>
+
+// `npm run state` — the same value, printed. --assert makes it a GATE as well as an answer: CI asks the same question
+// the operator does, and a broken law exits non-zero with its own name rather than a shell one-liner's opaque message.
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const state = await stateOf()
+  const broken = state.laws.broken
+  if (process.argv.includes('--assert') && broken.length) {
+    console.error('✗ state — ' + broken.length + ' law(s) broken: ' + broken.join('; '))
+    process.exit(1)
+  }
+  console.log(JSON.stringify(state, null, 1))
+}

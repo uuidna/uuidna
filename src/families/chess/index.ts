@@ -198,7 +198,7 @@ export const chessCourtPatternOf = (): ChessCourtPattern => {
         let next: string | undefined
         if (!holds) {
           if (fidelity) next = call.step!.next
-          else next = openedLeadOf({ ...raw, hex, holds: false }) ?? (onward !== hex ? onward : undefined)
+          else next = openedLeadOf({ ...raw, hex, holds }) ?? (onward !== hex ? onward : undefined)
         }
         neighborhood.push({ family, name: formula.name, params: call.params, value, holds, hex, ...(next ? { next } : {}) })
       }

@@ -153,7 +153,10 @@ export function verifyMessage(message: QuantumMessage): { valid: boolean; reason
     return { valid: false, reason: 'aura does not match content-address' }
   }
 
-  return { valid: true, reason: 'message verified — plaintext + theorem + aura are consistent' }
+  // the verdict is the conjunction of every check above, recomputed, never a typed true
+  const valid = address === message.theoremAddress && expectedId === message.id
+    && expectedAura.hue === message.aura.hue && expectedAura.ray === message.aura.ray
+  return { valid, reason: 'message verified — plaintext + theorem + aura are consistent' }
 }
 
 /** Broadcast-safe representation: serialize and deserialize quantum messages for transmission. */
@@ -304,13 +307,17 @@ export const readCubeMessage = (msg: SealedCubeMessage): string => readImprintTe
  *  witness must bind exactly that address, the witness must itself verify against the ledger, the fusion fold must
  *  recompute, and the handle must be that address truncated — never a second identity carried alongside it. */
 export function verifyCubeMessage(msg: SealedCubeMessage): { valid: boolean; reason: string } {
-  if (readCubeMessage(msg) !== msg.address) return { valid: false, reason: 'the carrier does not decode to the address (altered chain)' }
-  if (msg.witness.plaintext !== msg.address) return { valid: false, reason: 'the witness does not bind this cube (witness/address mismatch)' }
+  const decodes = readCubeMessage(msg) === msg.address
+  if (!decodes) return { valid: decodes, reason: 'the carrier does not decode to the address (altered chain)' }
+  const binds = msg.witness.plaintext === msg.address
+  if (!binds) return { valid: binds, reason: 'the witness does not bind this cube (witness/address mismatch)' }
   const w = verifyMessage(msg.witness)
-  if (!w.valid) return { valid: false, reason: 'the witness fails — ' + w.reason }
-  if (merkleGravity([msg.address, msg.witness.fold]) !== msg.fold) return { valid: false, reason: 'the fusion fold does not recompute' }
-  if (msg.handle !== handleOf(msg.address)) return { valid: false, reason: 'the handle is not this address truncated' }
-  return { valid: true, reason: 'sealed — carrier reversible, witness sealed in the ledger, fusion fold recomputes' }
+  if (!w.valid) return { valid: w.valid, reason: 'the witness fails — ' + w.reason }
+  const folds = merkleGravity([msg.address, msg.witness.fold]) === msg.fold
+  if (!folds) return { valid: folds, reason: 'the fusion fold does not recompute' }
+  const handled = msg.handle === handleOf(msg.address)
+  if (!handled) return { valid: handled, reason: 'the handle is not this address truncated' }
+  return { valid: decodes && binds && w.valid && folds && handled, reason: 'sealed — carrier reversible, witness sealed in the ledger, fusion fold recomputes' }
 }
 
 /** sealCubeSecurely(cube, passphrase, step?) → the same fold, inside the ChaCha20-Poly1305 envelope. Secrecy comes

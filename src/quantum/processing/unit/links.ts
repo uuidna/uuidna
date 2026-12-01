@@ -13,7 +13,8 @@ import { installCloudflare, hexDecodeOf, qpuHexUuidOf, sitemapOf, unit } from '.
 export type QpuLinkEdge = {
   from: string
   to: string
-  holds: false
+  /** a citation edge is a lead: undecided until a formula decides it */
+  holds: null
   /** Set when a formula address already mints for this citation. A URL pair does not. */
   address?: string
   /** The host end is not a page the unit's sitemap lists. */
@@ -23,7 +24,7 @@ export type QpuLinkEdge = {
 export type QpuLinkGraph = {
   kind: 'links'
   edges: QpuLinkEdge[]
-  holds: false
+  holds: null
   next?: { handle: string; uuid: string }
   lead?: { href: string; lead: true }[]
 }
@@ -132,7 +133,7 @@ const pagesOf = (): Set<string> => {
   return pages
 }
 
-/** graph.edges with no params: the formula already exists. A URL pair is not that call, so the edge holds false. */
+/** graph.edges with no params: the formula already exists. A URL pair is not that call, so the edge is undecided (null). */
 const nextOf = (): { handle: string; uuid: string } | undefined => {
   try {
     const uuid = qpuHexUuidOf({ family: 'graph', program: ['edges'], params: [] })
@@ -157,8 +158,8 @@ const pairsOf = (text: string, pages: Set<string>, edges: Map<string, QpuLinkEdg
       const lead = pages.has(to) ? undefined : (true as const)
       const forward = `${from}\n${to}`
       const back = `${to}\n${from}`
-      if (!edges.has(forward)) edges.set(forward, { from, to, holds: false, ...(lead ? { lead } : {}) })
-      if (!edges.has(back)) edges.set(back, { from: to, to: from, holds: false, ...(lead ? { lead } : {}) })
+      if (!edges.has(forward)) edges.set(forward, { from, to, holds: null, ...(lead ? { lead } : {}) })
+      if (!edges.has(back)) edges.set(back, { from: to, to: from, holds: null, ...(lead ? { lead } : {}) })
     }
   }
 }
@@ -179,7 +180,7 @@ export const linkGraphOf = (citeTexts: readonly string[]): QpuLinkGraph => {
   return {
     kind: 'links' as const,
     edges: rows,
-    holds: false as const,
+    holds: null,
     get next() {
       return nextOf()
     },

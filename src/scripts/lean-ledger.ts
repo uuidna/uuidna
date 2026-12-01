@@ -13,6 +13,7 @@ import { join } from 'node:path'
 import type { LeanTheorem } from '../theorems/generated.js'
 import { ROOT } from './api.js'
 import { inlineSkillsOf } from '../skills.js'
+import { askAll, readTermHex, type TermHexRow } from './term-hex.js'
 
 const LEAN_DIR = join(ROOT, 'lean')
 
@@ -308,9 +309,26 @@ const ledger = ordered.flatMap((file) => parseLean(file).map((t) => ({ ...t, fil
 const countOf = (f: string) => ledger.filter((t) => t.file === f).length
 const keptPrinciples = ordered.filter((f) => countOf(f) > 0).map(principleOf)
 
-const rows = ledger.map((t) =>
-  `  { key: ${JSON.stringify(t.key)}, name: ${JSON.stringify(t.name)}, statement: ${JSON.stringify(t.statement)}, tactic: ${JSON.stringify(t.tactic)}, file: ${JSON.stringify(t.file)}, principle: ${JSON.stringify(t.principle)}${t.skill ? `, skill: ${JSON.stringify(t.skill)}` : ''}${t.cases ? `, cases: ${t.cases}` : ''} },`
-)
+// LEAN'S OWN HEX AND KERNEL DEPS (term-hex). Each wing's answer is read only for its exact text; a wing never asked
+// keeps rows without hex, which every reader takes as undecided. A row WITH hex and no deps field has no kernel deps:
+// the emitter ran and found none, so the empty list is not written for the 72,000 rows that have none.
+// Every path that regenerates the ledger asks first (an unchanged wing answers from its saved file), so no path can
+// write rows that silently dropped the hex a previous run carried.
+{
+  // a wing the door would not answer keeps rows without hex — undecided, named here and counted by `state` — so one
+  // unanswered wing never blocks the ledger every other wing feeds
+  const asked = await askAll()
+  for (const f of asked.failed) console.error(`⚠ lean-ledger — term-hex lean/${f.file} stays undecided: ${f.why}`)
+}
+const termHex = new Map<string, TermHexRow>()
+for (const file of ordered) {
+  const w = readTermHex(file, readFileSync(leanPath(LEAN_DIR, file), 'utf8'))
+  if (w) for (const [key, row] of Object.entries(w.rows)) termHex.set(`${file}\n${key}`, row)
+}
+const rows = ledger.map((t) => {
+  const th = termHex.get(`${t.file}\n${t.key}`)
+  return `  { key: ${JSON.stringify(t.key)}, name: ${JSON.stringify(t.name)}, statement: ${JSON.stringify(t.statement)}, tactic: ${JSON.stringify(t.tactic)}, file: ${JSON.stringify(t.file)}, principle: ${JSON.stringify(t.principle)}${t.skill ? `, skill: ${JSON.stringify(t.skill)}` : ''}${t.cases ? `, cases: ${t.cases}` : ''}${th ? `, hex: ${JSON.stringify(th.hex)}, hexReceipt: ${JSON.stringify(th.receipt)}` : ''}${th && th.deps.length ? `, deps: ${JSON.stringify(th.deps)}` : ''} },`
+})
 
 // THE LEDGER IS EMITTED IN BLOCKS, AND THE BLOCK WIDTH IS THE SEALED ONE. One array literal of every row made
 // the compiler build a union with one constituent per row, and that union has a ceiling: at 71,000 rows the
@@ -342,7 +360,10 @@ const out = `// src/theorems/generated.ts — GENERATED from lean/*.lean by scri
 // Lean is the single source of theorems; this is the derived ledger the package, MCP, trial and site consume.
 // Every entry corresponds to a theorem verified sorry-free by \`npm run lean\` before this file was written.
 
-export interface LeanTheorem { key: string; name: string; statement: string; tactic: string; file: string; principle: string; skill?: string; cases?: number }
+/** hex: the 32-hex-digit term hash Lean emits for the theorem (term-hex), never text; absent = undecided.
+ *  hexReceipt: the receipt address of the door's Lean check that reported the hex (qpu's lean tool).
+ *  deps: its kernel dependencies among the wing's theorems; absent with hex present = none. */
+export interface LeanTheorem { key: string; name: string; statement: string; tactic: string; file: string; principle: string; skill?: string; cases?: number; hex?: string; hexReceipt?: string; deps?: readonly string[] }
 
 /** The ${ledger.length} Lean-proven theorems, in computing-principle order. */
 export const WING_DEFS: ReadonlyMap<string, readonly string[]> = new Map(Object.entries(${JSON.stringify(wingDefs)} as Record<string, readonly string[]>))

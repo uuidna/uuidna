@@ -72,7 +72,7 @@ export interface Mission {
   tag: 'crossed' | 'uncrossed' | 'open'
   /** the cross formula that decided the tag: its legs, each with what it asked and whether it held, FUSED by
    *  merkleGravity to one order-invariant receipt anyone recomputes from the same records */
-  cross: { formula: string; legs: readonly { leg: string; holds: boolean; why: string }[]; receipt: string }
+  cross: { formula: string; legs: readonly { leg: string; holds: boolean | null; why: string }[]; receipt: string }
 }
 
 /** one bounded theorem's verdict row, as sealed by scripts/gen-bound-census into lean/bound-census.json */
@@ -107,7 +107,7 @@ const MISSION_DOORS: Record<MissionKind, string> = {
 // gate exists for). Its second perspective — naming the finite domain, writing the symbol leg — is the mission
 // itself, so with the address sound the lead is OPEN, not uncrossed; with the address unsound nothing it says can be
 // crossed, and it is tagged. The legs are fused with merkleGravity: the same legs in any order give one receipt.
-type Leg = { leg: string; holds: boolean; why: string }
+type Leg = { leg: string; holds: boolean | null; why: string }
 const fuse = (formula: string, legs: readonly Leg[]): Mission['cross'] =>
   ({ formula, legs, receipt: merkleGravity(legs.map((l) => toUuid(`${l.leg}|${l.holds}|${l.why}`))) })
 
@@ -127,7 +127,7 @@ const crossTheorems = (keys: readonly string[], forged: ReadonlySet<string>, owe
   const bad = keys.filter((k) => forged.has(k))
   const legs: Leg[] = [
     { leg: 'address-recomputes', holds: bad.length === 0, why: bad.length === 0 ? `every one of ${keys.length} address(es) recomputes from key and statement` : `${bad.length} address(es) do not recompute: ${bad.slice(0, 3).join(', ')}` },
-    { leg: owed, holds: false, why: 'owed — this is the mission; it is not a failure until the record shows the effort was made and it did not cross' },
+    { leg: owed, holds: null, why: 'owed (undecided) — this is the mission; it is not a failure until the record shows the effort was made and it did not cross' },
   ]
   return { tag: bad.length ? 'uncrossed' : 'open', cross: fuse(`address-recomputes ∧ ${owed}`, legs) }
 }

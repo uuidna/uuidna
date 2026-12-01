@@ -487,16 +487,15 @@ export async function provePending(lanes: number): Promise<{ proved: number; fai
   // first: the same wing proves on the same lane every run, on every host. That is what makes a proof sweep
   // COMPARABLE run to run — and comparability is not a luxury here, because the last defect of the day was a
   // generator whose self-timing moved a decade for no reason but which siblings it shared the machine with.
-  const results = await poolByHandle(queued.map((p) => ({ address: p.address, run: () => new Promise<boolean>((resolve) => {
-    const save = savingTo(savedOleanOf(p.file, readFileSync(p.path, 'utf8')))
-    execFile('lean', [...save.args, p.path], { cwd: ROOT, maxBuffer: MAXBUF }, (err, stdout, stderr) => {
-      if (!err) { save.commit(); return resolve(true) }
-      save.discard()
-      const diag = (String(stdout || '') + String(stderr || '')).trim()
-      console.error('✗ lean/' + p.file + ' — Lean verification FAILED:\n' + (diag || String(err)))
-      resolve(false)
-    })
-  }) })), lanes)
+  // THE KERNEL IS ASKED THROUGH THE MCP DOOR (the captain, 2026-12-01: "consolidate all lean into mcp"). The wing goes
+  // to the qpu door's hosted prover, which accepts it or answers with Lean's own errors, and the same answer carries
+  // each theorem's term hex, kernel deps and axioms under the door's receipt (term-hex), saved for every later reader.
+  // The prover checks two sources at once, so the pool is two wide whatever the host could run.
+  const { askWing } = await import('./term-hex.js')
+  const results = await poolByHandle(queued.map((p) => ({ address: p.address, run: async (): Promise<boolean> => {
+    try { await askWing(p.file); return true }
+    catch (e) { console.error('✗ lean/' + p.file + ' — Lean verification through the door FAILED:\n' + String((e as Error).message ?? e)); return false }
+  } })), lanes < 2 ? lanes : 2)
   results.forEach((ok, i) => {
     const p = queued[i]!
     if (ok) { cache[p.file] = signProofEntry(p.file, p.address); console.log('✓ lean/' + p.file + ' — ' + p.theorems + ' theorems, verified sorry-free (receipt ' + handleOf(p.address) + ' cached — the next unchanged run verifies free).') }

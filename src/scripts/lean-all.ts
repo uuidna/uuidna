@@ -119,6 +119,15 @@ if (failed.length) {
   process.exit(1)
 }
 
+// 2) LEAN'S OWN HEX AND KERNEL DEPS for every wing (term-hex), asked through the MCP door's hosted prover and saved
+// under each wing's address with the door's receipt; a wing the door does not answer stays undecided and is named.
+{
+  const { askAll } = await import(pathToFileURL(join(SCRIPTS, 'term-hex.js')).href) as typeof import('./term-hex.js')
+  const th = await askAll()
+  for (const f of th.failed) console.error(`⚠ lean-all — term-hex lean/${f.file} stays undecided: ${f.why}`)
+  console.log(`✓ lean-all — term-hex: ${th.theorems} theorem(s) across ${th.asked - th.failed.length} of ${th.asked} wing(s) carry Lean's term hex through the door`)
+}
+
 // 3) regenerate the single derived ledger (src/theorems/generated.ts + lean/PRINCIPLE.md) from all lean/*.lean.
 try {
   await import(pathToFileURL(join(SCRIPTS, 'lean-ledger.js')).href)

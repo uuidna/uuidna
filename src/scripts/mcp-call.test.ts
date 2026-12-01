@@ -113,6 +113,8 @@ test('a reply with nothing in it fails as empty, and a structured-only reply sti
 
 test('the event-stream body and a non-JSON body both read as replies', () => {
   assert.deepEqual(replyOf('event: message\ndata: {"jsonrpc":"2.0","id":1,"result":{"ok":1}}\n\n', 200).result, { ok: 1 })
+  // a long call's stream opens with SSE keepalive comments before its message (measured on the qpu prover, 2026-12-01)
+  assert.deepEqual(replyOf(': keepalive\n\n: keepalive\n\nevent: message\ndata: {"jsonrpc":"2.0","id":1,"result":{"ok":2}}\n\n', 200).result, { ok: 2 })
   assert.match(replyOf('<html>502</html>', 502).error?.message ?? '', /HTTP 502/)
 })
 

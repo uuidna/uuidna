@@ -23,8 +23,8 @@ test('external link graph: citation hrefs, both directions, one next address', (
 
   const { links } = cite
   assert.equal(citeHolds(cite), true)
-  assert.equal(links.holds, false)
-  assert.equal(links.edges.every((edge) => edge.holds === false && edge.address === undefined && !('next' in edge)), true)
+  assert.equal(links.holds, null, "citation edges are leads: undecided")
+  assert.equal(links.edges.every((edge) => edge.holds === null && edge.address === undefined && !('next' in edge)), true)
   assert.equal(links.next !== undefined && links.next.handle.length === 8 && links.next.uuid.startsWith(links.next.handle), true)
 
   const version = `https://doi.org/${cite.doi}`

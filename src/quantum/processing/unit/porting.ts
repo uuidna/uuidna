@@ -170,5 +170,6 @@ export const portingOf = () => ({
   ports: QPU_PORTS,
   deps: QPU_DEPS,
   blocks: 'A bare external import in src/quantum or src/families fails the gate (scripts/ports.test.mjs), and a dependency not in QPU_DEPS fails it too.',
-  holds: true as const,
+  // UNDECIDED here: what decides it is the ports gate (scripts/ports.test.mjs), which this answer does not run
+  holds: null,
 })

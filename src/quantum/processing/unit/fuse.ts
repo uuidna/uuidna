@@ -209,7 +209,8 @@ export const probeLiveOf = async (methods: readonly QpuMethod[], server: string 
   const none = n - n
   const deadline = foreignDeadlineOf()
   const rows: QpuProbe[] = []
-  if (server === undefined) return { kind: 'probe' as const, live: true as const, server, rows, answered: none, gone: none, holds: true }
+  // no server to probe: nothing was measured, so the verdict is undecided (null), never a vacuous true
+  if (server === undefined) return { kind: 'probe' as const, live: true as const, server, rows, answered: none, gone: none, holds: null }
   for (const method of probeableOf(methods).slice(none, howMany)) {
     const url = `${server.replace(/\/$/, '')}${method.path}`
     const request = new Request(url, {

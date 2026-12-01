@@ -257,7 +257,8 @@ export class GateFormulas {
     // the lead walk is gate.leads(from), one slice a call, followed by `next`. The last slice confirms the relation
     // theorems and names where that walk starts (leadsFrom). It does not sweep the lattice.
     const last = from + facesOf().faces >= all.length
-    const theorems = last ? ((await GateFormulas.theorems()) as unknown as { value: number; holds: boolean; stated?: unknown }) : { value: -1, holds: true }
+    // not the last slice: the relation theorems are not checked on this call, so their verdict is undecided (null)
+    const theorems: { value: number; holds: boolean | null; stated?: unknown } = last ? ((await GateFormulas.theorems()) as unknown as { value: number; holds: boolean; stated?: unknown }) : { value: -1, holds: null }
     // ALLOW UNLESS NOT QUANTUM-LEAN: the verdict is the unit's own Lean self-proof (prove = lean ∧ cern ∧ integrity ∧
     // intelligence ∧ evidence). Rules past the cap, relation theorems not yet reached live, and families whose research
     // is unanswered are not lean failures — they are leads, which ride in the reading and are addressed in court, never

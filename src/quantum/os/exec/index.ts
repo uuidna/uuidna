@@ -1095,10 +1095,46 @@ export const CODEC_APPLETS = ['gzip', 'gunzip', 'zcat', 'zgrep', 'tar', 'pigz', 
 // different match. Aliasing them here keeps one decode path instead of three that can drift.
 const CODEC_ALIAS: Record<string, string> = { pigz: 'gzip', unpigz: 'gunzip', zegrep: 'zgrep', zfgrep: 'zgrep' }
 
-/** uuidnaExecAsync(line) → the codec applets; anything else is handed to the synchronous door unchanged. */
+// ── THE HOUSE PIPELINE AS APPLETS (the captain, 2026-12-01: "next should handle all including state only via quantum
+// os"). `next` asks every step of the house through this door and through nothing else: the tree's state, the
+// derivation state prescribes, the fused gate, the receipt and the push. Each runs on the host that holds the tree;
+// the modules are reached by a computed specifier (as mcp.ts's hostRun does), so the edge bundle never carries a
+// node: import, and on a surface with no host the applet refuses by name rather than failing to resolve.
+export const HOST_APPLETS = ['state', 'prove', 'derive-all', 'gate-all', 'gate-receipt', 'push'] as const
+export type HostApplet = (typeof HOST_APPLETS)[number]
+const HOST_SCRIPT = (name: string): string => ['..', '..', '..', 'scripts', name].join('/')
+type HostApi = { streamStep: (label: string, cmd: string) => Promise<{ ok: boolean; out: string; tail: string }>; ROOT: string }
+
+async function hostApplet(line: string, applet: HostApplet, args: string[]): Promise<ExecResult> {
+  const result = (ok: boolean, output: string[], data: unknown): ExecResult =>
+    ({ ...uuidnaExec('true'), line, applet, args, ok, output, data, mode: 'executed', unrunArgs: [] })
+  let api: HostApi
+  try { api = await import(HOST_SCRIPT('api.js')) as HostApi }
+  catch (e) { return result(false, [`${applet}: this surface holds no tree — the house pipeline runs on the host (${String((e as Error)?.message ?? e).slice(0, 120)})`], { kind: 'host', held: false }) }
+  if (applet === 'state') {
+    const { stateOf } = await import(HOST_SCRIPT('state.js')) as typeof import('../../../scripts/state.js')
+    const s = await stateOf()
+    return result(s.laws.broken.length === 0, [JSON.stringify(s, null, 1)], { kind: 'state', ...s })
+  }
+  // every other host applet is one house script, streamed live and captured, its exit code the verdict
+  const command: Record<Exclude<HostApplet, 'state'>, string> = {
+    // the kernel over every wing, then term-hex, then the ledger regenerated from what Lean answered
+    prove: 'npm run lean',
+    'derive-all': `node dist/scripts/run.js derive-all --run ${args.join(' ')}`,
+    'gate-all': 'node dist/scripts/gate-all.js',
+    'gate-receipt': `node dist/scripts/gate-receipt.js ${args.join(' ')}`,
+    // the branch is the host's own, read by git; the readiness receipt rides to the pre-push gate as before
+    push: `git push origin "$(git rev-parse --abbrev-ref HEAD)"`,
+  }
+  const r = await api.streamStep(`quantum os · ${applet}`, command[applet as Exclude<HostApplet, 'state'>])
+  return result(r.ok, r.tail.split('\n'), { kind: applet, out: r.out })
+}
+
+/** uuidnaExecAsync(line) → the codec applets and the house pipeline; anything else is handed to the synchronous door unchanged. */
 export async function uuidnaExecAsync(line: string): Promise<ExecResult> {
   const parts = line.trim().split(/\s+/).filter(Boolean)
   const spelling = parts[0] ?? ''
+  if ((HOST_APPLETS as readonly string[]).includes(spelling)) return hostApplet(line, spelling as HostApplet, parts.slice(1))
   if (!(CODEC_APPLETS as readonly string[]).includes(spelling)) return uuidnaExec(line)
   const applet = CODEC_ALIAS[spelling] ?? spelling
   const args = parts.slice(1)

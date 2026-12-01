@@ -512,7 +512,7 @@ export const qpuCiteOf = onceOf(() => {
       organisation: { lead: true }
       use: { lead: true }
       price: 'relation'
-      holds: false
+      holds: null
       lead: true
       next?: { handle: string; uuid: string }
     } = {
@@ -520,7 +520,8 @@ export const qpuCiteOf = onceOf(() => {
       organisation: { lead: true as const },
       use: { lead: true as const },
       price: 'relation',
-      holds: false as const,
+      // the grant is a lead: undecided until the author answers it
+      holds: null,
       lead: true as const,
     }
     try {
@@ -559,7 +560,7 @@ export const qpuCiteOf = onceOf(() => {
     rows,
     holds,
     get grant() { return grantOf() },
-    // The hrefs the citation already prints. A URL pair is not a formula, so each edge holds false and the graph names one next address.
+    // The hrefs the citation already prints. A URL pair is not a formula, so each edge is undecided (null) and the graph names one next address.
     links: linkGraphOf([
       doi,
       conceptdoi,
@@ -992,9 +993,9 @@ export const qpuPageOf = (doc: Record<string, unknown>, url: string, meta: { tit
     .filter((a) => a && (a.href || a.path))
     .map((a) => `<li><a href="${esc(a.href || a.path)}"><code>${esc(a.name || a.path)}</code></a>${a.reading ? ` — ${esc(a.reading)}` : ''}</li>`)
     .join('')
-  const graph = ((): { edges: { from: string; to: string; holds: boolean; lead?: true }[]; next?: { uuid: string } } => {
+  const graph = ((): { edges: { from: string; to: string; holds: boolean | null; lead?: true }[]; next?: { uuid: string } } => {
     const raw = doc.links
-    if (raw && typeof raw === 'object' && Array.isArray((raw as { edges?: unknown }).edges)) return raw as { edges: { from: string; to: string; holds: boolean; lead?: true }[]; next?: { uuid: string } }
+    if (raw && typeof raw === 'object' && Array.isArray((raw as { edges?: unknown }).edges)) return raw as { edges: { from: string; to: string; holds: boolean | null; lead?: true }[]; next?: { uuid: string } }
     return qpuCiteOf().links
   })()
   const cited = graph.edges

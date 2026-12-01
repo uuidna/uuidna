@@ -59,8 +59,10 @@ mcpFuseOf('leads', {
     if (!all.reached) return { kind: 'leads', ...all, next: ['the leads memory is not on this host: run the unit from its repository'] }
     if (typeof args.name === 'string') {
       const row = all.leads.find((l) => l.name === args.name)
-      if (!row) return { kind: 'leads', name: args.name, holds: false, next: ['no open lead by that name: list them with { }'] }
-      return { kind: 'leads', ...row, holds: true }
+      // holds answers the lookup (a row by that name was found), computed from the find, never typed
+      const found = row !== undefined
+      if (!row) return { kind: 'leads', name: args.name, holds: found, next: ['no open lead by that name: list them with { }'] }
+      return { kind: 'leads', ...row, holds: found }
     }
     const rows = typeof args.route === 'string' ? all.leads.filter((l) => l.route === args.route) : all.leads
     return { kind: 'leads', source: all.source, total: all.total, open: all.open, counts: all.counts, leads: rows, holds: all.holds }

@@ -51,9 +51,25 @@ test('the arithmetic developed from the document HOLDS, and it is computed rathe
     if (f.theorem) assert.ok(theoremByKey().get(f.theorem), `${f.theorem} is cited but absent from the ledger`)
 })
 
-test('the verdict is NO, and every claim it does make is backed by a sealed statement', () => {
+test('the verdict is COMPUTED from the score: definition not met, impossibility unproved, so UNDECIDED', () => {
   const v = qcVerdict()
-  assert.equal(v.isQuantumComputer, false)
+  // each arm of the definition IS the comparison of its derived count against the document's total
+  assert.equal(v.definitionMet.ingredients, v.ingredientsCarried === v.ingredientsTotal)
+  assert.equal(v.definitionMet.stages, v.stagesReached === v.stagesTotal)
+  assert.equal(v.definitionMet.metrics, v.sealableMetrics === v.metricsTotal)
+  assert.equal(v.definitionMet.all, v.definitionMet.ingredients && v.definitionMet.stages && v.definitionMet.metrics)
+  // the answer is a function of the definition and of the impossibility proof, never a typed literal
+  assert.equal(v.isQuantumComputer, v.definitionMet.all ? true : v.impossibilityProof)
+  // NOT MET is not FALSE: with no sealed impossibility proof the question stays undecided
+  assert.equal(v.impossibilityProof, null)
+  assert.equal(v.definitionMet.all, false, '2/5 · 0/4 · 2/8 does not meet 5/5 · 4/4 · 8/8')
+  assert.equal(v.isQuantumComputer, null, 'a definition not met, without an impossibility proof, is undecided')
+  assert.notEqual(v.isQuantumComputer, false, 'false would claim an impossibility no theorem proves')
+  assert.match(v.honest, /UNDECIDED/)
+})
+
+test('every claim the verdict does make is backed by a sealed statement', () => {
+  const v = qcVerdict()
   assert.equal(v.stagesReached, 0, 'not one of the document’s four stages is reached here')
   assert.equal(v.ingredientsTotal, 5)
   assert.equal(v.ingredientsCarried, QC_INGREDIENTS.filter((i) => i.stance !== 'none').length)
@@ -99,9 +115,10 @@ test('the receipt moves when the transcription moves — the document cannot be 
 })
 
 // uuidna_qc is the wire name: a zero-argument tool, so the door answers the full demarcation on an empty call.
-test('uuidna_qc — the wire answers NO with the working, and agrees with the library', () => {
+test('uuidna_qc — the wire answers the computed verdict with the working, and agrees with the library', () => {
   const r = callTool('uuidna_qc') as ReturnType<typeof qcVerdict>
-  assert.equal(r.isQuantumComputer, false, 'the one answer this tool exists to give')
+  assert.equal(r.isQuantumComputer, qcVerdict().isQuantumComputer, 'the one answer this tool exists to give')
+  assert.equal(r.isQuantumComputer, r.definitionMet.all ? true : r.impossibilityProof, 'computed, not typed')
   assert.equal(r.definition, 'uuidnaOS·qc·demarcation')
   assert.equal(r.receipt, qcVerdict().receipt, 'one door, one answer — the wire must not compute its own')
   assert.equal(r.arithmetic.allHold, true)

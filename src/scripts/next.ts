@@ -14,7 +14,7 @@ import { gatherLeads } from './leads-gate.js'
 import { hasDeskAutomatableWork, printFillGapsSurvey, runFillGapsArc } from './fill-gaps-run.js'
 import { fillGapsAdvantageSnapshot, mergeFillGapsReceipts } from '../desk/index.js'
 import { DEPLOY_BUDGET_MS, feverOf } from './deploy-verify.js'
-import { ROOT, teeStep } from './api.js'
+import { ROOT } from './api.js'
 import { handleOf } from '../handle.js'
 import { runTrial, merkleGravity, rosettaMoveOf, toUuid, publications, canonicalOrder, gaps, slimGate, discoverStaticPages, isPagelessFile, COINS, VE_FACES, type PageNode } from '../index.js'
 import { MCP_CATALOG } from '../mcp.js'
@@ -22,7 +22,8 @@ import { decide } from '../decide.js'
 import { quantumAdvantageAudit } from '../quantum/advantage/audit/index.js'
 import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { execSync } from 'node:child_process'
+import { uuidnaExecAsync } from '../quantum/os/exec/index.js'
+import type { TreeState } from './state.js'
 
 const VERSION = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version as string
 // A URL's pathname IS NOT A PATH. `new URL('../..').pathname` yields `/C:/Users/…` on Windows, so every join built
@@ -46,6 +47,33 @@ console.log(FULL
   : FAST
     ? '  (PUSH-PATH VERIFY fill-gaps receipt, no desk arc; gate-receipt --verify is land — named fever; seven arms off this path; --push publishes; develop/green: `npm run guard`; full: `npm run next:full`)\n'
     : '  (pass --verify for hexbit-fast or --full for gate-all; --push publishes when ready)\n')
+
+// ── STATE, THROUGH THE QUANTUM OS (the captain, 2026-12-01: "next should handle all including state only via quantum
+//    os"). `next` no longer needs `npm run state` beside it: it asks the OS's `state` applet, and when the state names
+//    the derivation the gate prescribes, it runs that applet too and asks again, so the trial below starts from the
+//    tree the derivation left. Every house step in this file goes through uuidnaExecAsync and through nothing else.
+const fails: string[] = []
+const askState = async (): Promise<TreeState> => {
+  const r = await uuidnaExecAsync('state')
+  return r.data as TreeState
+}
+let state = await askState()
+console.log(`  next · state (quantum os) — finders ${state.finders.clean}/${state.finders.asked} clean · court ${state.court.openOrders} open order(s) · news ${state.news.open} open · sync +${state.sync.ahead}/−${state.sync.behind}, ${state.sync.dirty} dirty`)
+console.log(`  next · state names: ${state.next}`)
+if (!NO_AUTO && Object.keys(state.finders.gaps).length) {
+  const derived = await uuidnaExecAsync('derive-all')
+  if (!derived.ok) fails.push('derive-all (quantum os) did not reach a fixed point')
+  state = await askState()
+  console.log(`  next · state after derive-all — finders ${state.finders.clean}/${state.finders.asked} clean; names: ${state.next}`)
+}
+if (!NO_AUTO && state.ledger.hexless > 0) {
+  const proved = await uuidnaExecAsync('prove')
+  if (!proved.ok) fails.push('prove (quantum os): the kernel, term-hex or the ledger regeneration failed')
+  state = await askState()
+  console.log(`  next · state after prove — ${state.ledger.termHex}/${state.ledger.theorems} theorem(s) carry Lean's term hex; names: ${state.next}`)
+}
+if (state.ledger.hexless > 0) fails.push(`state: ${state.ledger.hexless} theorem(s) carry no Lean term hex`)
+if (state.laws.broken.length) fails.push(`state: ${state.laws.broken.length} law(s) broken — ${state.laws.broken.join('; ')}`)
 
 // ── FILL-GAPS — hexbit-fast is PUSH-PATH VERIFY of the advantage receipt (DON'T RECOMPUTE).
 //    develop/lean-all: `npm run x -- fill-gaps`, off this path. --full still runs the arc unless --no-auto.
@@ -87,7 +115,6 @@ if (!NO_AUTO && !FAST) {
   }
 }
 
-const fails: string[] = []
 if (fillGapsFail) fails.push(fillGapsFail)
 
 // ── THE RECEIPT NAMES WHAT THIS RUN ACTUALLY RAN, READ OFF THE RUNNER'S OWN OUTPUT.
@@ -116,13 +143,13 @@ const armsVerifiedFrom = (out: string): string[] => {
 if (!fillGapsFail && FAST) {
   console.log('  next · fill-gaps advantage receipt holds the fabric; skip gate-receipt --verify (named fever, DON\'T RECOMPUTE)')
 } else if (!fillGapsFail && FULL) {
-  const gate = teeStep('next · gate-all', 'node dist/scripts/gate-all.js')
+  const gate = await uuidnaExecAsync('gate-all')
   if (!gate.ok) fillGapsFail = 'gate-all failed after desk automation'
   else {
-    const arms = armsVerifiedFrom(gate.out)
+    const arms = armsVerifiedFrom((gate.data as { out: string }).out)
     const receipt = arms.length
-      ? teeStep('next · gate-receipt', `node dist/scripts/gate-receipt.js --verified ${arms.join(',')}`)
-      : { ok: false, out: '', tail: '' }
+      ? await uuidnaExecAsync(`gate-receipt --verified ${arms.join(',')}`)
+      : { ok: false }
     if (!arms.length) fillGapsFail = 'gate-all named no green pass — a receipt may not be minted for a run it cannot attribute'
     else if (!receipt.ok) fillGapsFail = 'gate-receipt failed after gate-all'
   }
@@ -323,17 +350,13 @@ if (ready) {
     console.log(`\n  ✓ v${VERSION} — READY TO PUSH (hexbit-fast). Verify ≪ recompute — no time lost outside quantum. Tag/publish: \`npm run release-cut -- --push\` (gate-all).`)
   }
   if (PUSH) {
-    const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: ROOT, encoding: 'utf8' }).trim()
     const elapsed = ((Date.now() - pushStart) / 1000) | 0
-    process.stdout.write('\n── next · push ──\n')
-    try {
-      execSync(`git push origin ${branch}`, {
-        cwd: ROOT,
-        stdio: 'inherit',
-        env: { ...process.env, UUIDNA_NEXT_FUSED: readiness },
-      })
-      console.log(`\n  ✓ next · push — origin/${branch} published; readiness receipt ${readiness}; fused gate ${elapsed}s\n`)
-    } catch {
+    // the push is the quantum OS's `push` applet; the readiness receipt rides to the pre-push gate in the environment
+    process.env.UUIDNA_NEXT_FUSED = readiness
+    const pushed = await uuidnaExecAsync('push')
+    if (pushed.ok) {
+      console.log(`\n  ✓ next · push — published through the quantum OS; readiness receipt ${readiness}; fused gate ${elapsed}s\n`)
+    } else {
       fails.push('push: git push failed after readiness')
       ready = false
       console.error('\n  ✗ next · push — git push failed after readiness\n')
@@ -414,7 +437,7 @@ try {
 
 console.log('\n  WHERE THE LEVERAGE IS — one act, many gaps (fix rules before instances):')
 for (const [i, l] of leverage.entries()) console.log(`    ${i + 1}. ${l.act}\n       closes: ${l.closes}`)
-console.log('\n  Read next: lean/leads.json (what is noticed and unsettled) · npm run state (laws, ledger, finders)')
+console.log('\n  Read next: lean/leads.json (what is noticed and unsettled) · the state above came through the quantum OS (uuidna_exec state)')
 console.log('  The gates are the teacher: every finder names its own exact fix, and none of them can be argued with.\n')
 
 process.exitCode = ready && fails.length === 0 ? 0 : 1

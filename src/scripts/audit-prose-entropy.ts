@@ -114,7 +114,7 @@ function audit() {
     console.log('✓ PASSED: All prose is deterministic (no entropy detected)')
     console.log('✓ No time-dependencies, uncertainty, or external references')
     console.log('✓ All comments explain WHY')
-    return { passed: true, count: 0 }
+    return { passed: issues.length === 0, count: issues.length }
   }
 
   // Group by type
@@ -141,7 +141,7 @@ function audit() {
   byType.forEach((v, k) => {
     byTypeCount[k] = v.length
   })
-  return { passed: false, count: issues.length, byType: byTypeCount }
+  return { passed: issues.length === 0, count: issues.length, byType: byTypeCount }
 }
 
 const result = audit()

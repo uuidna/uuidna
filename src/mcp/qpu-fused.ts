@@ -607,7 +607,7 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
     // instead — the steps and the port map (src/quantum/processing/unit/porting.ts).
     if (numbers.length === 0 && has('port', 'porting', 'dependency', 'dependencies', 'external', 'depend')) {
       const p = portingOf()
-      return { source, url: `${(qpuCiteOf() as { href: string }).href}/api`, reading: { answer: p.rule, steps: p.steps, ports: p.ports, blocks: p.blocks }, expected: { steps: '>= 1' }, agrees: p.holds }
+      return { source, url: `${(qpuCiteOf() as { href: string }).href}/api`, reading: { answer: p.rule, steps: p.steps, ports: p.ports, blocks: p.blocks }, expected: { steps: '>= 1' }, agrees: p.steps.length >= 1 }
     }
     // NEXT, THE INTELLIGENT STEP: let the families organise by domain and discover all around. The bridges (family → domain,
     // filled as the families seal) group into domains; the neighbourhood of a named family is the families sharing its
@@ -1161,7 +1161,7 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
           const r = await fetch(`https://search.patentsview.org/api/v1/patent/?q=${q}&f=${fl}&o=${encodeURIComponent(JSON.stringify({ size: faces }))}`, { headers: { accept: 'application/json', 'X-Api-Key': key }, signal: AbortSignal.timeout(DEADLINE) })
           if (!r.ok) return { holds: false as const, lead: `PatentsView answered ${r.status}`, patents: [] }
           const d = (await r.json()) as { patents?: { patent_id: string; patent_title: string; patent_date: string }[] }
-          return { holds: true as const, patents: (d.patents ?? []).map((p) => ({ id: p.patent_id, title: p.patent_title, date: p.patent_date })) }
+          return { holds: r.ok, patents: (d.patents ?? []).map((p) => ({ id: p.patent_id, title: p.patent_title, date: p.patent_date })) }
         } catch (e) {
           return { holds: false as const, lead: (e as Error).message, patents: [] as { id: string; title: string; date: string }[] }
         }

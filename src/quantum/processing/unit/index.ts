@@ -2633,7 +2633,7 @@ export const citeHolds = (c = qpuCiteOf()): boolean =>
   c.right.includes('commercial licence') &&
   c.grant.licence === 'CC-BY-NC-ND-4.0' &&
   c.grant.price === 'relation' &&
-  c.grant.holds === false &&
+  c.grant.holds === null &&
   c.grant.lead === true &&
   c.grant.organisation.lead === true &&
   c.grant.use.lead === true &&
@@ -2641,9 +2641,9 @@ export const citeHolds = (c = qpuCiteOf()): boolean =>
   c.grant.next.handle.length === 8 &&
   c.grant.next.uuid !== c.grant.next.handle &&
   c.links.kind === 'links' &&
-  c.links.holds === false &&
+  c.links.holds === null &&
   c.links.edges.length > 0 &&
-  c.links.edges.every((edge) => edge.holds === false && edge.address === undefined && !edge.from.includes('@') && !edge.to.includes('@') && !edge.from.includes('orcid.org') && !edge.to.includes('orcid.org')) &&
+  c.links.edges.every((edge) => edge.holds === null && edge.address === undefined && !edge.from.includes('@') && !edge.to.includes('@') && !edge.from.includes('orcid.org') && !edge.to.includes('orcid.org')) &&
   c.links.edges.some((edge) => edge.from.includes(c.doi) || edge.to.includes(c.doi)) &&
   c.links.edges.some((edge) => edge.from.includes(c.conceptdoi) || edge.to.includes(c.conceptdoi)) &&
   c.links.edges.some((edge) => edge.from === 'https://github.com/uuidna/qpu' || edge.to === 'https://github.com/uuidna/qpu') &&
@@ -7541,7 +7541,7 @@ export const probeableHolds = (methods: readonly QpuMethod[] = []): boolean =>
   probeableOf(methods).every((row) => !row.path.includes('{') && row.takes.length === n - n && (row.verb === 'get' || row.verb === 'post'))
 
 export const probeLiveHolds = (read?: Awaited<ReturnType<typeof probeLiveOf>>): boolean =>
-  read !== undefined && (read.holds && read.answered + read.gone <= read.rows.length && read.rows.every((row) => row.verb === 'get' || row.verb === 'post'))
+  read !== undefined && (read.holds === true && read.answered + read.gone <= read.rows.length && read.rows.every((row) => row.verb === 'get' || row.verb === 'post'))
 
 /**
  * THE CITATIONS, AS IDENTIFIERS A MACHINE CAN RESOLVE RATHER THAN STRINGS A READER MIGHT.
@@ -10515,13 +10515,13 @@ export const developHolds = (d = developOf()): boolean =>
  * eight cybersecurity tools and the sealed readers — never the sandbox, storage, network, server or a live call,
  * and never more than the cap, evicting the oldest. Correctness is proved by the suite: the memoized bytes equal a
  * fresh construction, and by CI: the host serves this build's bytes. */
-const integrityMemo = { checked: false, holds: false }
+// undecided (null) until integrityHolds() has run; never a typed verdict
+const integrityMemo: { checked: boolean; holds: boolean | null } = { checked: false, holds: null }
 const integrityOnceOf = (): boolean => {
-  if (!integrityMemo.checked) {
-    integrityMemo.holds = integrityHolds()
-    integrityMemo.checked = true
-  }
-  return integrityMemo.holds
+  const holds = integrityMemo.holds ?? integrityHolds()
+  integrityMemo.holds = holds
+  integrityMemo.checked = true
+  return holds
 }
 type Served = { body: string; etag: string }
 const servedMemo = new Map<string, Served>()
@@ -10585,7 +10585,7 @@ const pureArgs = (args: Record<string, unknown>): boolean => Object.keys(args).e
  * @evidence servedMemoHolds
  */
 export const servedMemoOf = onceOf(() => ({ entries: servedMemo.size, cap: servedCap, served: SERVED.length, integrity: { ...integrityMemo } }))
-export const servedMemoHolds = (m = servedMemoOf()): boolean => m.entries <= m.cap && m.served >= n - n && (m.integrity.checked ? m.integrity.holds : true)
+export const servedMemoHolds = (m = servedMemoOf()): boolean => m.entries <= m.cap && m.served >= n - n && (m.integrity.holds ?? integrityOnceOf())
 /** Every served row names a memo key and carries a quoted 16-hex fold — the ETag of the bytes served. */
 export const servedLedgerHolds = (rows = servedLedgerOf()): boolean => rows.every((r) => r.key.length > n - n && /^"[0-9a-f]{16}"$/.test(r.fold))
 
@@ -11001,7 +11001,9 @@ const hexToolsOf = (hexEnv?: QpuEnv): QpuSubTool[] => {
         const params = (Array.isArray(a.params) ? a.params : []) as number[]
         try {
           const uuid = qpuHexUuidOf({ family, program: (Array.isArray(a.program) ? a.program : []).map(String), params })
-          return { kind: 'hex' as const, uuid, decodes: hexDecodeOf(uuid), holds: true as const }
+          // holds is the round trip: the minted UUID decodes back to the family it was minted from
+          const decodes = hexDecodeOf(uuid)
+          return { kind: 'hex' as const, uuid, decodes, holds: 'family' in decodes && decodes.family === family }
         } catch (e) {
           const next = hexMissOf(family, params.map(Number))
           const reading = e instanceof Error ? e.message : String(e)

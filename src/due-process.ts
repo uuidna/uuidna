@@ -140,12 +140,15 @@ export function fileSealed(plaintext: string, passphrase: string, guaranteeKey =
  *  recomputes, the witness binds exactly this ciphertext, the witness verifies against the ledger, and it cites
  *  the constitution. All know the constitution — proven per filing, payload sealed. */
 export function verifyFiling(message: SealedQuantumMessage): { valid: boolean; guarantee: string; reason: string } {
-  if (!verifyEnvelope(message.sealed)) return { valid: false, guarantee: '', reason: 'the envelope address does not recompute (tampered or forged)' }
-  if (message.witness.plaintext !== message.sealed.address) return { valid: false, guarantee: '', reason: 'the witness does not bind this envelope' }
+  const envelope = verifyEnvelope(message.sealed)
+  if (!envelope) return { valid: envelope, guarantee: '', reason: 'the envelope address does not recompute (tampered or forged)' }
+  const binds = message.witness.plaintext === message.sealed.address
+  if (!binds) return { valid: binds, guarantee: '', reason: 'the witness does not bind this envelope' }
   const w = verifyMessage(message.witness)
-  if (!w.valid) return { valid: false, guarantee: '', reason: w.reason }
-  if (!GUARANTEES.some((g) => g.key === message.witness.theoremKey)) return { valid: false, guarantee: message.witness.theoremKey, reason: 'the witness cites a theorem outside the constitution — a filing must stand on a due-process guarantee' }
-  return { valid: true, guarantee: message.witness.theoremKey, reason: 'filing verified without the payload — the sender proves the constitution, the filing stays sealed until trial' }
+  if (!w.valid) return { valid: w.valid, guarantee: '', reason: w.reason }
+  const constitutional = GUARANTEES.some((g) => g.key === message.witness.theoremKey)
+  if (!constitutional) return { valid: constitutional, guarantee: message.witness.theoremKey, reason: 'the witness cites a theorem outside the constitution — a filing must stand on a due-process guarantee' }
+  return { valid: envelope && binds && w.valid && constitutional, guarantee: message.witness.theoremKey, reason: 'filing verified without the payload — the sender proves the constitution, the filing stays sealed until trial' }
 }
 
 /** dueProcess(claims?) → verify ALL by the due (recomputable) legal process: every theorem verified by the same fair

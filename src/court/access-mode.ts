@@ -158,7 +158,8 @@ export const modeAccessOf = (args: {
         args: { access: true, mode: triad, who },
         address: 'access.mode',
         hex: hexOf('read', [2, role]),
-        holds: modeBitsOf(triad).read ? AccessFormulas.read(2, role).holds : true,
+        // the implication "read bit → read formula holds", computed: a triad without the read bit has nothing to check
+        holds: !modeBitsOf(triad).read || AccessFormulas.read(2, role).holds,
       })),
       ugo: UGO.map((name, i) => ({
         value: name,

@@ -198,9 +198,11 @@ export function harmonise(key: string): Harmony {
   const ps = perspectives(key)
   const disagree = ps.filter((p) => p.sees === 'disagrees')
   const crossed = ps.filter((p) => p.sees === 'agrees').length
-  if (disagree.length) return { verified: false, key, crossed, perspectives: ps,
+  // VERIFIED is computed from the perspectives themselves: none disagree, and at least two cross
+  const verified = disagree.length === 0 && crossed >= 2
+  if (disagree.length) return { verified, key, crossed, perspectives: ps,
     reason: `HARD REJECT — ${disagree.length} perspective(s) disagree: ${disagree.map((d) => d.name + ' (' + d.because + ')').join('; ')}. Harmonise by making them agree, never by dropping the one that objects.` }
-  if (crossed < 2) return { verified: false, key, crossed, perspectives: ps,
+  if (crossed < 2) return { verified, key, crossed, perspectives: ps,
     reason: `HARD REJECT — only ${crossed} perspective(s) could see, and one line is a guess. Harmonise by giving a second line something to look at.` }
-  return { verified: true, key, crossed, perspectives: ps, reason: '' }
+  return { verified, key, crossed, perspectives: ps, reason: '' }
 }

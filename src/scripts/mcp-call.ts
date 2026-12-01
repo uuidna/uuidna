@@ -108,7 +108,9 @@ const UNKNOWN = /unknown tool/i
 
 /** replyOf(text, status) → the JSON-RPC reply in an HTTP body, plain JSON or the Streamable-HTTP event stream */
 export function replyOf(text: string, status: number): RpcReply {
-  const body = /^\s*(event|data):/.test(text) ? (text.split('\n').filter((l) => l.startsWith('data:')).pop() ?? '').slice(5) : text
+  // an event stream may open with SSE comments (`: keepalive`) while a long call runs, so a stream is any body with a
+  // `data:` line, and the reply is the last data line — the message the door sent when the call finished
+  const body = /^(event|data):/m.test(text) ? (text.split('\n').filter((l) => l.startsWith('data:')).pop() ?? '').slice(5) : text
   try { return JSON.parse(body) as RpcReply } catch { return { error: { code: status, message: `HTTP ${status}, not JSON-RPC: ${text.slice(0, 160)}` } } }
 }
 
