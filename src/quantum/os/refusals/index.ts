@@ -138,8 +138,12 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
 ]
 
 /** the flat index: command → the family that refuses it */
+/** a versioned alias a package manager installs beside its command (screen-5.0.3, zsh-5.9, gawk-5.3.2) is that
+ *  command: its family is derived from the base name, so an upgrade on one machine never needs a typed member. */
+export const versionlessOf = (name: string): string => name.replace(/-\d+(?:\.\d+)+$/, '')
+
 export function refusalOf(name: string): RefusalFamily | null {
-  for (const f of REFUSAL_FAMILIES) if (f.members.includes(name)) return f
+  for (const f of REFUSAL_FAMILIES) if (f.members.includes(name) || f.members.includes(versionlessOf(name))) return f
   return null
 }
 
@@ -161,7 +165,7 @@ export function appletAccounting(universe: readonly string[], ported: readonly s
   return {
     universe: universe.length,
     ported: universe.filter((c) => have.has(c)),
-    refused: universe.filter((c) => !have.has(c) && no.has(c)),
-    unaccounted: universe.filter((c) => !have.has(c) && !no.has(c)),
+    refused: universe.filter((c) => !have.has(c) && (no.has(c) || no.has(versionlessOf(c)))),
+    unaccounted: universe.filter((c) => !have.has(c) && !no.has(c) && !no.has(versionlessOf(c))),
   }
 }

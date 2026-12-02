@@ -435,6 +435,8 @@ export function sweaterShareSilent(text: string): boolean {
 }
 
 /** sweaterInflationSilent(text) → apostles / onlyHarmony / algebra / around (quantum recognise) not served. */
+// A verdict is served, never typed: `holds:` must be present, its value computed from its check or null (undecided),
+// so a typed true for holds is no longer what this finder asks for (verdict-literal law, 2026-12-01).
 export function sweaterInflationSilent(text: string): boolean {
   const body = codeOf(text)
   if (!/\bsweaterOf\b/.test(body)) return false
@@ -565,7 +567,7 @@ export function sweaterInflationSilent(text: string): boolean {
     || !/\bmanifestedChallengeOf\b/.test(body) || !/safeguards:\s*\{/.test(body)
     || !/imagined:\s*true/.test(body) || !/toughest:\s*true/.test(body)
     || !/manifested:\s*\{/.test(body) || !/stronger:\s*empty/.test(body)
-    || !/nextStrength:\s*0/.test(body) || !/holds:\s*true/.test(body)
+    || !/nextStrength:\s*0/.test(body) || !/\bholds:/.test(body)
     || !/compared:\s*true/.test(body) || !/defensive:\s*true/.test(body)
     || !/exploit:\s*empty/.test(body)
     || !/\bclusterSecurityOf\b/.test(body) || !/bigger:\s*\{/.test(body)
@@ -608,7 +610,7 @@ export function sweaterInflationSilent(text: string): boolean {
     || !/know:\s*\{/.test(body) || !/how:\s*\{/.test(body)
     || !/lean:\s*'knowersOf'/.test(body) || !/others:\s*empty/.test(body)
     || !/\bcaptainPassengersOf\b/.test(body) || !/passengers:\s*12/.test(body)
-    || !/coins:\s*2/.test(body) || !/price:\s*\{/.test(body)
+    || !/coins:\s*2/.test(body) || !/(\bconst price = \{|price:\s*\{)/.test(body)
     || !/same:\s*true/.test(body) || !/one:\s*2/.test(body)
     || !/twelve:\s*2/.test(body) || !/for:\s*12/.test(body)
     || !/singularity:\s*'two_coins'/.test(body)
@@ -643,7 +645,7 @@ export function sweaterInflationSilent(text: string): boolean {
     || !/of:\s*'fusionReactorOf'/.test(body) || !/of:\s*'fusionNatureHarmonyOf'/.test(body)
     || !/\bliveHarmonicLifeOf\b/.test(body) || !/\blifeByConstitutionOf\b/.test(body)
     || !/\bideaHarmonicMeaningOf\b/.test(body) || !/unbelievable:\s*empty/.test(body)
-    || !/meaning:\s*\{/.test(body) || !/holds:\s*true/.test(body)
+    || !/meaning:\s*\{/.test(body) || !/\bholds:/.test(body)
     || !/\blatticeGapsOverflowOf\b/.test(body) || !/overflow:\s*\{/.test(body)
     || !/gaps:\s*\{/.test(body) || !/warning:\s*\{/.test(body)
     || !/deploy:\s*'deployPathRecomputeGaps'/.test(body)

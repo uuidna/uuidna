@@ -45,7 +45,7 @@ import { capacity } from '../os/host/index.js'
 import { contextGaps } from './context-budget.js'
 import { MCP_CATALOG, MCP_LISTED } from '../mcp.js'
 // the finders, imported rather than spawned — one process, one list (see FINDERS below)
-import { fold, legalGaps, proseGaps, tautologyGaps, dryGaps, countsGaps, expectedGaps, censusGaps, coherentGaps, absenceGaps, pipeGaps, actionsGaps, vacuousGaps, negationGaps, frozenGaps, stateGaps, drainGaps, precedeGaps, foldersGaps, importGaps, blocksGaps, linesGaps, staleGaps, scriptsGaps, mirrorGaps, lanesGaps, pagesGaps, commentsGaps, citationsGaps, literalGaps, verdictLiteralGaps, heatGaps, binaryGaps, orphanGaps, unitGaps, hexbitGaps, markupGaps, incompleteGaps, nameGaps, deadkeyGaps, constantGaps, thresholdGaps, lfsGaps} from './one-receipt.js'
+import { fold, legalGaps, proseGaps, tautologyGaps, dryGaps, countsGaps, expectedGaps, censusGaps, coherentGaps, absenceGaps, pipeGaps, actionsGaps, vacuousGaps, negationGaps, frozenGaps, stateGaps, drainGaps, precedeGaps, foldersGaps, importGaps, blocksGaps, linesGaps, staleGaps, scriptsGaps, mirrorGaps, lanesGaps, pagesGaps, commentsGaps, citationsGaps, literalGaps, verdictGaps, heatGaps, binaryGaps, orphanGaps, unitGaps, hexbitGaps, markupGaps, incompleteGaps, nameGaps, deadkeyGaps, constantGaps, thresholdGaps, lfsGaps} from './one-receipt.js'
 
 // ── --quiet: PRINT WHAT THE CALLER ACTS ON, NOTHING ELSE. A clean run prints 6607 bytes and every caller in
 // practice pipes it through a grep for failures and the verdict — this session did exactly that on eight
@@ -230,7 +230,7 @@ const FINDERS: { name: string; run: () => Gap[] | Promise<Gap[]>; needsBuiltSite
   { name: 'literal', run: () => literalGaps() },
   // A VERDICT IS A FUNCTION OF ITS RECEIPT: a holds/valid/verified/passed/proved/sealed written as true or false is refused in
   // qpu by receipted-booleans and named here by the same pattern — compute it from what decides it, or null.
-  { name: 'verdict', run: () => verdictLiteralGaps() },
+  { name: 'verdict', run: () => verdictGaps() },
   // HEAT IS GATED: a src file whose heat-family signal has fallen to 0 keeps changing past the cold threshold — split it.
   { name: 'heat', run: () => heatGaps() },
   // A DERIVATION IN A COMMENT IS A DERIVATION NOTHING CHECKS: a literal whose own comment states the arithmetic

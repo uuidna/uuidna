@@ -2494,7 +2494,7 @@ export function heatGaps(readings: readonly HeatReading[] = heatReadingsOf()): G
  *  field written as true or false. Its fix is the check that decides it, or null when nothing does. Tests and generated
  *  files are the gate's own exemptions there and here. `sources` lets a test hand it text without the tree. */
 export const VERDICT_LITERAL = /\b(?:holds|valid|verified|passed|proved|sealed)\s*:\s*(?:true|false)\b/
-export function verdictLiteralGaps(sources?: Readonly<Record<string, string>>): Gap[] {
+export function verdictGaps(sources?: Readonly<Record<string, string>>): Gap[] {
   const gaps: Gap[] = []
   const files = sources ? Object.keys(sources)
     : committableFiles().filter((f) => f.startsWith('src/') && f.endsWith('.ts') && !isTestSource(f) && !/generated/.test(f))

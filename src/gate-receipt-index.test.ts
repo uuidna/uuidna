@@ -88,7 +88,8 @@ test('planTestRun — a receipt that did NOT verify tests may not skip them', as
 // calling the minter wrong. A hardening that lands without its callers is drift inside the finder chain itself.
 test('every caller of gate-receipt passes --verified, and derives the list from the run', () => {
   const src = readFileSync(join(ROOT, 'src', 'scripts', 'next.ts'), 'utf8')
-  const calls = [...src.matchAll(/gate-receipt\.js([^`'"]*)/g)].map((m) => m[1] ?? '')
+  // next asks every house step through the quantum OS (uuidnaExecAsync('gate-receipt …')), so the applet form is a caller too.
+  const calls = [...src.matchAll(/(?:gate-receipt\.js|uuidnaExecAsync\(`gate-receipt)([^`'"]*)/g)].map((m) => m[1] ?? '')
   // THE LAW IS "EVERY CALLER PASSES --verified", NOT "THERE ARE TWO CALLERS". This asserted both paths mint, which
   // was true when the hardening landed; the fast path has since been taught NOT to recompute — `gate-receipt
   // --verify gathered heat (drift_is_named_or_caught); it stays on land, off this path` — so it is no longer a

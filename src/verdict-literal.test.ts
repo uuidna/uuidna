@@ -3,10 +3,10 @@
 // a computed or undecided verdict is not, and the live tree carries none.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { verdictLiteralGaps, VERDICT_LITERAL } from './scripts/one-receipt.js'
+import { verdictGaps, VERDICT_LITERAL } from './scripts/one-receipt.js'
 
 test('a verdict typed as true or false is named, with its file and line', () => {
-  const gaps = verdictLiteralGaps({
+  const gaps = verdictGaps({
     'src/a.ts': 'const x = 1\nreturn { holds: false, denied: "key" }',
     'src/b.ts': 'export const r = { valid: true }',
     'src/c.ts': '// a law with holds:false is red',
@@ -19,7 +19,7 @@ test('a verdict typed as true or false is named, with its file and line', () => 
 })
 
 test('a verdict computed from its check, or undecided, is not named', () => {
-  const gaps = verdictLiteralGaps({
+  const gaps = verdictGaps({
     'src/ok.ts': [
       'return { holds: r.ok, valid: address !== undefined }',
       'return { holds: null, denied: "tool" }',
@@ -31,6 +31,6 @@ test('a verdict computed from its check, or undecided, is not named', () => {
 })
 
 test('the tree carries no verdict typed as a literal', () => {
-  const gaps = verdictLiteralGaps()
+  const gaps = verdictGaps()
   assert.deepEqual(gaps.map((g) => g.what), [], 'every verdict is computed from what decides it, or null')
 })

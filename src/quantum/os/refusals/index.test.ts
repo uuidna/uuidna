@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { REFUSAL_FAMILIES, refusalOf, refusedNames, appletAccounting } from './index.js'
+import { REFUSAL_FAMILIES, refusalOf, refusedNames, appletAccounting, versionlessOf } from './index.js'
 import { shellCoverage, shellCommandUniverse } from '../shellapi/index.js'
 import { APPLETS } from '../exec/index.js'
 
@@ -56,4 +56,11 @@ test('refusalOf answers with the family that carries the name, and null for a po
 test('the three kinds are all in use — a register with one kind has stopped distinguishing', () => {
   const kinds = new Set(REFUSAL_FAMILIES.map((f) => f.kind))
   assert.deepEqual([...kinds].sort(), ['law', 'scope', 'subject'], 'law, missing subject and scope are different refusals')
+})
+
+// a version alias is accounted by its base command, derived, so a machine's upgrade needs no typed member.
+test('a versioned alias is refused with its base command', () => {
+  assert.equal(versionlessOf('screen-5.0.3'), 'screen')
+  assert.equal(versionlessOf('gcc-14'), 'gcc-14')
+  assert.deepEqual(appletAccounting(['screen-9.9.9'], []).unaccounted, [])
 })

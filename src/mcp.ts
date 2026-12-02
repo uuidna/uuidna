@@ -2434,12 +2434,14 @@ const LOCK_READER = ['.', 'scripts', 'one-writer.js'].join('/')
  *  verifiedByBoth to every ISO/IEC 4879 clause witness, by Lean address. get_qc takes its isQuantumComputer from this answer
  *  and from nothing else; a door that cannot be asked leaves the verdict null and says why. */
 const QPU_WITNESS_DOOR = 'https://qpu.uuidna.com/api/mcp'
+// qpu's own tool, asked over the wire: a remote name, not a uuidna tool, so it is not written as a declaration.
+const QPU_WITNESS_TOOL = 'verify'
 const qcFromWitnessDoor = async (): Promise<ReturnType<typeof qcVerdict>> => {
   try {
     const res = await fetch(QPU_WITNESS_DOOR, {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'verify', arguments: { witnesses: true } } }),
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: QPU_WITNESS_TOOL, arguments: { witnesses: true } } }),
     })
     const text = await res.text()
     const body = /^(event|data):/m.test(text) ? (text.split('\n').filter((l) => l.startsWith('data:')).pop() ?? '').slice(5) : text
