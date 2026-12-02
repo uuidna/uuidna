@@ -1,6 +1,6 @@
 {
   "frozen": true,
-  "generated": "06cf773f-a",
+  "generated": "a23d0d35-9",
   "entries": [
     {
       "route": "/",
@@ -4399,9 +4399,9 @@
       "kind": "publication",
       "identity": "cross-formulas",
       "canonical": "https://uuidna.com/publications/cross-formulas",
-      "address": "e2f8054f-b42a-8fd9-b814-d229cf1770de",
-      "handle": "e2f8054f",
-      "hexbitDoor": "https://uuidna.com/e2f8054f"
+      "address": "45be0b1f-52fc-8659-8f06-5b8de6dec3fa",
+      "handle": "45be0b1f",
+      "hexbitDoor": "https://uuidna.com/45be0b1f"
     },
     {
       "route": "/publications/cross-proof",
@@ -4444,9 +4444,9 @@
       "kind": "publication",
       "identity": "cyber",
       "canonical": "https://uuidna.com/publications/cyber",
-      "address": "01af6fe8-6d86-861b-b088-50b308c9be3a",
-      "handle": "01af6fe8",
-      "hexbitDoor": "https://uuidna.com/01af6fe8"
+      "address": "55b53e85-e695-8c83-a9db-d35faa5019e5",
+      "handle": "55b53e85",
+      "hexbitDoor": "https://uuidna.com/55b53e85"
     },
     {
       "route": "/publications/decipher",
@@ -6019,9 +6019,9 @@
       "kind": "publication",
       "identity": "models",
       "canonical": "https://uuidna.com/publications/models",
-      "address": "28f48e16-6a86-804d-b3d3-fb349273ec2b",
-      "handle": "28f48e16",
-      "hexbitDoor": "https://uuidna.com/28f48e16"
+      "address": "0b5a0e5d-2948-8d69-8c8a-d80a66d71852",
+      "handle": "0b5a0e5d",
+      "hexbitDoor": "https://uuidna.com/0b5a0e5d"
     },
     {
       "route": "/publications/molecular",
@@ -6253,9 +6253,9 @@
       "kind": "publication",
       "identity": "quantum",
       "canonical": "https://uuidna.com/publications/quantum",
-      "address": "29ab1ca9-f4aa-83c8-a7dd-2307d74e22e8",
-      "handle": "29ab1ca9",
-      "hexbitDoor": "https://uuidna.com/29ab1ca9"
+      "address": "d99f5ea4-80b3-8229-8901-ea33352f2491",
+      "handle": "d99f5ea4",
+      "hexbitDoor": "https://uuidna.com/d99f5ea4"
     },
     {
       "route": "/publications/quantum-cube",
@@ -6469,9 +6469,9 @@
       "kind": "publication",
       "identity": "site-build",
       "canonical": "https://uuidna.com/publications/site-build",
-      "address": "6d431b4e-5750-8132-8c44-036de37ee89a",
-      "handle": "6d431b4e",
-      "hexbitDoor": "https://uuidna.com/6d431b4e"
+      "address": "1580fffb-70de-8fc5-9245-52cb1ce2a67a",
+      "handle": "1580fffb",
+      "hexbitDoor": "https://uuidna.com/1580fffb"
     },
     {
       "route": "/publications/software",
@@ -7189,9 +7189,9 @@
       "kind": "theorem",
       "identity": "a_template_distinguishes_only_by_its_variable",
       "canonical": "https://uuidna.com/theorem/a_template_distinguishes_only_by_its_variable",
-      "address": "f60760a6-9e10-8cb4-b351-9ab9eeed5ee7",
-      "handle": "f60760a6",
-      "hexbitDoor": "https://uuidna.com/f60760a6"
+      "address": "a4042267-67b1-83ce-9498-78f745c0e4a0",
+      "handle": "a4042267",
+      "hexbitDoor": "https://uuidna.com/a4042267"
     },
     {
       "route": "/theorem/a_token_approximates_eight_hexbits",
@@ -15271,9 +15271,9 @@
       "kind": "theorem",
       "identity": "context_windows_are_transient_hexbits",
       "canonical": "https://uuidna.com/theorem/context_windows_are_transient_hexbits",
-      "address": "179eb662-7380-8d37-bbb4-9847579dba99",
-      "handle": "179eb662",
-      "hexbitDoor": "https://uuidna.com/179eb662"
+      "address": "f9d51b74-2803-8fef-8e22-6f44f08b2d1c",
+      "handle": "f9d51b74",
+      "hexbitDoor": "https://uuidna.com/f9d51b74"
     },
     {
       "route": "/theorem/contour_index_every_fifth",
@@ -46960,9 +46960,9 @@
       "kind": "theorem",
       "identity": "most_of_the_unstated_remainder_stays_inside_one_wing",
       "canonical": "https://uuidna.com/theorem/most_of_the_unstated_remainder_stays_inside_one_wing",
-      "address": "949d91f5-e39a-8742-a31c-b9b373f72f69",
-      "handle": "949d91f5",
-      "hexbitDoor": "https://uuidna.com/949d91f5"
+      "address": "f28e51b5-9acc-8b8b-9f75-6fcba635adad",
+      "handle": "f28e51b5",
+      "hexbitDoor": "https://uuidna.com/f28e51b5"
     },
     {
       "route": "/theorem/most_subsets_are_not_subgroups",
@@ -59569,9 +59569,9 @@
       "kind": "theorem",
       "identity": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
       "canonical": "https://uuidna.com/theorem/the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "address": "9c052c12-8ebe-88d6-97ab-01906ae76d12",
-      "handle": "9c052c12",
-      "hexbitDoor": "https://uuidna.com/9c052c12"
+      "address": "7bcb64cb-76ea-83b2-94d3-fcb652e81859",
+      "handle": "7bcb64cb",
+      "hexbitDoor": "https://uuidna.com/7bcb64cb"
     },
     {
       "route": "/theorem/the_cross_tells_a_ratio_from_a_convention",
@@ -59785,9 +59785,9 @@
       "kind": "theorem",
       "identity": "the_generated_closure_partitions_into_three_kinds",
       "canonical": "https://uuidna.com/theorem/the_generated_closure_partitions_into_three_kinds",
-      "address": "93a4a8e1-be9d-82c3-9d02-8c24701d6bea",
-      "handle": "93a4a8e1",
-      "hexbitDoor": "https://uuidna.com/93a4a8e1"
+      "address": "5e511511-3f5b-8482-b3d7-b6344c5da9e2",
+      "handle": "5e511511",
+      "hexbitDoor": "https://uuidna.com/5e511511"
     },
     {
       "route": "/theorem/the_gregorian_cycle_counted_in_weeks",
@@ -60424,9 +60424,9 @@
       "kind": "theorem",
       "identity": "the_store_footprint_is_its_folders",
       "canonical": "https://uuidna.com/theorem/the_store_footprint_is_its_folders",
-      "address": "4adf13e1-6e06-8f6f-bef9-8f8415fc4e1d",
-      "handle": "4adf13e1",
-      "hexbitDoor": "https://uuidna.com/4adf13e1"
+      "address": "3e46f449-e1fa-806a-8ccc-89727bef1159",
+      "handle": "3e46f449",
+      "hexbitDoor": "https://uuidna.com/3e46f449"
     },
     {
       "route": "/theorem/the_store_holds_far_less_than_it_admits",
@@ -68853,6 +68853,6 @@
       "hexbitDoor": "https://uuidna.com/9ae4d228"
     }
   ],
-  "receipt": "06cf773f-a621-8ec7-96fe-7c31911ae5e3",
+  "receipt": "a23d0d35-963c-871c-bf8c-5f7bece3d2d3",
   "honest": "FINAL SEO FREEZE: editorial routes are sealed in lean/seo-url-map.json. Link permanence after freeze is solved ONLY via quantum hexbit doors (https://uuidna.com/<handle> = handleOf(content-address)). A route rename or identity move fails the audit; regenerate the map deliberately only when adding a NEW sealed subject, never to chase a slug edit."
 }

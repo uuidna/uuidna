@@ -92,8 +92,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "apk-tools",
-   "version": "3.0.9-r0",
-   "checksum": "Q1J7x4ZnVPz2sesSd0tcjmwIQjkNY=",
+   "version": "3.0.11-r0",
+   "checksum": "Q1LW8sRkO+IC5SzEEXBDFJZ8htVKM=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "ca-certificates-bundle",
@@ -105,8 +105,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox",
-   "version": "1.37.0-r31",
-   "checksum": "Q1tUBevAL33YvpW2JlxUskPVRWq48=",
+   "version": "1.37.0-r32",
+   "checksum": "Q1Ka9nTpjodDZNtwcyx2biecwq7Lw=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "musl"
@@ -114,8 +114,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-binsh",
-   "version": "1.37.0-r31",
-   "checksum": "Q1XL0UrMbxgExbrGx33CxJLwELD8c=",
+   "version": "1.37.0-r32",
+   "checksum": "Q1viLH9/ClfO3oEZyBE2+wChHtF6M=",
    "desc": "busybox ash /bin/sh",
    "deps": [
     "busybox"
@@ -123,15 +123,15 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-ifupdown",
-   "version": "1.37.0-r31",
-   "checksum": "Q1ez4d3LobV4sLYM2DnkQ0wW3TE/A=",
+   "version": "1.37.0-r32",
+   "checksum": "Q1bqDmq7zBpZGS429CPPrDjul8cdY=",
    "desc": "placeholder package for busybox ifupdown",
    "deps": []
   },
   {
    "name": "busybox-mdev-openrc",
-   "version": "1.37.0-r31",
-   "checksum": "Q17911Y5QO/WM6kH50Da7ruRLw+Ck=",
+   "version": "1.37.0-r32",
+   "checksum": "Q1BXbe41R2zgHPrdJwO4Qyp+YxJ0Q=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "mdev-conf",
@@ -140,8 +140,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-openrc",
-   "version": "1.37.0-r31",
-   "checksum": "Q14JOLaJA0Bdxr4Kx2WFKWIHwCsgw=",
+   "version": "1.37.0-r32",
+   "checksum": "Q1toyLM7X3qDFRfzLBLLLaFVvUFls=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "openrc"
@@ -149,8 +149,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-suid",
-   "version": "1.37.0-r31",
-   "checksum": "Q10I131aeOncNTjS9OZyso/feLg6w=",
+   "version": "1.37.0-r32",
+   "checksum": "Q1N5jgzc7gYuehieqLgicDvsDShzc=",
    "desc": "suid binaries of Busybox",
    "deps": [
     "busybox",
@@ -166,8 +166,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "libapk",
-   "version": "3.0.9-r0",
-   "checksum": "Q1qU9Nf2fuR7pcUYWGSvHUsWETxZg=",
+   "version": "3.0.11-r0",
+   "checksum": "Q1Wk+x0HKpKZzcW+TeQKm3v9VwAtg=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "libcrypto3",
@@ -187,8 +187,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "libcrypto3",
-   "version": "3.5.9-r1",
-   "checksum": "Q1I05gx2S9sTHg77/A+WuZaCWiHJo=",
+   "version": "3.5.10-r0",
+   "checksum": "Q12DIotz1BRwXHvzuX/0smESEbadw=",
    "desc": "Crypto library from openssl",
    "deps": [
     "musl"
@@ -196,8 +196,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "libssl3",
-   "version": "3.5.9-r1",
-   "checksum": "Q1liSMx7iQMBbzF6s3hvx1ksKDoFw=",
+   "version": "3.5.10-r0",
+   "checksum": "Q1IFFMjb8Nw35w9C5uz7N2tpnl970=",
    "desc": "SSL shared libraries",
    "deps": [
     "libcrypto3",

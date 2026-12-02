@@ -93,8 +93,8 @@
  },
  "all": {
   "repo": "all",
-  "total": 28664,
-  "ported": 28664,
+  "total": 28665,
+  "ported": 28665,
   "missing": []
  },
  "man": {
@@ -119,8 +119,8 @@
  },
  "selfTest": {
   "definition": "package-self-test",
-  "total": 28668,
-  "passed": 28668,
+  "total": 28669,
+  "passed": 28669,
   "failed": 0,
   "upstreamGaps": 0,
   "missing": [],
@@ -143,11 +143,11 @@
   "usableAddressesPow2": 128,
   "seals": "handle_capacity_is_quantum_by_architecture"
  },
- "receipt": "1756bfe8-9c06-88fe-94e0-b82326559d91",
+ "receipt": "63a95f5d-ecc1-86f3-8092-fed13f1fc3e4",
  "honest": "Port completeness is man pages testing the apps, folded into hexbits (manDrivenPortCoverage) — package-count compile tables are provenance, not the 100% witness. MCP exposure is mcpManDrivenCoverage through uuidna_exec (one wire door, not one tool per app). Orphan -doc rows are named. Each theorem unlocks what it seals by decide.",
  "crossed": {
-  "sorted": "1756bfe8-9c06-88fe-94e0-b82326559d91",
-  "reversed": "1756bfe8-9c06-88fe-94e0-b82326559d91",
+  "sorted": "63a95f5d-ecc1-86f3-8092-fed13f1fc3e4",
+  "reversed": "63a95f5d-ecc1-86f3-8092-fed13f1fc3e4",
   "agrees": true
  }
 }

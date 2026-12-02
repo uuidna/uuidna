@@ -9,7 +9,7 @@
  "purged": 0,
  "collisionPairs": 3034,
  "rounds": 0,
- "receipt": "cbb8eeac-0178-8d64-83c1-9822e809a615",
+ "receipt": "0deb9ba5-8c1a-8e0d-bfdd-c89efbc0a0ae",
  "trials": [
   {
    "lead": "KEY_BITS names occupancy × fold (UUID_BITS × COINS) and occupancyTapeOf packs yang‖yin from the two boards, but encrypt still samples the 256-bit tape from PBKDF2 beside that occupancy.",
@@ -35871,7 +35871,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -36264,7 +36263,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -36645,7 +36643,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -37065,7 +37062,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -37427,7 +37423,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -37886,7 +37881,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -38277,7 +38271,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -38876,7 +38869,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -39288,7 +39280,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -39606,7 +39597,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -40173,7 +40163,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -40757,7 +40746,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -41338,7 +41326,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -41650,7 +41637,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -41990,7 +41976,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -42215,7 +42200,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -42869,7 +42853,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -43166,7 +43149,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -43491,7 +43473,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -44189,7 +44170,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -44623,7 +44603,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -45131,7 +45110,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -46121,7 +46099,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -46802,7 +46779,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -47301,7 +47277,6 @@
      "of": 14,
      "seal": "ff2bb5b6-8aa2-8d66-880b-cd09e84f3350"
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -48125,13 +48100,7 @@
      "of": 0,
      "seal": null
     },
-    "missing": [
-     "refused-hosts.ts",
-     "src/quantum/os/harness/refused.test.ts",
-     "src/refused-robots.ts",
-     "src/refused.ts"
-    ],
-    "stands": false
+    "stands": true
    }
   },
   {
@@ -48539,7 +48508,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -49298,7 +49266,6 @@
      "of": 14,
      "seal": "aee0cfe6-a42c-8516-b13e-9841b94a37bd"
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -50423,7 +50390,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -50595,7 +50561,6 @@
      "of": 14,
      "seal": "855b672a-c826-8d21-9df6-1814fb1095e9"
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -50718,7 +50683,6 @@
      "of": 14,
      "seal": "97579270-fb98-8f3e-9e9d-8bcc59d765b4"
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -50925,7 +50889,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -51030,7 +50993,6 @@
      "of": 14,
      "seal": "d01bc769-804d-8ef3-8418-7d23ad155a34"
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -51119,7 +51081,6 @@
      "of": 14,
      "seal": "7b585256-3251-834b-b1aa-ce0e279ea105"
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -51329,7 +51290,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -51868,7 +51828,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -52070,7 +52029,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -52181,7 +52139,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -52278,7 +52235,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -52726,7 +52682,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -53318,7 +53273,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -54295,7 +54249,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -55295,7 +55248,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -55865,7 +55817,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -56264,7 +56215,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -56657,7 +56607,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -58032,7 +57981,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -58549,7 +58497,6 @@
      "of": 14,
      "seal": "bff46fd8-2425-891f-b30c-35a5187c2fe4"
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -59602,7 +59549,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -61054,7 +61000,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -62485,7 +62430,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -63501,7 +63445,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -64151,7 +64094,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -64709,7 +64651,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -65154,7 +65095,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -66059,7 +65999,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": false
    }
   },
@@ -67070,7 +67009,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -68295,7 +68233,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -69241,7 +69178,6 @@
      "of": 0,
      "seal": null
     },
-    "missing": [],
     "stands": true
    }
   },
@@ -97150,8 +97086,8 @@
   "toolchain": "leanprover/lean4:v4.33.0",
   "lean/leads.json": "8b9948f6-b92a-8d1e-9bf5-af246e9e9b9c",
   "lean/wave-queue.json": "ac1e94a7-a8fc-8d72-80cc-10aa748de4c6",
-  "src/theorems/generated.ts": "5b3dd19f-f37f-8dce-820c-c676da9a617e",
-  "lean/axioms.json": "f991160b-ab95-828a-b6a2-ac25f18f5983",
+  "src/theorems/generated.ts": "95a603d3-dd6a-8a6b-a736-6005077e78ba",
+  "lean/axioms.json": "2dac97f2-2468-885a-b14d-8f416b29ffd9",
   "lean-toolchain": "8de5f85e-020b-868f-9a1d-a0dc0bf7066e"
  },
  "kernel": {
@@ -97217,7 +97153,7 @@
   },
   "n_qubit_dimension": {
    "wing": "Quantum.lean",
-   "asked": "96d587b8-3a02-8f2c-abfd-83077cc5209b",
+   "asked": "c7e08b32-674c-8d58-ba7a-eb4343abc7ad",
    "fresh": true,
    "axioms": []
   },
@@ -97433,10 +97369,10 @@
   }
  },
  "unreceipted": [],
- "seal": "1f0d1d67-a5c7-8ee9-91f2-39cd3836dc5d",
+ "seal": "5353f820-8eae-8c2d-9ee2-7149025160ed",
  "crossed": {
-  "sorted": "cbb8eeac-0178-8d64-83c1-9822e809a615",
-  "reversed": "cbb8eeac-0178-8d64-83c1-9822e809a615",
+  "sorted": "0deb9ba5-8c1a-8e0d-bfdd-c89efbc0a0ae",
+  "reversed": "0deb9ba5-8c1a-8e0d-bfdd-c89efbc0a0ae",
   "agrees": true
  }
 }

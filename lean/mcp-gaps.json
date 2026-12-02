@@ -1,8 +1,8 @@
 {
   "kind": "mcp-gap-census",
-  "records": 159,
-  "distinct": 1945,
-  "loadBearing": 200,
+  "records": 229,
+  "distinct": 1999,
+  "loadBearing": 209,
   "honest": "a gap recorded once is an escape nobody needed again; recorded more than once, the tree has stated the door is load-bearing. Only the repeated ones open a lead.",
   "gaps": [
     {
@@ -269,6 +269,13 @@
       ]
     },
     {
+      "gap": "no door edits source files; widening verdict types to admit undecided",
+      "hits": 4,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door edits the qpu runner",
       "hits": 4,
       "forms": [
@@ -289,6 +296,13 @@
         "UUIDNA_MCP_GAP",
         "export",
         "ls"
+      ]
+    },
+    {
+      "gap": "no door reports the progress of a running next pipeline",
+      "hits": 4,
+      "forms": [
+        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -384,6 +398,13 @@
       ]
     },
     {
+      "gap": "no door bisects a rejected source chunk",
+      "hits": 3,
+      "forms": [
+        "node --input-type=module -e`, `cd"
+      ]
+    },
+    {
       "gap": "no door commits a change in the qpu repository",
       "hits": 3,
       "forms": [
@@ -424,6 +445,13 @@
       "hits": 3,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door edits source files; replacing literal verdicts with computed or undecided ones",
+      "hits": 3,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -663,6 +691,14 @@
       ]
     },
     {
+      "gap": "list importers of folded modules",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP",
+        "sed"
+      ]
+    },
+    {
       "gap": "no door asks the kernel for axioms in a local qpu worktree",
       "hits": 2,
       "forms": [
@@ -826,6 +862,13 @@
       "hits": 2,
       "forms": [
         "D"
+      ]
+    },
+    {
+      "gap": "no door lists source references to a removed module",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -1167,6 +1210,13 @@
       ]
     },
     {
+      "gap": "no door shows a Lean generator's header prose",
+      "hits": 2,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door shows a qpu diff",
       "hits": 2,
       "forms": [
@@ -1185,6 +1235,20 @@
       "hits": 2,
       "forms": [
         "export"
+      ]
+    },
+    {
+      "gap": "no door shows the rule of qpu's receipted-booleans pre-commit gate",
+      "hits": 2,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "no door shows the source chunk term-hex sent for a wing",
+      "hits": 2,
+      "forms": [
+        "node --input-type=module -e`, `cd"
       ]
     },
     {
@@ -2452,6 +2516,13 @@
       ]
     },
     {
+      "gap": "commit and push my qpu files by pathspec",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "commit boolean statements and push through the pre-push gate",
       "hits": 1,
       "forms": [
@@ -2837,10 +2908,24 @@
       ]
     },
     {
+      "gap": "count importers of a module",
+      "hits": 1,
+      "forms": [
+        "for"
+      ]
+    },
+    {
       "gap": "count keys and distinct statements for lead efa9389f",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "count references to a root file",
+      "hits": 1,
+      "forms": [
+        "diff"
       ]
     },
     {
@@ -3327,10 +3412,31 @@
       ]
     },
     {
+      "gap": "find a fused qpu circuit simulator in src",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "find asynchronous writers of wing files: the land's worktree gained one wing theorem during its suite",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "find callers of the file-rule helpers",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "find every reference to the gate modules by name",
+      "hits": 1,
+      "forms": [
+        "wc"
       ]
     },
     {
@@ -3397,10 +3503,24 @@
       ]
     },
     {
+      "gap": "find the original of a stray root copy",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "find the script that writes a handle-named wing and the test that drives it: the land's worktree gained one theorem during its suite",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "find the shared qpu door caller",
+      "hits": 1,
+      "forms": [
+        "npm"
       ]
     },
     {
@@ -3422,6 +3542,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "find the writer of quantum-fold.json",
+      "hits": 1,
+      "forms": [
+        "head"
       ]
     },
     {
@@ -3943,6 +4070,13 @@
       ]
     },
     {
+      "gap": "list tests touching the gate",
+      "hits": 1,
+      "forms": [
+        "rm"
+      ]
+    },
+    {
       "gap": "list the untracked cross wing directory before committing it: no door lists a directory",
       "hits": 1,
       "forms": [
@@ -4063,6 +4197,13 @@
     },
     {
       "gap": "locate the census CrossFormulas reads",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "locate the lake index script",
       "hits": 1,
       "forms": [
         "cd"
@@ -4650,6 +4791,13 @@
       ]
     },
     {
+      "gap": "no door commits a pathspec; sign_commit signed this message VERIFIED (9f4bbdf1)",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door commits a source change by pathspec",
       "hits": 1,
       "forms": [
@@ -4660,6 +4808,7 @@
       "gap": "no door commits by pathspec",
       "hits": 1,
       "forms": [
+        "UUIDNA_MCP_GAP",
         "export"
       ]
     },
@@ -4839,6 +4988,13 @@
       ]
     },
     {
+      "gap": "no door counts Lean index rows in the regenerated ledger",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door counts mechanical rewrite sites",
       "hits": 1,
       "forms": [
@@ -4857,6 +5013,13 @@
       "hits": 1,
       "forms": [
         "node -e"
+      ]
+    },
+    {
+      "gap": "no door counts rows carrying a Lean hex in the regenerated ledger, or shows a wing's text at a rejected line",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -4955,6 +5118,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door describes the VitePress site configuration (theme, data loaders, sidebar) needed to add the receipts frontend",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -5119,6 +5289,20 @@
       ]
     },
     {
+      "gap": "no door edits source files; registering the verdict-literal finder",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "no door edits source files; reverting an over-widened aggregate type and updating a test",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door edits the catalogue",
       "hits": 1,
       "forms": [
@@ -5246,6 +5430,13 @@
     },
     {
       "gap": "no door fetches a zenodo record's binary files (images, pdf) for reading",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "no door finds which qpu program generates its .claude/settings.json and README",
       "hits": 1,
       "forms": [
         "cd"
@@ -5462,6 +5653,13 @@
       ]
     },
     {
+      "gap": "no door lists callers of the ledger generator",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door lists externally-sourced data files; checking the poisoning vector",
       "hits": 1,
       "forms": [
@@ -5630,6 +5828,13 @@
       ]
     },
     {
+      "gap": "no door lists the saved wing .olean files or the wing count, needed to plan the term-hex emitter",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door lists the sealed Planck theorems with their statements",
       "hits": 1,
       "forms": [
@@ -5673,6 +5878,20 @@
     },
     {
       "gap": "no door lists where a config value (the Node version) is defined across workflows and package manifests",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists which CI steps install Lean or regenerate the ledger",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "no door lists which finder findings name which files",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -5746,6 +5965,13 @@
       "hits": 1,
       "forms": [
         "ls"
+      ]
+    },
+    {
+      "gap": "no door locates type declarations for this cleanup",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -5928,6 +6154,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door names the generator of a Lean wing",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -6712,6 +6945,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads the sibling qpu toolchain or a wing's header",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -7618,6 +7858,13 @@
       ]
     },
     {
+      "gap": "no door reports the size of each Lean wing against the hosted prover's 65536-character source limit",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door reports the sorry/axiom/Mathlib match line for one wing",
       "hits": 1,
       "forms": [
@@ -7954,6 +8201,13 @@
       ]
     },
     {
+      "gap": "no door reports which chunk of a wing the prover rejects",
+      "hits": 1,
+      "forms": [
+        "node --input-type=module -e`, `cd"
+      ]
+    },
+    {
       "gap": "no door reports which deposited references carry a DOI the citation graph can follow",
       "hits": 1,
       "forms": [
@@ -8154,6 +8408,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door restores files from history; removing my own term-hex mechanism from the Lean pipeline",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -8402,6 +8663,13 @@
       ]
     },
     {
+      "gap": "no door returns the qpu prover's rejection messages for a wing a run sent it",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door returns the refusal-trial records of a lead by handle",
       "hits": 1,
       "forms": [
@@ -8483,6 +8751,13 @@
       "hits": 1,
       "forms": [
         "node --input-type=module -e"
+      ]
+    },
+    {
+      "gap": "no door runs a Lean term-hex probe over a saved wing .olean",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -8899,6 +9174,13 @@
       ]
     },
     {
+      "gap": "no door serves the Lean physics constants the heat family reads",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door serves the meaning-sources census (meaningCensus)",
       "hits": 1,
       "forms": [
@@ -8948,7 +9230,21 @@
       ]
     },
     {
+      "gap": "no door shows a Lean generator's source",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door shows a named frozen width in context",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door shows a pathspec diff stat before commit",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -8966,6 +9262,20 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door shows a source function's body or a file's git status for this cleanup",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "no door shows a wing line's raw bytes",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -9004,10 +9314,24 @@
       ]
     },
     {
+      "gap": "no door shows how the single-domain proof runner regenerates the ledger",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door shows impossibility lines in context",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door shows source context for the remaining literal verdicts",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -9029,6 +9353,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door shows the matcher of qpu's receipted-booleans gate",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -9099,6 +9430,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door shows where the ledger generator writes LeanTheorem rows",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -9872,6 +10210,13 @@
       ]
     },
     {
+      "gap": "read barrel lines for gate",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "read bracket helper and the fact prose",
       "hits": 1,
       "forms": [
@@ -9921,6 +10266,13 @@
       ]
     },
     {
+      "gap": "read import lines",
+      "hits": 1,
+      "forms": [
+        "tail"
+      ]
+    },
+    {
       "gap": "read INSIDE_OVER derivation in CrossFormulas",
       "hits": 1,
       "forms": [
@@ -9953,6 +10305,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "read qpu prose source and its generator",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -10079,6 +10438,13 @@
       "hits": 1,
       "forms": [
         "cd"
+      ]
+    },
+    {
+      "gap": "read the trial record for one lead",
+      "hits": 1,
+      "forms": [
+        "git"
       ]
     },
     {
@@ -11269,6 +11635,20 @@
       "hits": 1,
       "forms": [
         "S"
+      ]
+    },
+    {
+      "gap": "review my qpu diff",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "reword prose in the Lean source and its TS readers",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {

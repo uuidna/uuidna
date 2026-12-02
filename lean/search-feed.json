@@ -107,7 +107,7 @@
       "query": "quantum advantage",
       "source": "desk 2026-08-28; IBM/UChicago arXiv 2607.25941; bound n_qubit_dimension",
       "key": "clifford_group_order_24",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "skill": "quantum",
       "resonance": 144658,
       "concepts": [
@@ -143,7 +143,7 @@
       "query": "quantum advantage",
       "source": "desk 2026-08-28; IBM/UChicago arXiv 2607.25941; bound n_qubit_dimension",
       "key": "dj_balanced_cancels",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "skill": "quantum",
       "resonance": 144658,
       "concepts": [
@@ -441,7 +441,7 @@
       "query": "uuid",
       "source": "this ledger's own subject",
       "key": "all_signaling_duality",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "skill": "quantum",
       "resonance": 72291,
       "concepts": [
@@ -496,7 +496,7 @@
       "query": "quantum",
       "source": "cordis — CORDIS — EU research projects and Horizon programme topics",
       "key": "all_signaling_duality",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "skill": "quantum",
       "resonance": 72269,
       "concepts": [
@@ -549,8 +549,8 @@
     "ufc",
     "f1"
   ],
-  "receipt": "ced72e8c-4598-87ca-a119-b1a7227cc6a9",
-  "handle": "ced72e8c",
-  "door": "https://uuidna.com/ced72e8c",
+  "receipt": "e778ef8d-c68c-88c2-8ff7-394eabe34d8d",
+  "handle": "e778ef8d",
+  "door": "https://uuidna.com/e778ef8d",
   "honest": "Most-searched queries and the wired public APIs (research streams, EU education portals, unanswered math) ring the sealed ledger by resonance. Loud theorems are the ONLINE RESULTS — /theorem/<key> doors. Silent queries and decided-unsealed harvest are LEADS the desk proposes; only the kernel seals, only the captain holds or refuses. Meaning is null. This does not scrape Google. Recomputable. Integrity."
 }

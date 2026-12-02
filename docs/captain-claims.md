@@ -1,13 +1,13 @@
 # Captain Claims — Automated Ledger
 
-**Generated:** 2026-11-24
+**Generated:** 2026-12-02
 **Authority:** `a93c01a5-64e8-8356-ab64-1b73550ce39e`
 **Coins held:** 2
 **Formalisation claimed:** 72409/72409 theorems — every one, by construction
 **Discovery claimed:** 71976 — the other 433 restate a fact a named source found first
 
 *The 433 is a FLOOR, not a count.* Three instruments that fail differently locate it (a name list, an eponym shape, a unit match); 348 of 382 are found by exactly one of them and 2 by all three, so they barely overlap. On the only rows whose answer this tree already knows the classifier scores 28/51 — it misses Eratosthenes, Landauer and Van de Graaf because those names are not on its list, and they were deliberately left off rather than added to flatter the score. The true figure is higher by an amount no instrument here can name.
-**Claim receipt:** `14e58a99-c0e0-8745-8146-44afe8271040`
+**Claim receipt:** `a6c33246-c250-84e8-aac6-aacb29482bdb`
 
 ### Facts the captain does not claim to have discovered
 
@@ -170,7 +170,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 
 [uuidprog_address](/theorem/uuidprog_address) · [uuidprog_layout](/theorem/uuidprog_layout) · [uuidprog_h_unitary](/theorem/uuidprog_h_unitary) · [uuidprog_paulis_unitary](/theorem/uuidprog_paulis_unitary) · [uuidprog_cnot_swap](/theorem/uuidprog_cnot_swap) · [uuidprog_toffoli](/theorem/uuidprog_toffoli) · [uuidprog_tableau_h](/theorem/uuidprog_tableau_h) · [uuidprog_tableau_s](/theorem/uuidprog_tableau_s) · [uuidprog_tableau_cnot](/theorem/uuidprog_tableau_cnot) · [uuidprog_bell_runs](/theorem/uuidprog_bell_runs) · [uuidprog_ghz_runs](/theorem/uuidprog_ghz_runs)
 
-### The quantum computer
+### The quantum state-vector algebra
 
 - **Theorems:** 65
 - **Sample lineAddress:** `191a2aea-fc25-85cc-8c2f-af14baa3aa3f`
@@ -515,7 +515,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### The build-host surface
 
 - **Theorems:** 2
-- **Sample lineAddress:** `a6a11be9-be79-8212-bf69-4060299f2a4a`
+- **Sample lineAddress:** `3abf9e0c-3e9f-8e87-a8e8-dd54cac87c7c`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2414,7 +2414,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25
 
 - **Theorems:** 5
-- **Sample lineAddress:** `f735556e-2c04-8cde-b325-cb0662e48143`
+- **Sample lineAddress:** `f592b2d9-0c47-8428-a2ca-a1338defe278`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 

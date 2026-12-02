@@ -1376,7 +1376,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72409,\"formalBytes\":8261647,\"bytesPerTheorem\":114.09696308469941,\"verifyOps\":72409,\"produceOverVerify\":114.09696308469941,\"largest\":{\"key\":\"a_template…"
+   "excerpt": "{\"count\":72409,\"formalBytes\":8261651,\"bytesPerTheorem\":114.09701832645113,\"verifyOps\":72409,\"produceOverVerify\":114.09701832645113,\"largest\":{\"key\":\"a_template…"
   }
  },
  "uuidna_unlocks": {
@@ -5162,7 +5162,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       },
       "reverse": {
        "type": "string"
@@ -5260,7 +5260,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       },
       "hop": {
        "type": "boolean"
@@ -5339,7 +5339,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       },
       "hop": {
        "type": "boolean"
@@ -6613,7 +6613,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       },
       "reflected": {
        "type": "integer"
@@ -6847,7 +6847,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "string"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       }
      }
     },
@@ -6861,7 +6861,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       },
       "court": {
        "type": "string"
@@ -7094,7 +7094,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       },
       "loveFear": {
        "type": "object"
@@ -8053,7 +8053,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       },
       "door": {
        "type": "string"
@@ -8130,7 +8130,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "red": {
-       "type": "string"
+       "type": "integer"
       },
       "door": {
        "type": "string"
@@ -15002,7 +15002,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"polarities\":{\"minus\":29058,\"neutral\":14393,\"plus\":28958,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4182,\"neutral\":2035,\"plus\":4143…"
+   "excerpt": "{\"polarities\":{\"minus\":29060,\"neutral\":14393,\"plus\":28956,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4182,\"neutral\":2035,\"plus\":4143…"
   }
  },
  "uuidna_treason": {
@@ -15488,7 +15488,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72409,\"total\":true,\"failures\":[],\"receipt\":\"0b39ba36-760c-8747-83bf-e7df252ad474\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
+   "excerpt": "{\"count\":72409,\"total\":true,\"failures\":[],\"receipt\":\"6a42bfdf-15bb-8465-8955-a4be39858f0d\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
   }
  },
  "uuidna_dictionary": {
@@ -15530,7 +15530,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"terms\":72409,\"skills\":133,\"principles\":293,\"receipt\":\"02c9ad90-0326-833a-b44b-c156e16f7c3e\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
+   "excerpt": "{\"terms\":72409,\"skills\":133,\"principles\":293,\"receipt\":\"1b2cd0d5-e589-865d-9cdd-5aa820ab71a4\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
   }
  },
  "uuidna_quantum_voting": {
@@ -16172,7 +16172,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "args": {
     "likelihood": "all"
    },
-   "excerpt": "{\"total\":67,\"declaredDormantSkipped\":34,\"byLikelihood\":{\"high\":0,\"medium\":67,\"low\":0},\"gaps\":[{\"pattern\":\"unwired-script\",\"likelihood\":\"medium\",\"location\":\"src…"
+   "excerpt": "{\"total\":66,\"declaredDormantSkipped\":34,\"byLikelihood\":{\"high\":0,\"medium\":66,\"low\":0},\"gaps\":[{\"pattern\":\"unwired-script\",\"likelihood\":\"medium\",\"location\":\"src…"
   }
  },
  "uuidna_school_apis": {
@@ -18370,7 +18370,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"verifiedAll\":{\"theorems\":72409,\"verified\":72409,\"unverified\":0,\"receipt\":\"02c9ad90-0326-833a-b44b-c156e16f7c3e\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
+   "excerpt": "{\"verifiedAll\":{\"theorems\":72409,\"verified\":72409,\"unverified\":0,\"receipt\":\"1b2cd0d5-e589-865d-9cdd-5aa820ab71a4\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
   }
  },
  "uuidna_cloudflare_audit": {
@@ -18691,7 +18691,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72409,\"fnvReceipt\":\"02c9ad90-0326-833a-b44b-c156e16f7c3e\",\"sha256\":\"56de6782167b3a0bb7cc9421b143883d6652230be4c114b2d5b349677c08ca23\",\"tamperCost\":\"A …"
+   "excerpt": "{\"count\":72409,\"fnvReceipt\":\"1b2cd0d5-e589-865d-9cdd-5aa820ab71a4\",\"sha256\":\"7de88685916b4961a3c4be345184af00b9d74f73f139b0412497b8e9a7c2a86f\",\"tamperCost\":\"A …"
   }
  },
  "uuidna_forensics": {
@@ -19107,7 +19107,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72409,\"verified\":72409,\"unverified\":0,\"leanBacked\":72409,\"receipt\":\"02c9ad90-0326-833a-b44b-c156e16f7c3e\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
+   "excerpt": "{\"count\":72409,\"verified\":72409,\"unverified\":0,\"leanBacked\":72409,\"receipt\":\"1b2cd0d5-e589-865d-9cdd-5aa820ab71a4\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
   }
  },
  "uuidna_css": {
@@ -20254,7 +20254,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"89b9fccb\",\"theorems\":{\"count\":72409,\"verified\":72409,\"receipt\":\"02c9ad90-0326-833a-b44b-c156e16f7c3e\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
+   "excerpt": "{\"handle\":\"3e5ac723\",\"theorems\":{\"count\":72409,\"verified\":72409,\"receipt\":\"1b2cd0d5-e589-865d-9cdd-5aa820ab71a4\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
   }
  },
  "uuidna_quantum_profile": {
@@ -20369,7 +20369,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"555bb67b\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
+   "excerpt": "{\"handle\":\"c9d479e9\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
   }
  },
  "uuidna_social_profile": {
@@ -21623,7 +21623,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"fingerprint\":{\"count\":72409,\"fnvReceipt\":\"02c9ad90-0326-833a-b44b-c156e16f7c3e\",\"sha256\":\"56de6782167b3a0bb7cc9421b143883d6652230be4c114b2d5b349677c08ca23\",\"…"
+   "excerpt": "{\"fingerprint\":{\"count\":72409,\"fnvReceipt\":\"1b2cd0d5-e589-865d-9cdd-5aa820ab71a4\",\"sha256\":\"7de88685916b4961a3c4be345184af00b9d74f73f139b0412497b8e9a7c2a86f\",\"…"
   }
  },
  "uuidna_audit_agent_statement": {
@@ -23836,21 +23836,27 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   }
  },
  "uuidna_qc": {
-  "name": "get_qc",
-  "title": "Get qc",
+  "name": "fetch_qc",
+  "title": "Fetch qc",
   "annotations": {
    "readOnlyHint": true,
    "destructiveHint": false,
-   "idempotentHint": true,
-   "openWorldHint": false
+   "idempotentHint": false,
+   "openWorldHint": true
   },
   "effects": {
-   "network": false,
+   "network": true,
    "writes": false,
    "deletes": false,
    "spawns": false
   },
-  "description": "Get qc. Returns {definition,document,isQuantumComputer,metrics,claims,refused,…}.",
+  "why": {
+   "network": "qcFromWitnessDoor (mcp.ts)"
+  },
+  "observed": [
+   "network"
+  ],
+  "description": "Fetch qc. Returns {definition,document,isQuantumComputer,witnessed,witnessedWhy,…}.",
   "outputSchema": {
    "type": "object",
    "properties": {
@@ -23884,7 +23890,33 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
      }
     },
     "isQuantumComputer": {
-     "type": "boolean"
+     "type": "null"
+    },
+    "witnessed": {
+     "type": "null"
+    },
+    "witnessedWhy": {
+     "type": "string"
+    },
+    "definitionMet": {
+     "type": "object",
+     "properties": {
+      "ingredients": {
+       "type": "boolean"
+      },
+      "stages": {
+       "type": "boolean"
+      },
+      "metrics": {
+       "type": "boolean"
+      },
+      "all": {
+       "type": "boolean"
+      }
+     }
+    },
+    "impossibilityProof": {
+     "type": "null"
     },
     "metrics": {
      "type": "object",
@@ -24045,7 +24077,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-port-all·identity-and-classification\",\"packages\":28668,\"identities\":28668,\"classified\":11629,\"unclassified\":17039,\"domains\":27,\"remainder…"
+   "excerpt": "{\"definition\":\"alpine-port-all·identity-and-classification\",\"packages\":28669,\"identities\":28669,\"classified\":11629,\"unclassified\":17040,\"domains\":27,\"remainder…"
   }
  },
  "uuidna_interface": {

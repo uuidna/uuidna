@@ -128,7 +128,7 @@ curl -s -X POST https://uuidna.com/mcp -H 'content-type: application/json' \
 <a href="#uuidna-ports"><code>get_ports</code></a>
 <a href="#uuidna-publication"><code>get_publication</code></a>
 <a href="#uuidna-publish"><code>publish_article</code></a>
-<a href="#uuidna-qc"><code>get_qc</code></a>
+<a href="#uuidna-qc"><code>fetch_qc</code></a>
 <a href="#uuidna-quantum"><code>get_quantum</code></a>
 <a href="#uuidna-quantum-advantage"><code>get_quantum_advantage</code></a>
 <a href="#uuidna-quantum-message-demo"><code>get_quantum_message_demo</code></a>
@@ -1261,7 +1261,7 @@ Call `get_lattice` — the old name `uuidna_lattice` still answers · read-only 
 // arguments
 {}
 // answer (excerpt)
-{"stations":65536,"occupied":7136,"vacant":58400,"theoremsSeated":6873,"axiomsSeated":680,"problemsSeated":18,"collisions":[{"station":"000e","keys":["euler_ph…
+{"stations":65536,"occupied":7135,"vacant":58401,"theoremsSeated":6873,"axiomsSeated":680,"problemsSeated":18,"collisions":[{"station":"000e","keys":["euler_ph…
 ```
 
 **Parameters**
@@ -1384,7 +1384,7 @@ Call `get_laws` — the old name `uuidna_laws` still answers · read-only · ide
 
 The standing laws, each recomputed from the gate that enforces it, fused with every legal door and the live audit chain of every tools/call. {action:{agent,tool,statement,cited}} audits one agent action by every gate. Boundary declared — theorem drift_is_named_or_caught.
 
-uuidna's standing INVARIANTS, IN uuidna and each DEMONSTRATED, not asserted: every law states what holds AND recomputes its `holds` from the actual gate that enforces it (generate-all-from-Lean → single-source + git-diff; any-manual-fails → every theorem address recomputes, red on tamper; honesty-demonstrated → a fabricated theorem citation drains; the two captain coins conserved; zero runtime deps + clean security; Lean decides with no list between the kernel and its verdict; every lead goes to a kernel trial; compute once, save, pass on; receipts saved as computed). A law with holds:false is a red gate, not an opinion. Folds to one recomputable receipt. With no input it returns {laws:[{law,said,enforcedBy,holds,detail}],allHold,receipt} fused with the legal facts, the traitor catch, the rights, due process and the audit chain state; with {action} it returns law-audit's verdict: the adjudication, the honesty gate, the forensic audit of the cited theorems, the laws' state, the breaches and one receipt.
+uuidna's standing INVARIANTS, IN uuidna and each DEMONSTRATED, not asserted: every law states what holds AND recomputes its `holds` from the actual gate that enforces it (generate-all-from-Lean → single-source + git-diff; any-manual-fails → every theorem address recomputes, red on tamper; honesty-demonstrated → a fabricated theorem citation drains; the two captain coins conserved; zero runtime deps + clean security; Lean decides with no list between the kernel and its verdict; every lead goes to a kernel trial; compute once, save, pass on; receipts saved as computed). A law whose holds is false is a red gate, not an opinion. Folds to one recomputable receipt. With no input it returns {laws:[{law,said,enforcedBy,holds,detail}],allHold,receipt} fused with the legal facts, the traitor catch, the rights, due process and the audit chain state; with {action} it returns law-audit's verdict: the adjudication, the honesty gate, the forensic audit of the cited theorems, the laws' state, the breaches and one receipt.
 
 ### `get_reports` {#uuidna-reports}
 
@@ -1579,7 +1579,7 @@ Call `get_theorem_message` — the old name `uuidna_theorem_message` still answe
 // arguments
 {}
 // answer (excerpt)
-{"count":72409,"total":true,"failures":[],"receipt":"be4807c7-69cd-8a28-a6b3-91744c2f983d","honest":"THE TOTALITY SEAL: secure messaging is a TOTAL function on…
+{"count":72409,"total":true,"failures":[],"receipt":"9699273f-1b55-8cc4-8a72-b47d4dee8081","honest":"THE TOTALITY SEAL: secure messaging is a TOTAL function on…
 ```
 
 **Parameters**
@@ -1602,7 +1602,7 @@ Call `get_dictionary` — the old name `uuidna_dictionary` still answers · read
 // arguments
 {}
 // answer (excerpt)
-{"terms":72409,"skills":133,"principles":293,"receipt":"6d02a2c0-e34e-8e71-a430-7f02da2d5853","honest":"the lexicon is the ledger — every term sealed, every de…
+{"terms":72409,"skills":133,"principles":293,"receipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5","honest":"the lexicon is the ledger — every term sealed, every de…
 ```
 
 **Parameters**
@@ -1788,7 +1788,7 @@ Call `predict_gaps` — the old name `uuidna_predict` still answers · read-only
 // arguments
 {"likelihood":"all"}
 // answer (excerpt)
-{"total":67,"declaredDormantSkipped":34,"byLikelihood":{"high":0,"medium":67,"low":0},"gaps":[{"pattern":"unwired-script","likelihood":"medium","location":"src…
+{"total":66,"declaredDormantSkipped":34,"byLikelihood":{"high":0,"medium":66,"low":0},"gaps":[{"pattern":"unwired-script","likelihood":"medium","location":"src…
 ```
 
 **Parameters**
@@ -2281,7 +2281,7 @@ Call `get_due_process` — the old name `uuidna_due_process` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"verifiedAll":{"theorems":72409,"verified":72409,"unverified":0,"receipt":"6d02a2c0-e34e-8e71-a430-7f02da2d5853"},"guarantees":[{"key":"legal_verdict_is_exact…
+{"verifiedAll":{"theorems":72409,"verified":72409,"unverified":0,"receipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5"},"guarantees":[{"key":"legal_verdict_is_exact…
 ```
 
 **Parameters**
@@ -2376,7 +2376,7 @@ gen-mcp-docs sandbox: spawnSync refused while documenting (node)
 
 THE GRADUATION WALK as one call — runs the release wave (build → dry → legal → prose → fold → guard → next → mint) via one-receipt, the same walk the school teaches and the one receipt seals. LOCAL ONLY (spawns npm in the repo tree — orchestration, not pure compute; absent from the hosted Workers subset by construction). Green ends with the statement minted as a signed uuidna.com deposit — the diploma; red returns the first failing step with its exact GAP+FIX prompt. HONEST: the wave verifies and mints, it never judges the worth of the theorem — the credit law and the court do. Returns {ran,passed,step,tail}; ran:false = could not START here, a fact about the host, not the ledger. Boundary declared — theorem drift_is_named_or_caught.
 
-WHY `ran` IS A FIELD AND NOT AN INFERENCE. This tool spawns the walk, and `spawnSync` reports status null when the command never STARTED — node unresolvable, the spawn refused by the host, a signal before the first step. The result read `passed: r.status === 0`, which maps that null to false, so a walk that never began was served as {passed:false, step:"closed"}: the exact shape of a walk that ran to the end and was REFUSED. A caller decides by this — reads the tail, fixes the named step — and would have been aiming at a walk that never happened, on evidence that was never gathered. The distinction costs one boolean and it is not cosmetic: passed:false is a claim about the LEDGER, and this host could only ever have made a claim about ITSELF. Same defect as the arc receipt folding an unattempted phase (scripts/all-run.ts, phaseLeaf), as scripts/api.ts's shell throwers reporting "exit null", and as the `unmeasured` verdict green.ts already carries — a two-state instrument put to a three-state question. Served surfaces are where it costs the most, because the reader is not in the room.
+WHY `ran` IS A FIELD AND NOT AN INFERENCE. This tool spawns the walk, and `spawnSync` reports status null when the command never STARTED — node unresolvable, the spawn refused by the host, a signal before the first step. The result read `passed: r.status === 0`, which maps that null to false, so a walk that never began was served as {passed = false, step "closed"}: the exact shape of a walk that ran to the end and was REFUSED. A caller decides by this — reads the tail, fixes the named step — and would have been aiming at a walk that never happened, on evidence that was never gathered. The distinction costs one boolean and it is not cosmetic: passed = false is a claim about the LEDGER, and this host could only ever have made a claim about ITSELF. Same defect as the arc receipt folding an unattempted phase (scripts/all-run.ts, phaseLeaf), as scripts/api.ts's shell throwers reporting "exit null", and as the `unmeasured` verdict green.ts already carries — a two-state instrument put to a three-state question. Served surfaces are where it costs the most, because the reader is not in the room.
 
 ### `run_ci` {#uuidna-ci}
 
@@ -2536,7 +2536,7 @@ Call `get_coin_ledger` — the old name `uuidna_coin_ledger` still answers · re
 
 THE CAPTAIN-COIN ACCOUNT: who paid the two coins, when and where, in messaging handles — the agent (initialize clientInfo.name) folded to its handle, WHEN as the deposit's own handle (the timestamp is the handle itself — theorem drift_is_named_or_caught), WHERE as op+surface. Optional {handle} reverse-looks-up rows. HONEST: coins are records of judged work, not value; every row recomputes; the census receipt is order-invariant. Returns {payments,totalCoins,agents,receipt,honest} or the matching rows.
 
-THE ACCOUNTING THE CAPTAIN ORDERED (2026-08-23): deposits existed per call (_meta.deposit, gate-engine depositCoins — pure, deterministic) but no surface answered WHO had paid them, WHEN or WHERE. This register closes that: the agent name arrives once at initialize (clientInfo.name — read by nothing until now), each dispatch appends one DERIVED row (payment() in coin-ledger.ts: agentHandle = handleOf(address(agent)), when-handle = handleOf(deposit id) — the moment as content, the handle IS the timestamp), and coinCensus folds all rows order-invariantly so any observer lands on the same receipt. Session-lived by design — the deposits are eternal (each recomputes from op + gate receipt); this is the serving process's account of them. whoPaid(handle) answers the reverse question a receipt reader has: which agent, which op, stands behind this handle.
+THE ACCOUNTING THE CAPTAIN ORDERED (2026-08-23): deposits existed per call (_meta.deposit, gate.ts depositCoins — pure, deterministic) but no surface answered WHO had paid them, WHEN or WHERE. This register closes that: the agent name arrives once at initialize (clientInfo.name — read by nothing until now), each dispatch appends one DERIVED row (payment() in coin-ledger.ts: agentHandle = handleOf(address(agent)), when-handle = handleOf(deposit id) — the moment as content, the handle IS the timestamp), and coinCensus folds all rows order-invariantly so any observer lands on the same receipt. Session-lived by design — the deposits are eternal (each recomputes from op + gate receipt); this is the serving process's account of them. whoPaid(handle) answers the reverse question a receipt reader has: which agent, which op, stands behind this handle.
 
 ### `enroll_crew` {#uuidna-crew}
 
@@ -2860,7 +2860,7 @@ Call `audit_ledger_fingerprint` — the old name `uuidna_audit_ledger_fingerprin
 // arguments
 {}
 // answer (excerpt)
-{"fingerprint":{"count":72409,"fnvReceipt":"6d02a2c0-e34e-8e71-a430-7f02da2d5853","sha256":"1da7de576bad109917a23a393704c31eaf5b4127e5557c1794d1ac12440535cf","…
+{"fingerprint":{"count":72409,"fnvReceipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5","sha256":"5bd6b3437c388bc4b00252f20cbe58f70448174e487d69bba0585e87bbcc5ec2","…
 ```
 
 **Parameters**
@@ -3371,11 +3371,11 @@ Tag a DOI with the prefix it is registered under and the organisation that owns 
 
 A DOI is prefix/suffix and the PREFIX is registered to one organisation by one agency, so a prefix is the smallest fact that says who published — 10.3847 is the American Astronomical Society, 10.1088 is IOP Publishing (its publisher), 10.5281 is Zenodo. That makes a prefix the right tag for a door: it links a citation to the door that can serve it, and it is checkable. The owner names here are a CLAIM; the receipt is the agency itself, and verify asks it, reporting agreement, disagreement and unread as three states. Crossref NAMES an owner so agreement there is a name match; DataCite’s public prefix route confirms registration without naming one, so agreement there is the weaker claim and is reported as such. Prior art is computed from live doors rather than a hand-kept list: a subject with DOIs is a CREDIT and they come first, the captain last among claimants; a subject with none is the unclaimed, and the captain is then the only claimant. A claim outcome means THESE doors returned no DOI for THIS phrasing — the reach of a search, and a different phrasing routinely changes it.
 
-### `get_qc` {#uuidna-qc}
+### `fetch_qc` {#uuidna-qc}
 
-**Get qc.** Returns {definition,document,isQuantumComputer,metrics,claims,refused,…}.
+**Fetch qc.** Returns {definition,document,isQuantumComputer,witnessed,witnessedWhy,…}.
 
-Call `get_qc` — the old name `uuidna_qc` still answers · read-only · idempotent
+Call `fetch_qc` — the old name `uuidna_qc` still answers · read-only · reaches outside
 
 ```json
 // arguments
@@ -3404,7 +3404,7 @@ Call `get_port_all` — the old name `uuidna_port_all` still answers · read-onl
 // arguments
 {}
 // answer (excerpt)
-{"definition":"alpine-port-all·identity-and-classification","packages":28668,"identities":28668,"classified":11629,"unclassified":17039,"domains":27,"remainder…
+{"definition":"alpine-port-all·identity-and-classification","packages":28669,"identities":28669,"classified":11629,"unclassified":17040,"domains":27,"remainder…
 ```
 
 _No parameters._
@@ -3716,7 +3716,7 @@ Call `get_fingerprint` — the old name `uuidna_fingerprint` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"count":72409,"fnvReceipt":"6d02a2c0-e34e-8e71-a430-7f02da2d5853","sha256":"1da7de576bad109917a23a393704c31eaf5b4127e5557c1794d1ac12440535cf","tamperCost":"A …
+{"count":72409,"fnvReceipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5","sha256":"5bd6b3437c388bc4b00252f20cbe58f70448174e487d69bba0585e87bbcc5ec2","tamperCost":"A …
 ```
 
 _No parameters._
@@ -3733,7 +3733,7 @@ Call `run_trial` — the old name `uuidna_trial` still answers · read-only · i
 // arguments
 {}
 // answer (excerpt)
-{"count":72409,"verified":72409,"unverified":0,"leanBacked":72409,"receipt":"6d02a2c0-e34e-8e71-a430-7f02da2d5853","verdicts":[{"key":"mul9_1_1","name":"1·1 ≡ …
+{"count":72409,"verified":72409,"unverified":0,"leanBacked":72409,"receipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5","verdicts":[{"key":"mul9_1_1","name":"1·1 ≡ …
 ```
 
 _No parameters._
@@ -4161,7 +4161,7 @@ Call `get_cost` — the old name `uuidna_cost` still answers · read-only · ide
 // arguments
 {}
 // answer (excerpt)
-{"count":72409,"formalBytes":8261647,"bytesPerTheorem":114.09696308469941,"verifyOps":72409,"produceOverVerify":114.09696308469941,"largest":{"key":"a_template…
+{"count":72409,"formalBytes":8261651,"bytesPerTheorem":114.09701832645113,"verifyOps":72409,"produceOverVerify":114.09701832645113,"largest":{"key":"a_template…
 ```
 
 _No parameters._
@@ -5435,7 +5435,7 @@ Call `decode_theorem` — the old name `uuidna_decode` still answers · read-onl
 // arguments
 {}
 // answer (excerpt)
-{"polarities":{"minus":29061,"neutral":14392,"plus":28956,"capacity":{"minus":4,"neutral":2,"plus":4},"byRay":[{"ray":0,"minus":4182,"neutral":2035,"plus":4142…
+{"polarities":{"minus":29060,"neutral":14393,"plus":28956,"capacity":{"minus":4,"neutral":2,"plus":4},"byRay":[{"ray":0,"minus":4183,"neutral":2035,"plus":4142…
 ```
 
 **Parameters**
@@ -5737,7 +5737,7 @@ Call `get_receipt` — the old name `uuidna_unify` still answers · read-only ·
 // arguments
 {}
 // answer (excerpt)
-{"handle":"05c5dab7","theorems":{"count":72409,"verified":72409,"receipt":"6d02a2c0-e34e-8e71-a430-7f02da2d5853"},"domains":{"count":133,"verdict":"VERIFIED","…
+{"handle":"51dd9edd","theorems":{"count":72409,"verified":72409,"receipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5"},"domains":{"count":133,"verdict":"VERIFIED","…
 ```
 
 _No parameters._
@@ -5758,7 +5758,7 @@ Call `get_quantum_profile` — the old name `uuidna_quantum_profile` still answe
 // arguments
 {}
 // answer (excerpt)
-{"handle":"55612b88","identity":{"name":"uuidna","address":"fc511532-6e8a-8418-a522-a51b1d46a70c","aura":{"ray":2,"hue":34,"hsl":"hsl(34, 66%, 54%)","rgb":"#d7…
+{"handle":"a7d81418","identity":{"name":"uuidna","address":"fc511532-6e8a-8418-a522-a51b1d46a70c","aura":{"ray":2,"hue":34,"hsl":"hsl(34, 66%, 54%)","rgb":"#d7…
 ```
 
 _No parameters._

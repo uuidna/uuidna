@@ -382,7 +382,7 @@ check — the transcript is [the deposit record](/trials) itself, and each pract
    it, which is the law [`hexbit_is_four_qubits`](/theorem/hexbit_is_four_qubits) enforces for the unit and nothing enforced for the film.
    *Practice:* run `UUIDNA_METER=1 npm run x -- guard`, find a leaf whose subject is already sealed upstream, then
    ask the harder question — does its name still describe what it computes?
-8. **Discuss the open at school** — every lead enrolls on this page (48 in trial · 21 reopened · 38 refuted this generation, [the leads roster](/school#leads)). Leads in trial also sit in [open questions](/open-questions); a refutation is a measurement, a refusal a boundary. Local labs (`labOf`) recompute only the sealed half. Silence never refutes ([`silence_never_refutes`](/theorem/silence_never_refutes)).
+8. **Discuss the open at school** — every lead enrolls on this page (48 in trial · 20 reopened · 39 refuted this generation, [the leads roster](/school#leads)). Leads in trial also sit in [open questions](/open-questions); a refutation is a measurement, a refusal a boundary. Local labs (`labOf`) recompute only the sealed half. Silence never refutes ([`silence_never_refutes`](/theorem/silence_never_refutes)).
    *Practice:* open a lead in trial, name a finite structure, deposit the two coins
    ([`two_coins`](/theorem/two_coins)). A student's answer is a deposit, not a comment.
 9. **Quantum advantage is a worked MCP call** — the usable-column gap and the classical 2ⁿ cost are
@@ -920,7 +920,7 @@ Open any of them by its key; the skill column is the axis `uuidna_skill` serves.
 | THE FAMILIES, M | `FamiliesM.lean` | families | 67 | [`fam_machining`](/theorem/fam_machining) |
 | The congruence survey, ring 13 | `FermatRing13.lean` | fermat | 66 | [`coprime_sum_blocked_reduced_10_mod_99_part1`](/theorem/coprime_sum_blocked_reduced_10_mod_99_part1) |
 | The six-cube and its polarity double | `Equilibrium.lean` | wave | 65 | [`hexcube_degree_is_six_0`](/theorem/hexcube_degree_is_six_0) |
-| The quantum computer | `Quantum.lean` | quantum | 65 | [`all_signaling_duality`](/theorem/all_signaling_duality) |
+| The quantum state-vector algebra | `Quantum.lean` | quantum | 65 | [`all_signaling_duality`](/theorem/all_signaling_duality) |
 | The 8×8 core | `Core.lean` | z9-ring | 64 | [`mul9_1_1`](/theorem/mul9_1_1) |
 | The congruence survey, ring 3 | `FermatRing3.lean` | fermat | 63 | [`coprime_sum_blocked_reduced_10_mod_110`](/theorem/coprime_sum_blocked_reduced_10_mod_110) |
 | The congruence survey, ring 7 | `FermatRing7.lean` | fermat | 63 | [`coprime_sum_blocked_reduced_10_mod_93_part1`](/theorem/coprime_sum_blocked_reduced_10_mod_93_part1) |
@@ -1242,7 +1242,7 @@ Silence never refutes ([`silence_never_refutes`](/theorem/silence_never_refutes)
 **two-coin deposit**, never a comment ([`two_coins`](/theorem/two_coins)). The same record, addressed the
 same way, lives on [the leads page](/leads).
 
-**107 leads** — 48 in trial · 21 reopened · 38 refuted · 69 in trial. A refutation stands only when it involutes inside Lean — the lead's claim stated as a proposition named for its handle, and the kernel's proof of its negation; a reopened one keeps what it claimed, word for word.
+**107 leads** — 48 in trial · 20 reopened · 39 refuted · 68 in trial. A refutation stands only when it involutes inside Lean — the lead's claim stated as a proposition named for its handle, and the kernel's proof of its negation; a reopened one keeps what it claimed, word for word.
 
 - **trial** · `94f264b4` — KEY_BITS names occupancy × fold (UUID_BITS × COINS) and occupancyTapeOf packs yang‖yin from the two boards, but encrypt still samples the 256-bit tape from PBKDF2 beside that occupancy.
 - **trial** · `de5612a2` — The 42-state paired walk: doubling in Z/9 (period 6) against stepping by two in Z/7 (period 7). Coprime, so the pair has period exactly 42 and visits all 42 states before returning. Forward and inverse walks meet at step…
@@ -1377,8 +1377,8 @@ same way, lives on [the leads page](/leads).
   <br><small>PAID. statementCensus() is the Lean-derived census (entries/distinct/renamings); theorems().length and PRINCIPLES.length are its axes. countsGaps holds prose surfaces to the live figures; expectedGaps refuses frozen expected* = N / .length === NNN in the gate chain; censusGaps (g…</small>
 - **refuted** · `ef58b583` — An involution alone is barren: dz reaches exactly two states from any seed, alternating with doubling reaches all ten. The productive partner is the IRREVERSIBLE one — dz is reversible and free, doubling collapses.
   <br><small>PAID / SEALED. Phase.lean seals dz_loses_nothing (bijection → reversible → barren alone), doubling_collapses_nine (ten→nine, 0 and 9 share an image), and maps_differ_in_reach (10 ≠ 9). Thermodynamics.lean seals reversible_erases_nothing beside Landauer. src/separation.ts + 12 tes…</small>
-- **reopened** · `050407c2` — refused[] in this very file is read by NO finder. Seven readers open leads.json; none looks at the refusals.
-  <br><small>claimed: <q>PAID. src/refused.ts + refused-hosts.ts read hosts from lean/leads.json refused[] (a single source list); refusedReaches fails the gate on fetch("https://…") to a refused host and stays quiet on mention, bare hostname, outbound href, and its own fixtures (e5167a2d + src/quantum/o…</q> · owes the sealed theorem that proves what it meant</small>
+- **refuted** · `050407c2` — refused[] in this very file is read by NO finder. Seven readers open leads.json; none looks at the refusals.
+  <br><small>PAID. src/refused.ts + refused-hosts.ts read hosts from lean/leads.json refused[] (a single source list); refusedReaches fails the gate on fetch("https://…") to a refused host and stays quiet on mention, bare hostname, outbound href, and its own fixtures (e5167a2d + src/quantum/o…</small>
 - **refuted** · `8827e107` — The hosted MCP bills a call that is missing a required argument
   <br><small>PAID. mcp-http.ts validates required arguments before tool.run and before depositCoins — same wording as callTool; a missing arg throws and returns isError with no _meta.deposit (8c5ef39b). src/mcp-surface.test.ts holds every required-argument edge tool refuses an empty call and …</small>
 - **refuted** · `b13fd37a` — Three generators are owned by nothing: gen-prose-evidence, gen-handles, gen-captain-claims-complete run in neither reconcile nor audit (all three already sit in lean/dormant-scripts.json).
@@ -1499,12 +1499,12 @@ spends to learn what the tree already knows. Each row prices one opening questio
 
 | Question | Read (tokens) | Sealed call | Ratio | The door |
 | --- | ---: | ---: | ---: | --- |
-| how many theorems are sealed? | 6,146,815 | 6 | 1,024,469× | `theorems().length` |
-| what does the tree hold right now? | 6,174,663 | 225 | 27,442× | `npm run state` |
-| which Alpine domains are ported? | 1,824,564 | 350 | 5,213× | `portsCensus()` |
+| how many theorems are sealed? | 6,147,064 | 6 | 1,024,510× | `theorems().length` |
+| what does the tree hold right now? | 6,174,912 | 225 | 27,444× | `npm run state` |
+| which Alpine domains are ported? | 1,824,802 | 350 | 5,213× | `portsCensus()` |
 | is the tree green to release? | 1,223,859 | 65 | 18,828× | `leads-gate + gate-receipt --verify` |
 
-Median ratio **27,442×**. Tokens are estimated at four bytes each — an approximation, and
+Median ratio **27,444×**. Tokens are estimated at four bytes each — an approximation, and
 applied identically to both sides, so the RATIO survives it even where the absolute figure would not.
 A high number is not a good score. It is the cost of not knowing the door, and every one of those tokens is spent
 re-deriving something the tree already sealed.
@@ -1517,8 +1517,8 @@ fetched only if someone actually wants it.
 
 | The message is about | Payload (bytes) | Address (bytes) | Not sent |
 | --- | ---: | ---: | ---: |
-| the whole Alpine catalogue | 7,298,258 | 16 | 456,141× |
-| the sealed ledger | 24,587,263 | 16 | 1,536,703× |
+| the whole Alpine catalogue | 7,299,210 | 16 | 456,200× |
+| the sealed ledger | 24,588,258 | 16 | 1,536,766× |
 | the leads record | 98,670 | 16 | 6,166× |
 
 This is NOT compression. Nothing is made smaller — the bytes are simply not sent, and stay fetchable at request

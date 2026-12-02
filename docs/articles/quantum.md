@@ -1,11 +1,11 @@
 ---
-title: "The quantum computer"
+title: "The quantum state-vector algebra"
 description: "Computed from lean/Quantum.lean — 65 sealed theorems, every claim citing its proof."
 ---
 
-# The quantum computer
+# The quantum state-vector algebra
 
-> The QUANTUM computer — the exact facts the classical state-vector code (src/quantum.ts) computes: the Born rule on the Bell state, no-signaling marginals, superposition, GHZ(3) and the W state, the gate truth-tables (CNOT, Toffoli, SWAP), the phase-gate algebra (S·S=Z, Z²=I, S·S†=I), Pauli anticommutation (XZ=−ZX), the Deutsch–Jozsa interference (balanced cancels, constant reinforces), the entanglement determinant (a·d−b·c), and the orthogonal Bell basis. the algebra of a CLASSICAL computation on integer positions — 2^n amplitudes, exponential, NO quantum advantage— no channel, no FTL. — held by [bell_born_weights](/theorem/bell_born_weights) and its 64 siblings below.
+> The quantum state-vector algebra, read against ISO/IEC 4879:2024 clauses 3.4.22 (quantum simulator), 3.4.8 (quantum processor) and 3.4.10 (quantum computer); their definitions are ISO's own, unrestated, at https://www.iso.org/obp/ui/en/#iso:std:iso-iec:4879:ed-1:v1:en. Which term applies is decided by NIST and CERN through qpu's witness door, never here. The sealed values: the exact facts the classical state-vector code (src/quantum.ts) computes: the Born rule on the Bell state, no-signaling marginals, superposition, GHZ(3) and the W state, the gate truth-tables (CNOT, Toffoli, SWAP), the phase-gate algebra (S·S=Z, Z²=I, S·S†=I), Pauli anticommutation (XZ=−ZX), the Deutsch–Jozsa interference (balanced cancels, constant reinforces), the entanglement determinant (a·d−b·c), and the orthogonal Bell basis. the algebra of a CLASSICAL computation on integer positions — 2^n amplitudes, exponential, NO quantum advantage— no channel, no FTL. — held by [bell_born_weights](/theorem/bell_born_weights) and its 64 siblings below.
 
 **65 theorems** and **11,083 decided cases**, from [bell_born_weights](/theorem/bell_born_weights) onward, each checked by the kernel in <a href="/lean/Quantum.lean">lean/Quantum.lean</a>, axiom-free against the bare Lean kernel. The case count is what the generator's own walk visited while computing the facts — the ledger's tally, never a number typed into prose. This article is computed from the ledger — nothing here is authored, and every claim carries its citation. 16 of its 65 theorems seal a BOUNDARY rather than a capability — naming what the model does not do, where it fails, or what it excludes — starting with [bell_born_weights](/theorem/bell_born_weights). A boundary stated here is decided.
 
@@ -468,7 +468,7 @@ The ledger holds this as [bell_agreement_carries_no_command](/theorem/bell_agree
 
 
 ::: warning 
-The QUANTUM computer — the exact facts the classical state-vector code (src/quantum. The boundary is confirmed by the wing's own sealed theorems — e.g. [bell_born_weights](/theorem/bell_born_weights) — never merely denied.
+The quantum state-vector algebra, read against ISO/IEC 4879:2024 clauses 3. The boundary is confirmed by the wing's own sealed theorems — e.g. [bell_born_weights](/theorem/bell_born_weights) — never merely denied.
 :::
 
 *Computed from the sealed ledger. Re-verify any theorem with `npm run lean`; the article regenerates with `npm run editorial`.*

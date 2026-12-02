@@ -17,7 +17,7 @@ closes it. Figures record what the tree holds, not that it is true
 | Name | `@uuidna/uuidna` |
 | Version | 0.3.1 |
 | Variant | npm package, ESM, 0 runtime dependencies, 16 export paths |
-| Date | 2026-11-24 |
+| Date | 2026-12-02 |
 | Licence | CC-BY-NC-ND-4.0 |
 
 ## Work task (5.1.3.4)
@@ -59,12 +59,12 @@ simulation served locally up to 16 qubits.
 
 ## Limits and known limitations (5.1.5.4)
 
-282 open lead(s) ship as known limitations, each closing when a UUID program decides it (`run.program`) or a
+291 open lead(s) ship as known limitations, each closing when a UUID program decides it (`run.program`) or a
 verdict settles it:
 
 | Source | Open leads |
 |---|---|
-| mcp-self-sufficiency | 200 |
+| mcp-self-sufficiency | 209 |
 | refusals | 36 |
 | api-github-audit | 35 |
 | api-search-feed | 7 |

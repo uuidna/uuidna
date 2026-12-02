@@ -1,22 +1,22 @@
 {
   "definition": "alpine-port·theorem·axiom·discovery",
-  "packages": 28668,
-  "origins": 16105,
+  "packages": 28669,
+  "origins": 16106,
   "bindings": {
     "harmonised": 2054,
     "crypto": 3085,
-    "port": 23529
+    "port": 23530
   },
   "bindingOrigins": {
     "harmonised": 1288,
     "crypto": 2818,
-    "port": 13856
+    "port": 13857
   },
   "theorems": [
     {
       "key": "the_os_is_bootable_quantum",
-      "packages": 23529,
-      "origins": 13856
+      "packages": 23530,
+      "origins": 13857
     },
     {
       "key": "sha256_grover_margin_is_the_address",
@@ -96,19 +96,19 @@
   ],
   "harvest": [
     {
-      "key": "alpine_bindings_partition_packages_28668",
-      "fragment": "2054+3085+23529=28668",
-      "lean": "theorem alpine_bindings_partition_packages_28668 : (2054 + 3085 + 23529 = 28668) := by decide",
-      "packages": 28668,
-      "origins": 16105,
+      "key": "alpine_bindings_partition_packages_28669",
+      "fragment": "2054+3085+23530=28669",
+      "lean": "theorem alpine_bindings_partition_packages_28669 : (2054 + 3085 + 23530 = 28669) := by decide",
+      "packages": 28669,
+      "origins": 16106,
       "sample": "every package holds exactly one binding — the classes are exhaustive and disjoint"
     },
     {
-      "key": "alpine_binding_origins_overcount_16105",
-      "fragment": "1288+2818+13856=17962",
-      "lean": "theorem alpine_binding_origins_overcount_16105 : (1288 + 2818 + 13856 = 17962) ∧ (17962 - 16105 = 1857) := by decide",
-      "packages": 28668,
-      "origins": 16105,
+      "key": "alpine_binding_origins_overcount_16106",
+      "fragment": "1288+2818+13857=17963",
+      "lean": "theorem alpine_binding_origins_overcount_16106 : (1288 + 2818 + 13857 = 17963) ∧ (17963 - 16106 = 1857) := by decide",
+      "packages": 28669,
+      "origins": 16106,
       "sample": "1857 origins ship into more than one class — origins do NOT partition"
     }
   ],
@@ -119,6 +119,6 @@
     "exposed": 0,
     "refuted": 0
   },
-  "receipt": "e604bffd-0b0a-899b-bf71-910648ac405f",
+  "receipt": "0bfdd894-5028-88af-8b46-0ba316eacd0a",
   "honest": "Alpine port census: harmonised skill witnesses, crypto-census bindings, port-only identities, harvest fragments decide() confirms but the ledger does not seal, and axiom-hunt exposed runtime assumptions. Integrity and meaning only — nothing installed, linked, or executed. Desk proposes; captain seals."
 }

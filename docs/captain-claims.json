@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-24",
+  "generated": "2026-12-02",
   "captain_authority": "a93c01a5-64e8-8356-ab64-1b73550ce39e",
   "coins_held": 2,
   "total_claimed": 72409,
@@ -6926,455 +6926,455 @@
       "key": "bell_born_weights",
       "lineAddress": "191a2aea-fc25-85cc-8c2f-af14baa3aa3f",
       "address": "8061c171-a357-8e00-89f5-cc5fe1ab0e21",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "bell_normalized",
       "lineAddress": "6fde8cc8-5e5c-8e1b-a542-04c0ba1730f2",
       "address": "c34d05c7-17cc-8945-9b85-610c880cacc3",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "bell_perfect_correlation",
       "lineAddress": "e8b143cc-7171-803f-a873-790b076b4da9",
       "address": "d5172953-b377-87a8-8203-cd4c4eea8ab0",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "bell_no_signaling",
       "lineAddress": "5ebf480a-db0c-86a3-84f2-3e77245161b9",
       "address": "3c353182-17d6-80fe-8a62-048bfce00645",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "superposition_h0",
       "lineAddress": "88dbab62-7def-85f8-9523-a164296dce72",
       "address": "d9cca6d4-e4f0-83e7-814c-31ed60056215",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "ghz3_two_outcomes",
       "lineAddress": "34b8c6bc-14c1-83f4-b7ad-cbca6abdc5d6",
       "address": "42dba7fc-c2c8-835e-acec-abb79bd7216b",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "ghz3_normalized",
       "lineAddress": "34d602f2-a34e-8b8e-b3b9-1728a779621a",
       "address": "2d142249-e1c3-8997-a8bd-c782917bcacb",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "cnot_truth_table",
       "lineAddress": "33b94bf2-f08c-87c6-95fb-d8a2b784eedc",
       "address": "fca614ee-e650-84cc-a022-3abc992a0d32",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "cnot_involution",
       "lineAddress": "7ba18992-7e5c-8a9d-8c11-c30aa0d24b23",
       "address": "53fb7b8c-8cc8-8247-992c-af2b44570237",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "toffoli_truth_table",
       "lineAddress": "f3987326-d7b9-8241-8820-2f64c07c7a6e",
       "address": "543e1dc3-9ea6-8081-a383-98c7701453b8",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "swap_truth_table",
       "lineAddress": "fe061e25-17ac-8e38-a03b-cc225123ab4b",
       "address": "b75abf03-28fc-8d95-9fcc-02ca0cc86e7a",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "s_squared_is_z",
       "lineAddress": "5b30fc0b-a498-8296-bd93-8b66ba5fb9b0",
       "address": "c3b7e436-cd46-80d9-b16f-470d9a86af3a",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "z_involution",
       "lineAddress": "5b640de2-eef6-8fba-addd-49ec2c36451e",
       "address": "4e887a70-69d3-8653-b854-ec43e767806d",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "s_dagger_inverse",
       "lineAddress": "02e26d53-526e-8fd6-b56c-ad9a7487e83c",
       "address": "fbf3155d-1b2d-8175-ba36-5928c969ebef",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "pauli_x_involution",
       "lineAddress": "9ef0fabe-a75f-8e92-adb1-557cdb7a374a",
       "address": "ebf7e128-f112-843c-80c8-0f4973febaac",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "swap_involution",
       "lineAddress": "c351e465-964c-834d-80b7-4d20974e229c",
       "address": "3b9198b5-d7be-8784-a39b-28c6ac6c18d1",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "toffoli_involution",
       "lineAddress": "08b57795-be29-846d-869c-8c7e7d5e2794",
       "address": "51a993a8-70bc-81c3-b103-7d6bee950124",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "cz_involution",
       "lineAddress": "eaf9be61-2112-8948-9f29-68db9348616f",
       "address": "56c93fba-4094-8af7-ad69-b67f8fffa1f8",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "h_involution_on_zero",
       "lineAddress": "0d161c09-405e-859c-a2cc-fec22f02fb5d",
       "address": "6f128411-8af5-8982-bb37-8a9f7e8d27c8",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "s_fourth_is_identity",
       "lineAddress": "91bbc80e-0690-8ac6-b7cf-8a8a3c138c82",
       "address": "d7d9341c-6fa1-8115-98cd-7497d80067f1",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "dj_balanced_cancels",
       "lineAddress": "e2746866-00e5-8df1-a432-af970a380611",
       "address": "4611f61e-c45b-8a51-8f50-85b8cd8464c5",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "dj_constant_reinforces",
       "lineAddress": "975f5c24-8781-8774-a56f-ffe5ad99a3de",
       "address": "4bf9053c-0cf0-8251-87d1-6ace6d05aac5",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "entanglement_determinant",
       "lineAddress": "d661ae1d-41dd-8525-ab04-379c1a0edcc8",
       "address": "191c996f-ddba-810f-aa45-990b16cd8f9a",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "pauli_x_z_anticommute",
       "lineAddress": "d979eb94-013d-8b5f-ba94-a1583208ec84",
       "address": "893616a3-26aa-8ebe-87b6-8c05f7c29db2",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "w_state_three_outcomes",
       "lineAddress": "6539606e-5ff7-865a-9323-a9d21d45ab6a",
       "address": "5603d0c0-f672-8c2b-9037-7cc9a9ddfa43",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "w_state_normalized",
       "lineAddress": "dec5c1db-4323-8780-a57e-84183f5683a7",
       "address": "dbc28c47-fd7d-88ca-a1ab-6d11187a55f6",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "bell_basis_orthogonal",
       "lineAddress": "a58b9360-d5e0-80a7-94d0-e2a26659ccc7",
       "address": "ba1b75da-fec3-8651-9155-36127cccf949",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "n_qubit_dimension",
       "lineAddress": "eae845a7-dd13-8f41-9f68-63f964e9a189",
       "address": "7ec03d8b-b207-8971-b880-26ae9bd99276",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "served_qubit_ceiling",
       "lineAddress": "84a018f6-bdd7-86ff-b65a-92636341caba",
       "address": "c18c0811-5c72-8b2d-864c-2765f5a10360",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "gate_error_baseline_class",
       "lineAddress": "4393067b-edcc-8be9-8118-fa0647028e77",
       "address": "cfe28f0e-8bcf-89b7-992c-4f8999a3a458",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "tensor_dimension_multiplies",
       "lineAddress": "18082ed0-9c74-8f5d-ae76-425b87ea8032",
       "address": "a249e63a-f016-8a71-bbf1-a22e38f27c12",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "pauli_group_order_16",
       "lineAddress": "c310063c-0140-8011-b368-8a32debe3369",
       "address": "939d2d4e-8313-8d02-bdbb-b15b8360d718",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "closure_is_coprime",
       "lineAddress": "cf84d17d-3117-85c0-99cb-59500ee66ae3",
       "address": "43c6cd84-652c-8440-a6d2-70451263ad09",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "types_count_as_arithmetic",
       "lineAddress": "9753cbce-dce4-8b5b-9fc8-a792825e175f",
       "address": "bfd9ecb4-4a25-8799-83f0-b863424c53bb",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "sixteen_connectives",
       "lineAddress": "fe946c0b-e947-86be-8f14-7340f1df603a",
       "address": "e9855cce-a56f-86a1-8922-2fcc73950b4d",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "real_pauli_group_order_8",
       "lineAddress": "1d411747-9e8c-8859-a21a-c4d0298e38cb",
       "address": "c740ada8-d8f0-88ff-8390-093c538b6eba",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "four_messages_two_bits",
       "lineAddress": "70d25132-7633-8fe1-8fd3-01786136d573",
       "address": "56cbf829-b4d7-86b3-80df-74a57036fba2",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "clifford_group_order_24",
       "lineAddress": "bd8aa976-ecf2-8c64-80c9-66e8adf0ab5a",
       "address": "f633424a-1060-8df9-9923-da44470bd7f9",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "phase_gate_order_ladder",
       "lineAddress": "ab2096e0-548b-8504-afee-3ce29ea3aba4",
       "address": "b762b1c9-daa6-8a7b-b543-e32db504e95c",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "chsh_beats_classical",
       "lineAddress": "c9572a43-6ef1-8c8d-a375-f51a77adc7a2",
       "address": "26a4cd00-d14a-8670-bdf6-f8862c37ef1f",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "no_cloning_dimension",
       "lineAddress": "5e1325d9-fefe-8359-8473-b496dfb4be6f",
       "address": "ab7f85c4-4664-8b21-93cc-fd497eda0c48",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "hadamard_conjugates_x_to_z",
       "lineAddress": "06a671f1-7a42-8765-8e96-c8074676555e",
       "address": "4baf249b-d5e9-8462-8844-d10c5de3de43",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "bell_stabilized_by_xx",
       "lineAddress": "547a5f80-b0bc-8f57-aff9-03abcecb937a",
       "address": "c72f62d7-7970-8940-8c36-4616b2b8fb00",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "bell_zz_even_parity",
       "lineAddress": "c84f5c6f-bf4b-8286-8391-1ac8ace0fbd5",
       "address": "ddc42a0c-a0ca-8f24-aae7-eb5866aa3891",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "ghz_stabilized_by_xxx",
       "lineAddress": "23e4d33f-607f-8286-85bc-74207c56a0d8",
       "address": "04f6fadc-3e65-89d7-8db0-d36b59835cb2",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "superdense_two_bits",
       "lineAddress": "52b74027-beba-852d-996d-7dcc1a5c159c",
       "address": "5d804972-15f7-80b9-956d-71ef7f4a53db",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "teleportation_four_corrections",
       "lineAddress": "1498f7b0-8959-874a-873a-48d07f2461f3",
       "address": "e4bfa900-c11a-8caf-b328-569ca3f63d2f",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "usable_gap_eighty_bits",
       "lineAddress": "d878c30c-a500-857a-8732-894f5ac5cb13",
       "address": "50acbe64-acae-84a2-b968-bd7a1bbad79b",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "teleportation_costs_two_coins",
       "lineAddress": "1c551db4-4b66-8484-8807-0b67d7712b9b",
       "address": "da172ef0-1260-8387-925b-1abf52a31279",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "majority_vote_is_floor_half",
       "lineAddress": "a56f21ed-f629-81d4-bacb-f5c1145244e6",
       "address": "a9dd1801-0fe7-8e26-9d62-7016707f58e3",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "register_exceeds_served",
       "lineAddress": "8a865ccd-54d5-82f7-8f4b-23478667fecc",
       "address": "c2ded75b-c60f-8186-8368-04bdad7967ec",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "store_fold_order_invariant",
       "lineAddress": "398b5a23-06e7-86c6-b883-ab245afe9496",
       "address": "53f27ea6-c84c-8b5f-8429-05830e9b7899",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "store_fold_change_moves_receipt",
       "lineAddress": "03b46a9c-91d2-8dbf-820e-d09023ffb44c",
       "address": "99dbc484-8da2-865a-ad5b-b9f96a40771d",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "message_qubit_cap_states",
       "lineAddress": "5938182c-0a6d-8d42-926e-9c4fcfb451bf",
       "address": "a9e9bc38-7174-8494-8244-4de50dcacb5f",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "merkle_sort_invariant",
       "lineAddress": "ba14327d-c252-88d3-a3b0-69cdfde5e850",
       "address": "cd5736db-de9c-8d55-bff0-c13f896e5123",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "all_signaling_duality",
       "lineAddress": "a67d228a-f91c-8fc5-a9cd-738397e4358c",
       "address": "6e912d93-5654-8b5d-9926-f1f36d7184ac",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "hexbit_slit_visibility",
       "lineAddress": "2e29a642-38f5-852a-ace3-adc2243a1a12",
       "address": "0033f4bf-1edc-87c3-938e-b773776e629d",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "hexbit_slit_cross_is_overlap",
       "lineAddress": "03a9c9f9-336d-8f22-9c1c-de6b9701398e",
       "address": "59cce03e-32ae-89ed-9fe8-fa73c8a9ded5",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "mul_add_by_induction",
       "lineAddress": "55ca052b-37ca-899a-91d9-5a09373698c2",
       "address": "31b0a2b4-984a-8a28-a674-14fd61fb45f9",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "mul_assoc_by_induction",
       "lineAddress": "10945cdc-3a9a-8a7d-8058-0e139c28232a",
       "address": "eb8878ba-226b-8dfe-a5c4-920c70e8ead2",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "n_qubit_dimension_all",
       "lineAddress": "1cfc208d-c89f-8b4b-a0e0-84d0d5f09ac4",
       "address": "e6c9f082-ccc9-833a-a2fa-02523aef6a7d",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "one_more_qubit_doubles",
       "lineAddress": "6bfef1c4-d7df-8633-9727-9550fd3895a4",
       "address": "900ed39d-b6ed-82f9-8bce-85d3011e8d31",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "shl_pow",
       "lineAddress": "82e13789-711b-8680-8120-77ba855ef894",
       "address": "f23de8cc-1a7b-8e47-b3e5-2986783b921f",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "shift_is_the_dimension",
       "lineAddress": "a42ee198-1961-8c86-b565-9a43a7c892d6",
       "address": "b0f4286a-8109-88f8-8f05-40a20a39b997",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "bell_agreement_carries_no_command",
       "lineAddress": "d566a55c-42ce-8b09-9a7c-ff2c62d53820",
       "address": "0c98a2b5-9373-82a1-b3af-00f5c02219bf",
-      "principle": "The quantum computer",
+      "principle": "The quantum state-vector algebra",
       "held": "discovery+formalisation"
     },
     {
@@ -9951,8 +9951,8 @@
     },
     {
       "key": "a_template_distinguishes_only_by_its_variable",
-      "lineAddress": "872d716d-b4dd-883f-9c77-28f9521d8406",
-      "address": "f60760a6-9e10-8cb4-b351-9ab9eeed5ee7",
+      "lineAddress": "d176b700-56a1-8358-b229-d4afb60851b8",
+      "address": "a4042267-67b1-83ce-9498-78f745c0e4a0",
       "principle": "The site build as arithmetic",
       "held": "discovery+formalisation"
     },
@@ -10436,8 +10436,8 @@
     },
     {
       "key": "the_store_footprint_is_its_folders",
-      "lineAddress": "a6a11be9-be79-8212-bf69-4060299f2a4a",
-      "address": "4adf13e1-6e06-8f6f-bef9-8f8415fc4e1d",
+      "lineAddress": "3abf9e0c-3e9f-8e87-a8e8-dd54cac87c7c",
+      "address": "3e46f449-e1fa-806a-8ccc-89727bef1159",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
@@ -481576,8 +481576,8 @@
     },
     {
       "key": "context_windows_are_transient_hexbits",
-      "lineAddress": "22c5677c-10e8-8d55-95b2-13e310156588",
-      "address": "179eb662-7380-8d37-bbb4-9847579dba99",
+      "lineAddress": "eeddff70-bfdd-84c1-9585-69fc018619c2",
+      "address": "f9d51b74-2803-8fef-8e22-6f44f08b2d1c",
       "principle": "The models",
       "held": "discovery+formalisation"
     },
@@ -501689,8 +501689,8 @@
     },
     {
       "key": "the_generated_closure_partitions_into_three_kinds",
-      "lineAddress": "f735556e-2c04-8cde-b325-cb0662e48143",
-      "address": "93a4a8e1-be9d-82c3-9d02-8c24701d6bea",
+      "lineAddress": "f592b2d9-0c47-8428-a2ca-a1338defe278",
+      "address": "5e511511-3f5b-8482-b3d7-b6344c5da9e2",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501703,15 +501703,15 @@
     },
     {
       "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-      "lineAddress": "23aa83f7-320f-81cb-8722-5af14d86d698",
-      "address": "949d91f5-e39a-8742-a31c-b9b373f72f69",
+      "lineAddress": "b39e0ead-d401-8200-a9c7-3295c8a51979",
+      "address": "f28e51b5-9acc-8b8b-9f75-6fcba635adad",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "lineAddress": "b7aa78e1-97a6-8f67-a02a-b76d9488e550",
-      "address": "9c052c12-8ebe-88d6-97ab-01906ae76d12",
+      "lineAddress": "e5c398e9-868c-8d38-812d-d79921e2b314",
+      "address": "7bcb64cb-76ea-83b2-94d3-fcb652e81859",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -509860,7 +509860,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "14e58a99-c0e0-8745-8146-44afe8271040",
+  "claim_receipt": "a6c33246-c250-84e8-aac6-aacb29482bdb",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",
