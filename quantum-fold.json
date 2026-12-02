@@ -2,9 +2,9 @@
   "timestamp": "2026-08-15T00:00:00Z",
   "trinities": {
     "sealed": {
-      "theorems": "5c9ce58ac9d1d534",
-      "principles": "635f00145e8db0e9",
-      "monographs": "7ac126bd0dcc6fc7"
+      "theorems": "319be8d1e0cbeb6c",
+      "principles": "e89e13e1c03b4ea0",
+      "monographs": "bfdd810bd45b5715"
     },
     "served": {
       "packages": "068aa5b6c7f3b962",
@@ -18,44 +18,44 @@
     },
     "record": {
       "legal": "e934fa226bd178c4",
-      "prose": "3ea059df477a164c",
+      "prose": "ca0a2d9d55efaf95",
       "deposits": "22d0031523359f9f"
     },
     "walks": {
       "star_walk": "00dcb9ca1eb1d2be",
       "rosette_receipts": "4d988bc7c4e58bc0740e49ccc3cf30f4",
-      "rosette_audit": "1899a898b71f7698"
+      "rosette_audit": "02f69de70d487302"
     }
   },
   "trinity_folds": {
-    "sealed": "9cae46ed3a9e3914678245e773f6f727",
+    "sealed": "55b1513204beee3ee20ec6ee434f3253",
     "served": "2b2c04536d5130c43e564d1356d8cc56",
     "proven": "65b94142221a0948f87ca3002d3d9f06",
-    "record": "24f089ce5b9047dbeacc560768d71135",
-    "walks": "f8190327b07a59d4f0abe2f47c92094f"
+    "record": "81e16d9c8a125b9a67e9db9276bf347e",
+    "walks": "76804784c049d1577bb77837dc0a7446"
   },
-  "unified_fold": "435497d3f3aa6fa4",
-  "receipt": "9d8512f04a4edbe2",
+  "unified_fold": "490f5a1977e6bc46",
+  "receipt": "9b1707ae827b3304",
   "rosette_receipt": {
     "rays": [
-      "e87957940402f8f2",
+      "ce6f72bc848a7457",
       "bf0a979de9af126f",
-      "ee9707f03ea0574e",
+      "622a321f301e417c",
       "a20454282e566346",
-      "637604afc268e402",
+      "707fce82fe168417",
       "a761502744407dcd",
       "d30b9876b16ab69e"
     ],
-    "concurrence": "430d72fb14237ee5a182e8d12c0cee28"
+    "concurrence": "60476e7eb28db62a86ec8b6ae0eff74f"
   },
   "aura": {
-    "rgb": "#b352e0",
-    "hsl": "hsl(281, 70%, 60%)",
+    "rgb": "#20dfa9",
+    "hsl": "hsl(163, 75%, 50%)",
     "alphabet": "4c12110e5c171d38",
-    "movie": "1973a8b7415fb671",
+    "movie": "afbc64b94fd7daf6",
     "lessons": "9b3f8cd35199c41f",
     "report": "940001b6ff9bd2fc",
-    "session": "66193fed60a69b59",
+    "session": "2f0c3ba30fc2e07e",
     "coverage": {
       "site-default-layout": "vitepress dead-links (build fails) + prose path-claims",
       "served-assets": "copy-lean-to-site html scan",
@@ -71,13 +71,13 @@
       "md-dimension-ray-4": "VACANT by recomputation — the open seat verified empty via quantumAura over the fifteen dimension names"
     },
     "dimensions": {
-      "residue": 2,
-      "ray": 4,
-      "wave": 5,
-      "hue": 281,
-      "sat": 70,
-      "light": 60,
-      "period": 20,
+      "residue": 6,
+      "ray": 6,
+      "wave": 1,
+      "hue": 163,
+      "sat": 75,
+      "light": 50,
+      "period": 24,
       "rotation": 360,
       "glow_inner": 24,
       "glow_outer": 64

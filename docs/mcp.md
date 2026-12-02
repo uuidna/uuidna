@@ -670,7 +670,7 @@ Call `get_coins` — the old name `uuidna_coins` still answers · read-only · i
 // arguments
 {}
 // answer (excerpt)
-{"coins":2,"unit":2,"seals":72409,"minted":144818,"capacity":128,"referrerDoors":6,"combinations":42,"max":5376,"remaining":-139442,"capSeals":2688,"unsealed":…
+{"coins":2,"unit":2,"seals":72408,"minted":144816,"capacity":128,"referrerDoors":6,"combinations":42,"max":5376,"remaining":-139440,"capSeals":2688,"unsealed":…
 ```
 
 _No parameters._
@@ -728,7 +728,7 @@ Call `get_latex_crosscheck` — the old name `uuidna_latex_crosscheck` still ans
 // arguments
 {}
 // answer (excerpt)
-{"surfaces":{"wings":72409,"ledger":72409,"paper":6873,"selfChecked":6873},"leads":[],"byKind":{},"agree":true,"receipt":"93929a2d-4810-8ac6-9f32-4ed07d9e016c"…
+{"surfaces":{"wings":72408,"ledger":72408,"paper":6872,"selfChecked":6872},"leads":[],"byKind":{},"agree":true,"receipt":"93929a2d-4810-8ac6-9f32-4ed07d9e016c"…
 ```
 
 _No parameters._
@@ -1089,7 +1089,7 @@ Call `get_latex` — the old name `uuidna_latex` still answers · read-only · i
 // arguments
 {}
 // answer (excerpt)
-{"total":72409,"formula":1674,"program":70735,"refused":0,"manuscript":"https://uuidna.com/uuidna-ledger.tex"}
+{"total":72408,"formula":1674,"program":70734,"refused":0,"manuscript":"https://uuidna.com/uuidna-ledger.tex"}
 ```
 
 **Parameters**
@@ -1173,7 +1173,7 @@ Call `get_build_graph` — the old name `uuidna_build_graph` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"generators":86,"surfaces":105,"edges":113,"unowned":["lean"],"uncoined":[],"outsideSpin":91,"receipt":"3b91497b-a50d-8811-bdaa-3c8459b84b0e","handle":"3b9149…
+{"generators":85,"surfaces":104,"edges":112,"unowned":["lean"],"uncoined":[],"outsideSpin":90,"receipt":"e144b1c2-9063-8037-9f46-917132bb5c3c","handle":"e144b1…
 ```
 
 **Parameters**
@@ -1228,7 +1228,7 @@ Call `get_payload` — the old name `uuidna_payload` still answers · read-only 
 | --- | --- | --- | --- |
 | `slugs` | boolean | no | include every mounted collectio… |
 
-PAYLOAD CONFORMANCE — does a vanilla Payload, on its own defaults with EVERY official plugin active, return exactly what uuidna gave it? Decided by CROSS-HASHED UUID STREAMS: a leaf per seed from the address uuidna computed before Payload saw the body, a second leaf recomputed from what Payload stored and returned, both folded order-invariantly, and the cross is that the roots agree. A control perturbs one character of one body and requires the fold to MOVE, so a green run means something. Reports the payload version (the newest canary, ahead of stable, by the captain's instruction), the collections mounted including each plugin's own, the plugins installed against those imported and those carried transitively by a storage adapter, the seed count and the two fold handles. THE NATIVE CLOUDFLARE BINDINGS ARE THE POINT: @payloadcms/db-d1-sqlite and @payloadcms/storage-r2 are Payload's OWN adapters for D1 and R2, so no adapter is written here — both are built and sanitized by the harness while the binding itself stays the Worker's to supply, which is a host fact and not a preference. THIS IS A RECORD OF THE LAST RUN, never a live verdict: the door reads the sealed artifact and says when it cannot. Returns {payload,checks,passed,failed,collections,pluginsInstalled,pluginsImported,pluginsCarriedByAdapter,seeds,crossHash,receipt}.
+PAYLOAD CONFORMANCE — does a vanilla Payload, on its own defaults with EVERY official plugin active, return exactly what uuidna gave it? Decided by CROSS-HASHED UUID STREAMS: a leaf per seed from the address uuidna computed before Payload saw the body, a second leaf recomputed from what Payload stored and returned, both folded order-invariantly, and the cross is that the roots agree. A control perturbs one character of one body and requires the fold to MOVE, so a green run means something. Reports the payload version (the newest canary, ahead of stable, by the captain's instruction), the collections mounted including each plugin's own, the plugins installed against those imported and those carried transitively by a storage adapter, the seed count and the two fold handles. THE NATIVE CLOUDFLARE BINDINGS ARE THE POINT: @payloadcms/db-d1-sqlite and @payloadcms/storage-r2 are Payload's OWN adapters for D1 and R2, so no adapter is written here — both are built and sanitized by the harness while the binding itself stays the Worker's to supply, which is a host fact and not a preference. THIS IS A RECORD OF THE LAST RUN, never a live verdict (theorem provenance_integrity_not_content_truth: a match proves byte-identity, not the world now): the door reads the sealed artifact and says when it cannot. Returns {payload,checks,passed,failed,collections,pluginsInstalled,pluginsImported,pluginsCarriedByAdapter,seeds,crossHash,receipt}.
 
 ### `get_hex_programs` {#uuidna-hex-programs}
 
@@ -1261,7 +1261,7 @@ Call `get_lattice` — the old name `uuidna_lattice` still answers · read-only 
 // arguments
 {}
 // answer (excerpt)
-{"stations":65536,"occupied":7135,"vacant":58401,"theoremsSeated":6873,"axiomsSeated":680,"problemsSeated":18,"collisions":[{"station":"000e","keys":["euler_ph…
+{"stations":65536,"occupied":7122,"vacant":58414,"theoremsSeated":6872,"axiomsSeated":680,"problemsSeated":18,"collisions":[{"station":"000e","keys":["euler_ph…
 ```
 
 **Parameters**
@@ -1396,7 +1396,7 @@ Call `get_reports` — the old name `uuidna_reports` still answers · read-only 
 // arguments
 {}
 // answer (excerpt)
-{"sections":[{"title":"Theorem accounting (ledger balance)","source":null,"present":true,"facts":{"distinct":72323,"keys":72409,"renamings":86,"principles":293…
+{"sections":[{"title":"Theorem accounting (ledger balance)","source":null,"present":true,"facts":{"distinct":72322,"keys":72408,"renamings":86,"principles":293…
 ```
 
 _No parameters._
@@ -1438,7 +1438,7 @@ Call `detect_traitors` — the old name `uuidna_treason` still answers · read-o
 // arguments
 {}
 // answer (excerpt)
-{"clean":true,"scanned":72409,"traitors":[],"checks":["dna-recomputes","no-key-collision","no-address-collision","conformance-invariants","seal-integrity","hex…
+{"clean":true,"scanned":72408,"traitors":[],"checks":["dna-recomputes","no-key-collision","no-address-collision","conformance-invariants","seal-integrity","hex…
 ```
 
 _No parameters._
@@ -1476,7 +1476,7 @@ Call `get_axiom_witness` — the old name `uuidna_axiom_witness` still answers �
 // arguments
 {}
 // answer (excerpt)
-{"shipped":true,"measured":true,"holds":true,"audited":72409,"axiomFree":72409,"ledger":72409,"offenders":{},"receipt":"636a69ac-15f5-898a-b93c-f516280f0109","…
+{"shipped":true,"measured":true,"holds":true,"audited":72408,"axiomFree":72408,"ledger":72408,"offenders":{},"receipt":"a96d0547-ff41-8ae5-b3c7-e61de041c462","…
 ```
 
 _No parameters._
@@ -1579,7 +1579,7 @@ Call `get_theorem_message` — the old name `uuidna_theorem_message` still answe
 // arguments
 {}
 // answer (excerpt)
-{"count":72409,"total":true,"failures":[],"receipt":"9699273f-1b55-8cc4-8a72-b47d4dee8081","honest":"THE TOTALITY SEAL: secure messaging is a TOTAL function on…
+{"count":72408,"total":true,"failures":[],"receipt":"25c24753-90cd-87ec-ab30-00bc28e9b185","honest":"THE TOTALITY SEAL: secure messaging is a TOTAL function on…
 ```
 
 **Parameters**
@@ -1602,7 +1602,7 @@ Call `get_dictionary` — the old name `uuidna_dictionary` still answers · read
 // arguments
 {}
 // answer (excerpt)
-{"terms":72409,"skills":133,"principles":293,"receipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5","honest":"the lexicon is the ledger — every term sealed, every de…
+{"terms":72408,"skills":133,"principles":293,"receipt":"733cb813-ea86-8d29-a355-b77abf05d557","honest":"the lexicon is the ledger — every term sealed, every de…
 ```
 
 **Parameters**
@@ -1788,7 +1788,7 @@ Call `predict_gaps` — the old name `uuidna_predict` still answers · read-only
 // arguments
 {"likelihood":"all"}
 // answer (excerpt)
-{"total":66,"declaredDormantSkipped":34,"byLikelihood":{"high":0,"medium":66,"low":0},"gaps":[{"pattern":"unwired-script","likelihood":"medium","location":"src…
+{"total":67,"declaredDormantSkipped":34,"byLikelihood":{"high":0,"medium":67,"low":0},"gaps":[{"pattern":"unwired-script","likelihood":"medium","location":"src…
 ```
 
 **Parameters**
@@ -2154,7 +2154,7 @@ Call `get_credits_summary` — the old name `uuidna_credits_summary` still answe
 // arguments
 {}
 // answer (excerpt)
-{"total":72409,"historical":1650,"contextual":1127,"captainAlone":69632,"address":"67265bf6-49e1-89e2-a19c-03e30f84bffa"}
+{"total":72408,"historical":1650,"contextual":1127,"captainAlone":69631,"address":"fa86912e-583f-8a05-8df1-6a5ca349afd5"}
 ```
 
 _No parameters._
@@ -2281,7 +2281,7 @@ Call `get_due_process` — the old name `uuidna_due_process` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"verifiedAll":{"theorems":72409,"verified":72409,"unverified":0,"receipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5"},"guarantees":[{"key":"legal_verdict_is_exact…
+{"verifiedAll":{"theorems":72408,"verified":72408,"unverified":0,"receipt":"733cb813-ea86-8d29-a355-b77abf05d557"},"guarantees":[{"key":"legal_verdict_is_exact…
 ```
 
 **Parameters**
@@ -2470,7 +2470,7 @@ Call `get_lean_index` — the old name `uuidna_lean_index` still answers · read
 // arguments
 {}
 // answer (excerpt)
-{"propositions":72323,"entries":72409,"index":[{"leanUuid":"0764f3a2-a09a-83fe-9d81-8c6928d7de1a","statement":"(1 * 1) % 9 = 1","keys":["mul9_1_1","z9mul_1_1"]…
+{"propositions":72322,"entries":72408,"index":[{"leanUuid":"0764f3a2-a09a-83fe-9d81-8c6928d7de1a","statement":"(1 * 1) % 9 = 1","keys":["mul9_1_1","z9mul_1_1"]…
 ```
 
 _No parameters._
@@ -2487,7 +2487,7 @@ Call `get_statement_census` — the old name `uuidna_statement_census` still ans
 // arguments
 {}
 // answer (excerpt)
-{"entries":72409,"distinct":72323,"renamings":86,"groups":[{"statement":"(1 * 1) % 9 = 1","keys":["mul9_1_1","z9mul_1_1"],"files":["Core.lean","Ring.lean"]},{"…
+{"entries":72408,"distinct":72322,"renamings":86,"groups":[{"statement":"(1 * 1) % 9 = 1","keys":["mul9_1_1","z9mul_1_1"],"files":["Core.lean","Ring.lean"]},{"…
 ```
 
 _No parameters._
@@ -2504,7 +2504,7 @@ Call `get_sources` — the old name `uuidna_sources` still answers · read-only 
 // arguments
 {}
 // answer (excerpt)
-{"totals":{"theorems":72409,"resolvable":46,"unresolved":0,"unsourced":72363,"wings":293,"wingsCiting":14},"byWing":[{"wing":"HandleStore.lean","theorems":18,"…
+{"totals":{"theorems":72408,"resolvable":46,"unresolved":0,"unsourced":72362,"wings":293,"wingsCiting":14},"byWing":[{"wing":"HandleStore.lean","theorems":18,"…
 ```
 
 **Parameters**
@@ -2658,7 +2658,7 @@ Call `search_ledger` — the old name `uuidna_search` still answers · read-only
 // arguments
 {"q":"mul9_1_1"}
 // answer (excerpt)
-{"q":"mul9_1_1","count":1,"total":72409,"receipt":"f0b58c9c-d571-81ff-b82d-07db3a0e2aea","handle":"f0b58c9c","hexbits":[15,0,11,5,8,12,9,12,13,5,7,1,8,1,15,15,…
+{"q":"mul9_1_1","count":1,"total":72408,"receipt":"f0b58c9c-d571-81ff-b82d-07db3a0e2aea","handle":"f0b58c9c","hexbits":[15,0,11,5,8,12,9,12,13,5,7,1,8,1,15,15,…
 ```
 
 **Parameters**
@@ -2843,7 +2843,7 @@ Call `audit_ledger_intrusions` — the old name `uuidna_audit_ledger_intrusions`
 // arguments
 {}
 // answer (excerpt)
-{"traitors":{"clean":true,"scanned":72409,"traitors":[],"checks":["dna-recomputes","no-key-collision","no-address-collision","conformance-invariants","seal-int…
+{"traitors":{"clean":true,"scanned":72408,"traitors":[],"checks":["dna-recomputes","no-key-collision","no-address-collision","conformance-invariants","seal-int…
 ```
 
 _No parameters._
@@ -2860,7 +2860,7 @@ Call `audit_ledger_fingerprint` — the old name `uuidna_audit_ledger_fingerprin
 // arguments
 {}
 // answer (excerpt)
-{"fingerprint":{"count":72409,"fnvReceipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5","sha256":"5bd6b3437c388bc4b00252f20cbe58f70448174e487d69bba0585e87bbcc5ec2","…
+{"fingerprint":{"count":72408,"fnvReceipt":"733cb813-ea86-8d29-a355-b77abf05d557","sha256":"5928b893b73f0b78211762a1b659e0b6619052dc9dd7004eb543182ae561d344","…
 ```
 
 **Parameters**
@@ -2904,7 +2904,7 @@ Call `audit_full_anti_fraud` — the old name `uuidna_full_anti_fraud_audit` sti
 // arguments
 {}
 // answer (excerpt)
-{"intrusions":{"traitors":{"clean":true,"scanned":72409,"traitors":[],"checks":["dna-recomputes","no-key-collision","no-address-collision","conformance-invaria…
+{"intrusions":{"traitors":{"clean":true,"scanned":72408,"traitors":[],"checks":["dna-recomputes","no-key-collision","no-address-collision","conformance-invaria…
 ```
 
 _No parameters._
@@ -3643,7 +3643,7 @@ Call `review_domains` — the old name `uuidna_review_domains` still answers · 
 
 _No parameters._
 
-LOCAL reviews — a recomputable review of every DOMAIN (skill) the ledger touches: its sealed-theorem count, their order-invariant fold, and the trial verdict (VERIFIED — every one is `by decide`, sorry-free), each folded to a review receipt. No server, no stored opinion; the review IS the ledger's own integrity per domain, recomputable by anyone. GROUPED BY FAMILY since 2026-09-28: the rows themselves ride under `domains` and are exactly what reviewDomains() computes, while `families`, `placed` and `unfamilied` are the census over them — `placed` is a SET size, never a sum of group sizes, because a domain spanning several wing families belongs to all of them. Returns {families,domains:[{domain,theorems,fold,verdict,receipt}],placed,unfamilied,receipt}.
+LOCAL reviews — a recomputable review of every DOMAIN (skill) the ledger touches: its sealed-theorem count, their order-invariant fold, and the trial verdict (VERIFIED — every one is `by decide`, sorry-free), each folded to a review receipt. No server, no stored opinion; the review IS the ledger's own integrity per domain, recomputable by anyone. GROUPED BY FAMILY since 2026-09-28: the rows themselves ride under `domains` and are exactly what reviewDomains() computes, while `families`, `placed` and `unfamilied` are the census over them — `placed` is a SET size, never a sum of group sizes (theorem crossfade_overlap: shared members count once), because a domain spanning several wing families belongs to all of them. Returns {families,domains:[{domain,theorems,fold,verdict,receipt}],placed,unfamilied,receipt}.
 
 ### `compute_document` {#uuidna-document}
 
@@ -3676,7 +3676,7 @@ Call `get_coverage` — the old name `uuidna_coverage` still answers · read-onl
 // arguments
 {}
 // answer (excerpt)
-{"total":72409,"covered":72409,"uncovered":[],"uncoveredFiles":[],"ready":true,"receipt":"72745e50-cb00-814e-8ecd-e15fb4a56dbe"}
+{"total":72408,"covered":72408,"uncovered":[],"uncoveredFiles":[],"ready":true,"receipt":"1f6cc345-e666-8962-8eac-0786fed42ec6"}
 ```
 
 _No parameters._
@@ -3716,7 +3716,7 @@ Call `get_fingerprint` — the old name `uuidna_fingerprint` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"count":72409,"fnvReceipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5","sha256":"5bd6b3437c388bc4b00252f20cbe58f70448174e487d69bba0585e87bbcc5ec2","tamperCost":"A …
+{"count":72408,"fnvReceipt":"733cb813-ea86-8d29-a355-b77abf05d557","sha256":"5928b893b73f0b78211762a1b659e0b6619052dc9dd7004eb543182ae561d344","tamperCost":"A …
 ```
 
 _No parameters._
@@ -3733,7 +3733,7 @@ Call `run_trial` — the old name `uuidna_trial` still answers · read-only · i
 // arguments
 {}
 // answer (excerpt)
-{"count":72409,"verified":72409,"unverified":0,"leanBacked":72409,"receipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5","verdicts":[{"key":"mul9_1_1","name":"1·1 ≡ …
+{"count":72408,"verified":72408,"unverified":0,"leanBacked":72408,"receipt":"733cb813-ea86-8d29-a355-b77abf05d557","verdicts":[{"key":"mul9_1_1","name":"1·1 ≡ …
 ```
 
 _No parameters._
@@ -4136,7 +4136,7 @@ Call `get_tokens` — the old name `uuidna_tokens` still answers · read-only ·
 // arguments
 {}
 // answer (excerpt)
-{"selfReported":true,"label":null,"dimensions":{"input":0,"output":0,"cached":0,"reasoning":0},"total":0,"theorems":72409,"tokensPerTheorem":0,"distribution":{…
+{"selfReported":true,"label":null,"dimensions":{"input":0,"output":0,"cached":0,"reasoning":0},"total":0,"theorems":72408,"tokensPerTheorem":0,"distribution":{…
 ```
 
 **Parameters**
@@ -4161,7 +4161,7 @@ Call `get_cost` — the old name `uuidna_cost` still answers · read-only · ide
 // arguments
 {}
 // answer (excerpt)
-{"count":72409,"formalBytes":8261651,"bytesPerTheorem":114.09701832645113,"verifyOps":72409,"produceOverVerify":114.09701832645113,"largest":{"key":"a_template…
+{"count":72408,"formalBytes":8255225,"bytesPerTheorem":114.00984697823445,"verifyOps":72408,"produceOverVerify":114.00984697823445,"largest":{"key":"a_template…
 ```
 
 _No parameters._
@@ -5435,7 +5435,7 @@ Call `decode_theorem` — the old name `uuidna_decode` still answers · read-onl
 // arguments
 {}
 // answer (excerpt)
-{"polarities":{"minus":29060,"neutral":14393,"plus":28956,"capacity":{"minus":4,"neutral":2,"plus":4},"byRay":[{"ray":0,"minus":4183,"neutral":2035,"plus":4142…
+{"polarities":{"minus":29059,"neutral":14398,"plus":28951,"capacity":{"minus":4,"neutral":2,"plus":4},"byRay":[{"ray":0,"minus":4182,"neutral":2036,"plus":4140…
 ```
 
 **Parameters**
@@ -5737,7 +5737,7 @@ Call `get_receipt` — the old name `uuidna_unify` still answers · read-only ·
 // arguments
 {}
 // answer (excerpt)
-{"handle":"51dd9edd","theorems":{"count":72409,"verified":72409,"receipt":"3f0305ae-f2b1-8f04-b420-0234ccf188e5"},"domains":{"count":133,"verdict":"VERIFIED","…
+{"handle":"b0dce9bb","theorems":{"count":72408,"verified":72408,"receipt":"733cb813-ea86-8d29-a355-b77abf05d557"},"domains":{"count":133,"verdict":"VERIFIED","…
 ```
 
 _No parameters._
@@ -5758,7 +5758,7 @@ Call `get_quantum_profile` — the old name `uuidna_quantum_profile` still answe
 // arguments
 {}
 // answer (excerpt)
-{"handle":"a7d81418","identity":{"name":"uuidna","address":"fc511532-6e8a-8418-a522-a51b1d46a70c","aura":{"ray":2,"hue":34,"hsl":"hsl(34, 66%, 54%)","rgb":"#d7…
+{"handle":"9aec5bac","identity":{"name":"uuidna","address":"fc511532-6e8a-8418-a522-a51b1d46a70c","aura":{"ray":2,"hue":34,"hsl":"hsl(34, 66%, 54%)","rgb":"#d7…
 ```
 
 _No parameters._
@@ -5777,7 +5777,7 @@ Call `get_social_profile` — the old name `uuidna_social_profile` still answers
 // arguments
 {}
 // answer (excerpt)
-{"handle":"@uuidna","name":"uuidna","bio":"Content-addressed identity, honest by construction — 72409 Lean theorems, all by decide, kernel-only, folded to one …
+{"handle":"@uuidna","name":"uuidna","bio":"Content-addressed identity, honest by construction — 72408 Lean theorems, all by decide, kernel-only, folded to one …
 ```
 
 _No parameters._

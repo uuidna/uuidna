@@ -5,30 +5,30 @@
       "source": null,
       "present": true,
       "facts": {
-        "distinct": 72323,
-        "keys": 72409,
+        "distinct": 72322,
+        "keys": 72408,
         "renamings": 86,
         "principles": 293,
         "skills": 133,
         "coins": 2,
         "largestPrinciple": "The four-hex span, part 1 (4096)",
         "smallestPrinciple": "The six-cube translation by 9 (1)",
-        "ledgerReceipt": "1b2cd0d5-e589-865d-9cdd-5aa820ab71a4"
+        "ledgerReceipt": "61d31159-fcc8-8c1b-895d-f0130afc7f40"
       },
-      "address": "91bb9cb9-4a15-883e-bd8a-27dd92370eed"
+      "address": "eea47b05-a99e-8eed-ab1e-cd77cb787791"
     },
     {
       "title": "Heartbeat coverage",
       "source": "lean/heartbeats.json",
       "present": true,
       "facts": {
-        "theoremsMeasured": 72409,
-        "ledgerKeys": 72409,
+        "theoremsMeasured": 72408,
+        "ledgerKeys": 72408,
         "unmeasured": 0,
         "decideStepsHexbits": 7,
         "decideStepsBits": 29
       },
-      "address": "ec7cfcb8-bf4b-85a7-bebe-721089b53a3d"
+      "address": "be23e4f9-1ecb-86d4-8f8a-1a9def057c50"
     },
     {
       "title": "Citation audit",
@@ -36,23 +36,23 @@
       "present": true,
       "facts": {
         "publications": 293,
-        "sealedTheorems": 72409,
+        "sealedTheorems": 72408,
         "receipt": "86b9d88a-341b-8ded-a59d-c6baa7e6db39"
       },
-      "address": "3692a3fd-3883-8d99-b4ce-9e8cef89b2c1"
+      "address": "f042c936-a281-866f-a3f5-39961e782866"
     },
     {
       "title": "Support audit",
       "source": "support-audit.json",
       "present": true,
       "facts": {
-        "modules": 3893,
-        "roots": 2137,
-        "supported": 3893,
+        "modules": 3892,
+        "roots": 2136,
+        "supported": 3892,
         "dead": 0,
-        "receipt": "4e13b74b-0d40-80ef-a6b8-b18cfe025ecc"
+        "receipt": "2b9c3a01-9eb6-8efd-87ba-104a3838928f"
       },
-      "address": "66bcf26e-c3a5-81c0-a173-91ab64eafe25"
+      "address": "24a329e9-6f9d-8606-94b7-3d5c55124151"
     },
     {
       "title": "Package inventory",
@@ -70,11 +70,11 @@
       "source": "quantum-fold.json",
       "present": true,
       "facts": {
-        "foldReceipt": "bc3e253a588cb182",
-        "unifiedFold": "32ba84a8caea365d",
+        "foldReceipt": "3409a40f143611f1",
+        "unifiedFold": "68400f99c8550bc7",
         "zeroEntropy": "true"
       },
-      "address": "11337800-6c68-8a63-90ec-bc250d91106c"
+      "address": "25b6189f-0c38-8282-8a82-4b8faa18a083"
     },
     {
       "title": "Gate receipt",
@@ -94,74 +94,74 @@
         "analyticsReport": "absent (folded)",
         "gapsJson": "absent — count from coverage().uncoveredFiles",
         "uncoveredFiles": 0,
-        "captainClaimsTheorems": 72409,
+        "captainClaimsTheorems": 72408,
         "captainClaimsComplete": "present (twin of captain-claims.json)",
         "researchLeads": 0,
         "handleRoot": "src/handles live round-trip"
       },
-      "address": "33035fbc-4439-860f-8e3f-b18e1aa55e1e"
+      "address": "df1d23c3-1edd-8c28-9838-b2ebcf1569f8"
     }
   ],
-  "receipt": "09ad0b65-5ad8-815a-8b3e-b02ac29d60d7",
-  "handle": "09ad0b65",
+  "receipt": "664bbc7c-502d-80cd-a377-8bbde27765df",
+  "handle": "664bbc7c",
   "hexbits": [
-    0,
-    9,
-    10,
-    13,
-    0,
-    11,
     6,
-    5,
-    5,
-    10,
-    13,
-    8,
-    8,
-    1,
-    5,
-    10,
-    8,
+    6,
+    4,
     11,
-    3,
-    14,
     11,
-    0,
-    2,
-    10,
     12,
+    7,
+    12,
+    5,
+    0,
     2,
-    9,
     13,
-    6,
+    8,
     0,
+    12,
     13,
-    7
-  ],
-  "door": "https://uuidna.com/09ad0b65",
-  "coin": [
-    0,
-    9,
     10,
-    13,
-    0,
+    3,
+    7,
+    7,
+    8,
     11,
+    11,
+    13,
+    14,
+    2,
+    7,
+    7,
     6,
     5,
+    13,
+    15
+  ],
+  "door": "https://uuidna.com/664bbc7c",
+  "coin": [
+    6,
+    6,
+    4,
+    11,
+    11,
+    12,
+    7,
+    12,
     5,
-    10,
+    0,
+    2,
     13,
     8,
-    8,
-    1,
-    5,
-    10
+    0,
+    12,
+    13
   ],
   "place": {
-    "handle": "09ad0b65",
-    "value": 162335589,
+    "handle": "664bbc7c",
+    "value": 1716239484,
     "span": 4294967296,
-    "residue": 6,
+    "residue": 0,
     "nilpotent": true,
     "hexbits": 8
   },

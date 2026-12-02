@@ -26,7 +26,7 @@ Content-addressed identity, honest by construction — mint + mind, holographic 
 
 ## Functions and their evidence (5.1.2.4, 5.1.5.1)
 
-Measured beside them: 257 MCP tools; 72409 sealed theorems, 72409 of 72409 audited axiom-free; exact
+Measured beside them: 257 MCP tools; 72408 sealed theorems, 72408 of 72408 audited axiom-free; exact
 simulation served locally up to 16 qubits.
 
 ### UUID quantum programs
@@ -59,12 +59,12 @@ simulation served locally up to 16 qubits.
 
 ## Limits and known limitations (5.1.5.4)
 
-291 open lead(s) ship as known limitations, each closing when a UUID program decides it (`run.program`) or a
+295 open lead(s) ship as known limitations, each closing when a UUID program decides it (`run.program`) or a
 verdict settles it:
 
 | Source | Open leads |
 |---|---|
-| mcp-self-sufficiency | 209 |
+| mcp-self-sufficiency | 213 |
 | refusals | 36 |
 | api-github-audit | 35 |
 | api-search-feed | 7 |

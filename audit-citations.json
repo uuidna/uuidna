@@ -1,17 +1,17 @@
 {
-  "key": "25ef8ba3-67bc-88d2-a064-5793badd74d3",
+  "key": "adf7bde5-1bd3-88ab-8f32-d9c47d437faa",
   "publications": 293,
-  "sealedTheorems": 72409,
+  "sealedTheorems": 72408,
   "fabricated": 0,
   "uncited": 0,
   "receipt": "86b9d88a-341b-8ded-a59d-c6baa7e6db39",
   "harmonic": {
-    "claims": 3602,
-    "theorems": 72409,
+    "claims": 3601,
+    "theorems": 72408,
     "bijection": false,
     "digitalRoots": {
-      "claims": 2,
-      "theorems": 4,
+      "claims": 1,
+      "theorems": 3,
       "publications": 5
     },
     "note": "digital roots are decidable ℤ/9 facts; any numerological meaning is UNVERIFIED. The bijection is a real integrity invariant."
@@ -2147,8 +2147,8 @@
     },
     {
       "slug": "families-d",
-      "claims": 47,
-      "cited": 47,
+      "claims": 46,
+      "cited": 46,
       "isTheorem": 0,
       "uncited": [],
       "fabricated": []

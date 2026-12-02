@@ -1,0 +1,12 @@
+{
+  "handle": "4631a4f7",
+  "address": "4631a4f7-fb78-880b-ab1a-ad9ac8ff463d",
+  "kind": "chunk",
+  "keys": [
+    "context_windows_are_transient_hexbits"
+  ],
+  "statement": "(((modelContextRows.map (fun r => r.length)).sum) = 469) ∧ ((modelContextRows.map (fun r => r.map (fun c => c * 8))) = modelTransientRows)",
+  "files": [
+    "Models.lean"
+  ]
+}

@@ -18,7 +18,7 @@
     {
       "@type": "PropertyValue",
       "name": "hexbit tile — operation cost",
-      "value": "10^1",
+      "value": "10^0",
       "unitText": "ns (order of magnitude)",
       "measurementTechnique": "measured",
       "citation": "steady-state floor over 6553600 hexbit tile compiled from an address, warm-then-floor, batched so the stopwatch is amortised; the DECADE is published because a raw timing has no fixed point and the raw figure lives in the build log"

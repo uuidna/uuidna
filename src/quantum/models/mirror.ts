@@ -10,7 +10,7 @@ export interface ModelsMirror { source: string; endpoint: string; count: number;
 export const MODELS_MIRROR: ModelsMirror = {
  "source": "openrouter.ai/api/v1/models (public, keyless)",
  "endpoint": "https://openrouter.ai/api/v1/models",
- "count": 468,
+ "count": 469,
  "models": [
   {
    "id": "aion-labs/aion-2.0",
@@ -828,8 +828,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Google: Gemma 4 26B A4B ",
    "contextTokens": 262144,
-   "promptPrice": "0.0000000765",
-   "completionPrice": "0.000000255"
+   "promptPrice": "0.00000009",
+   "completionPrice": "0.0000003"
   },
   {
    "id": "google/gemma-4-26b-a4b-it:free",
@@ -3121,6 +3121,13 @@ export const MODELS_MIRROR: ModelsMirror = {
    "completionPrice": "0.000001249"
   },
   {
+   "id": "z-ai/glm-5.4",
+   "name": "Z.ai: GLM 5.4",
+   "contextTokens": 1048576,
+   "promptPrice": "0.0000014",
+   "completionPrice": "0.0000044"
+  },
+  {
    "id": "z-ai/glm-5v-turbo",
    "name": "Z.ai: GLM 5V Turbo",
    "contextTokens": 202752,
@@ -3285,8 +3292,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "~z-ai/glm-latest",
    "name": "Z.ai: GLM Latest",
    "contextTokens": 1048576,
-   "promptPrice": "0.0000000698",
-   "completionPrice": "0.00000132"
+   "promptPrice": "0.0000004",
+   "completionPrice": "0.000002464"
   }
  ]
 }

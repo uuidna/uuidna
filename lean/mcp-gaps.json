@@ -1,8 +1,8 @@
 {
   "kind": "mcp-gap-census",
-  "records": 229,
-  "distinct": 1999,
-  "loadBearing": 209,
+  "records": 246,
+  "distinct": 2011,
+  "loadBearing": 213,
   "honest": "a gap recorded once is an escape nobody needed again; recorded more than once, the tree has stated the door is load-bearing. Only the repeated ones open a lead.",
   "gaps": [
     {
@@ -519,6 +519,13 @@
       ]
     },
     {
+      "gap": "no door resolves merge conflicts",
+      "hits": 3,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door returns a lead record by handle",
       "hits": 3,
       "forms": [
@@ -727,6 +734,14 @@
       ]
     },
     {
+      "gap": "no door commits by pathspec",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP",
+        "export"
+      ]
+    },
+    {
       "gap": "no door commits in a local qpu worktree",
       "hits": 2,
       "forms": [
@@ -820,6 +835,14 @@
       "hits": 2,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door finds conflict markers",
+      "hits": 2,
+      "forms": [
+        "cat",
+        "export"
       ]
     },
     {
@@ -1146,6 +1169,13 @@
       "forms": [
         "N",
         "S"
+      ]
+    },
+    {
+      "gap": "no door runs securityAudit locally",
+      "hits": 2,
+      "forms": [
+        "node --input-type=module -e"
       ]
     },
     {
@@ -4644,6 +4674,20 @@
       ]
     },
     {
+      "gap": "no door appends a court claim",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door appends a court result",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door appends a textbook theorem",
       "hits": 1,
       "forms": [
@@ -4802,14 +4846,6 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
-      ]
-    },
-    {
-      "gap": "no door commits by pathspec",
-      "hits": 1,
-      "forms": [
-        "UUIDNA_MCP_GAP",
-        "export"
       ]
     },
     {
@@ -5657,6 +5693,13 @@
       "hits": 1,
       "forms": [
         "cd"
+      ]
+    },
+    {
+      "gap": "no door lists deployPathRecomputeGaps on the tree",
+      "hits": 1,
+      "forms": [
+        "node --input-type=module -e"
       ]
     },
     {
@@ -6640,6 +6683,13 @@
       ]
     },
     {
+      "gap": "no door reads a train log",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door reads a wing generator's entry format",
       "hits": 1,
       "forms": [
@@ -6710,6 +6760,13 @@
       ]
     },
     {
+      "gap": "no door reads git history to triage a failed land",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door reads or bumps a sibling repo's version surfaces",
       "hits": 1,
       "forms": [
@@ -6763,6 +6820,13 @@
       "hits": 1,
       "forms": [
         "cd"
+      ]
+    },
+    {
+      "gap": "no door reads test sources and git ancestry to triage a failed land",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -8397,6 +8461,13 @@
       ]
     },
     {
+      "gap": "no door resolves one DOI against Crossref",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door restates a lead row's lean from its own killed_by measurement",
       "hits": 1,
       "forms": [
@@ -8408,6 +8479,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door restores derived files from a clean commit",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -9689,6 +9767,13 @@
       "hits": 1,
       "forms": [
         "python3"
+      ]
+    },
+    {
+      "gap": "no door validates seed page.json files",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
