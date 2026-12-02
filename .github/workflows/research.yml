@@ -64,6 +64,10 @@ jobs:
       # guarded against is not a source going dark, it is a source going dark UNNOTICED.
       - name: PROBE — the wired EU sources answer their own known-good query, or their silence is named
         run: npm run -s mcp -- uuidna_ci '{"step":"npm:probe:apis"}' --local
+      # IT REPORTS, IT DOES NOT RAISE, like PROBE: the roll-call of the declared research gates, keyless ones asked
+      # their declared probe once and addressed, keyed ones reported as UNSENT when the owner's key is absent.
+      - name: GATES — every declared research gate answers its probe, or its silence is named
+        run: npm run -s mcp -- uuidna_ci '{"step":"research-gates"}' --local || echo "::warning::research-gates exited $?"
       - name: EDIT — the full editorial desk over everything, including what the search just returned
         run: npm run -s mcp -- uuidna_ci '{"step":"npm:editorial"}' --local
       - name: FEED — most-searched + wired APIs (unanswered math, EU education) ring Lean; open doors regrow
