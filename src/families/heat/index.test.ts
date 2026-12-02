@@ -46,3 +46,14 @@ test('heat.slow is never established: a speed claim is not a theorem and reads n
   assert.equal(r.value, 0)
   assert.match(r.formula, /not a theorem/)
 })
+
+// HEAT IS GATED: the finder names a file the heat family calls hot, with the family's own cure, and passes a cold one.
+test('the heat gate names a hot file with heat.ways and passes a cold one', async () => {
+  const { heatGaps } = await import('../../scripts/one-receipt.js')
+  const at = (file: string, commits: number, days: number) => ({ file, commits, days, fixes: 0, lines: 100, age: days, since: 0 })
+  // 11 commits over 94 days is 117 mK, signal 2: cold. 300 commits over 30 days is 10000 mK, signal 0: hot.
+  const gaps = heatGaps([at('src/cold.ts', 11, 94), at('src/hot.ts', 300, 30)])
+  assert.deepEqual(gaps.map((g) => g.what.split(' ')[0]), ['src/hot.ts'])
+  assert.match(gaps[0]!.fix, /split it \d+ way\(s\) \(heat\.ways\)/)
+  assert.deepEqual(heatGaps([]), [], 'no history, no heat')
+})

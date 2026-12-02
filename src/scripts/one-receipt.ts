@@ -2007,6 +2007,8 @@ import { LEGACY_TEST_DIR } from '../test-paths.js'
 import { vacuityReason } from '../vacuity.js'
 import { executableSource } from '../executable-source.js'
 import { wrArtifact } from '../artifact.js'
+import { heatOf, type HeatReading } from '../families/heat/index.js'
+import { quot } from '../exact.js'
 
 /** dryClean — relocate legacy src/tests/, migrate boilerplate onto api.js, rebuild when touched, re-run dry finder. */
 function dryClean(): { gaps: Gap[]; scripts: number; migrated: number; rebuilt: boolean } {
@@ -2442,6 +2444,41 @@ export function literalGaps(): Gap[] {
       what: `${t.key} (${t.file}) states only \`${t.statement}\` — a comparison of bare literals; the claim its key makes is nowhere in the algebra`,
       fix: `give it content the kernel checks (quantify over a range, compute the quantity from its inputs, or enumerate the cases), or purge it from its emitter — a name is not a proof`,
     }))
+}
+
+/** HEAT IS GATED (the captain, 2026-12-01: "gate any heat"). The heat family measures a file as Qpu.Physics measures a
+ *  qubit: its temperature is commits per thousand days of its active span, its signal is photon / thermal T from the Lean
+ *  source's constants, and a file whose signal has fallen to 0 is HOT — it keeps changing faster than the cold threshold.
+ *  heatReadingsOf reads every src file's history in one git pass, timed against HEAD's own commit (no wall clock); heatGaps
+ *  names every hot file with the family's own cure, heat.ways — split it k ways so each part carries T / k. `readings`
+ *  lets a test hand it a history without the repository. */
+export function heatReadingsOf(): HeatReading[] {
+  let log = ''
+  try { log = execSync('git log --format=@%ct%x09%s --name-only -- src', { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }) } catch { return [] }
+  const head = Number((/^@(\d+)/m.exec(log) ?? [])[1] ?? 0)
+  const by = new Map<string, { commits: number; first: number; last: number; fixes: number }>()
+  let at = 0, fix = false
+  for (const line of log.split('\n')) {
+    const m = /^@(\d+)\t(.*)$/.exec(line)
+    if (m) { at = Number(m[1]); fix = /\bfix/i.test(m[2]!); continue }
+    if (!line.startsWith('src/') || !line.endsWith('.ts')) continue
+    const r = by.get(line) ?? { commits: 0, first: at, last: at, fixes: 0 }
+    r.commits++; r.first = r.first < at ? r.first : at; r.last = r.last > at ? r.last : at; if (fix) r.fixes++
+    by.set(line, r)
+  }
+  const day = 86400
+  return [...by].flatMap(([file, r]) => {
+    let lines = 0
+    try { lines = fileText(join(ROOT, file)).split('\n').length } catch { return [] }   // a file since removed carries no heat
+    return [{ file, commits: r.commits, days: quot(r.last - r.first, day) + 1, fixes: r.fixes, lines, age: quot(head - r.first, day), since: quot(head - r.last, day) }]
+  })
+}
+export function heatGaps(readings: readonly HeatReading[] = heatReadingsOf()): Gap[] {
+  const h = heatOf([...readings])
+  return h.rows.filter((r) => r.hot).map((r) => ({
+    what: `${r.file} is hot: ${r.temperature} mK over its ${r.days}-day span (${r.commits} commits, signal ${r.signal}), above the ${h.threshold} mK cold threshold`,
+    fix: `cool it: split it ${r.ways} way(s) (heat.ways) so each part carries T / ${r.ways}, or let it hold still`,
+  }))
 }
 
 /** A VERDICT IS A FUNCTION OF ITS RECEIPT, NEVER A LITERAL (the captain, 2026-12-01: every boolean comes from a function

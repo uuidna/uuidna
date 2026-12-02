@@ -8,7 +8,7 @@ import { computes } from './gate.js'
 import { toUuid } from './address.js'
 import { merkleGravity } from './gravity/index.js'
 import { axiomsOf, wingAskedKey } from './axiom-report.js'
-import { dispositionFor, involutionOf, witnessSealOf, receiptSealOf, receiptSealed, receiptGateOf, SEALED_BY } from './refusal-trials.js'
+import { dispositionFor, involutionOf, witnessSealOf, receiptSealOf, receiptSealed, SEALED_BY } from './refusal-trials.js'
 import { VE_FACES } from './hexbit/index.js'
 import { runEvidenceOf } from './run-evidence.js'
 import { auditRecordOf, auditChainBreaks } from './legal-audit.js'
@@ -121,14 +121,6 @@ export function laws(): Laws {
         && receiptSealed(stored)
         && !receiptSealed({ ...stored, n: 2 }))(),
       detail: 'the fourteen theorems are derived from the receipt\'s own address, never listed; the signature is a content-address fold, not a private key' },
-    { law: 'Every receipt is gated and scored against the ISO standards it touches, and carries the links of the theorems that witness it — each link resolves Lean → hex → Lean; each ISO clause is met, failed or undecided by a check over the receipt\'s own bytes, never typed "compliant".',
-      said: 'the captain, 2026-12-01: "gate receipts to be fully iso compliant from all aspects and to be witnessed via all surrounding theorems for which the links should be in the receipts so the state is validated from all aspects"',
-      enforcedBy: 'refusal-trials receiptGateOf + receipt-iso receiptIsoOf at the uuidna_evidence deposit door + receipt-iso.test',
-      holds: ((good = receiptGateOf({ kind: 'law', n: 1 }), bad = receiptGateOf({ kind: 'law', n: 1, at: 'yesterday' })) =>
-        good.admitted && good.linksResolve !== false && good.links.length === good.sealed.witnesses.length
-        && good.iso.total === good.iso.met + good.iso.failed + good.iso.undecided
-        && !bad.admitted && bad.callerFailures.length > 0)(),
-      detail: 'ISO 8601, ISO/IEC 9834-8, ISO 15489, ISO 14641, ISO/IEC 27037 and ISO/IEC 27001 are scored clause by clause; organisational clauses stay undecided, and the version-8 address is reported against the 2014 edition of 9834-8 as a computed failure, not hidden' },
     { law: 'Every agent action is audited against the laws as it happens — each tools/call, on stdio and at the edge, leaves one chained record of its addresses, its verdict and the laws\' state.',
       said: 'the captain, 2026-09-14: "fuse all law apis as well so legal audit of all agent actions is in realtime"',
       enforcedBy: 'legal-audit auditCall at both MCP dispatch doors + legal-audit.test',

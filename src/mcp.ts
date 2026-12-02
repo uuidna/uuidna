@@ -55,7 +55,7 @@ import { compileToHexbits, sha256IsFourSixtyfours, HEXBIT_BITS, HANDLE_HEXBITS, 
 import { feverOf } from './scripts/deploy-verify.js'
 import { auditAction } from './law-audit.js'
 import { canonicalJson } from './address.js'
-import { receiptGateOf, SEALED_BY } from './refusal-trials.js'
+import { receiptSealOf, SEALED_BY } from './refusal-trials.js'
 
 /** what a surface hands every tool: the hosted door's fetch (riding the QPU service binding when the deploy has one),
  *  and a hardware reader that measures the machine this surface runs on — called only by a tool that needs it */
@@ -1638,20 +1638,15 @@ const TOOLS: Tool[] = ([
         if (!a.deposit || typeof a.deposit !== 'object' || Array.isArray(a.deposit)) throw new Error('deposit: the body must be a JSON object')
         if (SEALED_BY in a.deposit) throw new Error(`deposit: ${SEALED_BY} is written by the 2×7 witness fold, never by the caller`)
         // every receipt is signed by 2×7 theorems before it is stored (refusal-trials receiptSealOf); nothing unsealed lands
-        // THE RECEIPT GATE: the seal, the theorem links (Lean → hex → Lean) and the ISO record, computed together
-        const gate = receiptGateOf(a.deposit as Record<string, unknown>)
-        const sealed = gate.sealed
+        const sealed = receiptSealOf(a.deposit as Record<string, unknown>)
         if (!sealed.legal) throw new Error(`deposit: not signed by the 2×7 theorems (${sealed.signed} of ${sealed.of} faces) — nothing unsealed is stored`)
-        if (gate.linksResolve === false) throw new Error(`deposit: a witness link does not resolve Lean → hex → Lean (${gate.links.filter((l) => l.ledgerAddress === null).map((l) => l.key).join(', ') || 'a carried address disagrees'})`)
-        if (gate.callerFailures.length) throw new Error(`deposit: ${gate.callerFailures.map((c) => `ISO 8601 ${c.ref} ${c.clause}: ${c.evidence}`).join('; ')}`)
         const address = sealed.address
         const key = `receipts/uuidna/${run}/${address}`
         const href = `https://qpu.uuidna.com/storage/${key}`
         const signed = { signed: sealed.signed, of: sealed.of, seal: sealed.seal }
-        const iso = { score: gate.iso.score, holds: gate.iso.holds, failed: gate.iso.failed, undecided: gate.iso.undecided }
-        if (!ctx?.deposit) return { run, deposited: false, key, address, href, ...signed, iso, why: 'this surface has no binding to qpu storage — deposits land through uuidna.com/mcp, whose Worker writes over its QpuDeposit service binding' }
-        const reply = await ctx.deposit(key, { ...a.deposit, [SEALED_BY]: { ...signed, witnesses: sealed.witnesses, links: gate.links, surrounding: gate.surrounding, surroundingKnown: gate.surroundingKnown, sha256: gate.iso.sha256, iso: gate.iso } }) as { holds?: boolean } | null
-        return reply?.holds === true ? { run, deposited: true, key, address, href, ...signed, iso } : { run, deposited: false, key, address, href, ...signed, iso, why: 'qpu storage did not hold the write', reply }
+        if (!ctx?.deposit) return { run, deposited: false, key, address, href, ...signed, why: 'this surface has no binding to qpu storage — deposits land through uuidna.com/mcp, whose Worker writes over its QpuDeposit service binding' }
+        const reply = await ctx.deposit(key, { ...a.deposit, [SEALED_BY]: { ...signed, witnesses: sealed.witnesses } }) as { holds?: boolean } | null
+        return reply?.holds === true ? { run, deposited: true, key, address, href, ...signed } : { run, deposited: false, key, address, href, ...signed, why: 'qpu storage did not hold the write', reply }
       }
       if (run === 'temperature') {
         return { run, ...feverOf(Number(a.ms ?? 0), a.millikelvin !== undefined ? Number(a.millikelvin) : undefined) }

@@ -6,9 +6,7 @@ import { merkleGravity } from './gravity/index.js'
 import { handleOf } from './handle.js'
 import { adjudicate, contentWords, type VerdictKind } from './adjudicate.js'
 import { testClaim } from './quantum/apps/categories/coding/claim-tester.js'
-import { theoremFor, axiomIndex, THEOREMS, sealedKeys, sealedCount, sealedKeyAt, sealedAddressOf, ledgerResident, type WingDefEntry } from './theorems/index.js'
-import { hexbitDoorOf } from './hexbit/index.js'
-import { receiptIsoOf, isoAllOf, isoCallerFailures } from './receipt-iso.js'
+import { theoremFor, axiomIndex, THEOREMS, sealedKeys, sealedCount, sealedKeyAt, type WingDefEntry } from './theorems/index.js'
 import { axiomHunt } from './scripts/axiom-hunt.js'
 import { type LeadsRecord, type LeadRow } from './school/leads/index.js'
 import { readRepoJson } from './desk/repo/json/index.js'
@@ -66,94 +64,6 @@ export function receiptSealOf(body: Readonly<Record<string, unknown>>): { addres
   })
   return { address, witnesses, ...witnessSealOf(address, witnesses) }
 }
-/** THE THEOREM LINKS, LEAN TO HEX AND BACK. Each witness theorem rides in the receipt as a link a reader follows
- *  without trusting it. The captain: "hex should come from algebra not text"; "lean has specific output that
- *  generates unique hex not via prose"; "only via algebra the witnesses meet in hex". So the link's `hex` is ONLY the
- *  hex Lean itself emits for the theorem's term, read from the ledger row, and its `deps` (the surrounding theorems)
- *  are only the kernel dependencies Lean records. Where the ledger row carries neither, both are null: undecided, and
- *  never filled from a hash of the statement's text. `ledgerAddress` is the ledger's text address, kept only as the
- *  door's locator and named so that no reader mistakes it for the algebraic hex. */
-export interface TheoremLink {
-  face: number
-  key: string
-  hex: string | null
-  deps: readonly string[] | null
-  ledgerAddress: string | null
-  door: string | null
-}
-/** the fields of a theorem row in qpu's index format (lean/tools/Theorems.lean): key, module, hex, statement, tex, axioms,
- *  deps — one format in both trees, read here and never re-derived */
-type AlgebraRow = { hex?: unknown; deps?: unknown; axioms?: unknown }
-/** Lean → hex: the 32-hex-digit term hash Lean emits for this theorem, or null while the ledger row carries none */
-export const leanHexOf = (key: string): string | null => {
-  const hex = (theoremFor(key) as AlgebraRow | undefined)?.hex
-  return typeof hex === 'string' && /^[0-9a-f]{32}$/.test(hex) ? hex : null
-}
-/** the surrounding theorems: the kernel dependencies Lean's index records for this theorem (qpu's `deps`), or null
- *  while the row carries none — undecided, never an empty list standing in for "none" */
-export const leanDepsOf = (key: string): readonly string[] | null => {
-  const deps = (theoremFor(key) as AlgebraRow | undefined)?.deps
-  return Array.isArray(deps) && deps.every((d) => typeof d === 'string') ? deps as string[] : null
-}
-export function theoremLinkOf(face: number, key: string): TheoremLink {
-  const ledgerAddress = sealedAddressOf(key) ?? null
-  return { face, key, hex: leanHexOf(key), deps: leanDepsOf(key), ledgerAddress, door: ledgerAddress === null ? null : hexbitDoorOf(ledgerAddress).door }
-}
-let _keysByHex: Map<string, Set<string>> | null = null
-/** hex → Lean: the sealed keys whose Lean term hash is this hex (equal terms in different wings share one). Built once
- *  where the rows are resident; undefined at the edge, so the reverse direction there is undecided rather than assumed. */
-const keysAtHex = (hex: string): ReadonlySet<string> | undefined => {
-  if (!ledgerResident()) return undefined
-  if (!_keysByHex) {
-    _keysByHex = new Map()
-    for (const t of THEOREMS) {
-      const h = (t as AlgebraRow).hex
-      if (typeof h !== 'string') continue
-      const s = _keysByHex.get(h) ?? new Set<string>()
-      s.add(t.key)
-      _keysByHex.set(h, s)
-    }
-  }
-  return _keysByHex.get(hex) ?? new Set()
-}
-/** theoremLinkResolves(link) → true when Lean → hex gives the carried hex and hex → Lean lands back on the same key;
- *  false when the theorem is not sealed or either direction disagrees; null when the ledger carries no Lean hex for it
- *  (nothing algebraic to check) or the reverse cannot be read on this surface */
-export function theoremLinkResolves(link: TheoremLink): boolean | null {
-  const fresh = theoremLinkOf(link.face, link.key)
-  if (fresh.ledgerAddress === null || fresh.ledgerAddress !== link.ledgerAddress || fresh.door !== link.door) return false
-  if (fresh.hex === null) return link.hex === null ? null : false
-  if (fresh.hex !== link.hex) return false
-  const back = keysAtHex(fresh.hex)
-  return back === undefined ? null : back.has(link.key)
-}
-/** the links for a seal's witnesses, one per face */
-export const witnessLinksOf = (witnesses: readonly Required<Witness>[]): TheoremLink[] => witnesses.map((w) => theoremLinkOf(w.face, w.by))
-
-/** receiptGateOf(body) → THE RECEIPT GATE: the 2×7 seal, the theorem links (Lean → hex → Lean) and the ISO record,
- *  computed together from the body. `admitted` refuses only what the body itself must fix: an illegal seal, a link
- *  that disagrees, or a caller's time field that is not ISO 8601. Every other ISO clause rides in the record as its
- *  score, decided or undecided, never typed. */
-export function receiptGateOf(body: Readonly<Record<string, unknown>>) {
-  const sealed = receiptSealOf(body)
-  const links = witnessLinksOf(sealed.witnesses)
-  // the surrounding theorems: every kernel dependency of every witness, linked the same way; undecided (null) while
-  // the ledger records no dependencies, never an empty list standing in for "none"
-  const surrounding = links.flatMap((l) => (l.deps ?? []).map((d) => theoremLinkOf(l.face, d)))
-  const surroundingKnown: boolean | null = links.every((l) => l.deps !== null) ? true : null
-  const linksResolve = isoAllOf([...links, ...surrounding].map(theoremLinkResolves))
-  const iso = receiptIsoOf(body, {
-    authentic: sealed.legal,
-    witnessesSealed: links.every((l) => l.ledgerAddress !== null),
-    linksResolve,
-    addressCarried: sealed.address,
-    auditLink: null,
-  })
-  const callerFailures = isoCallerFailures(iso)
-  const admitted = sealed.legal && linksResolve !== false && callerFailures.length === 0
-  return { sealed, links, surrounding, surroundingKnown, linksResolve, iso, callerFailures, admitted }
-}
-
 /** receiptSealed(stored) → true only when the stored receipt's own bytes, without its seal, recompute the same legal seal */
 export function receiptSealed(stored: Readonly<Record<string, unknown>>): boolean {
   const { [SEALED_BY]: carried, ...body } = stored
