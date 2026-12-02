@@ -20,7 +20,7 @@ import { stampGaps } from './stamp.js'
 import { mcpCitationGaps } from '../mcp-citations.js'
 import { ratchetGaps } from './ratchet-gaps.js'
 import { API_LEAD_READERS } from '../api-leads.js'
-import { docketOf, kernelCheckOf, treeFiles, settlementOf } from './trial-refusals.js'
+import { docketOf, kernelCheckOf, settlementOf } from './trial-refusals.js'
 import { leakGaps } from './leak-scan.js'
 import { underreachGaps, claimBalanceGaps } from '../underreach.js'
 import { ledgerDrainGaps } from './audit-ledger-drain.js'
@@ -98,13 +98,12 @@ const originNext =
 const openOrders = ((): number => {
   try {
     const ok = kernelCheckOf().ok
-    const files = treeFiles()
     // the same file trial-refusals reads, read the same way — an absent seal file is {} there and is {} here, so
     // the two surfaces cannot disagree about whether a verdict is signed
     let seals: Record<string, never[]> = {}
     try { seals = JSON.parse(readFileSync(join(ROOT, 'lean', 'witness-seals.json'), 'utf8')) } catch { seals = {} }
     return docketOf().filter((d) => {
-      const st = settlementOf(d, ok, files, t, seals)
+      const st = settlementOf(d, ok, t, seals)
       return st !== null && !st.stands
     }).length
   } catch { return -1 }              // -1 is UNREAD, never 0 — the court could not be asked

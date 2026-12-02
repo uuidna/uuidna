@@ -16,8 +16,7 @@
 // a seal over every row's full content. The guard recomputes buildTrialRecord() on every commit and refuses any
 // difference, so a hand edit to any field, a stale record, or a skipped lead is refused by name.
 // Nothing here removes a lead, mints a key, or moves a row between lists: a trial adds a verdict, it takes nothing.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './api.js'
 import { deviceReadings, measured, appendEvidence } from './device-readings.js'
@@ -99,9 +98,11 @@ export const kernelCheckOf = (): { ok: KernelOk; receipts: Record<string, { wing
 }
 
 // ── REOPENED BY DEFAULT (the captain, 2026-09-14: "reopen by default so no escape for traitors"). A refutation
-// stands only while its own evidence recomputes: its settlement names at least one sealed theorem, the kernel accepts
-// every theorem it names (a fresh receipt, no axiom), and every file it cites is still in the tree. Anything else —
-// prose alone, a stale receipt, a deleted file — reads as OPEN again, with the reason computed on every run. No one
+// stands only while its own evidence recomputes: its settlement names at least one sealed theorem and the kernel accepts
+// every theorem it names (a fresh receipt, no axiom). Anything else — prose alone, a stale receipt — reads as OPEN
+// again, with the reason computed on every run. A file the settlement's prose happens to name decides nothing: the
+// captain, 2026-12-02, "proofs are sufficient" — a filename in prose is not a proof, and keeping a file so old prose
+// still reads true is the manual logic "lean decides" removes. No one
 // withdraws a settlement (the captain: "noone can withdraw. only can prove what they meant"): its text stays exactly as
 // recorded, and only a sealed theorem that proves what it meant lets it stand again.
 // AND IT MUST INVOLUTE INSIDE LEAN (refusal-trials.ts, involutionOf): the lead's claim stated as `lead_<handle> : Prop`
@@ -120,27 +121,10 @@ export const kernelCheckOf = (): { ok: KernelOk; receipts: Record<string, { wing
 // (measurement_<handle>, SEAL_KINDS in involution-family.ts). A payment claims LESS than a refutation and the
 // record says so: refuted means the lead is false; paid means the lead was TRUE, the tree was changed, and
 // fourteen independent recomputations find the alleged condition gone. The lead's own words stay either way.
-export interface Settlement { handle: string; cites: string[]; involution: string | null; kernelAccepted: boolean; involuted: boolean; paid: boolean; payment: { signed: number; of: number; seal: string | null }; witnesses: { signed: number; of: number; seal: string | null }; missing: string[]; stands: boolean }
-type TreeFiles = { paths: Set<string>; names: Set<string> }
-/** every file in the tree as it is now — tracked or not yet tracked, never ignored, and only if it exists on disk */
-export const treeFiles = (): TreeFiles => {
-  const list = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
-    .split('\n').filter((p) => p && existsSync(join(ROOT, p)))
-  return { paths: new Set(list), names: new Set(list.map((p) => p.slice(p.lastIndexOf('/') + 1))) }
-}
-// a folder may open with a dot (docs/.vitepress/compose-object.js), which the name class alone would cut in half
-const CITED_FILE = /(?:\.?[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|js|mjs|json|lean|md)\b/g
-/** missingCited(text, files) → each file a settlement names that is not in the tree; a path is matched whole, a bare
- *  name by any file of that name, and a compiled `.js` name by its `.ts` source — `dist/x.js` by `src/x.ts`, since tsc
- *  emits src/ into the ignored dist/ */
-export const missingCited = (text: string, files: TreeFiles): string[] => {
-  const known = (f: string): boolean => (f.includes('/') ? files.paths.has(f) : files.names.has(f))
-  const source = (f: string): string => f.replace(/^dist\//, 'src/').replace(/\.js$/, '.ts')
-  return [...new Set(text.match(CITED_FILE) ?? [])].filter((f) => !known(f) && !known(f.replace(/\.js$/, '.ts')) && !known(source(f))).sort()
-}
-/** settlementOf(row, kernelOk, files, nameOf) → for a refuted lead, whether its settlement stands: named, kernel-accepted,
- *  involuted back to this lead, every cited file present; null for any other row */
-export const settlementOf = (d: DocketRow, ok: KernelOk, files: TreeFiles, sealed: readonly { key: string; statement: string }[], seals: Readonly<Record<string, Witness[]>>): Settlement | null => {
+export interface Settlement { handle: string; cites: string[]; involution: string | null; kernelAccepted: boolean; involuted: boolean; paid: boolean; payment: { signed: number; of: number; seal: string | null }; witnesses: { signed: number; of: number; seal: string | null }; stands: boolean }
+/** settlementOf(row, kernelOk, sealed, seals) → for a refuted lead, whether its settlement stands: involuted inside Lean,
+ *  kernel-accepted and sealed by the 2×7 rosettas, or paid by every face; null for any other row */
+export const settlementOf = (d: DocketRow, ok: KernelOk, sealed: readonly { key: string; statement: string }[], seals: Readonly<Record<string, Witness[]>>): Settlement | null => {
   if (!d.from.endsWith(' refuted')) return null
   const handle = handleOf(toUuid(d.lead))
   const cites = sealedKeysIn(d.boundary)
@@ -156,9 +140,8 @@ export const settlementOf = (d: DocketRow, ok: KernelOk, files: TreeFiles, seale
   const pw = witnessSealOf(payKey, seals[payKey] ?? [])
   const payment = { signed: pw.signed, of: pw.of, seal: pw.seal }
   const paid = pw.legal === true
-  const missing = missingCited(d.boundary, files)
   const refuted = involuted && kernelAccepted && w?.legal === true
-  return { handle, cites, involution: inv?.key ?? null, kernelAccepted, involuted, paid, payment, witnesses, missing, stands: (refuted || paid) && missing.length === 0 }
+  return { handle, cites, involution: inv?.key ?? null, kernelAccepted, involuted, paid, payment, witnesses, stands: refuted || paid }
 }
 /** reopenedBecause(s) → the computed reason a settlement does not stand */
 export const reopenedBecause = (s: Settlement): string => [
@@ -167,7 +150,6 @@ export const reopenedBecause = (s: Settlement): string => [
   s.involution && !s.involuted ? `the kernel proves lead_${s.handle} — the lead holds, the refutation was wrong` : '',
   s.involution && !s.kernelAccepted ? `the kernel has no fresh receipt for ${s.involution}` : '',
   s.involution && s.involuted && s.witnesses.seal === null ? `not signed and sealed by the 2×7 witness rosettas (${s.witnesses.signed} of ${s.witnesses.of} faces)` : '',
-  s.missing.length ? `its settlement cites ${s.missing.length} file(s) no longer in the tree` : '',
 ].filter(Boolean).join('; ')
 
 // ── THE COURT NAMES EVERY DISRESPECT AS AN INVESTIGATION ORDER (the captain, 2026-09-14: "the court autonomously
@@ -212,10 +194,9 @@ export function buildTrialRecord() {
   const kernel = kernelCheckOf()
   const out = collideRefusals(docket, corpus, { kernelOk: kernel.ok })
   if (out.trials.length !== docket.length) throw new Error(`trial-refusals: ${docket.length} leads on the docket and ${out.trials.length} trials — every lead is tried, or nothing is written`)
-  const files = treeFiles()
   const sealed = theorems().map((t) => ({ key: t.key, statement: String(t.statement) }))
   const seals = optionalJson<Record<string, Witness[]>>('lean/witness-seals.json') ?? {}
-  const trials = out.trials.map((t, i) => ({ ...t, from: docket[i]!.from, coord: docket[i]!.coord, digest: docket[i]!.digest, settlement: settlementOf(docket[i]!, kernel.ok, files, sealed, seals) }))
+  const trials = out.trials.map((t, i) => ({ ...t, from: docket[i]!.from, coord: docket[i]!.coord, digest: docket[i]!.digest, settlement: settlementOf(docket[i]!, kernel.ok, sealed, seals) }))
   const inputs = {
     toolchain: readFileSync(join(ROOT, 'lean-toolchain'), 'utf8').trim(),
     'lean/leads.json': digestOf('lean/leads.json'),
