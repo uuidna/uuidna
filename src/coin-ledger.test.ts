@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { payment, coinCensus, whoPaid, enrollCrew, licenseBindingOf } from './index.js'
 import { isHandle } from './handle.js'
-import { depositCoins } from './gate-engine.js'
+import { depositCoins } from './gate.js'
 import { toUuid } from './index.js'
 
 const dep = depositCoins('uuidna_address', toUuid('a gate receipt'))

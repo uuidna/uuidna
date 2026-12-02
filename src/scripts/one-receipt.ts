@@ -2369,7 +2369,7 @@ export function citationsGaps(): Gap[] {
   const removed = [...committed.matchAll(/\{ key: "([a-z0-9_]+)"/g)].map((m) => m[1]).filter((k) => !live.has(k))
   let files: string[] = []
   // `src/**/*.ts` LOOKS recursive and is not: git's pathspec drops every top-level src/*.ts, which is 98 files —
-  // including mcp.ts, mcp-http.ts and gate-engine.ts, the three that carry the citations this finder exists for.
+  // including mcp.ts, mcp-http.ts and gate.ts, the three that carry the citations this finder exists for.
   // Ask for the directory and filter in code, where the extension test is visible.
   files = committableFiles().filter((f) => f.startsWith('src/') && f.endsWith('.ts'))
   const readable = (f: string): string => { try { return fileText(join(ROOT, f)) } catch { return '' } }
@@ -2377,7 +2377,7 @@ export function citationsGaps(): Gap[] {
   const blob = files.filter((f) => !f.includes('/tests/') && !isTestSource(f)).map(readable).filter((t) => !isGenerated(t)).join('\n')
   // THE PROSE CITATIONS TOO. `captain_commission_two_coins` left the ledger in an earlier commit, so a
   // commit-to-commit diff could never see it — and it survived in the hosted MCP's own instructions, telling every
-  // agent that connects which theorem its deposit cites, while gate-engine quietly FILTERED the dead key out of
+  // agent that connects which theorem its deposit cites, while gate.ts quietly FILTERED the dead key out of
   // the citation list rather than complaining. A declared citation is checked wherever it is declared: an
   // explicit *_THEOREMS list, a theoremKey field, or the phrase "theorem <key>" in text a consumer reads.
   const shipped = files.filter((f) => !f.includes('/tests/') && !isTestSource(f))

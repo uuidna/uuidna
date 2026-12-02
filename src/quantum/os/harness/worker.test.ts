@@ -72,7 +72,7 @@ test('the worker graph never static-imports Node builtins Cloudflare refuses (co
     'src/mcp.ts',
     'src/mcp-http.ts',
     'src/mcp-wire.ts',
-    'src/gate-engine.ts',
+    'src/gate.ts',
     'src/tts/index.ts',
     'src/scripts/context-budget.ts',
     'src/os/runtime/index.ts',

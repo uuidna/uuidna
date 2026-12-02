@@ -10,7 +10,7 @@ import { resolveToolName } from '../../../mcp.js'
 import { coinSupply } from '../../../coin-supply.js'
 import { tamperCosts } from '../../../tamper-cost.js'
 import { hexbitDoorOf, HANDLE_HEXBITS } from '../../../hexbit/index.js'
-import { messagingEnvelope, ledgerLine, depositCoins, gateVerdict } from '../../../gate-engine.js'
+import { messagingEnvelope, ledgerLine, depositCoins, gateVerdict } from '../../../gate.js'
 
 test('initialize announces the protocol and server', () => {
   const r = handleMcpRpc({ jsonrpc: '2.0', id: 1, method: 'initialize' }) as { result: { protocolVersion: string; serverInfo: { name: string }; capabilities: { tools: unknown } } }

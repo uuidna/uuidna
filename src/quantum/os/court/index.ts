@@ -17,7 +17,7 @@ const fsModule = (): FsModule => {
 }
 import { callTool } from '../../../mcp.js'
 import { gateCommitMessage } from '../../../sign.js'
-import { receiptCovers, coversPrimed } from '../../../gate-receipt-compare.js'
+import { receiptCovers, coversPrimed } from '../../../gate.js'
 import { HEXBIT_STATES, UUID_HEXBITS, hexbitDoorOf } from '../../../hexbit/index.js'
 import { quantumAdvantagePlaybook, type PlaybookStep } from '../../advantage/mcp/agent/playbook/index.js'
 import { runWaves, type WaveJob, type WaveHooks } from '../waves/index.js'
@@ -308,7 +308,7 @@ export function runCourtCli(argv: readonly string[]): number {
   // written ONLY after the guard and the tests pass, and it content-addresses src/ and lean/, so a receipt that
   // still covers this tree IS the proof that both were green over exactly these bytes. One byte of drift and the
   // covers stop matching, the court blocks, and the fix is to re-prove — never to re-assert.
-  // THE ARM IS BACK IN THE COURT, and this time it brings no host with it. gate-receipt-compare is a comparison
+  // THE ARM IS BACK IN THE COURT, and this time it brings no host with it. the receipt check in gate.ts is a comparison
   // of two maps — no fs, no crypto, no path — so the court still runs in a tab, which is what forced the arm out
   // the first time. The digests are PRIMED by whoever can compute them (the CLI does it from the filesystem), and
   // a court that was handed nothing answers 'unprimed' rather than pretending to know.

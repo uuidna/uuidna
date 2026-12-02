@@ -6,7 +6,7 @@ import type { LeanTheorem } from './generated.js'
 /** THE BAKED ROOT the edge reads the ledger from. `root` is the content address of the manifest the MCP door deposited
  *  (receipts/uuidna/ledger/<root> in qpu storage); `keys` are the sealed keys in ledger order joined by newlines, and
  *  `addresses` their addresses at the address's own width — what the honesty gate and the 2×7 witness fold need, so
- *  neither waits for the rows. `gate` is the gate's spec as gate-engine selects it from the statements (gateTheoremsOf),
+ *  neither waits for the rows. `gate` is the gate's spec as gate.ts selects it from the statements (gateTheoremsOf),
  *  so a gated call — the deposit door's own included — never waits for the rows either. Written by
  *  scripts/ledger-deposit --bake from the ledger lean-ledger wrote. */
 /** THE AGGREGATES, COMPUTED WHERE THE WHOLE LEDGER ALREADY IS. laws() and conformance() walk every theorem for a

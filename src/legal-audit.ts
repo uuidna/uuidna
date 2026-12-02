@@ -45,7 +45,7 @@ export const lawsState = (): LawsState => {
   return lawsNow
 }
 
-/** the gate's own three signals for one call (gate-engine GateVerdict): input sanitized — an adversarial argument shape;
+/** the gate's own three signals for one call (gate.ts GateVerdict): input sanitized — an adversarial argument shape;
  *  output sanitized — the tool's answer had to be repaired; honesty — the answer fabricates a theorem citation */
 export interface AuditSignals { input: 0 | 1; output: 0 | 1; honesty: 0 | 1 }
 export interface AuditRecord {

@@ -9,7 +9,7 @@
 import { runCourtCli } from '../court/index.js'
 import { testQuantumAlpineCoverage, renderQuantumAlpineCoverage } from '../alpine/index.js'
 import { changedFiles, fileManifest, treeCovers, committedTree } from '../../../gate-receipt-index.js'
-import { primeTreeCovers } from '../../../gate-receipt-compare.js'
+import { primeTreeCovers } from '../../../gate.js'
 import { ROOT } from '../../../boundary.js'
 
 // node builtins reached LAZILY — this module is in the worker's import graph, and a module-scope `node:fs`

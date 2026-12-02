@@ -22,7 +22,7 @@ const FULL_SUITE_PREFIXES = [
   'src/mcp-http.ts',
   'src/guard',
   'src/index.ts',
-  'src/gate-engine.ts',
+  'src/gate.ts',
   'src/hexbit/',
   'src/crypt.ts',
   'src/wave-deposit.ts',

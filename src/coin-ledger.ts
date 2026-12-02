@@ -1,6 +1,6 @@
 // coin-ledger — WHO PAID THE CAPTAIN'S COINS, EXACTLY WHEN AND WHERE, IN MESSAGING HANDLES.
 //
-// Every gated call already deposits two coins (gate-engine depositCoins: pure, deterministic, a recomputable
+// Every gated call already deposits two coins (gate.ts depositCoins: pure, deterministic, a recomputable
 // record of judged work). What had no surface was the ACCOUNTING: which agent's call minted which deposit, at
 // which op, on which surface. This module is that register, and it speaks in HANDLES because the house already
 // does: the agent's identity folds to its messaging handle (handleOf of its name's address), and the WHEN of a

@@ -10,7 +10,7 @@ import { MCP_DOCS } from '../mcp-docs.generated.js'   // each tool's standard na
 import type { Annotations } from '../mcp-names.js'
 import { edgeAbsentWhy } from '../mcp-http.js'
 import { adjudicate, theorems, toUuid } from '../index.js'
-import { gateVerdict, gateSelfTest } from '../gate-engine.js'
+import { gateVerdict, gateSelfTest } from '../gate.js'
 import { ROOT } from './api.js'
 import { pageSafe, pageCell } from '../quantum/advantage/page/safe/index.js'
 // A WORKED EXAMPLE, computed at generation time from the package the tools wrap — so the request/response shown is
