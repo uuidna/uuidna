@@ -10436,8 +10436,8 @@
     },
     {
       "key": "the_store_footprint_is_its_folders",
-      "lineAddress": "9cd28e7f-eed2-8649-84cd-58f96a1eea9b",
-      "address": "eaae5eae-0b8a-80df-a627-e6c5c8c46bee",
+      "lineAddress": "7e653d84-39ef-868b-b5c5-5a5732ee8920",
+      "address": "0cbd4215-5b58-8b44-a1d0-594fe70d0eb3",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
@@ -501689,8 +501689,8 @@
     },
     {
       "key": "the_generated_closure_partitions_into_three_kinds",
-      "lineAddress": "35b85e70-5058-8f14-8744-8cd1a6de7796",
-      "address": "97cf2709-5722-8525-b482-146dcd5f5931",
+      "lineAddress": "b66bf0f8-55f9-8a31-b1c2-27ffc3f3dcbf",
+      "address": "b731966e-2332-84e1-935f-24497e6f953d",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501703,15 +501703,15 @@
     },
     {
       "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-      "lineAddress": "590cc135-154c-892b-9724-531fcd81d158",
-      "address": "46fb13c7-72d7-891d-9092-5d88c76b78ca",
+      "lineAddress": "5dbf3e41-f290-89b7-bf96-0a1d98df0408",
+      "address": "a437051a-7adb-8a40-81f5-5b5fefc95623",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "lineAddress": "c59fcf1a-bf44-8774-9d6f-55726330f769",
-      "address": "89a59e6e-7e50-8b19-97b0-25ac5a7926db",
+      "lineAddress": "dabb3072-7431-87e9-b28e-970596e519e4",
+      "address": "d90f53f6-fc4d-8484-9191-278e66b1109f",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -509853,7 +509853,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "6bfb460e-d0d9-890d-8be2-af3e3f8253e0",
+  "claim_receipt": "f192b18a-780e-80f9-a3d4-d52024f6ecc6",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",

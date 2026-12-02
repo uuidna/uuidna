@@ -1,6 +1,6 @@
 {
   "frozen": true,
-  "generated": "5e37f832-b",
+  "generated": "ca8af76c-9",
   "entries": [
     {
       "route": "/",
@@ -4399,9 +4399,9 @@
       "kind": "publication",
       "identity": "cross-formulas",
       "canonical": "https://uuidna.com/publications/cross-formulas",
-      "address": "f171f808-877e-880c-8882-d52eb84cb341",
-      "handle": "f171f808",
-      "hexbitDoor": "https://uuidna.com/f171f808"
+      "address": "0c1b0d59-94ae-8bc2-8695-27d12d8ab70a",
+      "handle": "0c1b0d59",
+      "hexbitDoor": "https://uuidna.com/0c1b0d59"
     },
     {
       "route": "/publications/cross-proof",
@@ -4444,9 +4444,9 @@
       "kind": "publication",
       "identity": "cyber",
       "canonical": "https://uuidna.com/publications/cyber",
-      "address": "8cf5e820-9b3a-80e7-81e1-b7716afcf9b6",
-      "handle": "8cf5e820",
-      "hexbitDoor": "https://uuidna.com/8cf5e820"
+      "address": "f30410a1-69dc-8601-bd5b-395f0fc77d29",
+      "handle": "f30410a1",
+      "hexbitDoor": "https://uuidna.com/f30410a1"
     },
     {
       "route": "/publications/decipher",
@@ -46951,9 +46951,9 @@
       "kind": "theorem",
       "identity": "most_of_the_unstated_remainder_stays_inside_one_wing",
       "canonical": "https://uuidna.com/theorem/most_of_the_unstated_remainder_stays_inside_one_wing",
-      "address": "46fb13c7-72d7-891d-9092-5d88c76b78ca",
-      "handle": "46fb13c7",
-      "hexbitDoor": "https://uuidna.com/46fb13c7"
+      "address": "a437051a-7adb-8a40-81f5-5b5fefc95623",
+      "handle": "a437051a",
+      "hexbitDoor": "https://uuidna.com/a437051a"
     },
     {
       "route": "/theorem/most_subsets_are_not_subgroups",
@@ -59560,9 +59560,9 @@
       "kind": "theorem",
       "identity": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
       "canonical": "https://uuidna.com/theorem/the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "address": "89a59e6e-7e50-8b19-97b0-25ac5a7926db",
-      "handle": "89a59e6e",
-      "hexbitDoor": "https://uuidna.com/89a59e6e"
+      "address": "d90f53f6-fc4d-8484-9191-278e66b1109f",
+      "handle": "d90f53f6",
+      "hexbitDoor": "https://uuidna.com/d90f53f6"
     },
     {
       "route": "/theorem/the_cross_tells_a_ratio_from_a_convention",
@@ -59776,9 +59776,9 @@
       "kind": "theorem",
       "identity": "the_generated_closure_partitions_into_three_kinds",
       "canonical": "https://uuidna.com/theorem/the_generated_closure_partitions_into_three_kinds",
-      "address": "97cf2709-5722-8525-b482-146dcd5f5931",
-      "handle": "97cf2709",
-      "hexbitDoor": "https://uuidna.com/97cf2709"
+      "address": "b731966e-2332-84e1-935f-24497e6f953d",
+      "handle": "b731966e",
+      "hexbitDoor": "https://uuidna.com/b731966e"
     },
     {
       "route": "/theorem/the_gregorian_cycle_counted_in_weeks",
@@ -60415,9 +60415,9 @@
       "kind": "theorem",
       "identity": "the_store_footprint_is_its_folders",
       "canonical": "https://uuidna.com/theorem/the_store_footprint_is_its_folders",
-      "address": "eaae5eae-0b8a-80df-a627-e6c5c8c46bee",
-      "handle": "eaae5eae",
-      "hexbitDoor": "https://uuidna.com/eaae5eae"
+      "address": "0cbd4215-5b58-8b44-a1d0-594fe70d0eb3",
+      "handle": "0cbd4215",
+      "hexbitDoor": "https://uuidna.com/0cbd4215"
     },
     {
       "route": "/theorem/the_store_holds_far_less_than_it_admits",
@@ -68844,6 +68844,6 @@
       "hexbitDoor": "https://uuidna.com/9ae4d228"
     }
   ],
-  "receipt": "5e37f832-b719-8e28-b5f2-aed808f9e142",
+  "receipt": "ca8af76c-9ae2-8c03-a409-bad956a4aeb0",
   "honest": "FINAL SEO FREEZE: editorial routes are sealed in lean/seo-url-map.json. Link permanence after freeze is solved ONLY via quantum hexbit doors (https://uuidna.com/<handle> = handleOf(content-address)). A route rename or identity move fails the audit; regenerate the map deliberately only when adding a NEW sealed subject, never to chase a slug edit."
 }

@@ -1,8 +1,8 @@
 {
   "kind": "mcp-gap-census",
-  "records": 246,
-  "distinct": 2011,
-  "loadBearing": 213,
+  "records": 259,
+  "distinct": 2015,
+  "loadBearing": 215,
   "honest": "a gap recorded once is an escape nobody needed again; recorded more than once, the tree has stated the door is load-bearing. Only the repeated ones open a lead.",
   "gaps": [
     {
@@ -85,6 +85,14 @@
       "hits": 8,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads qpu source",
+      "hits": 8,
+      "forms": [
+        "cd",
+        "export"
       ]
     },
     {
@@ -963,6 +971,13 @@
       "hits": 2,
       "forms": [
         "S",
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads git history",
+      "hits": 2,
+      "forms": [
         "export"
       ]
     },
@@ -5605,6 +5620,13 @@
       ]
     },
     {
+      "gap": "no door inspects qpu's lake cache",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door installs a PUBLISHED npm tarball from the registry and exercises it — verifying a publish means running the artifact a consumer receives, which no tool in either door does",
       "hits": 1,
       "forms": [
@@ -5735,6 +5757,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists python packages",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -6788,13 +6817,6 @@
       ]
     },
     {
-      "gap": "no door reads qpu source",
-      "hits": 1,
-      "forms": [
-        "cd"
-      ]
-    },
-    {
       "gap": "no door reads qpu sources",
       "hits": 1,
       "forms": [
@@ -7030,6 +7052,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads vendor gate libraries",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {

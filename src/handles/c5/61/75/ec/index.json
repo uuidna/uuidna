@@ -1,0 +1,12 @@
+{
+  "handle": "c56175ec",
+  "address": "c56175ec-e8a6-8b09-87b8-49786103109f",
+  "kind": "chunk",
+  "keys": [
+    "the_store_footprint_is_its_folders"
+  ],
+  "statement": "(73096 + 256 + 44010 + 72933 + 73096 + 1 = 263392) ∧ (263392 > 3 * 73096)",
+  "files": [
+    "Cyber.lean"
+  ]
+}

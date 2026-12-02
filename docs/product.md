@@ -59,12 +59,12 @@ simulation served locally up to 16 qubits.
 
 ## Limits and known limitations (5.1.5.4)
 
-295 open lead(s) ship as known limitations, each closing when a UUID program decides it (`run.program`) or a
+297 open lead(s) ship as known limitations, each closing when a UUID program decides it (`run.program`) or a
 verdict settles it:
 
 | Source | Open leads |
 |---|---|
-| mcp-self-sufficiency | 213 |
+| mcp-self-sufficiency | 215 |
 | refusals | 36 |
 | api-github-audit | 35 |
 | api-search-feed | 7 |

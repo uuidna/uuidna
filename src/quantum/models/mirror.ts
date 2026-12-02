@@ -1024,8 +1024,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "meta/muse-glimmer-30b",
    "name": "Meta: Muse Glimmer 30B",
    "contextTokens": 131072,
-   "promptPrice": "0.0000003",
-   "completionPrice": "0.0000012"
+   "promptPrice": "0.00000025",
+   "completionPrice": "0.0000011"
   },
   {
    "id": "meta/muse-glimmer-30b:batch",
