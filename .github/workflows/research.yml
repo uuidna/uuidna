@@ -36,8 +36,8 @@ jobs:
     outputs:
       published: ${{ steps.publish.outputs.published }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - name: Install deps
@@ -136,7 +136,7 @@ jobs:
       contents: write # the reconcile commit, the version commit, the tag
       actions: write  # dispatch publish.yml on the fresh tag
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main # the desk pushed its publications above — release from the CURRENT tip, not the trigger snapshot
           # FULL HISTORY AND TAGS, or the calendar cannot count its own step. checkout is shallow by default (one
@@ -144,7 +144,7 @@ jobs:
           # `commits since v0.1.5: unknown` — twice, on v0.1.6 and v0.1.7. A statistic that says "unknown" is honest
           # but useless, and this one is only unknown because the checkout threw the history away before asking.
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - name: Install Lean (elan, toolchain pinned by lean-toolchain)

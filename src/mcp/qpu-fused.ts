@@ -366,7 +366,7 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
   if (source === 'npm') {
     // the unit's package is named for its repository: github.com/owner/repo publishes @owner/repo
     const name = str(a.name) || (reposOf()[0] ? `@${reposOf()[0]}` : '')
-    const url = `https://registry.npmjs.org/${name.replace('/', '%2f')}`
+    const url = `https://registry.npmjs.org/${name.replaceAll('/', '%2f')}`
     const d = (await (await get(url)).json()) as { 'dist-tags'?: { latest?: string }; versions?: Record<string, unknown>; time?: { modified?: string } }
     const live = { latest: d['dist-tags']?.latest, versions: Object.keys(d.versions ?? {}).length, modified: d.time?.modified }
     return { source, url: `https://www.npmjs.com/package/${name}`, reading: live, expected: { latest: packageVersion }, agrees: live.latest === packageVersion }
@@ -739,7 +739,7 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
     const url = `http://export.arxiv.org/api/query?search_query=cat:${encodeURIComponent(cat)}*&sortBy=submittedDate&sortOrder=descending&start=${start}&max_results=${facesOf().faces}`
     const xml = await get(url, 'application/atom+xml').then((x) => x.text()).catch(() => '')
     const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1] ?? '')
-    const field = (e: string, t: string) => (new RegExp(`<${t}[^>]*>([\s\S]*?)</${t}>`).exec(e)?.[1] ?? '').replace(/\s+/g, ' ').trim()
+    const field = (e: string, t: string) => (new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`).exec(e)?.[1] ?? '').replace(/\s+/g, ' ').trim()
     const leads = entries.map((e) => { const title = field(e, 'title').slice(0, 120); return { id: field(e, 'id').split('/abs/')[1] ?? field(e, 'id'), title, numbers: (title.match(/\d+/g) ?? []).map(Number).filter((n) => Number.isSafeInteger(n) && n >= 3) } })
     const live = { category: cat, from: start, ...(entries.length === facesOf().faces ? { next: start + facesOf().faces } : {}), count: leads.length, numbers: [...new Set(leads.flatMap((l) => l.numbers))].slice(0, facesOf().faces), leads }
     return { source, url: 'https://arxiv.org', reading: live, expected: { open: '>= 1 preprint' }, agrees: leads.length > 0 }

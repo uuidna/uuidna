@@ -337,6 +337,21 @@ export function docComment(prose: string, width = 108): string {
 }
 
 // One helper, no repetition: JS-check every fact, write lean/<File>.lean + its manifest, verify sorry-free.
+/** THE FIRST LINE emit() WRITES, AND SO THE ONE TEST OF WHO WROTE A WING. Every generated wing opens with
+ *  `-- lean/<File> — GENERATED. <TITLE> — <blurb>`; lean-ledger reads the title from it, and handKeptOf reads
+ *  authorship from it. One pattern, stated here beside the line that writes it. */
+export const GENERATED_HEADER = /^--\s*lean\/\S+\s+—\s*GENERATED\.\s*([\s\S]*)$/
+
+/** handKeptOf(wings) → the wings no generator wrote, sorted: those whose first line is not emit()'s header.
+ *
+ *  lean-all proved the generated wings and a TYPED list of hand-written names (uuidna/uuidna#17). Measured
+ *  2026-12-07: three of its six names no longer existed, and lean/45bcb8b0.lean, a sealed lead that no generator
+ *  writes, was on no list, so the prove pass never read it and proof-cache.json held no receipt for it while its
+ *  seventeen theorems stood in the ledger. A list of names is a second copy of what the tree already says; the
+ *  first line is the reading, so a new hand-kept wing is proved the day it appears. */
+export const handKeptOf = (wings: readonly { file: string; text: string }[]): string[] =>
+  wings.filter((w) => !GENERATED_HEADER.test(w.text.split('\n', 1)[0] ?? '')).map((w) => w.file).sort()
+
 export function emit({ file, header, facts, defs = '', skill }: EmitArgs): number {
   // one pass: each fact's JS is run ONCE, its verdict checked and its walk tallied on the same execution, so
   // the recorded mass belongs to the computation that was actually validated.

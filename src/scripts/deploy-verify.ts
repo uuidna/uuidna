@@ -81,8 +81,21 @@ const SPAWN_EVAL = /--input-type=module\s+-e/
 const SPAWN_TRIALS = /https:\/\/uuidna\.com\/trials/
 const RAW_MCP_JSONRPC = /method:\s*['"]tools\/call['"]/
 
-const codeOf = (text: string): string =>
-  text.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n')
+// STRIPPED ONCE PER TEXT. Every predicate below asks for the code of the text it is handed, and each asking split,
+// filtered and rejoined all of it: hologram-lattice.ts alone is thousands of lines, read on every sweaterOf, and
+// that was measured 2026-12-07 as a sixth of mcp-door.test (uuidna/uuidna#10). The code is a pure function of the
+// text, so the last few texts keep their answer. rd() hands back the same text until the file's mtime moves, and a
+// text that changed is a different key, stripped afresh; the oldest answer leaves when the few are full.
+const STRIPPED = new Map<string, string>()
+const STRIPPED_KEPT = 16
+const codeOf = (text: string): string => {
+  const held = STRIPPED.get(text)
+  if (held !== undefined) return held
+  const code = text.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n')
+  if (STRIPPED.size >= STRIPPED_KEPT) for (const oldest of STRIPPED.keys()) { STRIPPED.delete(oldest); break }
+  STRIPPED.set(text, code)
+  return code
+}
 
 /** nextFillGapsUngated(text) → hexbit-fast still runs runFillGapsArc (DON'T RECOMPUTE). */
 export function nextFillGapsUngated(text: string): boolean {

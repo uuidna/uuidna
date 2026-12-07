@@ -17,10 +17,10 @@
 // is caught locally on keyed hosts. A keyless host keeps the weaker address-match floor, named; and the
 // RELEASE still consults no cache: `npm run audit` sets UUIDNA_PROVE_ALL=1, so everything shipped is
 // kernel-signed in that run regardless of any key.
-import { readdirSync, existsSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { readProofCache, proofEntryValid, pendingProofs, provePending, queueProof } from './lean-gen.js'
+import { readProofCache, proofEntryValid, pendingProofs, provePending, queueProof, handKeptOf } from './lean-gen.js'
 import { toUuid } from '../address.js'
 import { ROOT } from './api.js'
 import { laneBudget, LEAN_JOB_BYTES } from '../os/host/index.js'
@@ -77,7 +77,11 @@ for (const g of generators) {
 // was that the lane queue had no public door. Queued here, BEFORE the drain, they are scheduled by their own
 // content-address like everything else — same lanes, same comparability run to run, same receipt cache, and the
 // same exit guard that fails a process leaving any wing written-but-unproved.
-const HAND_WRITTEN = ['Uuidna.lean', 'Vortex.lean', 'OneLeap.lean', 'AntiFraud.lean', 'SailingSeals.lean', 'DisputedTopics.lean'].filter((f) => existsSync(join(LEAN, f)))
+// WHICH WINGS THOSE ARE IS READ FROM THE TREE (uuidna/uuidna#17). This was a typed list of six names: two no
+// longer existed, AntiFraud.lean has a generator now, and lean/45bcb8b0.lean, a sealed lead, was on no list, so no
+// pass proved it. Every generator above
+// has run by now, so a wing still without emit()'s first line is one no generator writes: handKeptOf names them.
+const HAND_WRITTEN = handKeptOf(readdirSync(LEAN).filter((f) => f.endsWith('.lean')).sort().map((file) => ({ file, text: readFileSync(join(LEAN, file), 'utf8') })))
 const handCache = readProofCache()
 for (const f of HAND_WRITTEN) {
   const path = join(LEAN, f)

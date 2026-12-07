@@ -154,7 +154,11 @@ export function mirrorAgreement(live: readonly Rosetta[]): MirrorAgreement {
   const mine = new Map(mirrorRows().map((r) => [r.key, maskOfLegs(r.legs)]))
   const disagreeing: string[] = []
   for (const r of live) if (mine.get(r.key) !== maskOfLegs(r.legs)) disagreeing.push(r.key)
-  for (const k of mine.keys()) if (!live.some((r) => r.key === k)) disagreeing.push(k)
+  // ONE SET, NOT A SCAN PER KEY. `live.some(...)` inside this loop compared every mirrored key against every live row:
+  // 72,408 × 72,408 string comparisons a call, measured 2026-12-07 as 79% of a test file that did not finish in five
+  // minutes (uuidna/uuidna#10). Membership is the question, so the live keys are folded into a set once.
+  const liveKeys = new Set(live.map((r) => r.key))
+  for (const k of mine.keys()) if (!liveKeys.has(k)) disagreeing.push(k)
   return {
     agrees: disagreeing.length === 0,
     live: live.length,

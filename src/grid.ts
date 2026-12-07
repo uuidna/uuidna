@@ -61,17 +61,31 @@ export function wingRoot(wing: string): string {
   return merkleGravity(leaves)
 }
 
+/** Every wing's root, from ONE reading of the ledger, in the order wings() gives. grid() asked wingRoot once per
+ *  wing, and each asking copied and filtered the whole ledger: 293 wings × 72,408 theorems a call, measured
+ *  2026-12-07 as a quarter of mcp-door.test (uuidna/uuidna#10). The leaves are the ones wingRoot folds, gathered
+ *  per wing as the ledger is read once; grid.test holds the two to the same answer for every wing. */
+export function wingRoots(): Map<string, string> {
+  const leaves = new Map<string, string[]>()
+  for (const t of theorems()) {
+    const leaf = toUuid(t.key + '|' + t.statement)
+    const held = leaves.get(t.file)
+    if (held) held.push(leaf)
+    else leaves.set(t.file, [leaf])
+  }
+  return new Map([...leaves.keys()].sort().map((wing) => [wing, merkleGravity(leaves.get(wing)!)]))
+}
+
 /** The seat name for a (ray, wing) pair — the "properly named" half of the claim. */
 export const seatName = (dimension: string, wing: string): string => `uuidna_${dimension}_${wingSlug(wing)}`
 
 /** THE GRID — every projected ray × every wing, in sorted order. Seats = 6 × wings() (live). */
 export function grid(): Seat[] {
-  const ws = wings()
-  const roots = new Map(ws.map((w) => [w, wingRoot(w)]))
+  const roots = wingRoots()
   const seats: Seat[] = []
   for (const dimension of PROJECTED)
-    for (const wing of ws)
-      seats.push({ dimension, wing, name: seatName(dimension, wing), address: toUuid(dimension + ':' + roots.get(wing)!) })
+    for (const [wing, root] of roots)
+      seats.push({ dimension, wing, name: seatName(dimension, wing), address: toUuid(dimension + ':' + root) })
   return seats
 }
 

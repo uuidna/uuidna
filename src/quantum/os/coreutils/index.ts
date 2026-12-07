@@ -21,6 +21,7 @@
 // EVERY FUNCTION HERE IS PURE: same input, same output, no clock, no randomness, no filesystem. The caller
 // supplies the text — from a session file or from the operands — so these can be tested without an OS at all.
 import { sha256 } from '../../../sha256.js'
+import { stripEnd } from '../../../strip-run.js'
 import { REFUSAL_FAMILIES } from '../refusals/index.js'
 import { sha512, sha384, sha224 } from '../../../sha512.js'
 
@@ -203,13 +204,13 @@ export function expr(a: string, op: string, b: string): AppletOut {
 }
 
 export function basename(path: string, suffix = ''): AppletOut {
-  const tailSeg = String(path).replace(/\/+$/, '').split('/').pop() ?? ''
+  const tailSeg = stripEnd(String(path), '/').split('/').pop() ?? ''
   const cut2 = suffix && tailSeg.endsWith(suffix) ? tailSeg.slice(0, -suffix.length) : tailSeg
   return ok([cut2], { path, base: cut2 })
 }
 
 export function dirname(path: string): AppletOut {
-  const p = String(path).replace(/\/+$/, '')
+  const p = stripEnd(String(path), '/')
   const i = p.lastIndexOf('/')
   const d = i < 0 ? '.' : i === 0 ? '/' : p.slice(0, i)
   return ok([d], { path, dir: d })
@@ -246,7 +247,7 @@ export function base64(text: string, decode = false): AppletOut {
     }
     return ok([out], { encoded: out })
   }
-  const clean = text.replace(/[^A-Za-z0-9+/=]/g, '').replace(/=+$/, '')
+  const clean = stripEnd(text.replace(/[^A-Za-z0-9+/=]/g, ''), '=')
   const bytes: number[] = []
   for (let i = 0; i < clean.length; i += 4) {
     const q = [0, 1, 2, 3].map((k) => B64.indexOf(clean[i + k] ?? 'A'))
@@ -406,7 +407,7 @@ const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
 /** base32(text, decode) → RFC 4648 base32, padded. The inverse is exact: decode(encode(x)) is x for any input. */
 export function base32(text: string, decode = false): AppletOut {
   if (decode) {
-    const clean = text.replace(/=+$/, '').replace(/\s+/g, '').toUpperCase()
+    const clean = stripEnd(text, '=').replace(/\s+/g, '').toUpperCase()
     let bits = 0, value = 0
     const out: number[] = []
     for (const ch of clean) {
