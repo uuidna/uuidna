@@ -20,6 +20,15 @@ import { SITE, OG_IMAGE, OG_IMAGE_SIZE } from './site/index.js'
 
 const HOST = SITE.origin
 
+/** The external works a wing stands on, read from the references receipt: the DOIs its own prose names, each resolved
+ *  from Crossref/DataCite; a DOI the registries do not know is omitted rather than asserted. */
+const doiCitationsOf = (file: string) => (REFERENCES_BY_WING[file] ?? [])
+  .map((doi) => RESOLVED_REFERENCES.find((r) => r.doi === doi && r.resolved))
+  .filter((r): r is NonNullable<typeof r> => Boolean(r))
+  .map((r) => ({ '@type': 'ScholarlyArticle', identifier: `https://doi.org/${r.doi}`, name: r.title ?? r.cite ?? r.doi, url: `https://doi.org/${r.doi}` }))
+/** The archive the ledger is deposited in, by the DOI verified by resolution (handle-permanence.ts). */
+const LEDGER_ARCHIVE = { '@type': 'Dataset', name: 'The uuidna ledger', url: `${HOST}/publications`, sameAs: `https://doi.org/${STANDING_DOI}` }
+
 /** A head tuple in VitePress frontmatter form: [tag, attrs] or [tag, attrs, innerHTML]. Reusable by the front. */
 export type HeadTuple = [string, Record<string, string>] | [string, Record<string, string>, string]
 
@@ -105,7 +114,9 @@ export function quantumSeo(subject: { key?: string; slug?: string; route?: strin
       identifier: t.address, url: canonical, keywords: keywords.join(', '),
       isBasedOn: `https://github.com/uuidna/uuidna/blob/main/lean/${t.file}`,
       creativeWorkStatus: `Proven by ${t.tactic ?? 'decide'} in Lean 4, sorry-free, axiom-free`,
-      isPartOf: { '@type': 'Dataset', name: 'uuidna theorem ledger', url: `${HOST}/theorems` },
+      // the works the theorem's own wing names, from the references receipt; none of them is claimed as this ledger's
+      ...(doiCitationsOf(t.file).length ? { citation: doiCitationsOf(t.file) } : {}),
+      isPartOf: { '@type': 'Dataset', name: 'uuidna theorem ledger', url: `${HOST}/theorems`, isPartOf: LEDGER_ARCHIVE },
     }
     const seo = seal('theorem', route, canonical, t.address, t.name, description, keywords, jsonLd, t.address)
     _seoByKey.set(t.key, seo)
@@ -146,26 +157,36 @@ export function quantumSeo(subject: { key?: string; slug?: string; route?: strin
         ...cited.map((key) => ({
           '@type': 'ScholarlyArticle', identifier: key, name: key, url: `${HOST}/theorem/${key}`,
         })),
-        ...(REFERENCES_BY_WING[p.file] ?? [])
-          .map((doi) => RESOLVED_REFERENCES.find((r) => r.doi === doi && r.resolved))
-          .filter((r): r is NonNullable<typeof r> => Boolean(r))
-          .map((r) => ({
-            '@type': 'ScholarlyArticle', identifier: `https://doi.org/${r.doi}`,
-            name: r.title ?? r.cite ?? r.doi, url: `https://doi.org/${r.doi}`,
-          })),
+        ...doiCitationsOf(p.file),
       ],
       // the corpus and the archive it belongs to: this is what fuses 116 monographs into one body of work
       // Dataset, not Collection: the ledger IS a dataset of sealed statements, and Dataset is the vetted type.
       // `codeRepository` was dropped — it belongs to SoftwareSourceCode, not ScholarlyArticle, and isBasedOn
       // above already resolves to the exact wing on GitHub, so the repository link was never missing.
-      isPartOf: {
-        '@type': 'Dataset', name: 'The uuidna ledger', url: `${HOST}/publications`,
-        sameAs: `https://doi.org/${STANDING_DOI}`,
-      },
+      isPartOf: LEDGER_ARCHIVE,
       keywords: keywords.join(', '),
       inLanguage: 'en',
     }
     return seal('publication', route, canonical, p.address, p.title, description, keywords, jsonLd, p.address)
+  }
+  // ── a WING'S ARTICLE (/articles/<handle>): the Lean source a set of theorems is proved in, built from the same receipts —
+  // its theorems from the ledger, the works it names from the references receipt, the archive by its resolved DOI
+  const article = /^articles\/([0-9a-f]{8})$/.exec(clean(subject.route ?? ''))
+  const wing = article ? `${article[1]}.lean` : null
+  const proved = wing ? [...theoremByKey().values()].filter((t) => t.file === wing) : []
+  if (wing && proved.length) {
+    const route = `/articles/${article![1]}`, canonical = `${HOST}${route}`, address = toUuid('uuidna-page:' + canonical)
+    const title = subject.title || `lean/${wing}`
+    const description = subject.description || `${proved.length} theorem${proved.length === 1 ? '' : 's'} proved in lean/${wing}, each sealed in the uuidna ledger.`
+    const keywords = [...new Set(['lean', 'proof', ...proved.map((t) => t.skill).filter((x): x is string => Boolean(x))])]
+    const jsonLd = {
+      '@context': 'https://schema.org', '@type': 'ScholarlyArticle', headline: title, abstract: description,
+      identifier: address, url: canonical, isBasedOn: `https://github.com/uuidna/uuidna/blob/main/lean/${wing}`,
+      publisher: { '@type': 'Organization', name: 'uuidna' },
+      citation: [...proved.map((t) => ({ '@type': 'ScholarlyArticle', identifier: t.key, name: t.key, url: `${HOST}/theorem/${t.key}` })), ...doiCitationsOf(wing)],
+      isPartOf: LEDGER_ARCHIVE, keywords: keywords.join(', '), inLanguage: 'en',
+    }
+    return seal('publication', route, canonical, address, title, description, keywords, jsonLd, address)
   }
   // ── a STATIC PAGE ──────────────────────────────────────────────────────────────────────────────────────────
   const route = '/' + clean(subject.route ?? '')
@@ -227,6 +248,12 @@ function seal(kind: Seo['kind'], route: string, canonical: string, address: stri
     ['meta', { property: 'uuidna:handle', content: handle }],
     ['meta', { property: 'uuidna:handle-url', content: door }],
     ['meta', { name: 'keywords', content: keywords.join(', ') }],
+    // Google Scholar's tags (Highwire Press), for the scholarly kinds: title, author and public URL, read from the same fields
+    ...(kind === 'page' ? [] : [
+      ['meta', { name: 'citation_title', content: title }],
+      ['meta', { name: 'citation_author', content: rights.holder }],
+      ['meta', { name: 'citation_public_url', content: canonical }],
+    ] as HeadTuple[]),
     ...rights.head,                                                       // the captain's rights, imprinted on every page
     ['script', { type: 'application/ld+json' }, JSON.stringify(ld)],
   ]
