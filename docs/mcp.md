@@ -1788,7 +1788,7 @@ Call `predict_gaps` — the old name `uuidna_predict` still answers · read-only
 // arguments
 {"likelihood":"all"}
 // answer (excerpt)
-{"total":66,"declaredDormantSkipped":34,"byLikelihood":{"high":0,"medium":66,"low":0},"gaps":[{"pattern":"unwired-script","likelihood":"medium","location":"src…
+{"total":24,"declaredDormantSkipped":34,"byLikelihood":{"high":0,"medium":24,"low":0},"gaps":[{"pattern":"unwired-script","likelihood":"medium","location":"src…
 ```
 
 **Parameters**

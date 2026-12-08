@@ -25,6 +25,7 @@
 //   node --test --test-reporter=./dist/scripts/test-receipt.js 'dist/**/*.test.js'
 import { toUuid } from '../address.js'
 import { handleOf } from '../handle.js'
+import { heatWatchOf } from './heat-watch.js'
 
 interface TestEvent { type: string; data: { name?: string; file?: string; details?: { error?: { message?: string; cause?: unknown } } } }
 
@@ -59,9 +60,16 @@ export default async function* testReceipt(source: AsyncIterable<TestEvent>): As
   const msByFile = new Map<string, number>()
   const failed: { name: string; file: string; message: string }[] = []
   let passedCount = 0
+  // THE WATCH RIDES WITH THE RECEIPT (2026-12-08). This reporter is silent while tests pass, so a test stuck in
+  // synchronous work looked exactly like progress: one run sat 45 minutes, another burned a core for 2 h 36 min.
+  // heat-watch names a thread that stops turning, with the last event seen here, and then stops the run. Every
+  // runner that holds the suite in one process loads this reporter (one-receipt runawayGaps refuses one that does not).
+  const watch = heatWatchOf()
+  try {
   for await (const event of source) {
     const name = event.data?.name ?? ''
     const file = (event.data?.file ?? '').replace(/^.*\/dist\//, '')
+    if (name) watch.saw(`${event.type} ${name}${file ? ` (${file})` : ''}`)
     const ms = Number((event.data as { details?: { duration_ms?: unknown } })?.details?.duration_ms ?? 0)
     if (event.type === 'test:pass' || event.type === 'test:fail') msByFile.set(file, (msByFile.get(file) ?? 0) + (ms === ms ? ms : 0))
     if (event.type === 'test:pass') {
@@ -81,6 +89,7 @@ export default async function* testReceipt(source: AsyncIterable<TestEvent>): As
       for (const line of f.message.split('\n').filter((l) => l.trim()).slice(0, 6)) yield `    ${line}\n`
     }
   }
+  } finally { watch.stop() }
   const leaves = fileReceiptsOf(byFile)
   const secs = (file: string): string => `${((msByFile.get(file) ?? 0) / 1000).toFixed(1)}s`
   for (const [file, r, n] of leaves) yield `· ${r}  ${String(n).padStart(4)}  ${secs(file).padStart(8)}  ${file}\n`

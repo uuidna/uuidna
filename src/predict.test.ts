@@ -20,10 +20,15 @@ import { PRINCIPLES } from './index.js'
 import { predictGaps } from './scripts/predict-and-fill.js'
 import { expectedGaps } from './scripts/one-receipt.js'
 
+// ONE READING FOR THE FILE (2026-12-08): the engine reads the tree and answers the same each time, and one call was
+// measured at 14 s here, so four tests asking afresh spent 56 s on one answer.
+let reading: ReturnType<typeof predictGaps> | undefined
+const predicted = (): ReturnType<typeof predictGaps> => (reading ??= predictGaps())
+
 test('the engine never predicts what the repository has already declared', () => {
   const declared = new Set(((JSON.parse(readFileSync(join(ROOT, 'lean', 'dormant-scripts.json'), 'utf8')) as
     { scripts?: string[] }).scripts ?? []).map((x) => String(x).split('/').pop()))
-  const r = predictGaps()
+  const r = predicted()
   const redundant = r.gaps.filter((g) => declared.has(String(g.location.split('/').pop())))
   assert.deepEqual(redundant.map((g) => g.location), [],
     'these are predicted AND declared — the engine is reporting a boundary that was written down on purpose')
@@ -32,14 +37,22 @@ test('the engine never predicts what the repository has already declared', () =>
 // NO SILENT CAPS: what the declaration absorbed must be COUNTED. A number that quietly shrinks reads as progress;
 // this one is a boundary being respected, and those are different facts.
 test('what the declaration absorbed is reported', () => {
-  const r = predictGaps()
+  const r = predicted()
   assert.ok(r.declaredDormantSkipped > 0, 'the skipped count must be served — a silent subtraction is a lie by omission')
+})
+
+// A TEST IS RUN BY THE SUITE (2026-12-08). The engine named 43 of the 46 test files in src/scripts as scripts no npm
+// script runs: the suite's glob (test-paths testRunGlobs) runs every one, and the dormant finder, the gate over the
+// same directory, has never judged them. Two reporters over one directory gave two answers.
+test('a test file is never predicted unwired — the suite runs it', () => {
+  const r = predicted()
+  assert.deepEqual(r.gaps.filter((g) => g.pattern === 'unwired-script' && g.location.endsWith('.test.ts')).map((g) => g.location), [])
 })
 
 // THE CONTROL. An engine that reports nothing because it CHECKS nothing is worse than one that cries wolf, because
 // it looks like health. These assert the predicates are still live and would fire on a real gap.
 test('the remaining predictors still FIRE — a quiet engine must not be an empty one', () => {
-  const r = predictGaps()
+  const r = predicted()
   assert.ok(Array.isArray(r.gaps), 'it must still return a list')
   assert.equal(typeof r.total, 'number')
   assert.equal(r.total, r.gaps.length, 'the total must be what is served')

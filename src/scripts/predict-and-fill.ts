@@ -9,6 +9,7 @@ const pathm = (): typeof import('node:path') => (process as unknown as { getBuil
 const urlm = (): typeof import('node:url') => (process as unknown as { getBuiltinModule(id: string): unknown }).getBuiltinModule('node:url') as typeof import('node:url') // lazy: this chunk uploads to the edge, which has no url
 import { theorems, PRINCIPLES } from '../index.js'
 import { ROOT, invokesFile, rd } from './api.js'
+import { isTestSource } from '../test-paths.js'
 
 export interface PredictedGap {
   pattern: string
@@ -258,7 +259,11 @@ function predictFeatureGaps(): PredictedGap[] {
 
   // Pattern: New files in src/scripts but not wired to npm scripts
   const scriptsDir = pathm().join(ROOT, 'src', 'scripts')
-  const scriptFiles = fsm().readdirSync(scriptsDir).filter((f) => f.endsWith('.ts'))
+  // A TEST IS RUN BY THE SUITE, NOT BY A SCRIPT (2026-12-08): the suite's glob runs every test file, and the dormant
+  // finder over this same directory never judged them, while this named 43 of the 46 here as unwired.
+  // The tests stay among the invokers: a script only a test runs is still run.
+  const everyFile = fsm().readdirSync(scriptsDir).filter((f) => f.endsWith('.ts'))
+  const scriptFiles = everyFile.filter((f) => !isTestSource(`src/scripts/${f}`))
   const packageJsonPath = pathm().join(ROOT, 'package.json')
   const packageJson = JSON.parse(fsm().readFileSync(packageJsonPath, 'utf-8'))
 
@@ -276,7 +281,7 @@ function predictFeatureGaps(): PredictedGap[] {
     // omitting this directory reported a script as unwired that a hook has been running on every commit.
     ...(fsm().existsSync(pathm().join(ROOT, 'hooks'))
       ? fsm().readdirSync(pathm().join(ROOT, 'hooks')).map((f) => pathm().join(ROOT, 'hooks', f)) : []),
-    ...scriptFiles.map((f) => pathm().join(scriptsDir, f)),
+    ...everyFile.map((f) => pathm().join(scriptsDir, f)),
     ...fsm().readdirSync(pathm().join(ROOT, 'src')).filter((f) => f.endsWith('.ts')).map((f) => pathm().join(ROOT, 'src', f)),
   ]
   // COMMENTS ARE NOT WIRING. Stripped before searching, because a mention in prose is not an invocation — the first

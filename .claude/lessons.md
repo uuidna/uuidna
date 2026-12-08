@@ -138,6 +138,48 @@ full in the Appendix. File:line references were read on 2026-09-14 at HEAD 59e5f
 
 ## Cost and flow
 
+- **2026-12-08 — A runaway is heat, and it is gated, not understood.** The captain: "make sure no violations
+  generating heat sneak", "heat drains the battery and is not welcome", "did you manually understood or you gated
+  it?". The suite stopped after the jitter family: merkaba's flow handed `sympProd` the top of its window, a product
+  that takes days. What holds it is in the tree: `lean-eval` meters every evaluation (`ruleOf`, `LEAN_STEPS`),
+  `lean-heat.test` sweeps every definition over the whole param envelope, `scripts/heat-watch` names a thread that
+  stops turning and then stops the run, and `one-receipt runawayGaps` refuses a single-process runner without it.
+  What the code cannot show:
+  - a `timeout` around `npm test` kills npm and leaves the node child running (one held a core 2 h 36 min): kill the
+    node pid itself and confirm with `ps`;
+  - a run dead in one native call answers no inspector; `node --prof`, kill, `node --prof-process` named the caller;
+  - a test of a runaway runs in a killable child (`quantum/os/harness/killable`), or the test is the stall.
+  [session 2026-12-08, uuidna/uuidna#19]
+- **2026-12-08 — The delta plan has a floor near an hour here, and no pull request check runs the suite.**
+  Measured with `test-graph graphPlanOf` on this Mac's readings: any one moved source reaches at least 303 test files
+  and 3,184 s of recorded work (read 2026-12-02, when rosetta-legs was 660 s of it; it is about 17 s since), because
+  49 modules read the whole tree; this change's plan was 1,569 files. The
+  checks on a pull request are CodeQL, Socket, dependency-review, recomputable-audit and secret-scan; `test-plan`
+  runs only in deploy.yml, on a push to main. So the hard limit "the full suite once, before a commit" costs about
+  an hour of this machine per change, which the captain refuses ("waiting is not an option as it proves excessive
+  heat beyond doubt", 2026-12-08). OPEN, the owner's: where the whole suite is paid for (a pull request check, or
+  the floor cut at the 49 readers). What a new script file meets first is cheap and worth running alone:
+  `use-versus-mention.test` (the dormant law) and `predict.test`; they named a worker file that the law read as
+  dormant, cured in `api invokesFile` (a worker thread is a runner). [session 2026-12-08, uuidna/uuidna#19]
+- **2026-12-08 — One generator pass is not the fixed point when the tool docs move.** `gen-mcp` writes docs/mcp.md
+  from the build of `src/mcp-docs.generated.ts`, and `gen-mcp-docs` rewrites that source later in the same pass, so
+  docs/mcp.md shows the pass before: measured 66 beside a source saying 68, then 68 beside a source saying 24. A
+  build and `gen-mcp` alone closed it. And lean/quantum-advantage.md carries a timing of the host: its 4096-leaf row read 10^2 on one pass and
+  10^3 on the next, under load, so that file moves with no source moving. Both are OPEN; neither is cured here.
+  [session 2026-12-08, uuidna/uuidna#19]
+- **2026-12-08 — The advisories, read by class.** The captain: "read NSA reports via mcp and realise that all hacks
+  came via entropy similar to the one being cleaned up". Read: the PSG `nsa_audit` door named 28 open advisories
+  against the versions this tree held before uuidna/uuidna#19 moved the lockfile, and GitHub's public advisory API
+  names 35 live ones for those versions (one more withdrawn). By the weakness each names: 9 are work or memory with
+  no limit on the caller's input (CWE-400, 770, 405, 407, 674, 1284: the runaway's own class); 17 are denial of
+  service of any kind (those, seven uncaught exceptions, one unreleased resource); 18 are other classes (command
+  injection 6, path, file and script exposure 3, cache disclosure 3, certificate validation bypass 2, integrity and
+  parsing 3, memory safety 1). So the reading says a quarter, or half counted widely, not all. The detail door
+  (`advisories`) answered 403: GitHub's anonymous limit, shared at the edge's address.
+  OPEN, the owner's: "to catch the grants all needs to be done via public apis with public certificates in the
+  receipts". Measured: no reading here records a certificate, 58 source files call `fetch`, and the edge's `fetch`
+  shows no peer certificate. Which certificate (the endpoint's, or the signer's on a signed receipt) and where it is
+  read are not decided. [session 2026-12-08]
 - **2026-08-17/18 — Ask state, not seven greps.** `npm run state` returns the laws, ledger, sync, every blocking
   finder and the next exact command; `-- --assert` is its gate form. The turn is the unit of cost: 93 % of 78.2M
   tokens was context re-read. [ask-state-not-seven-greps.md]

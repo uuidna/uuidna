@@ -2506,6 +2506,44 @@ export function heatGaps(readings: readonly HeatReading[] = heatReadingsOf()): G
   }))
 }
 
+/** A RUNAWAY IS GATED (the captain, 2026-12-08: "make sure no violations generating heat sneak"; asked whether the
+ *  cause was understood by hand or gated: gated). Heat above is how often a file changes; this is the other heat,
+ *  a processor working on nothing. A runner started with --test-isolation=none holds every test file in one process,
+ *  so one test stuck in synchronous work stalls the whole run, and nothing inside that process can stop it. The stall
+ *  watch that can (scripts/heat-watch: it names a thread that stops turning, then stops the run and what it started)
+ *  rides in the receipt reporter, so a single-process runner that does not load the reporter is the finding: its
+ *  stall would burn until someone noticed. The finder is a function of the texts that start runners — the package's
+ *  scripts, the workflows, the scripts that spawn node — so a test hands it its own. A line that is only a comment
+ *  starts nothing. The two gates beside this one hold the cause that was found: the Lean evaluator meters every
+ *  evaluation (lean-eval ruleOf: a rule without its steps does not compile), and lean-heat.test sweeps every
+ *  definition over the whole envelope a caller can address. */
+export function runawayGapsOf(sources: readonly { name: string; text: string }[]): Gap[] {
+  const gaps: Gap[] = []
+  for (const s of sources) {
+    s.text.split('\n').forEach((line, i) => {
+      const code = line.trimStart()
+      if (code.startsWith('//') || code.startsWith('*') || code.startsWith('/*') || code.startsWith('#')) return
+      if (!line.includes('--test-isolation=none') || line.includes('test-receipt.js')) return
+      gaps.push({
+        what: `${s.name}:${i + 1} starts a test runner that holds every file in one process and does not load the receipt reporter — one test stuck in synchronous work would stall it, and nothing would name the stall or stop it`,
+        fix: `add --test-reporter=./dist/scripts/test-receipt.js to that runner (the stall watch rides in it), or give each file its own process by dropping --test-isolation=none`,
+      })
+    })
+  }
+  return gaps
+}
+export function runawayGaps(): Gap[] {
+  const under = (dir: string, keep: (name: string) => boolean): { name: string; text: string }[] => {
+    const abs = join(ROOT, dir)
+    return existsSync(abs) ? readdirSync(abs, { withFileTypes: true }).filter((e) => !e.isDirectory() && keep(e.name)).map((e) => ({ name: `${dir}/${e.name}`, text: fileText(join(abs, e.name)) })) : []
+  }
+  return runawayGapsOf([
+    { name: 'package.json', text: fileText(join(ROOT, 'package.json')) },
+    ...under('.github/workflows', (name) => name.endsWith('.yml')),
+    ...under('src/scripts', (name) => name.endsWith('.ts') && !name.endsWith('.test.ts')),
+  ])
+}
+
 /** A VERDICT IS A FUNCTION OF ITS RECEIPT, NEVER A LITERAL (the captain, 2026-12-01: every boolean comes from a function
  *  of a proof receipt; "false" needs a proof as much as "true", and an impossibility unproved is undecided). The rule is
  *  qpu's receipted-booleans gate, the same pattern in both trees: a holds, valid, verified, passed, proved or sealed
