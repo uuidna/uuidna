@@ -100,6 +100,10 @@ export default async function* testReceipt(source: AsyncIterable<TestEvent>): As
   // maxRSS is the run's peak — the reading test-plan sizes the next split by. A reading, never part of the fold, and
   // printed only for a runner test-plan started as a shard, so the reporter's own output stays identical run to run.
   if (process.env.UUIDNA_TEST_SHARD) yield `⚖ peak ${process.resourceUsage().maxRSS * 1024} bytes (maxRSS of this runner)\n`
+  // THE END NAMES WHAT FAILED (2026-12-08). A failure printed where it happened, and one receipt line per file followed
+  // it: 1,572 in the run measured. A caller that quotes the end of a failed run then quoted no name, and finding two
+  // failures took a 25-minute rerun. So each is named once more here; the verdict below stays the last line.
+  for (const f of failed) yield `✗ failed: ${f.name}${f.file ? ` (${f.file})` : ''}\n`
   const total = passedCount + failed.length
   const root = totalOf(leaves)
   yield failed.length === 0

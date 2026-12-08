@@ -68,6 +68,13 @@ jobs:
       # their declared probe once and addressed, keyed ones reported as UNSENT when the owner's key is absent.
       - name: GATES — every declared research gate answers its probe, or its silence is named
         run: npm run -s mcp -- uuidna_ci '{"step":"research-gates"}' --local || echo "::warning::research-gates exited $?"
+      # IT REPORTS, IT DOES NOT RAISE, like PROBE: the edge serves docs/public/certified-readings.jsonld, a statement of
+      # which certificate each grant source answered under on one day. This reads the same sources again from Node,
+      # where the certificate shows, and names what moved: a reading, a rotated certificate, a source out of reach.
+      # IT WRITES NOTHING: PUBLISH reads the tree's status to tell a day with news from a quiet one, and a document
+      # rewritten here would mint a release on a quiet day. The refresh stays a deliberate act.
+      - name: CERTIFIED — the served readings still name who answers, or what moved is named
+        run: npm run -s mcp -- uuidna_ci '{"step":"certify-readings","args":"--check"}' --local || echo "::warning::the served certified readings moved or a source gave no reading (exit $?); the step's output names each figure"
       - name: EDIT — the full editorial desk over everything, including what the search just returned
         run: npm run -s mcp -- uuidna_ci '{"step":"npm:editorial"}' --local
       - name: FEED — most-searched + wired APIs (unanswered math, EU education) ring Lean; open doors regrow

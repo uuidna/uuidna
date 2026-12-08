@@ -18,6 +18,7 @@ import { join } from 'node:path'
 import { ROOT } from './boundary.js'
 import { PRINCIPLES } from './index.js'
 import { predictGaps } from './scripts/predict-and-fill.js'
+import { invokesFile } from './scripts/api.js'
 import { expectedGaps } from './scripts/one-receipt.js'
 
 // ONE READING FOR THE FILE (2026-12-08): the engine reads the tree and answers the same each time, and one call was
@@ -47,6 +48,17 @@ test('what the declaration absorbed is reported', () => {
 test('a test file is never predicted unwired — the suite runs it', () => {
   const r = predicted()
   assert.deepEqual(r.gaps.filter((g) => g.pattern === 'unwired-script' && g.location.endsWith('.test.ts')).map((g) => g.location), [])
+})
+
+// A GLOB IS NO COMMENT (2026-12-08). The engine stripped `/* … */` from every invoker before reading it, package.json
+// among them, where a glob such as dist/**/*.test.js opens a "comment" that closes at the next glob. Measured: manifest
+// lines 119–145, 148–149 and 158–168 were never read, and eight scripts an npm script runs were predicted unwired.
+test('a script the manifest runs is never predicted unwired — a glob in package.json is no comment', () => {
+  const manifest = readFileSync(join(ROOT, 'package.json'), 'utf8')
+  const r = predicted()
+  const run = r.gaps.filter((g) => g.pattern === 'unwired-script'
+    && invokesFile(manifest, String(g.location.split('/').pop()).replace(/\.ts$/, '')))
+  assert.deepEqual(run.map((g) => g.location), [], 'each of these is run by a line of package.json the engine did not read')
 })
 
 // THE CONTROL. An engine that reports nothing because it CHECKS nothing is worse than one that cries wolf, because

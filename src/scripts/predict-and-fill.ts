@@ -292,10 +292,18 @@ function predictFeatureGaps(): PredictedGap[] {
   // loop below — ~160 files across ~120 scripts is ~19,000 reads and as many regex passes to answer a question
   // about 160 files. Measured: predictGaps() was 2786ms of a 4750ms guard, nearly all of it here. The content is
   // immutable for the run, so it is read and stripped once and the self-exclusion applied to the cached text.
+  // A COMMENT IS STRIPPED ONLY WHERE THE LANGUAGE HAS ONE (2026-12-08). package.json, the workflows and the shell
+  // hooks have no `/* … */`: there a glob such as dist/**/*.test.js opens a "comment" that closes at the next glob.
+  // Measured: manifest lines 119–145, 148–149 and 158–168 were never read, so eight scripts an npm script runs were
+  // predicted unwired (predict.test holds it). Only JavaScript and TypeScript sources are stripped.
+  const hasComments = (p: string): boolean => /\.(?:ts|tsx|js|mjs|cjs)$/.test(p)
   const stripped = new Map<string, string>()
   for (const p of invokerFiles) {
     if (stripped.has(p)) continue
-    try { stripped.set(p, stripComments(fsm().readFileSync(p, 'utf-8'))) } catch { stripped.set(p, '') }
+    try {
+      const text = fsm().readFileSync(p, 'utf-8')
+      stripped.set(p, hasComments(p) ? stripComments(text) : text)
+    } catch { stripped.set(p, '') }
   }
   const invocationText = (self: string): string => {
     let out = ''

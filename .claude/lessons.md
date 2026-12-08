@@ -108,6 +108,17 @@ full in the Appendix. File:line references were read on 2026-09-14 at HEAD 59e5f
   kill it, run `preview_list` before `preview_start`). What pays is comparing served bytes to the built file;
   screenshots to confirm text are ceremony. Never compare against a dist that a failed build never touched. Run one
   dev server per machine. [preview-pane-verification.md]
+- **2026-12-08 — Green before every commit and push.** The captain: "always deploy green before commit and push.
+  always!!!". It was said after a commit went out with 44 slow test files unrun (uuidna/uuidna#19, b1ea7cd62a) and a
+  second change was offered for commit on targeted tests, the guard and lint. Read here as the tree's own gate
+  (`node dist/scripts/green.js`: build, guard, the quantum-advantage audit, the test plan) exiting 0 on the tree that
+  will be committed, the derived layer generated first; a targeted run does not stand in for it. That reading is the
+  session's, the captain did not define "deploy green"; a production deploy stays an outward act to confirm. The
+  cost is the OPEN one under Cost and flow: the gate's test arm planned 1,572 files for a seven-path change.
+  Read from the code the same day: `npm run ship` refuses unless HEAD is exactly origin/main (`deploy-run`
+  preflight, and `--dry` runs it too), so here no deploy can come before the commit of new work; the gate is what
+  can be green first, and the first run of it over this session's work was red (Cost and flow, the same day).
+  [session 2026-12-08]
 - **2026-09-07 — Green is about the committed tree.** A gate run in the working directory says nothing about HEAD.
   `git worktree add --detach`, symlink node_modules, run `npx tsc` and the suite INSIDE it (guard is not the gate,
   the suite is), then remove the fix and re-run. A generator and its output are one commit or neither (four cases:
@@ -179,7 +190,68 @@ full in the Appendix. File:line references were read on 2026-09-14 at HEAD 59e5f
   OPEN, the owner's: "to catch the grants all needs to be done via public apis with public certificates in the
   receipts". Measured: no reading here records a certificate, 58 source files call `fetch`, and the edge's `fetch`
   shows no peer certificate. Which certificate (the endpoint's, or the signer's on a signed receipt) and where it is
-  read are not decided. [session 2026-12-08]
+  read are not decided. [session 2026-12-08] — Taken up the same day, in the entry below.
+- **2026-12-08 — A reading names who answered: the host's public certificate rides in the receipt.** The captain
+  said "Do this task here" without naming a certificate, so it is taken as the ENDPOINT's: the one the answering host
+  presented on the connection that carried the request (my reading of "public apis with public certificates"; the
+  signer's certificate on a signed receipt is the other reading and is not built). Node's fetch publishes each
+  request with its socket on `node:diagnostics_channel`, so `src/certificate.ts` sees every fetch of the process
+  with no second connection, and `certifiedBy` scopes a door's requests by the request itself: exact under
+  concurrent calls, on a reused connection and across each hop of a redirect (measured, doi.org to nature.com). A
+  certificate that did not verify is never recorded as the host's. Carried by three readers: the `api` door (a
+  `Reading` without it does not compile), `ask` (`Answered`), and the `data` door at its one seal, all 36 sources
+  (`mcp/data-certificates.test` holds the seal). Measured live: `funding` was answered by data.europa.eu,
+  search.worldbank.org, api.apis.guru and 1forge.com, each verified; its label named api.worldbank.org, which did
+  not answer (corrected the same day, entry below). A receipt moves only where a certificate was read. OPEN: the edge (a Worker's fetch shows no peer
+  certificate, so the hosted doors say `read: false` with the reason: a certified reading is made from Node); the
+  readers outside those three (each gets it by asking `certificateOf(url)` after its answer); the DER (only its
+  address is carried); the same change in qpu and in PSG's `catch_grants`. The limit: it is the reader's statement
+  of who answered, no proof to a third party that the bytes travelled under it. [session 2026-12-08]
+- **2026-12-08 — Certified readings are made from Node and served by the edge as a document.** The task began on a
+  wrong premise of mine: that uuidna's edge serves the `data` door. It does not (uuidna.com/mcp lists no data or
+  funding tool); the hosted grants doors are qpu's, another codebase, whose edge runs under `nodejs_compat`, where
+  the channel module exists and publishes nothing (`certificate fetchPublishesOf` reads that as "shows none"). So
+  here `certify-readings` (`npm run x -- certify-readings funding --day <ISO day>`) reads the named
+  sources from Node and writes docs/public/certified-readings.jsonld, a schema.org Dataset the edge serves as it
+  serves quantum-capacity.jsonld (that one answered 200 application/ld+json; the new one is served after a deploy).
+  Its identifier is the fold of its own figures, so any reader recomputes it (`certified-readings.test`). The day is
+  handed in: the tree reads no clock. The certificates named a mislabel: the funding door asked
+  search.worldbank.org and called it api.worldbank.org; the label is corrected at its source. OPEN: nothing
+  REWRITES the document on a schedule (a certificate rotates within about ninety days, the reading sooner; the
+  daily check in the entry after next only names what moved); only `funding` is in it; qpu's doors and PSG's
+  `catch_grants` do not read it yet. [session 2026-12-08]
+- **2026-12-08 — A glob is no comment: the gap predictor did not read a third of the manifest's scripts.** I gave
+  the generator above its own npm script, and the generators then moved the served gap count from 24 to 25: the
+  predictor called the new script unwired. Two causes, each cleared where it was. First, mine: the entry was a thin
+  wrapper nothing outside package.json calls, which `scriptsGaps` refuses, so it is gone and the generator is reached
+  through the dispatcher. Second, the predictor's: `predict-and-fill` stripped `/* … */` from every invoker, the
+  manifest among them, where dist/**/*.test.js opens a "comment" that closes at the next glob. Manifest lines
+  119–145, 148–149 and 158–168 were never read, and eight scripts an npm script runs were predicted unwired
+  (copy-lean-to-site, dead-exports, deploy-fresh, finders, gateways, involute-modals, payload-sync,
+  seal-claims-audit). Comments are now stripped only from JavaScript and TypeScript sources; `predict.test` holds
+  that nothing the manifest runs is predicted unwired (seen failing on nine). The count is 16; the generator left
+  it when the research desk began to run it (next entry). [session 2026-12-08]
+- **2026-12-08 — The gate ran red on two tests, and its report named neither.** `green` over the final tree: six
+  arms passed, the tests arm exited 1 after 1,572 files, and the lines it quoted were stderr's (a usage text, the
+  stall notes). The names cost a 25-minute rerun of the last 372 files. (1) `guard.test`'s shrink-only ratchet:
+  `runawayGaps`, the finder of the commit already pushed that day, had its control under the helper's name
+  `runawayGapsOf`, which the ratchet reads only through `CONTROLLED_VIA`; it is declared there. That commit went out
+  with this test unrun, which is the case the captain's rule above was written against. (2) `use-versus-mention`:
+  the generator of the entry before last was dormant, since nothing ran it once its thin npm script was gone, and
+  the declared on-demand list may only shrink. It now has `--check`: it reads the sources the served document
+  names, under the day that document declares, and names each receipt or certificate that differs
+  (`certified-readings movedSince`), writing nothing. The research desk runs it daily beside PROBE and reports.
+  WHY A CHECK AND NO REWRITE: the desk's PUBLISH reads the tree's status to tell news from a quiet day, and
+  `published=true` starts the release job, so a document rewritten there would mint a version on a quiet day; a
+  scheduled rewrite is the captain's to decide. The report itself is cured in two places: the receipt reporter names
+  each failure once more before its verdict (`test-receipt.test`), and `green` quotes each stream by its own end
+  (`api failureTail`, `failure-tail.test`). Named and not cured: the tail's slowest tests (the trial 105 s, the
+  fixed-apart-from-survives map 97 s, five edge-tool sweeps 53–63 s each). The second run, which could name its
+  failure, named one more: `derived-attribute.test` holds every `gen-*` that writes to the generate chain, and the
+  script was called `gen-certified-readings`. It reads hosts, so it cannot ride a recomputable chain, and its name
+  claimed a kind it is not: it is `certify-readings` now. The rot that law guards is held another way: the served
+  document must be byte for byte what the code renders from its own figures (`certified-readings.test`
+  `certifiedReportFrom`), so a renderer that moves fails the suite. [session 2026-12-08]
 - **2026-08-17/18 — Ask state, not seven greps.** `npm run state` returns the laws, ledger, sync, every blocking
   finder and the next exact command; `-- --assert` is its gate form. The turn is the unit of cost: 93 % of 78.2M
   tokens was context re-read. [ask-state-not-seven-greps.md]

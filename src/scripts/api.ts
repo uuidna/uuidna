@@ -417,6 +417,11 @@ export const ray = (s: string): number => parseInt(cryptom().createHash('sha256'
 export type StepResult = { ok: boolean; out: string; tail: string }
 /** the last n lines of output — what a retry or a cure must quote to be worth printing */
 export const lastLines = (s: string, n = 20): string => s.trimEnd().split('\n').slice(-n).join('\n')
+/** failureTail(stdout, stderr) → the end of EACH stream, stdout first. A failed run says what failed on stdout and
+ *  makes its noise on stderr; joined and cut as one, fifteen lines of stderr pushed the verdict out (2026-12-08: the
+ *  gate's tests arm failed on two tests and printed neither a name nor a count). A silent stream adds nothing. */
+export const failureTail = (stdout: string, stderr: string, n = 15): string =>
+  [stdout.trim() ? lastLines(stdout, n) : '', stderr.trim() ? `stderr:\n${lastLines(stderr, n)}` : ''].filter((part) => part !== '').join('\n')
 /** Run a child step with its output TEED: stderr merged, passed through to this process's stdout so the caller's own
  *  log holds the child's words, and kept so a failure can be matched against a cure and quoted. Declared HERE because
  *  both the seal and the develop pass need it, and a retry loop that discards its child's output costs more than the
