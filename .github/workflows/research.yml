@@ -36,8 +36,8 @@ jobs:
     outputs:
       published: ${{ steps.publish.outputs.published }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - name: Install deps
@@ -68,6 +68,13 @@ jobs:
       # their declared probe once and addressed, keyed ones reported as UNSENT when the owner's key is absent.
       - name: GATES — every declared research gate answers its probe, or its silence is named
         run: npm run -s mcp -- uuidna_ci '{"step":"research-gates"}' --local || echo "::warning::research-gates exited $?"
+      # IT REPORTS, IT DOES NOT RAISE, like PROBE: the edge serves docs/public/certified-readings.jsonld, a statement of
+      # which certificate each grant source answered under on one day. This reads the same sources again from Node,
+      # where the certificate shows, and names what moved: a reading, a rotated certificate, a source out of reach.
+      # IT WRITES NOTHING: PUBLISH reads the tree's status to tell a day with news from a quiet one, and a document
+      # rewritten here would mint a release on a quiet day. The refresh stays a deliberate act.
+      - name: CERTIFIED — the served readings still name who answers, or what moved is named
+        run: npm run -s mcp -- uuidna_ci '{"step":"certify-readings","args":"--check"}' --local || echo "::warning::the served certified readings moved or a source gave no reading (exit $?); the step's output names each figure"
       - name: EDIT — the full editorial desk over everything, including what the search just returned
         run: npm run -s mcp -- uuidna_ci '{"step":"npm:editorial"}' --local
       - name: FEED — most-searched + wired APIs (unanswered math, EU education) ring Lean; open doors regrow
@@ -136,7 +143,7 @@ jobs:
       contents: write # the reconcile commit, the version commit, the tag
       actions: write  # dispatch publish.yml on the fresh tag
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main # the desk pushed its publications above — release from the CURRENT tip, not the trigger snapshot
           # FULL HISTORY AND TAGS, or the calendar cannot count its own step. checkout is shallow by default (one
@@ -144,7 +151,7 @@ jobs:
           # `commits since v0.1.5: unknown` — twice, on v0.1.6 and v0.1.7. A statistic that says "unknown" is honest
           # but useless, and this one is only unknown because the checkout threw the history away before asking.
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - name: Install Lean (elan, toolchain pinned by lean-toolchain)

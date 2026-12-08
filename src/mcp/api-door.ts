@@ -3,6 +3,7 @@ import { minOf } from '../exact.js'
 import { packageVersion } from '../quantum/processing/unit/version.js'
 import { contentUuidOf, facesOf, hexRegisterOf, qpuHexUuidOf, mcpFuseOf, schemaMethodsOf, uuidReceiptOf, type QpuMethod } from '../quantum/processing/unit/index.js'
 import { crossFormulaOf } from '../families/cross/index.js'
+import { certificateOf, certifiedOf, type CertificateReading } from '../certificate.js'
 
 /** EVERY PUBLIC API IS AN ADDRESS. The APIs.guru registry lists every public API with an OpenAPI document; the unit
  *  reads the registry, reads an API's document, and derives its operations (schemaMethodsOf). A request is then a
@@ -114,17 +115,21 @@ const urlOf = (api: Api, op: Operation, params: Record<string, unknown>): string
   return `${api.server}${path}${q ? `?${q}` : ''}`
 }
 
-export type Reading = { api: string; index: number; operation: number; verb: string; url: string; status: number; type: string; bytes: number; excerpt: unknown; receipt: string; hex?: string; why?: string }
+/** `certificate` is REQUIRED (2026-12-08, "public apis with public certificates in the receipts"): a reading built
+ *  without saying who answered, or why that was not seen, does not compile. */
+export type Reading = { api: string; index: number; operation: number; verb: string; url: string; status: number; type: string; bytes: number; excerpt: unknown; certificate: CertificateReading; receipt: string; hex?: string; why?: string }
 
 /** The request, made: a GET through the address, its answer read (an excerpt), minted into a receipt. Other verbs
- *  are resolved to their URL but not made: reads need no auth, writes are not the unit's to make. */
+ *  are resolved to their URL but not made: reads need no auth, writes are not the unit's to make. The receipt folds
+ *  the address of the certificate the answer was read under (certifiedOf), so the receipt names who answered. */
 export const apiCallOf = async (which: number | string, operation: number, params: Record<string, unknown> = {}, readOnly = false): Promise<Reading> => {
   const api = await apiOf(which)
   const op = api.operations[operation]
   const seed = apiSeedOf(params)
   const hex = (() => { try { return qpuHexUuidOf({ family: 'api', program: ['call'], params: [api.index, operation, seed] }) } catch { return undefined } })()
-  const base = { api: api.api, index: api.index, operation, verb: op?.verb ?? '', url: '', status: 0, type: '', bytes: 0, excerpt: null as unknown, ...(hex ? { hex } : {}) }
-  const sealed = (r: Omit<Reading, 'receipt'>): Reading => ({ ...r, receipt: uuidReceiptOf(`api ${r.api}`, contentUuidOf({ url: r.url, status: r.status, excerpt: r.excerpt }), { status: r.status }, r.url).uuid })
+  const unasked: CertificateReading = { read: false, why: 'no answer was read from a host, so no certificate was presented' }
+  const base = { api: api.api, index: api.index, operation, verb: op?.verb ?? '', url: '', status: 0, type: '', bytes: 0, excerpt: null as unknown, certificate: unasked, ...(hex ? { hex } : {}) }
+  const sealed = (r: Omit<Reading, 'receipt'>): Reading => ({ ...r, receipt: uuidReceiptOf(`api ${r.api}`, contentUuidOf(certifiedOf({ url: r.url, status: r.status, excerpt: r.excerpt }, [r.certificate])), { status: r.status }, r.url).uuid })
   if (!op) return sealed({ ...base, why: api.why ?? `no operation ${operation} of ${api.operations.length}` })
   if (!api.server) return sealed({ ...base, why: 'the document names no server: resolved to a path, not an address' })
   const url = urlOf(api, op, params)
@@ -160,7 +165,8 @@ export const apiCallOf = async (which: number | string, operation: number, param
     const text = await r.text()
     let excerpt: unknown = text
     if (/json/.test(type)) { try { excerpt = JSON.parse(text) } catch { /* the text stands */ } }
-    return sealed({ ...base, url, status: r.status, type, bytes: text.length, excerpt, ...credentialWithheld })
+    // the certificate of the origin that ANSWERED: a redirect answers from its own origin, under its own certificate
+    return sealed({ ...base, url, status: r.status, type, bytes: text.length, excerpt, certificate: certificateOf(r.url || url), ...credentialWithheld })
   } catch (e) {
     return sealed({ ...base, url, why: (e as Error).name === 'TimeoutError' ? 'timeout' : (e as Error).message })
   }
@@ -225,7 +231,7 @@ export const apiSearchOf = async (words: string[], take = 14, from = 0) => {
 }
 
 mcpFuseOf('api', {
-  description: "Every public API as an address: {} the registry and how to address it; { api } (name or index) its operations; { api, operation, params } makes that read through api.call(i, j, s) and returns the reading with its hex address; { walk: true, from, take } walks a slice of the registry (fused: document read; used: a read made); { search } finds APIs by words in their names, titles, categories and operations.",
+  description: "Every public API as an address: {} the registry and how to address it; { api } (name or index) its operations; { api, operation, params } makes that read through api.call(i, j, s) and returns the reading with its hex address and the public certificate the answering host presented (its SHA-256 address, issuer and validity; where the runtime shows none, the reading says why);{ walk: true, from, take } walks a slice of the registry (fused: document read; used: a read made); { search } finds APIs by words in their names, titles, categories and operations.",
   inputSchema: { type: 'object', properties: { api: { type: ['string', 'integer'] }, operation: { type: 'integer' }, params: { type: 'object' }, walk: { type: 'boolean' }, from: { type: 'integer' }, take: { type: 'integer' }, search: { type: ['string', 'array'], items: { type: 'string' } } } },
   run: async (a) => {
     // unlocked: with no `take` the whole registry is walked or searched, not a slice of faces; from/take still slice when asked

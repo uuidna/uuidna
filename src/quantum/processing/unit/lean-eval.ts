@@ -95,47 +95,116 @@ const powModAux = (k: bigint, a: bigint, m: bigint, acc: bigint): bigint => {
   return mod(acc * r, m)
 }
 const gcd = (a: bigint, b: bigint): bigint => { while (b !== ZERO) [a, b] = [b, a % b]; return a }
-const BUILTIN: Record<string, (...x: bigint[]) => bigint> = {
-  mintOf: (k) => ONE << k,
-  chooseOf: (n, k) => {
-    if (k > n) return ZERO
-    // its cross formula C(n, k) = C(n, n − k): the shorter side is the same value
-    if (n - k < k) k = n - k
-    let c = ONE
-    for (let i = ZERO; i < k; i++) c = (c * (n - i)) / (i + ONE)
-    return c
-  },
-  powModAux,
-  powMod: (a, e, m) => powModAux(e, a, m, mod(ONE, m)),
-  periodAux: (fuel, a, m, r) => {
-    if (fuel === ZERO || m === ONE) return ZERO
-    // aʳ ≡ 1 needs a unit: when a shares a factor with m (or m = 0 and a ≠ 1) no r ≥ 1 reaches 1 and the fuel runs out
-    if (r > ZERO && (m === ZERO ? a !== ONE : gcd(a, m) !== ONE)) return ZERO
-    // a^(r+1) = aʳ · a: the power carried, not recomputed
-    for (let f = fuel, p = powModAux(r, a, m, mod(ONE, m)); f > ZERO; f--, r++, p = mod(p * a, m)) if (p === ONE) return r
-    return ZERO
-  },
-  gcdAux: (fuel, a, b) => {
-    for (let f = fuel; f > ZERO; f--) {
-      if (b === ZERO) return a
-      ;[a, b] = [b, mod(a, b)]
-    }
-    return a
-  },
+
+// ---- heat: one evaluation does bounded work -------------------------------------------------------------------------
+// THE FORMULAS ARE EXACT, SO THEIR WORK HAS NO CEILING OF ITS OWN. sympProd j multiplies j factors into a natural
+// j(j + 1) bits wide: measured 95 ms at j = 1,000, 1.4 s at 2,000, 16 s at 4,000 — and a caller can address 2^48. One
+// such call stopped the whole suite (2026-12-08), and three rules before it (powModAux, chooseOf, periodAux) had each
+// been made faster alone after the same kind of stall. A faster rule moves the stall; it does not bound it.
+//
+// So the bound is on the evaluation, not on a formula. A STEP is one limb product (64 by 64 bits). Every rule and
+// every operator states, in closed form and BEFORE it works, the steps it is about to take, and an evaluation whose
+// steps pass LEAN_STEPS is refused with LeanHeat. Refused is undecided — the callers' third state — never a wrong
+// value. A loop whose length the arguments do not state (periodAux: the order of a) takes the turns the budget still
+// affords. A rule is not registered without its steps (ruleOf), so none is added unmetered.
+const HEXBIT = ONE << (ONE + ONE) // four bits, one hex digit
+const LIMB = HEXBIT * HEXBIT * HEXBIT // 64 bits, the word a natural is stored in
+const WORD = ONE << LIMB // below this a natural is one limb
+/** The steps one evaluation may take: mintOf(hexbit²), the window the flows carry. */
+export const LEAN_STEPS = ONE << (HEXBIT * HEXBIT)
+/** A formula refused because its work is past the budget: undecided, never a wrong value. */
+export class LeanHeat extends Error {
+  constructor(what: string) { super(`lean-eval: ${what} is past the ${LEAN_STEPS} steps one evaluation has`); this.name = 'LeanHeat' }
 }
-BUILTIN.periodOf = (a, m) => BUILTIN.periodAux!(m, a, m, ONE)
-BUILTIN.gcdOf = (a, b) => BUILTIN.gcdAux!(a + b, a, b)
-// the quantum-application families' recursive defs, mirroring their Lean (Qpu/Stabilizer, Clifford, Galois, Anyon) so the
-// served value equals the kernel-proved one: a product over a range, or the Fibonacci fold.
-BUILTIN.stabProd = (k) => { let acc = ONE; for (let i = ONE; i <= k; i++) acc *= (ONE << i) + ONE; return acc }
-BUILTIN.sympProd = (j) => { let acc = ONE; for (let x = ONE; x <= j; x++) acc *= (ONE << (x << ONE)) - ONE; return acc }
-BUILTIN.glProd = (nn, i) => { let acc = ONE; for (let x = ZERO; x < i; x++) acc *= (ONE << nn) - (ONE << x); return acc }
-BUILTIN.fibAux = (k, a, b) => { for (let f = k; f > ZERO; f--) [a, b] = [b, a + b]; return a }
-// Qpu.Combinatorics: the match-defs the evaluator does not parse from the bundle — by construction it reads only simple defs — hand-implemented so it can recompute them.
-BUILTIN.factorial = (n) => { let acc = ONE; for (let i = ONE; i <= n; i++) acc *= i; return acc }
-BUILTIN.choose = (n, k) => BUILTIN.chooseOf!(n, k)
-BUILTIN.triangular = (n) => (n * (n + ONE)) / (ONE + ONE)
-BUILTIN.ramsey22 = (n) => n
+let spent = ZERO
+const spend = (what: string, steps: bigint): void => { spent += steps; if (spent > LEAN_STEPS) throw new LeanHeat(what) }
+/** One evaluation on its own meter; the caller's reading is put back when it returns or throws. */
+const metered = <T>(run: () => T): T => { const outer = spent; spent = ZERO; try { return run() } finally { spent = outer } }
+const bitsOf = (x: bigint): bigint => BigInt(x.toString(2).length)
+const limbsFor = (bits: bigint): bigint => bits / LIMB + ONE
+const limbsOf = (x: bigint): bigint => (x < WORD ? ONE : limbsFor(bitsOf(x)))
+const square = (x: bigint): bigint => x * x
+// a power held whole, with no modulus: base^exp is exp · bits(base) wide (0 and 1 stay one bit), and its last square
+// costs that width squared, the squares before it less than that again
+const powerBits = (base: bigint, exp: bigint): bigint => (base <= ONE ? ONE : exp * bitsOf(base))
+const powerSteps = (base: bigint, exp: bigint): bigint => square(limbsFor(powerBits(base, exp))) * (ONE + ONE)
+// by squaring: bits(k) turns of two products and two reductions at the modulus' width; modulo 0 nothing reduces
+const powModSteps = (k: bigint, a: bigint, m: bigint, acc: bigint): bigint =>
+  k === ZERO ? ONE
+    : m === ZERO ? powerSteps(a, k) + limbsOf(acc) * limbsFor(powerBits(a, k))
+      : (bitsOf(k) * HEXBIT + limbsOf(a) + limbsOf(acc) + limbsOf(acc)) * square(limbsOf(m))
+// Euclid takes fewer turns than the bits of its arguments, each one reduction
+const gcdSteps = (fuel: bigint, a: bigint, b: bigint): bigint => { const turns = bitsOf(a) + bitsOf(b); return (fuel < turns ? fuel : turns) * limbsOf(a) * limbsOf(b) + ONE }
+const gcdAux = (fuel: bigint, a: bigint, b: bigint): bigint => {
+  for (let f = fuel; f > ZERO; f--) {
+    if (b === ZERO) return a
+    ;[a, b] = [b, mod(a, b)]
+  }
+  return a
+}
+// before its loop: the unit test and the first power. The loop states its own steps, below.
+const periodSteps = (fuel: bigint, a: bigint, m: bigint, r: bigint): bigint =>
+  fuel === ZERO || m <= ONE ? ONE : (bitsOf(a) + bitsOf(m)) * limbsOf(a) * limbsOf(m) + powModSteps(r, a, m, ONE)
+const periodAux = (fuel: bigint, a: bigint, m: bigint, r: bigint): bigint => {
+  if (fuel === ZERO || m === ONE) return ZERO
+  // aʳ ≡ 1 needs a unit: when a shares a factor with m (or m = 0 and a ≠ 1) no r ≥ 1 reaches 1 and the fuel runs out
+  if (r > ZERO && (m === ZERO ? a !== ONE : gcd(a, m) !== ONE)) return ZERO
+  // THE LOOP'S LENGTH IS THE ORDER OF a, which the arguments do not state, so it takes the turns the budget still
+  // affords. Cut short of its fuel it is undecided: ZERO would claim the fuel ran out and no period was found.
+  const turn = square(limbsOf(a) + limbsOf(m))
+  const afford = sub(LEAN_STEPS, spent) / turn
+  const turns = fuel < afford ? fuel : afford
+  // a^(r+1) = aʳ · a: the power carried, not recomputed
+  let p = powModAux(r, a, m, mod(ONE, m))
+  for (let f = turns; f > ZERO; f--, r++, p = mod(p * a, m)) if (p === ONE) { spend('periodAux', (turns - f + ONE) * turn); return r }
+  spend('periodAux', turns * turn)
+  if (turns < fuel) throw new LeanHeat('periodAux')
+  return ZERO
+}
+
+type Work = (...x: bigint[]) => bigint
+/** A rule states its steps before it works. Only ruleOf makes one, so the table below cannot hold a bare function:
+ *  a rule added without its steps does not compile. */
+type Rule = Work & { readonly metered: true }
+/** A rule is its steps stated first and its work second: it is not registered without the first, nor called before it.
+ *  It keeps the work's own arity, which the parser reads off it. */
+const ruleOf = (name: string, steps: Work, work: Work): Rule =>
+  Object.defineProperties((...x: bigint[]): bigint => { spend(name, steps(...x)); return work(...x) }, { length: { value: work.length }, metered: { value: true } }) as unknown as Rule
+
+const BUILTIN: Record<string, Rule> = {
+  mintOf: ruleOf('mintOf', (k) => limbsFor(k), (k) => ONE << k),
+  chooseOf: ruleOf(
+    'chooseOf',
+    // on its shorter side: that many turns, each one pass over a product at most turns · bits(n) wide
+    (n, k) => { if (k > n) return ONE; const short = n - k < k ? n - k : k; return short * limbsFor(short * bitsOf(n)) * (limbsOf(n) + ONE) + ONE },
+    (n, k) => {
+      if (k > n) return ZERO
+      // its cross formula C(n, k) = C(n, n − k): the shorter side is the same value
+      if (n - k < k) k = n - k
+      let c = ONE
+      for (let i = ZERO; i < k; i++) c = (c * (n - i)) / (i + ONE)
+      return c
+    },
+  ),
+  powModAux: ruleOf('powModAux', powModSteps, powModAux),
+  powMod: ruleOf('powMod', (a, e, m) => powModSteps(e, a, m, ONE), (a, e, m) => powModAux(e, a, m, mod(ONE, m))),
+  periodAux: ruleOf('periodAux', periodSteps, periodAux),
+  periodOf: ruleOf('periodOf', (a, m) => periodSteps(m, a, m, ONE), (a, m) => periodAux(m, a, m, ONE)),
+  gcdAux: ruleOf('gcdAux', gcdSteps, gcdAux),
+  gcdOf: ruleOf('gcdOf', (a, b) => gcdSteps(a + b, a, b), (a, b) => gcdAux(a + b, a, b)),
+  // the quantum-application families' recursive defs, mirroring their Lean (Qpu/Stabilizer, Clifford, Galois, Anyon) so the
+  // served value equals the kernel-proved one: a product over a range, or the Fibonacci fold. Each product's steps are
+  // its turns times its final width (the sum of its factors' bits) times the width of one factor.
+  stabProd: ruleOf('stabProd', (k) => k * limbsFor((k * (k + ONE)) / (ONE + ONE) + k) * limbsFor(k + ONE) + ONE, (k) => { let acc = ONE; for (let i = ONE; i <= k; i++) acc *= (ONE << i) + ONE; return acc }),
+  sympProd: ruleOf('sympProd', (j) => j * limbsFor(j * (j + ONE)) * limbsFor(j + j) + ONE, (j) => { let acc = ONE; for (let x = ONE; x <= j; x++) acc *= (ONE << (x << ONE)) - ONE; return acc }),
+  glProd: ruleOf('glProd', (nn, i) => i * limbsFor(nn * i + i) * limbsFor(nn + i) + ONE, (nn, i) => { let acc = ONE; for (let x = ZERO; x < i; x++) acc *= (ONE << nn) - (ONE << x); return acc }),
+  fibAux: ruleOf('fibAux', (k, a, b) => k * limbsFor(k + bitsOf(a) + bitsOf(b)) + ONE, (k, a, b) => { for (let f = k; f > ZERO; f--) [a, b] = [b, a + b]; return a }),
+  // Qpu.Combinatorics: the match-defs the evaluator does not parse from the bundle — by construction it reads only simple defs — hand-implemented so it can recompute them.
+  factorial: ruleOf('factorial', (n) => n * limbsFor(n * bitsOf(n)) * limbsOf(n) + ONE, (n) => { let acc = ONE; for (let i = ONE; i <= n; i++) acc *= i; return acc }),
+  choose: ruleOf('choose', () => ONE, (n, k) => BUILTIN.chooseOf!(n, k)),
+  triangular: ruleOf('triangular', (n) => square(limbsOf(n)), (n) => (n * (n + ONE)) / (ONE + ONE)),
+  ramsey22: ruleOf('ramsey22', () => ONE, (n) => n),
+}
 
 type Def = { params: string[]; body: Ast }
 export type LeanModel = { defs: Map<string, Def>; constant: (name: string) => bigint; arity: (f: string) => number; order: string[] }
@@ -169,7 +238,8 @@ export const leanModelOf = (source: string): LeanModel => {
       if (hit !== undefined) return hit
       const d = defs.get(name)
       if (!d || d.params.length > 0) throw new Error(`lean-eval: no constant ${name}`)
-      const v = evalNat(d.body, model, new Map())
+      // a constant is its own evaluation: whoever names it first does not pay for it, so a reading never depends on the cache
+      const v = metered(() => evalNat(d.body, model, new Map()))
       cache.set(name, v)
       return v
     },
@@ -195,6 +265,8 @@ const evalAny = (e: Ast, m: LeanModel, env: Map<string, bigint>): bigint | boole
   if (e.op === '∧') return evalAny(e.l, m, env) === true && evalAny(e.r, m, env) === true
   const l = evalNat(e.l, m, env)
   const r = evalNat(e.r, m, env)
+  // an operator states its steps as a rule does: a power its whole width, a product or a division both widths, the rest one pass
+  spend(e.op, e.op === '^' ? powerSteps(l, r) : e.op === '*' || e.op === '/' || e.op === '%' ? limbsOf(l) * limbsOf(r) : limbsOf(l) + limbsOf(r))
   switch (e.op) {
     case '+': return l + r
     case '-': return sub(l, r)
@@ -298,7 +370,7 @@ export const leanRecomputeOf = (theorem: string, m: LeanModel): LeanRecomputed =
   const bound = [...s.vars, ...s.inner.flat()]
   const hi = bound.length >= 3 ? m.constant('vertices') : m.constant('bits')
   const holds = s.body.every((conj, i) =>
-    assignmentsOf([...s.vars, ...s.inner[i]!], hi).every((env) => !s.hyps.every((h) => evalAny(h, m, env) === true) || evalAny(conj, m, env) === true),
+    assignmentsOf([...s.vars, ...s.inner[i]!], hi).every((env) => metered(() => !s.hyps.every((h) => evalAny(h, m, env) === true) || evalAny(conj, m, env) === true)),
   )
   const unique = [...new Set(bound)]
   return { holds, ...(unique.length > 0 ? { over: `${unique.join(', ')} ∈ [0, ${hi}]` } : {}), formula: latexOf(s) }
@@ -353,14 +425,19 @@ export const leanTheoremBlocksOf = (source: string): Array<[string, string]> => 
  * @wing proof
  * @kind function
  */
-export const leanCallOf = (m: LeanModel, name: string, args: readonly bigint[]): bigint => {
-  const b = BUILTIN[name]
-  if (b) return b(...args)
-  const d = m.defs.get(name)
-  if (!d) throw new Error(`lean-eval: no definition ${name}`)
-  if (d.params.length === 0) return m.constant(name)
-  return evalNat(d.body, m, new Map(d.params.map((p, i) => [p, args[i] ?? ZERO])))
-}
+export const leanCallOf = (m: LeanModel, name: string, args: readonly bigint[]): bigint =>
+  metered(() => {
+    const b = BUILTIN[name]
+    const d = m.defs.get(name)
+    let v: bigint
+    // an absent argument is zero for a rule as it is for a definition: a rule states its steps from its arguments
+    if (b) v = b(...Array.from({ length: b.length }, (_, i) => args[i] ?? ZERO))
+    else if (!d) throw new Error(`lean-eval: no definition ${name}`)
+    else v = d.params.length === 0 ? m.constant(name) : evalNat(d.body, m, new Map(d.params.map((p, i) => [p, args[i] ?? ZERO])))
+    // AN ANSWER MUST BE AFFORDABLE TO WRITE DOWN: every caller writes it as decimal text, which costs the square of its limbs
+    spend(name, square(limbsOf(v)))
+    return v
+  })
 /** The arity of a definition: its parameter count (pattern-matched builtins by their transcription). */
 export const leanArityOf = (m: LeanModel, name: string): number => (BUILTIN[name] ? BUILTIN[name]!.length : m.defs.get(name)?.params.length ?? 0)
 

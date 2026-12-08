@@ -17,7 +17,7 @@
 // unforged, every test passes, a --push is not behind origin, and the index holds nothing this run did not put there.
 // Verify measures origin-ahead and continues; --push refuses it. Integrity.
 import { execSync, spawnSync } from 'node:child_process'
-import { ROOT, lastLines } from './api.js'
+import { ROOT, failureTail } from './api.js'
 import { shellOrExit } from '../os/host/index.js'
 import { planTestRun } from '../gate-receipt-index.js'
 import { testRunGlobs } from '../test-paths.js'
@@ -54,13 +54,13 @@ const sh = (cmd: string): Verdict => {
   const r = spawnSync(shell.file, shell.argv(cmd), {
     cwd: ROOT, env: shell.env(process.env), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
   })
-  const said = ((r.stdout ?? '') + (r.stderr ?? '')).trimEnd()
   // never RAN: no exit status to read. The distinction the old form could not make.
   if (r.error || r.status === null) {
     return { ok: false, unmeasured: true, why: `${cmd}\n  could not be run: ${r.error?.message ?? `killed by ${r.signal}`}` }
   }
   if (r.status === 0) return pass
-  return fail(`${cmd} exited ${r.status}\n${lastLines(said, 15)}`)
+  // EACH STREAM BY ITS OWN END (2026-12-08): the two were joined and cut as one, and stderr's last lines hid the verdict
+  return fail(`${cmd} exited ${r.status}\n${failureTail(r.stdout ?? '', r.stderr ?? '')}`)
 }
 /** git's own answer, or '' when it refuses. Kept boolean-shaped on purpose: these arms read git plumbing that
  *  is rigged to pass without git itself being absent, which the shell resolution above would already have named. */
@@ -113,10 +113,12 @@ const ARMS: Arm[] = [
       }
       if (plan.mode === 'delta') {
         console.log(`  · tests — delta: ${plan.why}`)
-        return sh(`node --max-old-space-size=8192 --test --test-isolation=none ${plan.files.join(' ')}`)
+        return sh(`node --max-old-space-size=8192 --test --test-isolation=none --test-reporter=./dist/scripts/test-receipt.js ${plan.files.join(' ')}`)
       }
       console.log(`  · tests — full suite: ${plan.why}`)
-      return sh(`node --max-old-space-size=8192 --test --test-isolation=none ${testRunGlobs().join(' ')}`)
+      // the receipt reporter on both runners (2026-12-08): the stall watch rides in it, and these two held the whole
+      // suite in one process without it — one-receipt runawayGaps named them
+      return sh(`node --max-old-space-size=8192 --test --test-isolation=none --test-reporter=./dist/scripts/test-receipt.js ${testRunGlobs().join(' ')}`)
     } },
 
   ...(full ? [{ name: 'kernel', why: 'every wing re-proven sorry-free and every theorem kernel-only (UUIDNA_PROVE_ALL=1)',

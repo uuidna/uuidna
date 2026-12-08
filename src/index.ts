@@ -49,7 +49,7 @@ export { typeScale, typeScaleVars, applyTypeScale, type TypeRung } from './typog
 // citing its sealed proof), the prose-trial census, the publication's license law + archive conformance as
 // functions, the search-on-trial (online; evidence never approval), and the VIES register lookup (online; the
 // EU's own ledger). One implementation for the scripts, the MCP tools, and the CI automation.
-export { articleFor, editorialState, publicationStatus, searchTrialFor, viesVerify, statementCensus, leanUuid, leanIndex, byLean, type StatementCensus, type LeanIdentity, type Article, type EditorialState, type PublicationStatus, type SearchTrial, type ViesResult } from './editorial.js'
+export { articleFor, editorialState, publicationStatus, searchTrialFor, viesVerify, statementCensus, shapeCensus, shapeCensusOf, shapeOf, leanUuid, leanIndex, byLean, type StatementCensus, type ShapeCensus, type LeanIdentity, type Article, type EditorialState, type PublicationStatus, type SearchTrial, type ViesResult } from './editorial.js'
 export { searchLedger, type LedgerSearch } from './ledger-search.js'
 
 // prepublish-seal and seo-freeze stay off the client barrel (Node IO via boundary).
@@ -325,7 +325,7 @@ export { auditText, auditTranslation, fetchGutenberg, auditBook, auditMovie, aud
 // video — a hand-driven session folded into the surface: oEmbed metadata fingerprint + caption detail audit
 export { auditVideo, videoIdOf, type VideoAudit } from './video.js'
 // the 432 grid — every projected ray × every ledger wing, named, addressed, folded to one root
-export { PROJECTED, gridSeats, gridSeats as GRID_SEATS, wings, wingSlug, wingRoot, seatName, grid, gridSeat, gridRoot, gridGaps, gridReport, PAIR_SEATS, pairName, pairs, pairSeat, transpose, pairsRoot, pairsGaps, pairsReport, type Seat, type GridGap, type Pair } from './grid.js'
+export { PROJECTED, gridSeats, gridSeats as GRID_SEATS, wings, wingSlug, wingRoot, wingRoots, seatName, grid, gridSeat, gridRoot, gridGaps, gridReport, PAIR_SEATS, pairName, pairs, pairSeat, transpose, pairsRoot, pairsGaps, pairsReport, type Seat, type GridGap, type Pair } from './grid.js'
 export { gcdInt, coprime, starPolygon, fibonacciCycle, rotate, crt } from './cycles.js'
 export { recomputableCost, THERMODYNAMICS, type CostReport } from './cost.js'
 export { securityAudit, KNOWN_DEV_DEPS, DEFENCE_THEOREMS, type SecurityCheck, type SecurityAuditReport } from './security-audit.js'

@@ -37,6 +37,32 @@ export const liveReached = (live?: { records?: { live: boolean; holds: boolean }
   live?.records !== undefined && live.records.length > 0 && live.records.every(rowRead)
 
 /**
+ * WHAT ANSWERED AT THE HOST, BEFORE A LIVE TEST ASKS IT ANYTHING.
+ *
+ * The unit answers GET /health with a 2xx of JSON. A probe gets one of three answers, and the two that are not the
+ * unit are different findings: a host that answers something else is UP and serves another surface; a host that
+ * answers nothing is offline or down. The live tests once folded both into "unreachable — offline or down".
+ * Measured 2026-12-07: qpu.uuidna.com answered 404 at /health and 200 at /, so every live test skipped under a
+ * reason that was false, and nothing said the deployed host had stopped serving this unit's doors.
+ *
+ * The reading keeps what the host gave (status and type), so the skip names the finding, not a guess.
+ */
+export type HostReading = { unit: true } | { unit: false; why: string }
+
+export const hostReadingOf = async (host: string, deadline: number): Promise<HostReading> => {
+  let res: Response
+  try {
+    res = await fetch(`${host}/health`, { signal: AbortSignal.timeout(deadline) })
+  } catch (e) {
+    return { unit: false, why: `${host} did not answer GET /health within ${deadline}ms (${(e as Error).name}) — offline or down; set QPU_LIVE or start the host` }
+  }
+  const type = res.headers.get('content-type') ?? 'no content-type'
+  await res.body?.cancel()
+  if (res.ok && type.includes('json')) return { unit: true }
+  return { unit: false, why: `${host} answers, but not as this unit: GET /health gave ${res.status} ${type}, and the unit gives a 2xx of JSON there; set QPU_LIVE to a host that serves the unit` }
+}
+
+/**
  * A STORE READING, JUDGED AS A READING RATHER THAN AS THE STORE.
  *
  * storage_monitor reports how many keys carry all fourteen of their shares; storage_catalog folds it in. When a

@@ -32,14 +32,14 @@ jobs:
   next:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version-file: .node-version, cache: npm }
       - name: install exact (lockfile law)
         run: npm ci
       - name: Cache the Lean toolchain (2.7 GB unpacked, downloaded once per pin, not once per run)
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.elan
           key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
@@ -47,12 +47,14 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: build (the door is dist/scripts/mcp-call.js; a fresh runner has none, whichever branch runs)
+        run: npm run build
       - name: "next — hexbit-fast verify, or full self-trial when dispatched with full=true"
         env:
           FULL: ${{ inputs.full }}
         run: |
           if [ "$FULL" = "true" ]; then
-            npm run build && npm run -s mcp -- uuidna_ci '{"step":"npm:next:full"}' --local
+            npm run -s mcp -- uuidna_ci '{"step":"npm:next:full"}' --local
           else
             npm run -s mcp -- uuidna_ci '{"step":"npm:next"}' --local
           fi

@@ -1,4 +1,5 @@
 import { hexFamiliesOf, hexRegisterOf, hexRunOf, qpuHexUuidOf, latticeNamesOf } from '../../quantum/processing/unit/index.js'
+import { LEAN_STEPS } from '../../quantum/processing/unit/lean-eval.js'
 import { DOORS } from '../../mcp/discovery.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { minOf } from '../../exact.js'
@@ -30,7 +31,12 @@ const edges = new Map<string, { value: number; holds: boolean | null; formula: s
 // ~5·10^14 — and feeding that to the next formula, which may do O(value) work, is a heat the flow must not pay. Beyond
 // the window the flow stops (the step does not hold) instead of handing the next family an explosive input: cool by
 // construction, split not swept. An arity-0 formula ignores the value, so it is never capped — it resets the flow.
-const FLOWCAP = 2 ** 16
+//
+// THE WINDOW BOUNDS THE VALUE, NOT THE WORK, and for an exact formula those part ways: sympProd at the window's top is a
+// product of 65,536 factors four billion bits wide, and that one edge stopped the whole suite (2026-12-08). So the
+// window is the Lean evaluator's own budget — the steps one evaluation has — and a formula that would work past it
+// is refused there, before it works. The refusal throws, and the edge is undecided, as any run that throws is.
+const FLOWCAP = Number(LEAN_STEPS)
 const callArgs = (arity: number, value: number): bigint[] | null => {
   if (!Number.isSafeInteger(value) || value < 0) return null
   if (arity <= 0) return []

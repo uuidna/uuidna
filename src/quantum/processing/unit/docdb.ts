@@ -69,8 +69,13 @@ const getPath = (doc: unknown, path: string): unknown => {
   }
   return v
 }
+// A DOCUMENT PATH NEVER WALKS THE PROTOTYPE. `__proto__.x` and `constructor.prototype.x` are dotted paths like any
+// other, and following one writes x onto Object.prototype, so every object in the isolate then carries it. The update
+// document comes from a caller, so the path is refused here, where every writing operator arrives.
+const PROTOTYPE_PARTS = new Set(['__proto__', 'constructor', 'prototype'])
 const setPath = (doc: Record<string, unknown>, path: string, value: unknown): void => {
   const parts = path.split('.')
+  if (parts.some((p) => PROTOTYPE_PARTS.has(p))) throw new Error(`docdb: the path ${path} names the prototype chain, and no document field lives there`)
   let v: Record<string, unknown> | unknown[] = doc
   for (let i = 0; i < parts.length - 1; i++) {
     const p = parts[i]!

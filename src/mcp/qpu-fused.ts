@@ -14,6 +14,7 @@ import { DOORS } from './discovery.js'
 import { portingOf } from '../quantum/processing/unit/porting.js'
 import { crossFormulaOf, crossBridgesOf } from '../families/cross/index.js'
 import { apiCallOf, apiOf, apiRegistryOf, apiSearchOf } from './api-door.js'
+import { certifiedBy, certifiedOf } from '../certificate.js'
 import { CryptFormulas } from '../families/crypt/index.js'
 import { hologramStreamsOf } from '../families/holo/index.js'
 import { certifyUnreachable, findAssignment, findColoring, findHamCycle, generalizedPetersen, pigeonhole, verifyColoring, verifyHamCycle, verifySat, verifySubsetSum, type Graph } from '../families/np/index.js'
@@ -366,7 +367,7 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
   if (source === 'npm') {
     // the unit's package is named for its repository: github.com/owner/repo publishes @owner/repo
     const name = str(a.name) || (reposOf()[0] ? `@${reposOf()[0]}` : '')
-    const url = `https://registry.npmjs.org/${name.replace('/', '%2f')}`
+    const url = `https://registry.npmjs.org/${name.replaceAll('/', '%2f')}`
     const d = (await (await get(url)).json()) as { 'dist-tags'?: { latest?: string }; versions?: Record<string, unknown>; time?: { modified?: string } }
     const live = { latest: d['dist-tags']?.latest, versions: Object.keys(d.versions ?? {}).length, modified: d.time?.modified }
     return { source, url: `https://www.npmjs.com/package/${name}`, reading: live, expected: { latest: packageVersion }, agrees: live.latest === packageVersion }
@@ -739,7 +740,7 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
     const url = `http://export.arxiv.org/api/query?search_query=cat:${encodeURIComponent(cat)}*&sortBy=submittedDate&sortOrder=descending&start=${start}&max_results=${facesOf().faces}`
     const xml = await get(url, 'application/atom+xml').then((x) => x.text()).catch(() => '')
     const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1] ?? '')
-    const field = (e: string, t: string) => (new RegExp(`<${t}[^>]*>([\s\S]*?)</${t}>`).exec(e)?.[1] ?? '').replace(/\s+/g, ' ').trim()
+    const field = (e: string, t: string) => (new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`).exec(e)?.[1] ?? '').replace(/\s+/g, ' ').trim()
     const leads = entries.map((e) => { const title = field(e, 'title').slice(0, 120); return { id: field(e, 'id').split('/abs/')[1] ?? field(e, 'id'), title, numbers: (title.match(/\d+/g) ?? []).map(Number).filter((n) => Number.isSafeInteger(n) && n >= 3) } })
     const live = { category: cat, from: start, ...(entries.length === facesOf().faces ? { next: start + facesOf().faces } : {}), count: leads.length, numbers: [...new Set(leads.flatMap((l) => l.numbers))].slice(0, facesOf().faces), leads }
     return { source, url: 'https://arxiv.org', reading: live, expected: { open: '>= 1 preprint' }, agrees: leads.length > 0 }
@@ -918,7 +919,8 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
   }
   if (source === 'funding') {
     // FUSE THE OFFICIAL REGIONAL FUNDING: the public finds money for anything through the one door. Keyless official
-    // sources are read first — the World Bank's projects (api.worldbank.org, no key) and the EU Open Data Portal's
+    // sources are read first — the World Bank's projects (search.worldbank.org, no key: the host the request below
+    // goes to, named as such since 2026-12-08, when the reading's certificate showed who answered) and the EU Open Data Portal's
     // datasets (data.europa.eu, no key) — then the registry's APIs whose words name funding (grant, tender, subsidy,
     // fund, finance, loan) are discovered and the keyless ones read. `about` narrows by programme, region or theme;
     // `from` walks the registry matches. Each answered source is a reading with its address — funding as a fused
@@ -946,7 +948,7 @@ const reading = async (source: string, a: Args, env?: QpuEnv, auth?: string | nu
     const reads = await Promise.all(matches.filter((x) => x.free !== undefined).slice(0, facesOf().faces).map(async (x) => { const api = await apiOf(x.index).catch(() => null); const r = await apiCallOf(x.index, x.free!).catch(() => null); return { source: x.api, title: x.title, region: (x.categories[0] ?? 'registry'), secured: api?.secured === true, operation: x.operations[0]?.path ?? '', status: r?.status ?? 0, url: r?.url ?? '', keyless: api?.secured !== true && (r?.status ?? 0) === 200 } as Fund }))
     const sources = [...anchor, ...reads]
     const live = { terms, about: ask, matched: found.matched, named: matches.length, from, scanned: found.scanned, ...(found.next !== undefined ? { next: found.next } : {}), answered: sources.filter((s) => s.status > 0).length, keyless: sources.filter((s) => s.keyless).length, sources }
-    return { source, url: 'https://api.worldbank.org + https://data.europa.eu + https://apis.guru', reading: live, expected: { answered: '>= 1 keyless official source' }, agrees: sources.some((s) => s.keyless) }
+    return { source, url: 'https://search.worldbank.org + https://data.europa.eu + https://apis.guru', reading: live, expected: { answered: '>= 1 keyless official source' }, agrees: sources.some((s) => s.keyless) }
   }
   if (source === 'jobs') {
     // FUSE THE JOB BOARDS: the public searches for work through the one door. The registry's APIs whose words name
@@ -1254,9 +1256,11 @@ const readOf = async (source: string, a: Args, env?: QpuEnv, auth?: string | nul
   if (Date.now() < offlineUntil)
     return { kind: 'data' as const, source, warning: 'offline', reading: 'skipped: the network was out of reach a moment ago', resolve: 'the network work is skipped while the network is out of reach; it runs again on the next call once it is back' }
   try {
-    const r = await reading(source, a, env, auth)
+    // WHO ANSWERED RIDES WITH THE READING (2026-12-08): every source's requests are made inside one scope, so the
+    // reading carries the public certificate of each host that answered it and the receipt folds their addresses.
+    const { value: r, certificates } = await certifiedBy(() => reading(source, a, env, auth))
     if ('denied' in r) return r
-    return { kind: 'data' as const, ...r, holds: r.agrees, receipt: receiptOf(`data ${source}`, r.reading, r.agrees) }
+    return { kind: 'data' as const, ...r, certificates, holds: r.agrees, receipt: receiptOf(`data ${source}`, certifiedOf(r.reading, certificates), r.agrees) }
   } catch (e) {
     const f = failureOf(e, `data ${source}`)
     if (f.level === 'warning') {
@@ -1374,7 +1378,7 @@ export class DataFormulas {
    *  registry's funding APIs): value how many, holds when one did; next in the reading. data { source: 'funding', about, from }. */
   static async funding(from: number): Promise<unknown> {
     const r = (await dataOf('funding', { from })) as { agrees?: boolean; reading?: { keyless?: number; answered?: number; matched?: number; next?: number; sources?: unknown[] } }
-    return dataFormula('data-funding', 'funding', [from], `funding(${from}) = |official funding sources of the slice answering 200 with no credential asked|`, r.reading?.keyless ?? 0, r.agrees === true, 'https://api.worldbank.org + https://data.europa.eu', { reading: r.reading })
+    return dataFormula('data-funding', 'funding', [from], `funding(${from}) = |official funding sources of the slice answering 200 with no credential asked|`, r.reading?.keyless ?? 0, r.agrees === true, 'https://search.worldbank.org + https://data.europa.eu', { reading: r.reading })
   }
   /** The job boards of the from-th slice that answer free and keyless: value how many, holds when one did; next in
    *  the reading. The public searches for work through the one door — data { source: 'jobs', about, from }. */

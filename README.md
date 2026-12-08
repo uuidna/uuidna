@@ -1,8 +1,10 @@
 # uuidna — 72,322 distinct theorems under 72,408 keys · 2 coins · one receipt
 
-`9956e530-b34e-8cc8-84e9-62a0ebcc4bc4`
+`aacd12d4-88c1-8f9b-b411-7c1fb7be8c0c`
 
 **What every theorem carries, and what most do not.** Of 72,408 keys: proof · falsifier · address hold for all of them; **witness 51** (0.0%), **symbol 1419** (1.9%). A witness is an anchor OUTSIDE this repository that a stranger could consult — a published standard, a named author — so that fraction is the one to read first: the arithmetic is kernel-decided throughout, and independent corroboration is scarce. **That scarcity is real and not a recording gap:** 3 anchor(s) named anywhere in this repository fail to reach the wing the census reads, counted by the same rule the leg is decided by, so the two cannot disagree. Nothing here is dropped for being unflattering; every figure is computed by [gen-readme](src/scripts/gen-readme.ts) from [rosetta-legs](src/rosetta-legs.ts).
+
+**What the count is made of.** Of 72,408 keys, **65,536** (90.5%) are one sentence stated at 65,536 different numbers — `reassembles N = true ∧ castsFifteens N = true`, in 16 Lean files from [HexSpan1.lean](lean/HexSpan1.lean) on — and the other **6,872** keys carry 3,598 other shapes. A shape is a statement with its numerals set aside; the split is computed by [shapeCensus](src/editorial.ts) from the same ledger as the headline.
 
 **v0.3.1** · License **CC-BY-NC-ND-4.0** ([https://uuidna.com/license](https://uuidna.com/license)) · Archive DOI [10.5281/zenodo.22256731](https://doi.org/10.5281/zenodo.22256731)
 

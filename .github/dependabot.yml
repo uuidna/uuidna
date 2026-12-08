@@ -1,0 +1,14 @@
+# Dependabot keeps the pinned actions current. Every `uses:` in .github/workflows names a commit, with its version in
+# a comment beside it; the actions finder (src/scripts/one-receipt.ts, actionsGapsOf) refuses a pin by name.
+# Dependabot rewrites the commit and the comment together, so a pin cannot go stale in silence. The updates arrive
+# as one grouped pull request, which keeps each action at one major across the tree.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - '*'

@@ -9,6 +9,7 @@
 // proof which does not exist), but the VERDICT is binary. Recomputable from the ledger alone. Integrity, not truth.
 import { sealedAddressOf } from './theorems/index.js'
 import { merkleFold, toUuid } from './address.js'
+import { stripEnd } from './strip-run.js'
 
 // the sealed keys and their addresses, read without the ledger's rows — at the edge from the baked root, on a host from
 // the ledger; a map built over every theorem when this module loads kept the edge Worker from starting
@@ -20,7 +21,7 @@ const placeholder = (text: string, m: RegExpMatchArray): boolean => /[<${[]/.tes
 
 /** a sealed key never ends in `_` (the live-ledger test asserts it), so a matched name ending in one was cut where it
  *  continued — `grep -o '/theorem/enumeration_hex4_'` closes its quote on a prefix — and names no theorem */
-const cut = (key: string): boolean => key.replace(/'+$/, '').endsWith('_')
+const cut = (key: string): boolean => stripEnd(key, "'").endsWith('_')
 
 /** what may stand before the quote that opens a string whose first token is `theorem`: nothing on the line, or the
  *  `(` `[` `{` `,` `:` `=` of a call, array, object, field (`lean: '…'`) or assignment (`lean = "…"`) */
@@ -102,7 +103,7 @@ export function slimGate(claim: string): SlimVerdict {
     return quotes[at]! % 2 === 1
   }
   for (const m of claim.matchAll(/\btheorem\s+([a-z][a-z0-9_]{3,}(?:'+(?![A-Za-z0-9_]))?)/gi)) {
-    const key = m[1]!.endsWith("'") && inLiteral(m.index ?? 0) ? m[1]!.replace(/'+$/, '') : m[1]!
+    const key = m[1]!.endsWith("'") && inLiteral(m.index ?? 0) ? stripEnd(m[1]!, "'") : m[1]!
     // THE LEDGER DECIDES WHAT IS A KEY, NOT ITS SPELLING. An underscore or a digit is what a key USUALLY has, and
     // requiring one is a hand rule standing in for the ledger — it kept "theorem proving" out of the citations and it
     // kept three real ones out with it: magnification (Optics.lean), neutralization (Chemistry.lean) and

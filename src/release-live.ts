@@ -212,7 +212,7 @@ export function evaluateRelease(f: ReleaseFacts): ReleaseLive {
     'a published Zenodo record with no file is a landing page, not an archive — and it publishes just as successfully',
     notCut && mine === undefined)
 
-  add('zenodo-doi-resolves', f.doi.status === 200 && f.doi.landedOn.includes('zenodo.org'), !f.doi.read,
+  add('zenodo-doi-resolves', f.doi.status === 200 && hostIs(f.doi.landedOn, 'zenodo.org'), !f.doi.read,
     f.doi.read ? `doi.org → ${f.doi.status} ${f.doi.landedOn}` : f.doi.reason,
     'DataCite registration lags the deposit, so a record can exist while its DOI resolves nowhere; a citation that '
     + '404s is worse than no citation because it looks like one', uncutAndAbsent)
@@ -270,6 +270,17 @@ const b64 = (b: ArrayBuffer): string => {
   return typeof btoa === 'function' ? btoa(s) : Buffer.from(bytes).toString('base64')
 }
 
+/** hostIs(url, host) → the URL's own host is `host` or a subdomain of it. A substring test answers yes to
+ *  `https://elsewhere.example/zenodo.org`, which names another host; the parsed hostname is the reading. */
+export const hostIs = (url: string, host: string): boolean => {
+  try {
+    const name = new URL(url).hostname
+    return name === host || name.endsWith(`.${host}`)
+  } catch {
+    return false
+  }
+}
+
 /** A declined read names its reason. `null` body and a reason is the shape every gatherer below reports. */
 const getJson = async (url: string): Promise<{ ok: boolean; reason: string; body: unknown }> => {
   try {
@@ -306,7 +317,7 @@ export async function releaseFacts(version: string, pkg = '@uuidna/uuidna', tagg
   const noTar = { read: false, reason: 'not attempted — no tarball url', bytes: 0, sha512: '', sha1: '' }
 
   // npm packument. The scoped name is encoded once; %2f is what the registry expects and what npm itself writes.
-  const reg = await getJson(`${NPM_REGISTRY}/${pkg.replace('/', '%2f')}`)
+  const reg = await getJson(`${NPM_REGISTRY}/${pkg.replaceAll('/', '%2f')}`)
   const packument = reg.body as { 'dist-tags'?: Record<string, string>; versions?: Record<string, unknown> } | null
   const versions = packument?.versions ? Object.keys(packument.versions) : []
   const latest = packument?.['dist-tags']?.latest ?? ''

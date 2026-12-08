@@ -394,17 +394,28 @@ export function pipeGaps(): Gap[] {
 // DETERMINISTIC by construction — it asks no network what "latest" is (that question belongs to the research
 // desk, which already reaches outward); it asks only that the tree agree with itself, which is recomputable
 // from the source alone. A newer major anywhere is the signal: the rest of the tree is behind it. ──
-export function actionsGaps(): Gap[] {
+//
+// AND THE PIN IS THE COMMIT (2026-12-07, uuidna/uuidna#14). `@v7` names a tag, and a tag can be moved to other code
+// after the workflow was reviewed; a commit cannot. Measured that day: all 62 `uses:` lines in this tree named a tag.
+// So every `uses:` names the 40-hex commit, and the version rides beside it (`@<commit> # v7.0.1`). That comment is
+// what the one-major law reads, and Dependabot (.github/dependabot.yml, github-actions) rewrites the commit and the
+// comment together. A pin by name is the finding; so is a commit with no version beside it, because then the
+// one-major law has nothing to read. The finder is a function of the workflow texts, so a test hands it its own.
+export function actionsGapsOf(flows: readonly { name: string; text: string }[]): Gap[] {
   const gaps: Gap[] = []
-  const dir = join(ROOT, '.github/workflows')
-  if (!existsSync(dir)) return gaps
   const seen = new Map<string, { major: number; where: string }[]>()
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory() || !e.name.endsWith('.yml')) continue
-    fileText(join(dir, e.name)).split('\n').forEach((line, i) => {
+  for (const f of flows) {
+    f.text.split('\n').forEach((line, i) => {
       if (line.trimStart().startsWith('#')) return // a commented example pins nothing
-      const m = /^\s*-?\s*uses:\s*([\w-]+\/[\w/-]+)@v(\d+)/.exec(line)
-      if (m) (seen.get(m[1]) ?? seen.set(m[1], []).get(m[1])!).push({ major: Number(m[2]), where: `${e.name}:${i + 1}` })
+      const m = /^\s*-?\s*uses:\s*([\w-]+\/[\w/.-]+)@(\S+)(?:\s+#\s*v(\d+))?/.exec(line)
+      if (!m) return
+      const action = m[1], ref = m[2], noted = m[3] as string | undefined
+      const where = `${f.name}:${i + 1}`
+      const commit = /^[0-9a-f]{40}$/.test(ref)
+      const major = commit ? noted : /^v(\d+)/.exec(ref)?.[1]
+      if (!commit) gaps.push({ what: `${where} pins ${action}@${ref} by a name, and a name can be moved to other code after the workflow was reviewed`, fix: `pin the commit it names, with the version beside it: uses: ${action}@<40-hex commit> # vX.Y.Z` })
+      else if (noted === undefined) gaps.push({ what: `${where} pins ${action} by its commit and names no version beside it — the one-major law has nothing to read`, fix: `write the version after the commit: uses: ${action}@${ref} # vX.Y.Z` })
+      if (major !== undefined) (seen.get(action) ?? seen.set(action, []).get(action)!).push({ major: Number(major), where })
     })
   }
   for (const [action, uses] of seen) {
@@ -416,15 +427,22 @@ export function actionsGaps(): Gap[] {
   // gates the work on a runtime nothing else uses — how 22 sat under a deploy already building on 24, unseen.
   // The version is written once, in .node-version, and every setup-node step reads it (node-version-file), so a
   // workflow cannot be left behind: a version typed in a workflow is a second copy, and it is the finding.
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory() || !e.name.endsWith('.yml')) continue
-    fileText(join(dir, e.name)).split('\n').forEach((line, i) => {
+  for (const f of flows) {
+    f.text.split('\n').forEach((line, i) => {
       if (line.trimStart().startsWith('#')) return
       const m = /(?:^|[\s{,])node-version:\s*'?(\d+)/.exec(line)
-      if (m) gaps.push({ what: `${e.name}:${i + 1} types node ${m[1]} — the runtime the work is proven on is written once, in .node-version`, fix: `replace it with node-version-file: .node-version` })
+      if (m) gaps.push({ what: `${f.name}:${i + 1} types node ${m[1]} — the runtime the work is proven on is written once, in .node-version`, fix: `replace it with node-version-file: .node-version` })
     })
   }
   return gaps
+}
+
+export function actionsGaps(): Gap[] {
+  const dir = join(ROOT, '.github/workflows')
+  if (!existsSync(dir)) return []
+  return actionsGapsOf(readdirSync(dir, { withFileTypes: true })
+    .filter((e) => !e.isDirectory() && e.name.endsWith('.yml'))
+    .map((e) => ({ name: e.name, text: fileText(join(dir, e.name)) })))
 }
 
 // ── vacuous: THE NAME-IS-NOT-THE-PROOF LAW, made arithmetic. A statement true REGARDLESS OF ITS CONTENT —
@@ -2486,6 +2504,44 @@ export function heatGaps(readings: readonly HeatReading[] = heatReadingsOf()): G
     what: `${r.file} is hot: ${r.temperature} mK over its ${r.days}-day span (${r.commits} commits, signal ${r.signal}), above the ${h.threshold} mK cold threshold`,
     fix: `cool it: split it ${r.ways} way(s) (heat.ways) so each part carries T / ${r.ways}, or let it hold still`,
   }))
+}
+
+/** A RUNAWAY IS GATED (the captain, 2026-12-08: "make sure no violations generating heat sneak"; asked whether the
+ *  cause was understood by hand or gated: gated). Heat above is how often a file changes; this is the other heat,
+ *  a processor working on nothing. A runner started with --test-isolation=none holds every test file in one process,
+ *  so one test stuck in synchronous work stalls the whole run, and nothing inside that process can stop it. The stall
+ *  watch that can (scripts/heat-watch: it names a thread that stops turning, then stops the run and what it started)
+ *  rides in the receipt reporter, so a single-process runner that does not load the reporter is the finding: its
+ *  stall would burn until someone noticed. The finder is a function of the texts that start runners — the package's
+ *  scripts, the workflows, the scripts that spawn node — so a test hands it its own. A line that is only a comment
+ *  starts nothing. The two gates beside this one hold the cause that was found: the Lean evaluator meters every
+ *  evaluation (lean-eval ruleOf: a rule without its steps does not compile), and lean-heat.test sweeps every
+ *  definition over the whole envelope a caller can address. */
+export function runawayGapsOf(sources: readonly { name: string; text: string }[]): Gap[] {
+  const gaps: Gap[] = []
+  for (const s of sources) {
+    s.text.split('\n').forEach((line, i) => {
+      const code = line.trimStart()
+      if (code.startsWith('//') || code.startsWith('*') || code.startsWith('/*') || code.startsWith('#')) return
+      if (!line.includes('--test-isolation=none') || line.includes('test-receipt.js')) return
+      gaps.push({
+        what: `${s.name}:${i + 1} starts a test runner that holds every file in one process and does not load the receipt reporter — one test stuck in synchronous work would stall it, and nothing would name the stall or stop it`,
+        fix: `add --test-reporter=./dist/scripts/test-receipt.js to that runner (the stall watch rides in it), or give each file its own process by dropping --test-isolation=none`,
+      })
+    })
+  }
+  return gaps
+}
+export function runawayGaps(): Gap[] {
+  const under = (dir: string, keep: (name: string) => boolean): { name: string; text: string }[] => {
+    const abs = join(ROOT, dir)
+    return existsSync(abs) ? readdirSync(abs, { withFileTypes: true }).filter((e) => !e.isDirectory() && keep(e.name)).map((e) => ({ name: `${dir}/${e.name}`, text: fileText(join(abs, e.name)) })) : []
+  }
+  return runawayGapsOf([
+    { name: 'package.json', text: fileText(join(ROOT, 'package.json')) },
+    ...under('.github/workflows', (name) => name.endsWith('.yml')),
+    ...under('src/scripts', (name) => name.endsWith('.ts') && !name.endsWith('.test.ts')),
+  ])
 }
 
 /** A VERDICT IS A FUNCTION OF ITS RECEIPT, NEVER A LITERAL (the captain, 2026-12-01: every boolean comes from a function

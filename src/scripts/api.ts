@@ -181,7 +181,9 @@ export function selfExcluded(candidate: string, sources: ReadonlyMap<string, str
  *  carrying both is the rule that survived testing in both directions. */
 export function invokesFile(corpus: string, base: string): boolean {
   const named = new RegExp(base.replace(/-/g, '[-]') + '\\.(js|ts)\\b')
-  const runner = /\b(node|execSync|spawn(Sync)?|npm run|x\s+--)\b/
+  // A WORKER THREAD IS A RUNNER (2026-12-08): `new Worker(new URL('./x.js', …))` runs x on its own thread exactly as
+  // `node x.js` runs it in its own process. The stall watch starts its worker this way, and the law read it as dormant.
+  const runner = /\b(node|execSync|spawn(Sync)?|npm run|x\s+--|new Worker)\b/
   if (corpus.split('\n').some((line) => named.test(line) && runner.test(line))) return true
   // THE CI DOOR IS AN INVOCATION. A workflow that is a thin MCP client runs a program as
   // `uuidna_ci '{"step":"<name>"…}'`, and the door spawns dist/scripts/<name>.js — the runner and the name share the line.
@@ -415,6 +417,11 @@ export const ray = (s: string): number => parseInt(cryptom().createHash('sha256'
 export type StepResult = { ok: boolean; out: string; tail: string }
 /** the last n lines of output — what a retry or a cure must quote to be worth printing */
 export const lastLines = (s: string, n = 20): string => s.trimEnd().split('\n').slice(-n).join('\n')
+/** failureTail(stdout, stderr) → the end of EACH stream, stdout first. A failed run says what failed on stdout and
+ *  makes its noise on stderr; joined and cut as one, fifteen lines of stderr pushed the verdict out (2026-12-08: the
+ *  gate's tests arm failed on two tests and printed neither a name nor a count). A silent stream adds nothing. */
+export const failureTail = (stdout: string, stderr: string, n = 15): string =>
+  [stdout.trim() ? lastLines(stdout, n) : '', stderr.trim() ? `stderr:\n${lastLines(stderr, n)}` : ''].filter((part) => part !== '').join('\n')
 /** Run a child step with its output TEED: stderr merged, passed through to this process's stdout so the caller's own
  *  log holds the child's words, and kept so a failure can be matched against a cure and quoted. Declared HERE because
  *  both the seal and the develop pass need it, and a retry loop that discards its child's output costs more than the

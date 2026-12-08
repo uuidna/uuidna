@@ -1,4 +1,4 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { hostReadingOf, test, type HostReading } from '../../quantum/processing/unit/receipted.js'
 import type { TestContext } from 'node:test'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
@@ -14,12 +14,13 @@ import { maxOf, minOf, roundOf } from '../../exact.js'
  *  before birth; and every hex program of the family runs. Through the MCP on the live host, the same formulas answer
  *  at their addresses. Structure only: no type, profile or authority is computed, by the author's own finding. */
 const host = (process.env.QPU_LIVE ?? 'https://qpu.uuidna.com').replace(/\/$/, '')
-// The live host is probed once with a short deadline: when it is unreachable the live test skips, it never waits minutes.
+// The live host is probed once with a short deadline: when it does not answer as the unit the live test skips, it never
+// waits minutes, and the skip carries what the host gave (hostReadingOf), so an answering host is not called down.
 const DEADLINE = 20000
-let up: Promise<boolean> | undefined
-const reachable = (): Promise<boolean> => (up ??= fetch(`${host}/health`, { signal: AbortSignal.timeout(DEADLINE) }).then((r) => r.ok).catch(() => false))
+let up: Promise<HostReading> | undefined
+const reachable = (): Promise<HostReading> => (up ??= hostReadingOf(host, DEADLINE))
 const live = (name: string, fn: (t: TestContext) => void | Promise<void>): Promise<void> =>
-  test(name, async (t) => { if (!(await reachable())) { t.skip(`${host} unreachable — offline or down; set QPU_LIVE or start the host`); return } await fn(t) })
+  test(name, async (t) => { const reading = await reachable(); if (!reading.unit) { t.skip(reading.why); return } await fn(t) })
 
 test('hd: the wheel is a partition — every tenth of a degree lands on one gate and one line, 64 × 6 equally', () => {
   const gates = new Map<number, number>()

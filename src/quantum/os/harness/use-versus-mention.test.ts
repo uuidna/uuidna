@@ -53,6 +53,15 @@ test('both extensions are invocations — node runs TypeScript directly', () => 
   assert.equal(invokesFile('node dist/scripts/await-live.js https://example.test x', 'await-live'), true)
 })
 
+// ── a third runner (2026-12-08): the stall watch (scripts/heat-watch.ts) starts heat-watch-worker.js on a thread of
+// its own, because the run's thread is the one that may be stuck. Nothing imports that file and nothing spawns it, so
+// the law read a file that runs in every test run as dormant.
+test('a worker thread is an invocation — the file runs on its own thread as node runs one in its own process', () => {
+  assert.equal(invokesFile("const worker = new Worker(new URL('./stall-worker.js', import.meta.url), { workerData })", 'stall-worker'), true)
+  assert.equal(invokesFile('the worker of the watch lives in stall-worker.js', 'stall-worker'), false,
+    'the word alone is a mention: the runner is the constructor')
+})
+
 test('the live tree obeys the law — no script is dormant, and none is exempt by self-reference', () => {
   assert.deepEqual(dormantGaps(), [], 'a gap here means a script is unrun, or the backlog names one that is')
 })

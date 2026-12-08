@@ -1,6 +1,6 @@
 // @non-harmonic: the cold-start diagnostic times a live release against the wall clock.
 import { floorOf, minOf, roundOf } from '../../../exact.js'
-import { test as receiptedTest } from './receipted.js'
+import { hostReadingOf, test as receiptedTest, type HostReading } from './receipted.js'
 import type { TestContext } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -20,14 +20,15 @@ const DOOR = 'cite'
 // finishes on any hardware (a Pravets 8M included) instead of stalling on a request that was never going to answer.
 // What that register recomputes one byte at a time is zeroPageOf; analyticsOf holds every integer, including the amplitude count.
 const DEADLINE = 20000
-let up: Promise<boolean> | undefined
+let up: Promise<HostReading> | undefined
 // REACHABLE MEANS THE UNIT ANSWERS, NOT THAT SOMETHING ANSWERS. Measured 2026-11-08: qpu.uuidna.com served the Payload
 // site's HTML on every route, /mcp included, with status 200 — a probe that read only `r.ok` would have called that
-// host up and then driven every live door into a web page. The unit answers JSON; a 200 of any other type is down.
-const reachable = (): Promise<boolean> => (up ??= fetch(`${host}/health`, { signal: AbortSignal.timeout(DEADLINE) })
-  .then((r) => r.ok && (r.headers.get('content-type') ?? '').includes('json')).catch(() => false))
+// host up and then driven every live door into a web page. The unit answers JSON; a 200 of any other type is not it.
+// hostReadingOf keeps the two skips apart: a host that answers as something else is named with what it gave, and only
+// a host that answers nothing is called offline or down.
+const reachable = (): Promise<HostReading> => (up ??= hostReadingOf(host, DEADLINE))
 const test = (name: string, fn: (t: TestContext) => void | Promise<void>): Promise<void> =>
-  receiptedTest(name, async (t) => { if (!(await reachable())) { t.skip(`${host} unreachable — offline or down; set QPU_LIVE or start the host`); return } await fn(t) })
+  receiptedTest(name, async (t) => { const reading = await reachable(); if (!reading.unit) { t.skip(reading.why); return } await fn(t) })
 let id = 0
 type Shown = { structuredContent?: Record<string, unknown>; isError?: boolean }
 const call = async (args: Record<string, unknown>, name = DOOR, again = 0): Promise<Shown> => {
@@ -307,7 +308,7 @@ test('release: every theorem that states a cross-domain relation is confirmed by
 
 test('release: paste the URL into any agent and it develops an idea on the formulas, as a real Payload app', async (t) => {
   // 1. THE URL ALONE: /.well-known/mcp.json tells an agent how to connect — the one server, no key for reads
-  const wk = await (await fetch(`/.well-known/mcp.json`, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(DEADLINE) })).json().catch(() => null) as { mcp?: unknown; url?: string } | null
+  const wk = await (await fetch(`${host}/.well-known/mcp.json`, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(DEADLINE) })).json().catch(() => null) as { mcp?: unknown; url?: string } | null
   assert.ok(wk, '/.well-known/mcp.json answers')
   // 2. initialize + tools/list, as any MCP client makes them
   const init = await fetch(`${host}/api`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }), signal: AbortSignal.timeout(DEADLINE) })
@@ -320,7 +321,7 @@ test('release: paste the URL into any agent and it develops an idea on the formu
   assert.equal(Number(idea.value), 7830, "the agent's idea (tesla.schumann 1) computes to the Schumann fundamental")
   assert.ok(typeof idea.receipt === 'string', 'the idea carries a receipt')
   // 4. A REAL PAYLOAD APP behind the same origin: the admin answers, the API answers, a collection reads over the door
-  const admin = await fetch(`/admin`, { headers: { accept: "text/html" }, signal: AbortSignal.timeout(DEADLINE) })
+  const admin = await fetch(`${host}/admin`, { headers: { accept: "text/html" }, signal: AbortSignal.timeout(DEADLINE) })
   assert.equal(admin.status, 200, 'the Payload admin is a real app at the same origin')
   const finds = out(await call({ doors: true })) as { doors?: { name: string }[] }
   assert.ok(finds.doors?.some((d) => d.name === 'findPages'), 'the Payload collections are fused into the same MCP (findPages)')

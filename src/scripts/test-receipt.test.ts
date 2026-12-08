@@ -72,6 +72,20 @@ test('a failure prints first and in full, never folded', async () => {
   assert.match(out[out.length - 1]!, /1 of 4 FAILED/)
 })
 
+// THE END OF THE OUTPUT NAMES WHAT FAILED (2026-12-08). A failure prints the moment it happens, and one receipt line per
+// file follows it: 1,572 lines in the run measured. The gate quotes the end of a failed run, the end held no name,
+// and finding the two failures took a 25-minute rerun.
+test('the failures are named again at the end, between the file receipts and the verdict', async () => {
+  const fail = (file: string, name: string): Ev => ({ type: 'test:fail', data: { name, file: `/x/dist/${file}`, details: { error: { message: 'boom' } } } })
+  const out = await collect([fail('c.test.js', 'c1'), ...A, fail('d.test.js', 'd1')])
+  const lastReceipt = out.reduce((at, line, i) => (line.startsWith('· ') ? i : at), -1)
+  assert.ok(lastReceipt >= 0)
+  assert.deepEqual(out.slice(lastReceipt + 1, out.length - 1).filter((l) => l.startsWith('✗ failed: ')),
+    ['✗ failed: c1 (c.test.js)\n', '✗ failed: d1 (d.test.js)\n'])
+  assert.match(out[out.length - 1]!, /2 of 5 FAILED/, 'the verdict stays the last line')
+  assert.equal((await collect(A)).filter((l) => l.startsWith('✗')).length, 0, 'a run with no failure names none')
+})
+
 // THE READING NEVER MOVES THE RECEIPT — durations print beside the fold and are not in it.
 test('a duration is a reading beside the receipt, never inside it, and the slowest superposition is named', async () => {
   const slow = [pass('a.test.js', 'a1', 100), pass('a.test.js', 'a2', 50000), pass('b.test.js', 'b1', 5)]
