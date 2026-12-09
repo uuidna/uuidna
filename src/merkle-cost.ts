@@ -155,9 +155,8 @@ const HONEST =
   'previous asserted form compared: at 2^10 the difference between 1024 and 1023 is invisible, and at 2^1 it is ' +
   'the whole answer, reading a 2x advantage where there is none. Each rung is verified at an EVEN and an ODD ' +
   'leaf, because leaf 0 is always even and a ladder testing only leaf 0 passes a verifier that hashes siblings ' +
-  'in the wrong order. THIS IS NOT A HARDWARE SPEEDUP and the disclaimer is computable rather than appended: a ' +
-  'physical speedup carries a machine in it and drifts between runs, while every ratio here must equal ' +
-  '(2^n − 1)/n exactly on any host. The cost identity is Merkle\'s (1979; CRYPTO \'87); instantiating it on ' +
+  'in the wrong order. Every ratio here equals (2^n − 1)/n exactly on any host: the work saved is counted in ' +
+  'merges, so it holds on whatever machine runs it (merkle_advantage_starts_above_one_bit). The cost identity is Merkle\'s (1979; CRYPTO \'87); instantiating it on ' +
   'this tree\'s leaves is an application, not a result. Contributed by a peer repository, ceccec.github.io.'
 
 /** countedAdvantage() → the whole claim, with its own counterexample and its disclaimer computed. */

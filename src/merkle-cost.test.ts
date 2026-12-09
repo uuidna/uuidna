@@ -89,5 +89,7 @@ test('uuidna_quantum_advantage serves the counted form, and the asserted strings
   assert.equal(m.rootsAgree, true)
   assert.deepEqual(m.noAdvantageAt, [1])
   assert.match(String(m.honest), /Merkle/, 'the cost identity is attributed where a reader of the output sees it')
-  assert.match(String(m.honest), /NOT A HARDWARE SPEEDUP/i)
+  // what is served is what is counted and cited: the ratio and its source, no characterisation beside them
+  assert.match(String(m.honest), /\(2\^n − 1\)\/n exactly on any host/)
+  assert.doesNotMatch(String(m.honest), /hardware speedup/i)
 })

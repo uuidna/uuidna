@@ -15,8 +15,8 @@ import { clayInvolutionCite, CLAY_INVOLUTION_DOI } from '../clay-involution.js'
 const R = range
 
 // ── P vs NP — the counting argument, at two bits. Of the 16 boolean functions on 2 inputs, exactly 4 are a
-//    single conjunction of literals (their truth table has exactly one satisfying row). Expressive power is
-//    counted, not asserted: a class of size 4 cannot cover 16.
+//    complete minterm (their truth table has exactly one satisfying row). Expressive power is counted, not
+//    asserted: a class of size 4 cannot cover 16.
 const popcount = (t: number): number => R(4).filter((i) => (t >> i) & 1).length
 
 // ── Riemann — Mertens. M(n) = Σ μ(k), and |M(n)| ≤ √n was CONJECTURED for all n and is false (Odlyzko–te Riele,
@@ -28,7 +28,6 @@ const mu = (n: number): number => {
   return primes % 2 === 0 ? 1 : -1
 }
 const mertens = (n: number): number => R(n).reduce((a, k) => a + mu(k + 1), 0)
-const MERT = R(20).map((i) => mertens(i + 1))
 
 // ── Birch–Swinnerton-Dyer — point counting. #E(F_p) on y² = x³ + 1, and Hasse's bound (p + 1 − N)² ≤ 4p, which
 //    is a theorem (Hasse, 1936) and decidable at each p by counting.
@@ -46,47 +45,57 @@ const eps = (i: number, j: number, k: number): number =>
 
 // ── Navier–Stokes — discrete incompressibility: a divergence computed by differences over a closed grid
 //    telescopes to zero, so the discrete field is divergence-free by construction, at this size.
-const FIELD = R(4).map((i) => R(4).map((j) => (i * 3 + j * 5) % 7))
+const ux = (i: number, j: number): number => (i * 3 + j * 5) % 7
+const uy = (i: number, j: number): number => (i * 2 + j * 3 + 1) % 7
 
 // ── Hodge — the alternating sum of Betti numbers IS the Euler characteristic, on a complex where both are known:
-//    the 2-torus, b = [1, 2, 1], χ = 1 − 2 + 1 = 0.
-const BETTI = [1, 2, 1]
+//    the 2-torus, b(T²) = b(S¹) * b(S¹) = [1, 2, 1], χ = 1 − 2 + 1 = 0.
+const bS1 = (i: number): number => (i === 0 || i === 1 ? 1 : 0)
 
 const FACTS = [
   { key: 'two_bit_conjunctions_are_four_of_sixteen',
-    why: 'P vs NP, the counting argument at two bits: there are 16 boolean functions on two inputs, and exactly 4 are a single conjunction of literals — the ones whose truth table has exactly one satisfying row. A class of size 4 cannot cover 16, so expressive power is COUNTED here rather than asserted. This decides the instance, never the conjecture.',
+    why: 'P vs NP, the counting argument at two bits: there are 16 boolean functions on two inputs, and exactly 4 are a complete minterm (conjunction of all two literals) — the ones whose truth table has exactly one satisfying row. A class of size 4 cannot cover 16, so expressive power is COUNTED here rather than asserted. This decides the instance, never the conjecture.',
     js: () => R(16).filter((t) => popcount(t) === 1).length === 4 && 2 ** (2 ** 2) === 16,
     lean: 'theorem two_bit_conjunctions_are_four_of_sixteen : ((List.range 16).filter (fun t => ((List.range 4).filter (fun i => (t / (2^i)) % 2 == 1)).length == 1)).length = 4 ∧ (2^(2^2) = 16) := by decide' },
 
   { key: 'mertens_squared_under_n_on_the_first_twenty', source: ['10.1515/crll.1985.357.138'],
     why: `Riemann, through Mertens: M(n) = Σ μ(k), and |M(n)| ≤ √n — stated squared to stay in exact integers — holds for every n through 20. It was conjectured for ALL n and is FALSE (Odlyzko–te Riele, 1985), which is why the key names the window and not the conjecture: a predicate can hold on every element of a window and fail at the next.`,
     js: () => R(20).every((i) => mertens(i + 1) ** 2 <= i + 1),
-    lean: `theorem mertens_squared_under_n_on_the_first_twenty : ((${JSON.stringify(MERT.map((m, i) => [m * m, i + 1])).replace(/\[/g, '(').replace(/\]/g, ')').replace(/^\(/, '[').replace(/\)$/, ']')} : List (Nat \u00d7 Nat)).all (fun q => q.1 \u2264 q.2)) = true := by decide` },
+    lean: 'theorem mertens_squared_under_n_on_the_first_twenty : let isPrime (q : Nat) : Bool := ((List.range (q - 2)).filter (fun d => q % (d + 2) == 0)).isEmpty; let mu (k : Nat) : Int := if ((List.range (k - 2)).filter (fun d => k % ((d + 2) * (d + 2)) == 0)).isEmpty then let primes := (List.range (k - 1)).filter (fun p => k % (p + 2) == 0 && isPrime (p + 2)); if primes.length % 2 == 0 then 1 else -1 else 0; let M (n : Nat) : Int := ((List.range n).map (fun j => mu (j + 1))).foldl (· + ·) 0; ((List.range 20).all (fun i => let n := i + 1; let m := M n; m.natAbs * m.natAbs ≤ n)) = true := by decide' },
 
   { key: 'hasse_bound_holds_at_four_primes', source: ['10.1515/crll.1936.175.193'],
     why: `Birch–Swinnerton-Dyer, through point counting: #E(F_p) on y² = x³ + 1, counted exhaustively at p = 5, 7, 11, 13, and Hasse's bound (p + 1 − N)² ≤ 4p at each. Hasse's theorem is proven mathematics; the counts here are decided, and the rank the conjecture is about is not touched.`,
     js: () => R(PS.length).every((i) => (PS[i]! + 1 - countE(PS[i]!)) ** 2 <= 4 * PS[i]!),
-    lean: `theorem hasse_bound_holds_at_four_primes : ((${JSON.stringify(PS.map((p) => [(p + 1 - countE(p)) ** 2, p])).replace(/\[/g, '(').replace(/\]/g, ')').replace(/^\(/, '[').replace(/\)$/, ']')} : List (Nat \u00d7 Nat)).all (fun q => q.1 \u2264 4 * q.2)) = true := by decide` },
+    lean: 'theorem hasse_bound_holds_at_four_primes : (([5, 7, 11, 13] : List Nat).all (fun p => let prime := ((List.range (p - 2)).filter (fun d => p % (d + 2) == 0)).isEmpty; let affine := ((List.range p).flatMap (fun x => (List.range p).filter (fun y => (y * y) % p == (x * x * x + 1) % p))).length; let a : Int := Int.ofNat (p + 1) - Int.ofNat (affine + 1); prime && decide (a.natAbs * a.natAbs ≤ 4 * p))) = true := by decide' },
 
   { key: 'four_simplex_boundary_euler_is_zero', source: ['10.48550/arXiv.math/0211159'],
     why: 'Poincaré, as combinatorics: the boundary of the 4-simplex triangulates the 3-sphere with 5 vertices, 10 edges, 10 faces and 5 cells, so χ = 5 − 10 + 10 − 5 = 0 — the Euler characteristic every closed odd-dimensional manifold has. The conjecture (proved by Perelman, 2003) is not this; this is the arithmetic of one triangulation.',
-    js: () => R(4).reduce((a, i) => a + (i % 2 === 0 ? [5, 10, 10, 5][i]! : -[5, 10, 10, 5][i]!), 0) === 0,
-    lean: 'theorem four_simplex_boundary_euler_is_zero : ((5:Int) - 10 + 10 - 5 = 0) ∧ (([5,10,10,5] : List Int).length = 4) := by decide' },
+    js: () => {
+      const fVec = R(4).map((k) => R(32).filter((m) => R(5).filter((i) => (m >> i) & 1).length === k + 1).length)
+      return fVec.reduce((a, fk, k) => a + (k % 2 === 0 ? fk : -fk), 0) === 0
+    },
+    lean: 'theorem four_simplex_boundary_euler_is_zero : let fVec := (List.range 4).map (fun k => ((List.range 32).filter (fun m => ((List.range 5).filter (fun i => (m / (2 ^ i)) % 2 == 1)).length == k + 1)).length); let chi : Int := (fVec.foldl (fun (acc : Int × Int) fk => (acc.1 + acc.2 * Int.ofNat fk, -acc.2)) (0, 1)).1; fVec = [5, 10, 10, 5] ∧ chi = 0 := by decide' },
 
   { key: 'levi_civita_nonzero_on_six_of_twentyseven',
     why: `Yang–Mills, through its structure constants: SU(2)'s are the Levi-Civita symbol, and of the 27 index triples exactly 6 are non-zero — the permutations — with 3 even and 3 odd. Walked exhaustively. The mass gap is a statement about the quantum field theory and is not touched by counting its algebra's constants.`,
-    js: () => R(3).flatMap((i) => R(3).flatMap((j) => R(3).map((k) => eps(i, j, k)))).filter((e) => e !== 0).length === 6,
-    lean: 'theorem levi_civita_nonzero_on_six_of_twentyseven : (((List.range 3).flatMap (fun i => (List.range 3).flatMap (fun j => (List.range 3).map (fun k => if i == j || j == k || i == k then 0 else 1)))).filter (fun e => e == 1)).length = 6 := by decide' },
+    js: () => {
+      const entries = R(3).flatMap((i) => R(3).flatMap((j) => R(3).map((k) => eps(i, j, k))))
+      return entries.filter((e) => e === 1).length === 3 && entries.filter((e) => e === -1).length === 3 && entries.filter((e) => e !== 0).length === 6
+    },
+    lean: 'theorem levi_civita_nonzero_on_six_of_twentyseven : let entries : List Int := (List.range 3).flatMap (fun i => (List.range 3).flatMap (fun j => (List.range 3).map (fun k => if i == j || j == k || i == k then 0 else if (i + 1) % 3 == j then 1 else -1))); (entries.filter (fun e => e == 1)).length = 3 ∧ (entries.filter (fun e => e == -1)).length = 3 ∧ (entries.filter (fun e => e != 0)).length = 6 := by decide' },
 
   { key: 'closed_grid_differences_sum_to_zero',
     why: 'Navier–Stokes, through discrete incompressibility: differences taken around a closed ring telescope, so the discrete divergence of this 4×4 field sums to zero exactly — by construction, in integers, with no floating point anywhere. Existence and smoothness for the continuous equations is a different kind of statement, and this decides only the grid.',
-    js: () => R(4).flatMap((i) => R(4).map((j) => FIELD[i]![(j + 1) % 4]! - FIELD[i]![j]!)).reduce((a, b) => a + b, 0) === 0,
-    lean: 'theorem closed_grid_differences_sum_to_zero : ((List.range 4).flatMap (fun i => (List.range 4).map (fun j => ((i*3 + ((j+1) % 4)*5) % 7)))).sum = ((List.range 4).flatMap (fun i => (List.range 4).map (fun j => ((i*3 + j*5) % 7)))).sum := by decide' },
+    js: () => R(4).flatMap((i) => R(4).map((j) => (ux((i + 1) % 4, j) - ux(i, j)) + (uy(i, (j + 1) % 4) - uy(i, j)))).reduce((a, b) => a + b, 0) === 0,
+    lean: 'theorem closed_grid_differences_sum_to_zero : let ux (i j : Nat) : Int := Int.ofNat ((i * 3 + j * 5) % 7); let uy (i j : Nat) : Int := Int.ofNat ((i * 2 + j * 3 + 1) % 7); ((List.range 4).flatMap (fun i => (List.range 4).map (fun j => (ux ((i + 1) % 4) j - ux i j) + (uy i ((j + 1) % 4) - uy i j)))).foldl (· + ·) 0 = 0 := by decide' },
 
   { key: 'torus_betti_alternates_to_zero',
     why: 'Hodge, through the invariant both sides must agree on: the alternating sum of Betti numbers IS the Euler characteristic, and on the 2-torus b = [1, 2, 1] gives 1 − 2 + 1 = 0. The conjecture concerns which cohomology classes are algebraic; this decides the bookkeeping those classes are counted by.',
-    js: () => R(3).reduce((a, i) => a + (i % 2 === 0 ? BETTI[i]! : -BETTI[i]!), 0) === 0,
-    lean: 'theorem torus_betti_alternates_to_zero : ((1:Int) - 2 + 1 = 0) ∧ (([1,2,1] : List Int).length = 3) := by decide' },
+    js: () => {
+      const bT2 = R(3).map((k) => R(2).flatMap((i) => R(2).map((j) => (i + j === k ? bS1(i) * bS1(j) : 0))).reduce((a, b) => a + b, 0))
+      return bT2.reduce((a, bk, k) => a + (k % 2 === 0 ? bk : -bk), 0) === 0
+    },
+    lean: 'theorem torus_betti_alternates_to_zero : let bS1 (i : Nat) : Nat := if i == 0 || i == 1 then 1 else 0; let bT2 := (List.range 3).map (fun k => ((List.range 2).flatMap (fun i => (List.range 2).map (fun j => if i + j == k then bS1 i * bS1 j else 0))).foldl (· + ·) 0); let chi : Int := (bT2.foldl (fun (acc : Int × Int) bk => (acc.1 + acc.2 * Int.ofNat bk, -acc.2)) (0, 1)).1; bT2 = [1, 2, 1] ∧ chi = 0 := by decide' },
 
   // Clay gravity = the rosetta (ℤ/7) AND the rosette's own bridge to full address width (2·64 = 128).
   // Discovered via MCP: skill clay has 7 instances; z7-rosette seals z7rays_seven / pairs / quantum-42;
