@@ -3,6 +3,16 @@
 // Fetches real metrics from Cloudflare Analytics Engine and cloud provider APIs
 
 import { fetchCloudflareMetrics, fetchAWSMetrics, fetchGCPMetrics, fetchAzureMetrics } from './scripts/live-cloud-metrics.js'
+import { quantumSeo, type HeadTuple } from './seo.js'
+
+// the same head every other page carries, from the one SEO surface: canonical, description, Open Graph, JSON-LD and the
+// page's content address, so this page is described by its receipt like the rest of the site
+const escapeAttr = (v: string): string => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const tupleHtml = ([tag, attrs, inner]: HeadTuple): string => {
+  const a = Object.entries(attrs).map(([k, v]) => ` ${k}="${escapeAttr(v)}"`).join('')
+  return tag === 'script' ? `<script${a}>${(inner ?? '').replace(/</g, '\\u003c')}</script>` : `<${tag}${a}>`
+}
+const ANALYTICS_HEAD = quantumSeo({ route: 'analytics', title: 'uuidna Live Cloud Metrics' }).head.map(tupleHtml).join('\n    ')
 
 interface MetricsData {
   provider: string
@@ -16,11 +26,12 @@ interface MetricsData {
 
 function renderMetricsDashboard(metrics: MetricsData[]): string {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>uuidna Live Cloud Metrics</title>
+    ${ANALYTICS_HEAD}
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
