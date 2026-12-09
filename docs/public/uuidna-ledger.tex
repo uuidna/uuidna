@@ -13608,18 +13608,18 @@ theorem partial_pressures_sum_to_absolute : 18*4 + 45*4 + 37*4 = 100*4 := by dec
 \noindent Content-address \texttt{a9a61d1a-6337-8508-ba06-2a96d1699e03}.
 \end{proof}
 
-\begin{theorem}[The breathable oxygen window is a partial pressure of about 0.16 to 1.60 atm (×100: 16 to 160). Air at the surface sits inside it — 16 ≤ 21 ≤ 160 — neither hypoxic below nor toxic above.]
+\begin{theorem}[The breathable oxygen window is a partial pressure of about 0.16 to 1.60 atm (×100: 16 to 160). Air at the surface (1 atm) sits inside it — ppO₂ = 21·1, so 16 ≤ 21·1 ≤ 160 — neither hypoxic below nor toxic above. Same fraction·pressure product as air\_oxygen\_toxic\_deep, read at 1 atm.]
 \label{thm:air-ppO2-in-window-at-surface}
 \[
-  16 \le 21 \quad\land\quad 21 \le 160
+  16 \le 21 \cdot 1 \quad\land\quad 21 \cdot 1 \le 160
 \]
 \end{theorem}
 \begin{proof}
 Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
 \begin{lstlisting}[language=lean]
-theorem air_ppO2_in_window_at_surface : (16 <= 21) ∧ (21 <= 160) := by decide
+theorem air_ppO2_in_window_at_surface : (16 <= 21 * 1) ∧ (21 * 1 <= 160) := by decide
 \end{lstlisting}
-\noindent Content-address \texttt{ec6ddfc7-cc94-8139-97f7-ab79274bd671}.
+\noindent Content-address \texttt{6a22b887-fe61-8484-a8d6-4f60cd758db2}.
 \end{proof}
 
 \begin{theorem}[Why deep dives blend trimix: air is 21\% O₂, and at 70 m (8 atm) its ppO₂ is 0.21·8 = 1.68 atm — above the 1.60 ceiling (21·8 = 168 > 160). Reducing the oxygen fraction (trimix) keeps ppO₂ in range at depth.]
@@ -15856,18 +15856,18 @@ theorem baudhayana_sqrt2_is_pell : 408 + 136 + 34 - 1 = 577 ∧ 577 * 577 = 2 * 
 
 \section{The build-host surface}
 
-\begin{theorem}[A STORE'S COST TO ITS HOST IS COUNTED IN INODES, NOT RECORDS. Leaving out this wing's own 3 records, 73,096 leaves sit under 256 + 44,010 + 72,933 + 73,096 folders across the 4 levels, so with the root the store occupies 263,392 inodes — more than three for every record it holds. The floor is two by construction: the deepest folder is named by the whole handle and no two records share one, so that level holds exactly one folder per leaf (73,096 for 73,096), and every record costs its file and its own folder before any level above is counted. On 2026-09-13 that footprint filled the build host's vnode table and panicked the machine twice; a resource the host must hold per inode is the surface, and it is sealed here so the next growth is measured before it is felt.]
+\begin{theorem}[A STORE'S COST TO ITS HOST IS COUNTED IN INODES, NOT RECORDS. Leaving out this wing's own 3 records, 73,096 leaves sit under 256 + 44,008 + 72,933 + 73,096 folders across the 4 levels, so with the root the store occupies 263,390 inodes — more than three for every record it holds. The floor is two by construction: the deepest folder is named by the whole handle and no two records share one, so that level holds exactly one folder per leaf (73,096 for 73,096), and every record costs its file and its own folder before any level above is counted. On 2026-09-13 that footprint filled the build host's vnode table and panicked the machine twice; a resource the host must hold per inode is the surface, and it is sealed here so the next growth is measured before it is felt.]
 \label{thm:the-store-footprint-is-its-folders}
 \[
-  73096 + 256 + 44010 + 72933 + 73096 + 1 = 263392 \quad\land\quad 263392 > 3 \cdot 73096
+  73096 + 256 + 44008 + 72933 + 73096 + 1 = 263390 \quad\land\quad 263390 > 3 \cdot 73096
 \]
 \end{theorem}
 \begin{proof}
 Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
 \begin{lstlisting}[language=lean]
-theorem the_store_footprint_is_its_folders : (73096 + 256 + 44010 + 72933 + 73096 + 1 = 263392) ∧ (263392 > 3 * 73096) := by decide
+theorem the_store_footprint_is_its_folders : (73096 + 256 + 44008 + 72933 + 73096 + 1 = 263390) ∧ (263390 > 3 * 73096) := by decide
 \end{lstlisting}
-\noindent Content-address \texttt{0cbd4215-5b58-8b44-a1d0-594fe70d0eb3}.
+\noindent Content-address \texttt{91f0a05c-233a-85da-8d4b-0288303b2d55}.
 \end{proof}
 
 \begin{theorem}[THE CONTROL: SHARING DOES OCCUR ABOVE THE LEAF. Handles 00bc4bbe and 00bc4bc1 are two records of this store with one third-level folder, 00bc4b, and at that level 72,933 folders hold 73,096 leaves — which shows the footprint is a measurement of this store and not a constant two-per-record identity that would pass whatever the store held.]
@@ -20470,18 +20470,18 @@ theorem mombh_hbeta_oiii_ratio_central_over_ten_lower_under : (114 > 100) ∧ (1
 \noindent Content-address \texttt{eb0a362d-57c1-8408-b992-3a3d9de290c0}.
 \end{proof}
 
-\begin{theorem}[log nH 11 ≥ 9; log NH ×10 258 > 241 (Compton-thick). SCOPE: one model of \textasciitilde{}1e6, filtered not sampled.]
+\begin{theorem}[log nH 11 clears the dense floor 9 by 2 (11 − 9 = 2); log NH ×10 258 clears the Compton-thick floor 241 by 17 (258 − 241 = 17). SCOPE: one model of \textasciitilde{}1e6, filtered not sampled; the floors are model inputs.]
 \label{thm:mombh-fiducial-gas-dense-and-compton-thick}
 \[
-  11 \ge 9 \quad\land\quad 258 > 241
+  11 - 9 = 2 \quad\land\quad 258 - 241 = 17
 \]
 \end{theorem}
 \begin{proof}
 Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
 \begin{lstlisting}[language=lean]
-theorem mombh_fiducial_gas_dense_and_compton_thick : (11 >= 9) ∧ (258 > 241) := by decide
+theorem mombh_fiducial_gas_dense_and_compton_thick : (11 - 9 = 2) ∧ (258 - 241 = 17) := by decide
 \end{lstlisting}
-\noindent Content-address \texttt{453c3e41-527d-8f61-bec0-98a8df2f0fa5}.
+\noindent Content-address \texttt{3ac6b815-4079-856d-a95a-d2677437d222}.
 \end{proof}
 
 \begin{theorem}[REFUTED: "super-Eddington confirmed" vs the paper's own 0.18.]
@@ -20510,20 +20510,6 @@ Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
 theorem mombh_black_hole_mass_spans_over_two_dex : (83 - 60 = 23) ∧ (23 > 20) ∧ (60 > 50) := by decide
 \end{lstlisting}
 \noindent Content-address \texttt{01661381-2d01-8e2d-8f3c-12214c036f68}.
-\end{proof}
-
-\begin{theorem}[3 measured, 1 simplistic model, 0 solved — and 3 sits below the stellar ceiling 30.]
-\label{thm:mombh-verified-ne-solved}
-\[
-  3 \ge 1 \quad\land\quad 0 < 1 \quad\land\quad 30 > 3
-\]
-\end{theorem}
-\begin{proof}
-Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
-\begin{lstlisting}[language=lean]
-theorem mombh_verified_ne_solved : (3 >= 1) ∧ (0 < 1) ∧ (30 > 3) := by decide
-\end{lstlisting}
-\noindent Content-address \texttt{51fd525f-cda7-8b34-930a-9498dc4c0cf3}.
 \end{proof}
 
 \begin{theorem}[QUANTUM: E(n=2→∞) = 13.6/4 = 3.4 eV (×10: 136/4 = 34); λ = 12398/3.4 = 3646 Å (12398/34 = 364, ×10). The break sits at the n=2 ionisation edge.]
@@ -20568,18 +20554,18 @@ theorem mombh_quantum_hbeta_hgamma_are_balmer_lines : (12398 * 160 - 4860 * 408 
 \noindent Content-address \texttt{96aacea5-ee30-871e-ba1c-6094589ba699}.
 \end{proof}
 
-\begin{theorem}[QUANTUM: at 1e4 K, n2/n1 = 4·exp(−10.2/0.86) ≈ 3e−5 (×1e6: 29 < 100). Thermal population of n=2 is negligible; only collisions at nH ≥ 1e9 fill it. Density is forced by a level population.]
+\begin{theorem}[QUANTUM: at 1e4 K, n2/n1 = 4·exp(−10.2/0.86) ≈ 3e−5 (×1e6: 29); it sits 71 below the 100 negligibility ceiling (100 − 29 = 71, i.e. ≪ 1e-4), and the fiducial density 11 clears the n=2-filling floor 9 by 2 (11 − 9 = 2). Thermal population of n=2 is negligible; only collisions at nH ≥ 1e9 fill it. Density is forced by a level population.]
 \label{thm:mombh-quantum-n2-population-needs-density}
 \[
-  29 < 100 \quad\land\quad 9 \le 11
+  100 - 29 = 71 \quad\land\quad 11 - 9 = 2
 \]
 \end{theorem}
 \begin{proof}
 Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
 \begin{lstlisting}[language=lean]
-theorem mombh_quantum_n2_population_needs_density : (29 < 100) ∧ (9 <= 11) := by decide
+theorem mombh_quantum_n2_population_needs_density : (100 - 29 = 71) ∧ (11 - 9 = 2) := by decide
 \end{lstlisting}
-\noindent Content-address \texttt{e31eca84-9177-84cd-bc9b-6a39738a9084}.
+\noindent Content-address \texttt{9eaef1f0-1562-89eb-ae1f-429dab245392}.
 \end{proof}
 
 \section{The exposure}
@@ -88504,18 +88490,18 @@ theorem two_routes_reach_four_hundred_and_thirty_two : ([16 * 27, (1 + 1) * 3 * 
 
 \section{THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25}
 
-\begin{theorem}[CLAIMED: of 3540977 crosses the corpus's own integers generate, 2773186 are forced by an operator's algebra, 498 are stated, and 767293 remain — and the three account for the whole, 2773186 + 498 + 767293 = 3540977, with the forced between 3 and 4 times the unstated.]
+\begin{theorem}[CLAIMED: of 3536759 crosses the corpus's own integers generate, 2769918 are forced by an operator's algebra, 498 are stated, and 766343 remain — and the three account for the whole, 2769918 + 498 + 766343 = 3536759, with the forced between 3 and 4 times the unstated.]
 \label{thm:the-generated-closure-partitions-into-three-kinds}
 \[
-  2773186 + 498 + 767293 = 3540977 \quad\land\quad 2773186 > 3 \cdot 767293 \quad\land\quad 2773186 < 4 \cdot 767293
+  2769918 + 498 + 766343 = 3536759 \quad\land\quad 2769918 > 3 \cdot 766343 \quad\land\quad 2769918 < 4 \cdot 766343
 \]
 \end{theorem}
 \begin{proof}
 Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
 \begin{lstlisting}[language=lean]
-theorem the_generated_closure_partitions_into_three_kinds : (2773186 + 498 + 767293 = 3540977) ∧ ((2773186 > 3 * 767293) ∧ (2773186 < 4 * 767293)) := by decide
+theorem the_generated_closure_partitions_into_three_kinds : (2769918 + 498 + 766343 = 3536759) ∧ ((2769918 > 3 * 766343) ∧ (2769918 < 4 * 766343)) := by decide
 \end{lstlisting}
-\noindent Content-address \texttt{b731966e-2332-84e1-935f-24497e6f953d}.
+\noindent Content-address \texttt{703f8e1f-e754-81ca-a1dc-859204463284}.
 \end{proof}
 
 \begin{theorem}[CLAIMED: the 6 arithmetic operators the sealed formulas use split by what they do over the corpus's own integers — 2 commutative (* +), 3 forced on their diagonal (\% - /), 1 neither (\textasciicircum{}) — and 2 + 3 + 1 = 6.]
@@ -88532,32 +88518,32 @@ theorem the_arithmetic_alphabet_partitions_by_its_own_algebra : ((2 + 3 + 1 = 6)
 \noindent Content-address \texttt{23ada59a-4cdb-8039-94c3-cdd81827a5c2}.
 \end{proof}
 
-\begin{theorem}[CLAIMED: of 767293 unstated crosses, 145058 join integers no single wing carries all three of — between one 6th and one 5th of them, since 145058 × 5 < 767293 and 145058 × 6 > 767293, so the large majority stays inside a single wing.]
+\begin{theorem}[CLAIMED: of 766343 unstated crosses, 144111 join integers no single wing carries all three of — between one 6th and one 5th of them, since 144111 × 5 < 766343 and 144111 × 6 > 766343, so the large majority stays inside a single wing.]
 \label{thm:most-of-the-unstated-remainder-stays-inside-one-wing}
 \[
-  145058 \cdot 5 < 767293 \quad\land\quad 145058 \cdot 6 > 767293 \quad\land\quad 145058 < 767293
+  144111 \cdot 5 < 766343 \quad\land\quad 144111 \cdot 6 > 766343 \quad\land\quad 144111 < 766343
 \]
 \end{theorem}
 \begin{proof}
 Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
 \begin{lstlisting}[language=lean]
-theorem most_of_the_unstated_remainder_stays_inside_one_wing : ((145058 * 5 < 767293) ∧ (145058 * 6 > 767293)) ∧ (145058 < 767293) := by decide
+theorem most_of_the_unstated_remainder_stays_inside_one_wing : ((144111 * 5 < 766343) ∧ (144111 * 6 > 766343)) ∧ (144111 < 766343) := by decide
 \end{lstlisting}
-\noindent Content-address \texttt{a437051a-7adb-8a40-81f5-5b5fefc95623}.
+\noindent Content-address \texttt{3754afc9-dea3-85cf-9c7d-a15225dbf244}.
 \end{proof}
 
-\begin{theorem}[CLAIMED: the 1674 formula-shaped statements across 114 wings are built from 1728 distinct integers and state 498 crosses, against 767293 their own integers generate unstated — fewer than one in a hundred, since 498 × 100 < 767293, at between 14 and 15 formulas per wing.]
+\begin{theorem}[CLAIMED: the 1674 formula-shaped statements across 114 wings are built from 1727 distinct integers and state 498 crosses, against 766343 their own integers generate unstated — fewer than one in a hundred, since 498 × 100 < 766343, at between 14 and 15 formulas per wing.]
 \label{thm:the-corpus-has-sealed-under-a-hundredth-of-its-own-closure}
 \[
-  498 \cdot 100 < 767293 \quad\land\quad 1728 > 114 \quad\land\quad 114 \cdot 14 \le 1674 \quad\land\quad 114 \cdot 15 > 1674
+  498 \cdot 100 < 766343 \quad\land\quad 1727 > 114 \quad\land\quad 114 \cdot 14 \le 1674 \quad\land\quad 114 \cdot 15 > 1674
 \]
 \end{theorem}
 \begin{proof}
 Decided by the Lean 4 kernel, sorry-free (\texttt{by decide}):
 \begin{lstlisting}[language=lean]
-theorem the_corpus_has_sealed_under_a_hundredth_of_its_own_closure : ((498 * 100 < 767293) ∧ (1728 > 114)) ∧ ((114 * 14 ≤ 1674) ∧ (114 * 15 > 1674)) := by decide
+theorem the_corpus_has_sealed_under_a_hundredth_of_its_own_closure : ((498 * 100 < 766343) ∧ (1727 > 114)) ∧ ((114 * 14 ≤ 1674) ∧ (114 * 15 > 1674)) := by decide
 \end{lstlisting}
-\noindent Content-address \texttt{d90f53f6-fc4d-8484-9191-278e66b1109f}.
+\noindent Content-address \texttt{cc33dda9-fb07-88eb-bc88-49806ee7eec0}.
 \end{proof}
 
 \begin{theorem}[CLAIMED: 1674 formula-shaped statements carry 1602 distinct byte-strings and 1469 distinct algebraic forms, so 205 statements restate a form another already holds — and those split 129 copies against 15 crosses, the widest cross spanning 3 wings. Most repetition is waste; a small part of it is a bridge.]
