@@ -22,6 +22,7 @@
 import { toUuid } from './dist/address.js'
 import { hmacSha256 } from './dist/sha256.js'
 import { siteOwns } from './dist/site-mount.js'
+import { securedHeaders } from './dist/edge-policy.js'
 // The HOSTED MCP over HTTP (JSON-RPC 2.0, the MCP Streamable-HTTP transport) at /mcp — the Workers-safe, pure,
 // recomputable tool subset. Imports a SPECIFIC pure module (never index.js — that pulls node:child_process).
 // The LIVE ANALYTICS dashboard at /analytics — real metrics from Cloudflare, AWS, GCP, Azure APIs
@@ -234,53 +235,15 @@ async function handleTrials(request, url, env) {
   return null // GET /trials (the page) or anything else → fall through to the assets
 }
 
-/** THE POLICY EVERY ANSWER LEAVES WITH — and CSS is most of why it exists.
- *
- *  A STYLESHEET IS AN EXFILTRATION CHANNEL, not only a decoration. Injected CSS needs no JavaScript to steal:
- *  an attribute selector plus `background-image: url(https://elsewhere/?k=...)` sends a value out on the strength
- *  of the browser matching a rule. This site was already immune to that by CONSTRUCTION — measured on the live
- *  stylesheet 2026-09-20, all 32 url() are same-origin self-hosted fonts, there is no @import, there is no
- *  :visited rule, and the served HTML carries no inline <style> at all — and immune by nothing at ALL that a
- *  browser enforces, because not one security header was set on any route. A posture held by convention is a
- *  posture one careless render loses. style-src 'self' with img-src limited to self, data: and blob: closes the
- *  channel outright: an injected <style> never parses and an injected url() never leaves.
- *
- *  WHAT IS HONEST ABOUT script-src. Three inline <script> blocks ship on every SSG page and their content
- *  differs per page, so they cannot be hashed centrally and a static asset cannot carry a nonce. script-src
- *  therefore still admits 'unsafe-inline' and is the one weak leg of this policy; every other directive binds.
- *  It is named here rather than left for a reader to discover.
- *
- *  THE REST IS MEASURED, NOT COPIED. style-src-attr admits 'unsafe-inline' because the pages render 39 style
- *  attributes; img-src and media-src admit blob: because five components mint object URLs; connect-src is
- *  'self' because no component fetches an off-origin target. HSTS is deliberately NOT set: it is a commitment a
- *  browser remembers and this tree does not get to make it on the owner's behalf. */
-const POLICY = [
-  "default-src 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'self'",
-  "form-action 'self'",
-  "style-src 'self'",
-  "style-src-attr 'unsafe-inline'",
-  "font-src 'self'",
-  "img-src 'self' data: blob:",
-  "media-src 'self' data: blob:",
-  "connect-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-].join('; ')
+/** every answer this worker gives, wearing the one policy (src/edge-policy.ts) — one place, so no route can be served
+ *  without it. A page rendered here passes the inline style it declares, admitted by its hash and nothing else. */
+const secured = (h, styles = []) => securedHeaders(h, styles)
 
-/** every answer this worker gives, wearing the same policy — one place, so no route can be served without it */
-const secured = (h) => {
-  h.set('content-security-policy', POLICY)
-  // the browser must not sniff past a declared type — the media type IS the contract, which this tree spent a
-  // day proving at its own MCP doors, and sniffing is exactly what unmakes it
-  h.set('x-content-type-options', 'nosniff')
-  h.set('x-frame-options', 'SAMEORIGIN')
-  // a theorem URL is a content address; a full-URL referrer hands it to every outbound link's host
-  h.set('referrer-policy', 'strict-origin-when-cross-origin')
-  h.set('permissions-policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()')
-  return h
-}
+/** the live receipts page's one inline style, declared so the policy admits exactly this text */
+const LIVE_STYLE = `:root{--bg:#f7f8f6;--fg:#1d231f;--dim:#5d6a62;--line:#dde3de;--acc:#2f6b4f}@media(prefers-color-scheme:dark){:root{--bg:#121614;--fg:#e3e9e5;--dim:#93a39a;--line:#26302b;--acc:#7cc7a1}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 ui-sans-serif,system-ui,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{font-size:20px;margin:0 0 4px}p{color:var(--dim);margin:0 0 16px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--dim);font-weight:600;letter-spacing:.03em}
+.t,.a,.m{font-variant-numeric:tabular-nums;white-space:nowrap}.m{color:var(--dim)}a{color:var(--acc)}.empty{color:var(--dim);padding:18px 10px}`
 
 /** EMAIL ROUTING, INBOUND — the other half of the send_email binding.
  *
@@ -381,13 +344,10 @@ export default {
         ? rows.map((r) => `<tr><td class="t">${esc(r.at.replace('T', ' ').replace('Z', ''))}</td><td>${esc(r.run)}</td><td>${esc(r.what)}</td><td class="m">${esc(r.machine)}</td><td class="t">${esc(r.signed)}</td><td class="a"><a href="${esc(r.href)}">${esc(r.address.slice(0, 8))}</a></td></tr>`).join('')
         : `<tr><td colspan="6" class="empty">${why ? 'qpu storage did not answer: ' + esc(why) : 'No deposit has landed yet — the first run that deposits through the MCP door appears here.'}</td></tr>`
       const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="10"><title>uuidna live</title>
-<style>:root{--bg:#f7f8f6;--fg:#1d231f;--dim:#5d6a62;--line:#dde3de;--acc:#2f6b4f}@media(prefers-color-scheme:dark){:root{--bg:#121614;--fg:#e3e9e5;--dim:#93a39a;--line:#26302b;--acc:#7cc7a1}}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 ui-sans-serif,system-ui,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{font-size:20px;margin:0 0 4px}p{color:var(--dim);margin:0 0 16px}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--dim);font-weight:600;letter-spacing:.03em}
-.t,.a,.m{font-variant-numeric:tabular-nums;white-space:nowrap}.m{color:var(--dim)}a{color:var(--acc)}.empty{color:var(--dim);padding:18px 10px}</style></head>
+<style>${LIVE_STYLE}</style></head>
 <body><main><h1>uuidna, live</h1><p>Every receipt uuidna deposits through its MCP door, newest first, refreshed every 10 seconds. receiptSealOf folds each receipt's content address to one sealed theorem per face, 8 + 6 = 14 faces (theorem ve_fourteen_faces); the faces column counts the faces whose witness signed. Each address links to the stored document in qpu storage.</p>
 <div class="wrap"><table><thead><tr><th>arrived (UTC)</th><th>run</th><th>what</th><th>recorded on</th><th>faces signed</th><th>address</th></tr></thead><tbody>${body}</tbody></table></div></main></body></html>`
-      return new Response(html, { headers: secured(new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' })) })
+      return new Response(html, { headers: secured(new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }), [LIVE_STYLE]) })
     }
 
     // The school's learner doors; any other /school/ path (the learn page, a served course file) falls through to the assets.

@@ -46,7 +46,13 @@ const inv = new Array(names.length).fill(0)
 build.forEach((node: number, pos: number) => { inv[node] = pos })
 export const INV_ORDER: readonly number[] = inv
 
-export const BOOT_PAGE_COUNT = 26
+/** bootPageCount(mirror) → the pages of the boot image: one compiled spec for each package of the mirror, then the
+ *  port's own receipt page — the count lean-installs states in the_os_is_bootable_quantum (names.length + 1). It was
+ *  the literal 26, true for Alpine 3.24.4 alone: when latest-stable moved to 3.25.0 (29 packages) the Lean wing was
+ *  restated for 30 pages from the mirror while this file still said 26, the evaluator found the sealed statement
+ *  false, and the wave could not open the update it exists to open. Derived, it moves with the mirror. */
+export const bootPageCount = (mirror: { packages: readonly unknown[] }): number => mirror.packages.length + 1
+export const BOOT_PAGE_COUNT = bootPageCount(INSTALLS_MIRROR)
 export const ROOTFS_NIBBLE_COUNT = 64
 export const RELEASE_ADDRESS_COUNT = 32
 

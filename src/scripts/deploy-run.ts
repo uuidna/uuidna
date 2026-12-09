@@ -24,12 +24,22 @@
 //   · UNCENSORED: every step's output prints in full, pass or fail.
 //   · HONEST FAILURE: no retries at all here. A deploy is an outward act; a retry loop around an outward act is
 //     how a half-shipped state gets papered over. One pass, named failure, human decides.
-import { readFileSync } from 'node:fs'
+//
+//   npm run ship:local  → deploy-run --local [--tree <git tree object id>] (uuidna/uuidna#22): `wrangler dev --local`
+//     over that tree (default: the index) and its copy-lean-to-site assets; uuidna_theorem on the newest sealed key at
+//     127.0.0.1; a DeployReceipt (src/deploy-receipt.ts) iff the address is the ledger's. Exit 0 iff green.
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { pathToFileURL } from 'node:url'
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
+import { createServer } from 'node:net'
 import { ROOT, streamStep } from './api.js'
 import { theoremByKey } from '../theorems/index.js'
 import { builtSite } from './ship-build.js'
-import { callHosted, DoorError } from './mcp-call.js'
+import { callHosted, DoorError, transportOf } from './mcp-call.js'
+import { deployTreeOf, localExitOf, localReceiptOf, localWranglerConfigOf, newestSealedKeyOf, readyPortOf, type Sealed } from '../local-deploy.js'
+import { DEPLOY_RECEIPTS, isTreeId, writeDeployReceipt } from '../deploy-receipt.js'
 
 const DRY = process.argv.includes('--dry')
 
@@ -43,15 +53,141 @@ async function step(name: string, cmd: string): Promise<string> {
 
 /** the newest sealed cargo: the conveyor appends, so the tail of `accepted` that the ledger holds is the key
  *  this deploy is newest by — the citation the post-deploy proof needs, derived instead of chosen. */
-function newestSealedKey(): { key: string; address: string; name: string } {
-  const q = JSON.parse(readFileSync(join(ROOT, 'lean', 'wave-queue.json'), 'utf8')) as { accepted: { key: string }[] }
-  const byKey = theoremByKey()
-  for (let i = q.accepted.length - 1; i >= 0; i--) {
-    const t = byKey.get(q.accepted[i]!.key)
-    if (t) return { key: t.key, address: t.address, name: String(t.name ?? '') }
-  }
-  throw new Error('deploy-run — no accepted conveyor cargo is sealed in the ledger; the double proof has no derived citation (deposit a wave first)')
+async function newestSealedKey(dir: string = ROOT): Promise<Sealed> {
+  const q = JSON.parse(readFileSync(join(dir, 'lean', 'wave-queue.json'), 'utf8')) as { accepted: { key: string }[] }
+  // another directory's tree: that tree's own dist/theorems
+  const byKey = dir === ROOT ? theoremByKey()
+    : (await import(pathToFileURL(join(dir, 'dist', 'theorems', 'index.js')).href) as { theoremByKey: typeof theoremByKey }).theoremByKey()
+  const t = newestSealedKeyOf(q.accepted, byKey)
+  if (!t) throw new Error('deploy-run — no accepted conveyor cargo is sealed in the ledger; the double proof has no derived citation (deposit a wave first)')
+  return t
 }
+
+// ── deploy-run --local ───────────────────────────────────────────────────────────────────────────────────────────
+/** POSIX shell single-quoted word */
+const sh = (s: string): string => `'${s.replace(/'/g, `'\\''`)}'`
+const git = (args: string[], env: NodeJS.ProcessEnv = process.env) => spawnSync('git', args, { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 1 << 30 })
+
+/** a step's wall time, printed when it ends */
+const timed = (name: string, since: number): void => console.log(`deploy-run --local · ${name}: ${((performance.now() - since) / 1000).toFixed(1)} s`)
+
+/** streamStep; a red step throws, so `finally` still stops the edge and removes the directories */
+async function localStep(name: string, cmd: string, cwd: string): Promise<string> {
+  const since = performance.now()
+  const r = await streamStep(`deploy-run --local · ${name}`, cmd, cwd)
+  timed(name, since)
+  if (!r.ok) throw new Error(`${name} failed`)
+  return r.out
+}
+
+/** the working tree, when `git diff` against the tree is empty and nothing is untracked; else the tree through a
+ *  temporary index (git read-tree, git checkout-index), built over a copy of dist/ and its tsbuildinfo (tsc incremental) */
+async function treeDirOf(tree: string, base: string): Promise<string> {
+  const same = git(['diff', '--quiet', tree, '--']).status === 0
+  // DEPLOY_RECEIPTS: this run's output, not its input
+  const untracked = git(['ls-files', '--others', '--exclude-standard', '-z', '--', '.', `:(exclude)${DEPLOY_RECEIPTS}`]).stdout
+  if (same && untracked === '') { console.log(`deploy-run --local · this checkout holds tree ${tree} and nothing untracked: served in place`); return ROOT }
+  console.log(`deploy-run --local · this checkout is not tree ${tree}${same ? ' (untracked files)' : ''}: checking it out on its own`)
+  const dir = join(base, 'tree')
+  const env = { ...process.env, GIT_INDEX_FILE: join(base, 'index') }
+  const since = performance.now()
+  for (const args of [['read-tree', tree], ['checkout-index', '--all', `--prefix=${dir}/`]]) {
+    const r = git(args, env)
+    if (r.status !== 0) throw new Error(`git ${args[0]} failed: ${r.stderr.trim()}`)
+  }
+  symlinkSync(realpathSync(join(ROOT, 'node_modules')), join(dir, 'node_modules'))
+  if (existsSync(join(ROOT, 'dist', '.tsbuildinfo'))) cpSync(join(ROOT, 'dist'), join(dir, 'dist'), { recursive: true })
+  timed('check the tree out', since)
+  await localStep('build the tree', 'npm run -s build', dir)
+  return dir
+}
+
+const freePort = (): Promise<number> => new Promise((ok, no) => {
+  const s = createServer()
+  s.once('error', no)
+  s.listen(0, '127.0.0.1', () => { const a = s.address(); s.close(() => (a && typeof a === 'object' ? ok(a.port) : no(new Error('no free port')))) })
+})
+
+/** `wrangler dev --local`, its own process group → the port of its ready line. --local-upstream uuidna.com with
+ *  --upstream-protocol https: request.url is the licensed host over https, as worker.js reads production's */
+async function serveLocal(dir: string, config: string, state: string, held: { edge: ChildProcess | null }): Promise<number> {
+  const port = await freePort()
+  const child = spawn(join(dir, 'node_modules', '.bin', 'wrangler'), ['dev', '--local', '-c', config, '--ip', '127.0.0.1',
+    '--port', String(port), '--persist-to', join(state, 'persist'), '--local-upstream', 'uuidna.com', '--upstream-protocol', 'https',
+    '--show-interactive-dev-session=false'], { cwd: state, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
+  held.edge = child
+  return new Promise((ok, no) => {
+    let tail = ''
+    const timer = setTimeout(() => no(new Error('the local edge printed no ready line in 300 s')), 300_000)
+    const read = (c: Buffer, to: NodeJS.WriteStream): void => {
+      to.write(c)
+      tail = (tail + c.toString()).slice(-4000)
+      for (const line of tail.split('\n')) { const p = readyPortOf(line); if (p) { clearTimeout(timer); ok(p); return } }
+    }
+    child.stdout!.on('data', (c: Buffer) => read(c, process.stdout))
+    child.stderr!.on('data', (c: Buffer) => read(c, process.stderr))
+    child.once('exit', (code) => { clearTimeout(timer); no(new Error(`wrangler dev exited (${code}) before the edge was ready`)) })
+  })
+}
+
+/** SIGTERM to the edge's process group (wrangler, workerd), SIGKILL after 10 s; resolves on exit */
+const stopped = (child: ChildProcess): Promise<void> => new Promise((ok) => {
+  if (child.exitCode !== null || child.signalCode !== null || !child.pid) { ok(); return }
+  child.once('exit', () => ok())
+  const group = -child.pid
+  try { process.kill(group, 'SIGTERM') } catch { ok(); return }
+  setTimeout(() => { try { process.kill(group, 'SIGKILL') } catch { /* already gone */ } }, 10_000).unref()
+})
+
+async function deployLocal(): Promise<number> {
+  const base = mkdtempSync(join(tmpdir(), 'uuidna-ship-local-'))
+  const held: { edge: ChildProcess | null } = { edge: null }
+  const interrupted = (): void => { if (held.edge?.pid) try { process.kill(-held.edge.pid, 'SIGTERM') } catch { /* gone */ } rmSync(base, { recursive: true, force: true }); process.exit(130) }
+  process.once('SIGINT', interrupted).once('SIGTERM', interrupted)
+  const run: { tree: string | null; named: boolean; receipt: string | null; failed: string | null } = { tree: null, named: false, receipt: null, failed: null }
+  try {
+    const named = deployTreeOf(process.argv)
+    run.named = named !== null
+    const tree = named ?? git(['write-tree']).stdout.trim()
+    if (!isTreeId(tree)) throw new Error('git write-tree named no tree (is the index mid-merge?)')
+    run.tree = tree
+    console.log(`deploy-run --local · tree ${tree}${named ? '' : ' (the index)'}`)
+    const dir = await treeDirOf(tree, base)
+    const site = join(base, 'site')
+    await localStep('serve the lean assets', `node dist/scripts/copy-lean-to-site.js --out ${sh(site)}`, dir)
+    await localStep('generate the handles', 'node dist/scripts/gen-handles.js', dir)
+    const cargo = await newestSealedKey(dir)
+    const state = join(base, 'edge')
+    mkdirSync(state, { recursive: true })
+    const config = join(state, 'wrangler.toml')
+    writeFileSync(config, localWranglerConfigOf(readFileSync(join(dir, 'wrangler.toml'), 'utf8'), { main: join(dir, 'worker.js'), assets: site }))
+    const serving = performance.now()
+    const port = await serveLocal(dir, config, state, held)
+    timed('start the local edge', serving)
+    const at = `http://127.0.0.1:${port}/mcp`
+    const answer = await callHosted('uuidna_theorem', { key: cargo.key }, transportOf(fetch, at))
+    const edge = String((answer.value as { address?: string }).address ?? '')
+    const receipt = localReceiptOf({ tree, key: cargo.key, ledger: cargo.address, edge, door: answer.name, at })
+    if (!receipt) run.failed = `the local edge answers ${cargo.key} with ${edge || '(nothing)'} but tree ${tree}'s ledger seals ${cargo.address}`
+    else {
+      run.receipt = writeDeployReceipt(ROOT, receipt)
+      console.log(`\ndeploy-run --local — GREEN: the local edge and tree ${tree}'s ledger both address ${cargo.key} to ${edge}; receipt ${run.receipt}`)
+    }
+  } catch (e) {
+    run.failed = e instanceof Error ? e.message : String(e)
+  } finally {
+    if (held.edge) await stopped(held.edge)
+    rmSync(base, { recursive: true, force: true })
+    process.removeListener('SIGINT', interrupted).removeListener('SIGTERM', interrupted)
+  }
+  if (run.failed) console.error(`✗ deploy-run --local — ${run.failed}: red, no receipt`)
+  const exit = localExitOf(run)
+  // last line: LocalExit, for the next command
+  console.log(JSON.stringify(exit))
+  return exit.green ? 0 : 1
+}
+
+if (process.argv.includes('--local')) process.exit(await deployLocal())
 
 /** trial(statement) → uuidna_adjudicate on the hosted door (not REST /trials). */
 async function trial(statement: string): Promise<{ verdict: string; via: string }> {
@@ -76,7 +212,7 @@ if (ahead !== '0' || behind !== '0') {
 }
 await step('gate-receipt --verify', 'node dist/scripts/gate-receipt.js --verify')
 
-const cargo = newestSealedKey()
+const cargo = await newestSealedKey()
 console.log(`\ndeploy-run · the derived citation: ${cargo.key} (${cargo.address}) — the newest sealed cargo, and the deploy's own witness`)
 
 // ── 2 · CONTRIBUTE FIRST — the deposit must verify BEFORE the take ──────────────────────────────────────────

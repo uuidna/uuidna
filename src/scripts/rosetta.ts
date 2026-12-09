@@ -98,13 +98,32 @@ export function claimedBy(note: string): string {
  *  That is worth recording rather than quietly patching: the census reported a catastrophic loss, the floor ratchet
  *  refused to publish it (`the floor may only rise`), and the refusal is what surfaced the bug. A census that had
  *  been willing to write down a smaller number would have ratified the loss and nobody would have looked. */
-function commentAbove(src: string, key: string): string {
+export function commentAbove(src: string, key: string): string {
   const at = src.search(new RegExp('^theorem\\s+' + key.replace(/[-_]/g, '[-_]') + '\\b', 'm'))
   if (at < 0) return ''
-  const before = src.slice(0, at)
-  const lines = before.split('\n')
+  const lines = src.slice(0, at).split('\n')
+  return commentBefore(lines, lines.length - 1)
+}
+
+/** commentsAboveOf(src) → each theorem name → commentAbove(src, name), in one pass: a name's note is the comment
+ *  above its first `theorem` line */
+export function commentsAboveOf(src: string): Map<string, string> {
+  const out = new Map<string, string>()
+  const lines = src.split('\n')
+  let line = 0
+  let from = 0
+  for (const m of src.matchAll(/^theorem\s+([A-Za-z0-9_]+)/gm)) {
+    for (let i = src.indexOf('\n', from); i >= 0 && i < m.index; i = src.indexOf('\n', i + 1)) line++
+    from = m.index
+    if (!out.has(m[1]!)) out.set(m[1]!, commentBefore(lines, line))
+  }
+  return out
+}
+
+/** the comment block ending on the line above `lines[end]`: line comments, or a doc comment walked back to its opener */
+function commentBefore(lines: readonly string[], end: number): string {
   const out: string[] = []
-  for (let i = lines.length - 1; i >= 0; i--) {
+  for (let i = end - 1; i >= 0; i--) {
     const l = lines[i]
     // a doc comment closes with `-/`; walk back to its `/--` opener and take the whole block
     if (/-\/\s*$/.test(l) && !/^\s*--/.test(l)) {
@@ -168,11 +187,11 @@ function censusUncached(): Rosetta[] {
   for (const wing of wings) {
     const src = fsm().readFileSync(pathm().join(leanDir, wing), 'utf8')
     const span = /^HexSpan\d+\.lean$/.test(wing)
+    // Span stations have no wing-note witness (the shipped masks are proof+falsifier+address), so no note is read
+    const notes = span ? new Map<string, string>() : commentsAboveOf(src)
     for (const m of src.matchAll(/^theorem\s+([A-Za-z0-9_]+)/gm)) {
       const key = m[1]
-      // Span stations have no wing-note witness (the shipped masks are proof+falsifier+address). Skip the
-      // per-key comment walk over those files — it is the same search, once per station, over a large wing.
-      const note = span ? '' : commentAbove(src, key)
+      const note = notes.get(key) ?? ''
       const legs: Leg[] = []
       // PROOF — it is a sealed theorem in a wing the emitter verified sorry-free
       legs.push('proof')
@@ -338,7 +357,8 @@ function noteByKey(): Map<string, string> {
   const leanDir = pathm().join(ROOT, 'lean')
   for (const wing of fsm().readdirSync(leanDir).filter((f: string) => f.endsWith('.lean'))) {
     const src = fsm().readFileSync(pathm().join(leanDir, wing), 'utf8')
-    for (const m of src.matchAll(/^theorem\s+([A-Za-z0-9_]+)/gm)) out.set(m[1]!, commentAbove(src, m[1]!))
+    const notes = commentsAboveOf(src)
+    for (const m of src.matchAll(/^theorem\s+([A-Za-z0-9_]+)/gm)) out.set(m[1]!, notes.get(m[1]!)!)
   }
   return out
 }

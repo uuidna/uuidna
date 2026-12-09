@@ -4,6 +4,7 @@
 
 import { fetchCloudflareMetrics, fetchAWSMetrics, fetchGCPMetrics, fetchAzureMetrics } from './scripts/live-cloud-metrics.js'
 import { quantumSeo, type HeadTuple } from './seo.js'
+import { securedHeaders } from './edge-policy.js'
 
 // the same head every other page carries, from the one SEO surface: canonical, description, Open Graph, JSON-LD and the
 // page's content address, so this page is described by its receipt like the rest of the site
@@ -24,15 +25,8 @@ interface MetricsData {
   source: 'api' | 'mock'
 }
 
-function renderMetricsDashboard(metrics: MetricsData[]): string {
-  return `<!DOCTYPE html>
-<html lang="en-US">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>uuidna Live Cloud Metrics</title>
-    ${ANALYTICS_HEAD}
-    <style>
+/** the page's one inline style, declared so the edge policy admits exactly this text by its hash (edge-policy.ts) */
+export const ANALYTICS_STYLE = `
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -170,7 +164,17 @@ function renderMetricsDashboard(metrics: MetricsData[]): string {
             font-size: 12px;
             margin-top: 30px;
         }
-    </style>
+    `
+
+function renderMetricsDashboard(metrics: MetricsData[]): string {
+  return `<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>uuidna Live Cloud Metrics</title>
+    ${ANALYTICS_HEAD}
+    <style>${ANALYTICS_STYLE}</style>
 </head>
 <body>
     <div class="container">
@@ -309,9 +313,13 @@ export async function handleAnalytics(request: Request, env: any): Promise<Respo
     fetchAzureMetrics()
   ]).then(results => results.filter(Boolean))
 
-  const html = renderMetricsDashboard(metrics as MetricsData[])
-  return new Response(html, {
-    headers: { 'content-type': 'text/html; charset=utf-8' },
+  return analyticsResponse(metrics as MetricsData[])
+}
+
+/** analyticsResponse(metrics) → the page, wearing the edge policy with its one declared style admitted */
+export function analyticsResponse(metrics: MetricsData[]): Response {
+  return new Response(renderMetricsDashboard(metrics), {
+    headers: securedHeaders(new Headers({ 'content-type': 'text/html; charset=utf-8' }), [ANALYTICS_STYLE]),
     status: 200
   })
 }

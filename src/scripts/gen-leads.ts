@@ -63,7 +63,12 @@ const say = (text: string): string => text.replace(/</g, '&lt;').replace(/>/g, '
 const line = (l: Lead): string =>
   `- **\`${handleOf(toUuid(l.lead))}\`** <q>${say(l.lead)}</q>${bound(l.lead)}` +
   (l.owes ? `\n  <br>_owes:_ ${say(l.owes)}` : '') +
-  (l.killed_by ? `\n  <br>_killed by:_ ${say(l.killed_by)}` : '') +
+  // A STANDING SETTLEMENT IS QUOTED TOO. Since 2026-12-02 proofs alone decide a settlement (trial-refusals.ts,
+  // settlementOf: stands = refuted || paid), so one whose files have since left the tree stands, and its words are
+  // the record of what was done then, not a page teaching today's paths. Written bare, the settlement of a paid lead
+  // had this page teaching src/refused.ts, deleted 2026-09-14, and the editorial desk refused every research run
+  // from 2026-12-02 on. <q> marks it as on record, exactly as reopenedLine does.
+  (l.killed_by ? `\n  <br>_killed by:_ <q>${say(l.killed_by)}</q>` : '') +
   further(l)
 const reopenedLine = ({ l, s }: { l: Lead; s: Settlement | null }): string =>
   `- **\`${handleOf(toUuid(l.lead))}\`** <q>${say(l.lead)}</q>${bound(l.lead)}` +

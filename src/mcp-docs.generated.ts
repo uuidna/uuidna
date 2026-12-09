@@ -1530,11 +1530,18 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
      }
     },
     "leads": {
-     "type": "array"
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
     },
     "byKind": {
      "type": "object",
-     "properties": {}
+     "properties": {
+      "same-key-different-statement": {
+       "type": "integer"
+      }
+     }
     },
     "agree": {
      "type": "boolean"
@@ -1550,7 +1557,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"surfaces\":{\"wings\":72408,\"ledger\":72408,\"paper\":6872,\"selfChecked\":6872},\"leads\":[],\"byKind\":{},\"agree\":true,\"receipt\":\"93929a2d-4810-8ac6-9f32-4ed07d9e016c\"…"
+   "excerpt": "{\"surfaces\":{\"wings\":72408,\"ledger\":72408,\"paper\":6872,\"selfChecked\":6872},\"leads\":[{\"kind\":\"same-key-different-statement\",\"key\":\"mertens_squared_under_n_on_th…"
   }
  },
  "uuidna_verify_statement": {

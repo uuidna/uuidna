@@ -728,7 +728,7 @@ Call `get_latex_crosscheck` — the old name `uuidna_latex_crosscheck` still ans
 // arguments
 {}
 // answer (excerpt)
-{"surfaces":{"wings":72408,"ledger":72408,"paper":6872,"selfChecked":6872},"leads":[],"byKind":{},"agree":true,"receipt":"93929a2d-4810-8ac6-9f32-4ed07d9e016c"…
+{"surfaces":{"wings":72408,"ledger":72408,"paper":6872,"selfChecked":6872},"leads":[{"kind":"same-key-different-statement","key":"mertens_squared_under_n_on_th…
 ```
 
 _No parameters._
