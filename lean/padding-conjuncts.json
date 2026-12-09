@@ -106,25 +106,25 @@
   {
    "key": "prose_audit_total",
    "file": "Audit.lean",
-   "conjunct": "(72337 = 72337 + 0)",
+   "conjunct": "(72336 = 72336 + 0)",
    "of": 3
   },
   {
    "key": "prose_beats_restatement",
    "file": "Audit.lean",
-   "conjunct": "(0 < 72337)",
+   "conjunct": "(0 < 72336)",
    "of": 2
   },
   {
    "key": "prose_beats_restatement",
    "file": "Audit.lean",
-   "conjunct": "(0 + 72337 = 72337)",
+   "conjunct": "(0 + 72336 = 72336)",
    "of": 2
   },
   {
    "key": "prose_folds_receipt",
    "file": "Audit.lean",
-   "conjunct": "(0 < 9)",
+   "conjunct": "(2 < 9)",
    "of": 3
   },
   {
@@ -496,7 +496,7 @@
   {
    "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
    "file": "CrossFormulas.lean",
-   "conjunct": "(143709 < 767176)",
+   "conjunct": "(144111 < 766343)",
    "of": 2
   },
   {
@@ -550,7 +550,7 @@
   {
    "key": "the_third_level_already_shares",
    "file": "Cyber.lean",
-   "conjunct": "(72934 < 73097)",
+   "conjunct": "(72933 < 73096)",
    "of": 3
   },
   {
@@ -640,13 +640,13 @@
   {
    "key": "the_key_index_fits_where_the_rows_do_not",
    "file": "DoorSurface.lean",
-   "conjunct": "(1622869 * 83 > 134217728)",
+   "conjunct": "(1622862 * 83 > 134217728)",
    "of": 2
   },
   {
    "key": "the_keys_are_a_small_fraction_of_the_rows",
    "file": "DoorSurface.lean",
-   "conjunct": "(1622869 * 26 > 41943040)",
+   "conjunct": "(1622862 * 26 > 41943040)",
    "of": 3
   },
   {
@@ -786,12 +786,6 @@
    "file": "FamiliesA.lean",
    "conjunct": "(((1 : Int) * (340 : Int)) = (340 : Int))",
    "of": 9
-  },
-  {
-   "key": "fam_actuarial",
-   "file": "FamiliesA.lean",
-   "conjunct": "((80 : Int) = (80 : Int))",
-   "of": 15
   },
   {
    "key": "fam_adhesive",
@@ -950,18 +944,6 @@
    "of": 8
   },
   {
-   "key": "fam_atmospheric",
-   "file": "FamiliesA.lean",
-   "conjunct": "((300 : Int) = (300 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_attention",
-   "file": "FamiliesA.lean",
-   "conjunct": "((25 : Int) = (25 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_audio",
    "file": "FamiliesA.lean",
    "conjunct": "(((2 : Int) + (0 : Int)) = (2 : Int))",
@@ -972,24 +954,6 @@
    "file": "FamiliesA.lean",
    "conjunct": "(((16 : Int) * (1 : Int)) = (16 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_audiology",
-   "file": "FamiliesA.lean",
-   "conjunct": "((40 : Int) = (40 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_authentication",
-   "file": "FamiliesA.lean",
-   "conjunct": "((3600 : Int) = (3600 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_authentication",
-   "file": "FamiliesA.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 9
   },
   {
    "key": "fam_automotive",
@@ -1070,39 +1034,15 @@
    "of": 8
   },
   {
-   "key": "fam_biodiversity",
-   "file": "FamiliesB.lean",
-   "conjunct": "((42 : Int) = (42 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_bioenergetics",
    "file": "FamiliesB.lean",
    "conjunct": "(((1 : Int) * (38 : Int)) = (38 : Int))",
    "of": 9
   },
   {
-   "key": "fam_biometrics",
-   "file": "FamiliesB.lean",
-   "conjunct": "((2048 : Int) = (2048 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_blackhole",
    "file": "FamiliesB.lean",
    "conjunct": "(((1000 : Int) / (0 : Int)) = (0 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_blockchain",
-   "file": "FamiliesB.lean",
-   "conjunct": "((1024 : Int) = (1024 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_blog",
-   "file": "FamiliesB.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
    "of": 9
   },
   {
@@ -1115,12 +1055,6 @@
    "key": "fam_bond",
    "file": "FamiliesB.lean",
    "conjunct": "(((10 : Int) + (0 : Int)) = (10 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_broadcasting",
-   "file": "FamiliesB.lean",
-   "conjunct": "((40 : Int) = (40 : Int))",
    "of": 8
   },
   {
@@ -1166,12 +1100,6 @@
    "of": 8
   },
   {
-   "key": "fam_bundle",
-   "file": "FamiliesB.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_buoyancy",
    "file": "FamiliesB.lean",
    "conjunct": "(((1000 : Int) / (1 : Int)) = (1000 : Int))",
@@ -1202,36 +1130,6 @@
    "of": 8
   },
   {
-   "key": "fam_caching",
-   "file": "FamiliesC.lean",
-   "conjunct": "((3600 : Int) = (3600 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_canon",
-   "file": "FamiliesC.lean",
-   "conjunct": "((114 : Int) = (114 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_canon",
-   "file": "FamiliesC.lean",
-   "conjunct": "((150 : Int) = (150 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_canon",
-   "file": "FamiliesC.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_canon",
-   "file": "FamiliesC.lean",
-   "conjunct": "((2 : Int) = (2 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_capacitor",
    "file": "FamiliesC.lean",
    "conjunct": "(((25 : Int) * (1 : Int)) = (25 : Int))",
@@ -1247,18 +1145,6 @@
    "key": "fam_ceramic",
    "file": "FamiliesC.lean",
    "conjunct": "(((3900 : Int) / (1 : Int)) = (3900 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_ceramics",
-   "file": "FamiliesC.lean",
-   "conjunct": "((1280 : Int) = (1280 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_ceramics",
-   "file": "FamiliesC.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
    "of": 8
   },
   {
@@ -1280,52 +1166,16 @@
    "of": 8
   },
   {
-   "key": "fam_chemistry",
-   "file": "FamiliesC.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_chord",
-   "file": "FamiliesC.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 7
-  },
-  {
-   "key": "fam_churn",
-   "file": "FamiliesC.lean",
-   "conjunct": "((18 : Int) = (18 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_civil",
    "file": "FamiliesC.lean",
    "conjunct": "(((1000 : Int) / (0 : Int)) = (0 : Int))",
    "of": 9
   },
   {
-   "key": "fam_climbing",
-   "file": "FamiliesC.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_cloudflare",
-   "file": "FamiliesC.lean",
-   "conjunct": "((1000 : Int) = (1000 : Int))",
-   "of": 10
-  },
-  {
    "key": "fam_cloudphysics",
    "file": "FamiliesC.lean",
    "conjunct": "(((125 : Int) * (1 : Int)) = (125 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_code",
-   "file": "FamiliesC.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 9
   },
   {
    "key": "fam_codec",
@@ -1343,18 +1193,6 @@
    "key": "fam_cogeneration",
    "file": "FamiliesC.lean",
    "conjunct": "(((700 : Int) * (1 : Int)) = (700 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_cognition",
-   "file": "FamiliesC.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_cohort",
-   "file": "FamiliesC.lean",
-   "conjunct": "((1000 : Int) = (1000 : Int))",
    "of": 8
   },
   {
@@ -1388,18 +1226,6 @@
    "of": 8
   },
   {
-   "key": "fam_comparison",
-   "file": "FamiliesC.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 10
-  },
-  {
-   "key": "fam_comparison",
-   "file": "FamiliesC.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 10
-  },
-  {
    "key": "fam_compensation",
    "file": "FamiliesC.lean",
    "conjunct": "(((1000000 : Int) / (0 : Int)) = (0 : Int))",
@@ -1418,21 +1244,9 @@
    "of": 8
   },
   {
-   "key": "fam_compression",
-   "file": "FamiliesC.lean",
-   "conjunct": "((4096 : Int) = (4096 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_concrete",
    "file": "FamiliesC.lean",
    "conjunct": "(((28 : Int) * (1 : Int)) = (28 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_concurrency",
-   "file": "FamiliesC.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
    "of": 8
   },
   {
@@ -1440,36 +1254,6 @@
    "file": "FamiliesC.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_content",
-   "file": "FamiliesC.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_content",
-   "file": "FamiliesC.lean",
-   "conjunct": "((6 : Int) = (6 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_content",
-   "file": "FamiliesC.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_content",
-   "file": "FamiliesC.lean",
-   "conjunct": "((8 : Int) = (8 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_contract",
-   "file": "FamiliesC.lean",
-   "conjunct": "((2500 : Int) = (2500 : Int))",
-   "of": 10
   },
   {
    "key": "fam_cooling",
@@ -1508,12 +1292,6 @@
    "of": 9
   },
   {
-   "key": "fam_cryptanalysis",
-   "file": "FamiliesC.lean",
-   "conjunct": "((128 : Int) = (128 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_crystal",
    "file": "FamiliesC.lean",
    "conjunct": "(((8 : Int) * (1 : Int)) = (8 : Int))",
@@ -1523,18 +1301,6 @@
    "key": "fam_crystal",
    "file": "FamiliesC.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_crystallography",
-   "file": "FamiliesC.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_crystallography",
-   "file": "FamiliesC.lean",
-   "conjunct": "((48 : Int) = (48 : Int))",
    "of": 8
   },
   {
@@ -1556,12 +1322,6 @@
    "of": 8
   },
   {
-   "key": "fam_cybernetics",
-   "file": "FamiliesC.lean",
-   "conjunct": "((16 : Int) = (16 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_cyclone",
    "file": "FamiliesC.lean",
    "conjunct": "(((150 : Int) * (1 : Int)) = (150 : Int))",
@@ -1580,24 +1340,6 @@
    "of": 8
   },
   {
-   "key": "fam_cytology",
-   "file": "FamiliesC.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_cytology",
-   "file": "FamiliesC.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_dairy",
-   "file": "FamiliesD.lean",
-   "conjunct": "((305 : Int) = (305 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_deadreckoning",
    "file": "FamiliesD.lean",
    "conjunct": "(((360 : Int) / (0 : Int)) = (0 : Int))",
@@ -1607,37 +1349,13 @@
    "key": "fam_dedup",
    "file": "FamiliesD.lean",
    "conjunct": "(((1 : Int) * (100 : Int)) = (100 : Int))",
-   "of": 11
-  },
-  {
-   "key": "fam_dedup",
-   "file": "FamiliesD.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 11
-  },
-  {
-   "key": "fam_dentistry",
-   "file": "FamiliesD.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
    "of": 10
   },
   {
    "key": "fam_deployment",
    "file": "FamiliesD.lean",
    "conjunct": "(((30 : Int) / (30 : Int)) = (1 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_deployment",
-   "file": "FamiliesD.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_designtheory",
-   "file": "FamiliesD.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 5
+   "of": 8
   },
   {
    "key": "fam_dietetics",
@@ -1656,12 +1374,6 @@
    "file": "FamiliesD.lean",
    "conjunct": "(((10000 : Int) / (0 : Int)) = (0 : Int))",
    "of": 9
-  },
-  {
-   "key": "fam_distillation",
-   "file": "FamiliesD.lean",
-   "conjunct": "((78 : Int) = (78 : Int))",
-   "of": 8
   },
   {
    "key": "fam_distilling",
@@ -1712,22 +1424,10 @@
    "of": 8
   },
   {
-   "key": "fam_download",
-   "file": "FamiliesD.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_driver",
    "file": "FamiliesD.lean",
    "conjunct": "(((4096 : Int) / (0 : Int)) = (0 : Int))",
-   "of": 17
-  },
-  {
-   "key": "fam_driver",
-   "file": "FamiliesD.lean",
-   "conjunct": "((50 : Int) = (50 : Int))",
-   "of": 17
+   "of": 16
   },
   {
    "key": "fam_drone",
@@ -1814,30 +1514,6 @@
    "of": 8
   },
   {
-   "key": "fam_embryology",
-   "file": "FamiliesE.lean",
-   "conjunct": "((280 : Int) = (280 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_embryology",
-   "file": "FamiliesE.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_endpoint",
-   "file": "FamiliesE.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_endpoint",
-   "file": "FamiliesE.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_engine",
    "file": "FamiliesE.lean",
    "conjunct": "(((200 : Int) * (1 : Int)) = (200 : Int))",
@@ -1847,12 +1523,6 @@
    "key": "fam_engine",
    "file": "FamiliesE.lean",
    "conjunct": "(((6000 : Int) / (1 : Int)) = (6000 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_entomology",
-   "file": "FamiliesE.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
    "of": 8
   },
   {
@@ -1868,33 +1538,9 @@
    "of": 8
   },
   {
-   "key": "fam_equine",
-   "file": "FamiliesE.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_equine",
-   "file": "FamiliesE.lean",
-   "conjunct": "((340 : Int) = (340 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_equine",
-   "file": "FamiliesE.lean",
-   "conjunct": "((16 : Int) = (16 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_equity",
    "file": "FamiliesE.lean",
    "conjunct": "(((2 : Int) + (0 : Int)) = (2 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_ergonomics",
-   "file": "FamiliesE.lean",
-   "conjunct": "((85 : Int) = (85 : Int))",
    "of": 8
   },
   {
@@ -1916,39 +1562,9 @@
    "of": 9
   },
   {
-   "key": "fam_fermentation",
-   "file": "FamiliesF.lean",
-   "conjunct": "((37 : Int) = (37 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_ferry",
    "file": "FamiliesF.lean",
    "conjunct": "(((60 : Int) / (1 : Int)) = (60 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_field",
-   "file": "FamiliesF.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_field",
-   "file": "FamiliesF.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_firewall",
-   "file": "FamiliesF.lean",
-   "conjunct": "((512 : Int) = (512 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_firewall",
-   "file": "FamiliesF.lean",
-   "conjunct": "((45 : Int) = (45 : Int))",
    "of": 8
   },
   {
@@ -2042,12 +1658,6 @@
    "of": 8
   },
   {
-   "key": "fam_gaming",
-   "file": "FamiliesG.lean",
-   "conjunct": "((45 : Int) = (45 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_gematria",
    "file": "FamiliesG.lean",
    "conjunct": "(((22 : Int) * (1 : Int)) = (22 : Int))",
@@ -2078,52 +1688,16 @@
    "of": 8
   },
   {
-   "key": "fam_genomics",
-   "file": "FamiliesG.lean",
-   "conjunct": "((5000 : Int) = (5000 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_geodesy",
-   "file": "FamiliesG.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 10
-  },
-  {
-   "key": "fam_geology",
-   "file": "FamiliesG.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_geology",
    "file": "FamiliesG.lean",
    "conjunct": "(((2700 : Int) / (1 : Int)) = (2700 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_geology",
-   "file": "FamiliesG.lean",
-   "conjunct": "((14 : Int) = (14 : Int))",
-   "of": 8
+   "of": 6
   },
   {
    "key": "fam_geometry",
    "file": "FamiliesG.lean",
    "conjunct": "(((720 : Int) / (0 : Int)) = (0 : Int))",
    "of": 9
-  },
-  {
-   "key": "fam_geophysics",
-   "file": "FamiliesG.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_geothermal",
-   "file": "FamiliesG.lean",
-   "conjunct": "((250 : Int) = (250 : Int))",
-   "of": 8
   },
   {
    "key": "fam_glider",
@@ -2144,18 +1718,6 @@
    "of": 8
   },
   {
-   "key": "fam_global",
-   "file": "FamiliesG.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_global",
-   "file": "FamiliesG.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_glyphs",
    "file": "FamiliesG.lean",
    "conjunct": "(((1000 : Int) * (1 : Int)) = (1000 : Int))",
@@ -2166,12 +1728,6 @@
    "file": "FamiliesG.lean",
    "conjunct": "(((17 : Int) + (0 : Int)) = (17 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_gpu",
-   "file": "FamiliesG.lean",
-   "conjunct": "((32 : Int) = (32 : Int))",
-   "of": 17
   },
   {
    "key": "fam_grammar",
@@ -2198,52 +1754,10 @@
    "of": 8
   },
   {
-   "key": "fam_grouptheory",
-   "file": "FamiliesG.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_hail",
    "file": "FamiliesH.lean",
    "conjunct": "(((20 : Int) * (1 : Int)) = (20 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_handle",
-   "file": "FamiliesH.lean",
-   "conjunct": "((8 : Int) = (8 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_handle",
-   "file": "FamiliesH.lean",
-   "conjunct": "((32 : Int) = (32 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_handle",
-   "file": "FamiliesH.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_handle",
-   "file": "FamiliesH.lean",
-   "conjunct": "((32 : Int) = (32 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_handle",
-   "file": "FamiliesH.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_handle",
-   "file": "FamiliesH.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 9
   },
   {
    "key": "fam_hanoi",
@@ -2312,22 +1826,10 @@
    "of": 8
   },
   {
-   "key": "fam_hematology",
-   "file": "FamiliesH.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_heraldry",
    "file": "FamiliesH.lean",
    "conjunct": "(((9 : Int) + (0 : Int)) = (9 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_herpetology",
-   "file": "FamiliesH.lean",
-   "conjunct": "((60 : Int) = (60 : Int))",
-   "of": 10
   },
   {
    "key": "fam_hieroglyphs",
@@ -2345,30 +1847,6 @@
    "key": "fam_hieroglyphs",
    "file": "FamiliesH.lean",
    "conjunct": "(((24 : Int) + (0 : Int)) = (24 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_highlights",
-   "file": "FamiliesH.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_highlights",
-   "file": "FamiliesH.lean",
-   "conjunct": "((80 : Int) = (80 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_highlights",
-   "file": "FamiliesH.lean",
-   "conjunct": "((400 : Int) = (400 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_highlights",
-   "file": "FamiliesH.lean",
-   "conjunct": "((50 : Int) = (50 : Int))",
    "of": 8
   },
   {
@@ -2402,48 +1880,6 @@
    "of": 8
   },
   {
-   "key": "fam_histology",
-   "file": "FamiliesH.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_histology",
-   "file": "FamiliesH.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_hook",
-   "file": "FamiliesH.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_hover",
-   "file": "FamiliesH.lean",
-   "conjunct": "((300 : Int) = (300 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_hover",
-   "file": "FamiliesH.lean",
-   "conjunct": "((250 : Int) = (250 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_hover",
-   "file": "FamiliesH.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_hover",
-   "file": "FamiliesH.lean",
-   "conjunct": "((8 : Int) = (8 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_hovercraft",
    "file": "FamiliesH.lean",
    "conjunct": "(((40 : Int) * (1 : Int)) = (40 : Int))",
@@ -2472,12 +1908,6 @@
    "file": "FamiliesH.lean",
    "conjunct": "(((1500 : Int) * (1 : Int)) = (1500 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_ichthyology",
-   "file": "FamiliesI.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 9
   },
   {
    "key": "fam_idealism",
@@ -2513,24 +1943,6 @@
    "key": "fam_inflation",
    "file": "FamiliesI.lean",
    "conjunct": "(((80 : Int) * (1 : Int)) = (80 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_interaction",
-   "file": "FamiliesI.lean",
-   "conjunct": "((200 : Int) = (200 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_interaction",
-   "file": "FamiliesI.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_interaction",
-   "file": "FamiliesI.lean",
-   "conjunct": "((44 : Int) = (44 : Int))",
    "of": 8
   },
   {
@@ -2600,64 +2012,10 @@
    "of": 10
   },
   {
-   "key": "fam_latinsquare",
-   "file": "FamiliesL.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 11
-  },
-  {
-   "key": "fam_latinsquare",
-   "file": "FamiliesL.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 11
-  },
-  {
-   "key": "fam_latinsquare",
-   "file": "FamiliesL.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 11
-  },
-  {
-   "key": "fam_latinsquare",
-   "file": "FamiliesL.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 11
-  },
-  {
-   "key": "fam_latinsquare",
-   "file": "FamiliesL.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 11
-  },
-  {
    "key": "fam_lattice",
    "file": "FamiliesL.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_law",
-   "file": "FamiliesL.lean",
-   "conjunct": "((0 : Int) = (0 : Int))",
-   "of": 17
-  },
-  {
-   "key": "fam_law",
-   "file": "FamiliesL.lean",
-   "conjunct": "((1 : Int) = (1 : Int))",
-   "of": 17
-  },
-  {
-   "key": "fam_layout",
-   "file": "FamiliesL.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_layout",
-   "file": "FamiliesL.lean",
-   "conjunct": "((50 : Int) = (50 : Int))",
-   "of": 9
   },
   {
    "key": "fam_ledger",
@@ -2675,30 +2033,6 @@
    "key": "fam_lever",
    "file": "FamiliesL.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_lidar",
-   "file": "FamiliesL.lean",
-   "conjunct": "((25 : Int) = (25 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_limnology",
-   "file": "FamiliesL.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_linearalgebra",
-   "file": "FamiliesL.lean",
-   "conjunct": "((1 : Int) = (1 : Int))",
-   "of": 7
-  },
-  {
-   "key": "fam_linguistics",
-   "file": "FamiliesL.lean",
-   "conjunct": "((44 : Int) = (44 : Int))",
    "of": 8
   },
   {
@@ -2720,12 +2054,6 @@
    "of": 8
   },
   {
-   "key": "fam_locale",
-   "file": "FamiliesL.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_logogram",
    "file": "FamiliesL.lean",
    "conjunct": "(((2000 : Int) * (1 : Int)) = (2000 : Int))",
@@ -2740,14 +2068,8 @@
   {
    "key": "fam_machining",
    "file": "FamiliesM.lean",
-   "conjunct": "((32 : Int) = (32 : Int))",
-   "of": 11
-  },
-  {
-   "key": "fam_machining",
-   "file": "FamiliesM.lean",
    "conjunct": "(((10000 : Int) / (0 : Int)) = (0 : Int))",
-   "of": 11
+   "of": 10
   },
   {
    "key": "fam_magnetism",
@@ -2780,34 +2102,10 @@
    "of": 8
   },
   {
-   "key": "fam_malware",
-   "file": "FamiliesM.lean",
-   "conjunct": "((50000 : Int) = (50000 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_malware",
-   "file": "FamiliesM.lean",
-   "conjunct": "((21 : Int) = (21 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_mammalogy",
-   "file": "FamiliesM.lean",
-   "conjunct": "((280 : Int) = (280 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_manipulator",
    "file": "FamiliesM.lean",
    "conjunct": "(((100 : Int) / (0 : Int)) = (0 : Int))",
    "of": 9
-  },
-  {
-   "key": "fam_matrix",
-   "file": "FamiliesM.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 14
   },
   {
    "key": "fam_mealplanning",
@@ -2816,22 +2114,10 @@
    "of": 8
   },
   {
-   "key": "fam_media",
-   "file": "FamiliesM.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 10
-  },
-  {
    "key": "fam_melody",
    "file": "FamiliesM.lean",
    "conjunct": "(((64 : Int) / (0 : Int)) = (0 : Int))",
    "of": 9
-  },
-  {
-   "key": "fam_memory",
-   "file": "FamiliesM.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
   },
   {
    "key": "fam_merkle",
@@ -2870,24 +2156,6 @@
    "of": 8
   },
   {
-   "key": "fam_metabolomics",
-   "file": "FamiliesM.lean",
-   "conjunct": "((42 : Int) = (42 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_microbiology",
-   "file": "FamiliesM.lean",
-   "conjunct": "((8 : Int) = (8 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_microbiology",
-   "file": "FamiliesM.lean",
-   "conjunct": "((18 : Int) = (18 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_microscopy",
    "file": "FamiliesM.lean",
    "conjunct": "(((1 : Int) * (55 : Int)) = (55 : Int))",
@@ -2897,18 +2165,6 @@
    "key": "fam_mime",
    "file": "FamiliesM.lean",
    "conjunct": "(((60 : Int) * (1 : Int)) = (60 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_mineralogy",
-   "file": "FamiliesM.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_mineralogy",
-   "file": "FamiliesM.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
    "of": 8
   },
   {
@@ -2972,18 +2228,6 @@
    "of": 8
   },
   {
-   "key": "fam_motion",
-   "file": "FamiliesM.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 7
-  },
-  {
-   "key": "fam_music",
-   "file": "FamiliesM.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_mutation",
    "file": "FamiliesM.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
@@ -3038,18 +2282,6 @@
    "of": 8
   },
   {
-   "key": "fam_neurology",
-   "file": "FamiliesN.lean",
-   "conjunct": "((2 : Int) = (2 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_neurology",
-   "file": "FamiliesN.lean",
-   "conjunct": "((100 : Int) = (100 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_neuron",
    "file": "FamiliesN.lean",
    "conjunct": "(((1000 : Int) + (0 : Int)) = (1000 : Int))",
@@ -3068,58 +2300,10 @@
    "of": 8
   },
   {
-   "key": "fam_neuroscience",
-   "file": "FamiliesN.lean",
-   "conjunct": "((2 : Int) = (2 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_neuroscience",
-   "file": "FamiliesN.lean",
-   "conjunct": "((55 : Int) = (55 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_nic",
-   "file": "FamiliesN.lean",
-   "conjunct": "((100 : Int) = (100 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_nic",
-   "file": "FamiliesN.lean",
-   "conjunct": "((9000 : Int) = (9000 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_nim",
    "file": "FamiliesN.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_notice",
-   "file": "FamiliesN.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_notice",
-   "file": "FamiliesN.lean",
-   "conjunct": "((5000 : Int) = (5000 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_notice",
-   "file": "FamiliesN.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_notice",
-   "file": "FamiliesN.lean",
-   "conjunct": "((10 : Int) = (10 : Int))",
-   "of": 9
   },
   {
    "key": "fam_nuclearpower",
@@ -3143,25 +2327,19 @@
    "key": "fam_nursing",
    "file": "FamiliesN.lean",
    "conjunct": "(((1000 : Int) / (0 : Int)) = (0 : Int))",
-   "of": 14
+   "of": 13
   },
   {
    "key": "fam_nursing",
    "file": "FamiliesN.lean",
    "conjunct": "(((24 : Int) / (0 : Int)) = (0 : Int))",
-   "of": 14
-  },
-  {
-   "key": "fam_nursing",
-   "file": "FamiliesN.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 14
+   "of": 13
   },
   {
    "key": "fam_nursing",
    "file": "FamiliesN.lean",
    "conjunct": "(((12 : Int) / (0 : Int)) = (0 : Int))",
-   "of": 14
+   "of": 13
   },
   {
    "key": "fam_oceanography",
@@ -3173,12 +2351,6 @@
    "key": "fam_oligopoly",
    "file": "FamiliesO.lean",
    "conjunct": "(((4 : Int) + (0 : Int)) = (4 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_oncology",
-   "file": "FamiliesO.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
    "of": 8
   },
   {
@@ -3221,25 +2393,7 @@
    "key": "fam_optometry",
    "file": "FamiliesO.lean",
    "conjunct": "(((1000000 : Int) / (0 : Int)) = (0 : Int))",
-   "of": 14
-  },
-  {
-   "key": "fam_optometry",
-   "file": "FamiliesO.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 14
-  },
-  {
-   "key": "fam_optometry",
-   "file": "FamiliesO.lean",
-   "conjunct": "((120 : Int) = (120 : Int))",
-   "of": 14
-  },
-  {
-   "key": "fam_orthography",
-   "file": "FamiliesO.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 8
+   "of": 12
   },
   {
    "key": "fam_oscillators",
@@ -3290,18 +2444,6 @@
    "of": 9
   },
   {
-   "key": "fam_partition",
-   "file": "FamiliesP.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_partner",
-   "file": "FamiliesP.lean",
-   "conjunct": "((250 : Int) = (250 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_pathogen",
    "file": "FamiliesP.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
@@ -3338,24 +2480,6 @@
    "of": 8
   },
   {
-   "key": "fam_perception",
-   "file": "FamiliesP.lean",
-   "conjunct": "((250 : Int) = (250 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_permutation",
-   "file": "FamiliesP.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 10
-  },
-  {
-   "key": "fam_petroleum",
-   "file": "FamiliesP.lean",
-   "conjunct": "((3500 : Int) = (3500 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_phenomenology",
    "file": "FamiliesP.lean",
    "conjunct": "(((3 : Int) * (1 : Int)) = (3 : Int))",
@@ -3368,40 +2492,10 @@
    "of": 8
   },
   {
-   "key": "fam_philosophy",
-   "file": "FamiliesP.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_phonetics",
-   "file": "FamiliesP.lean",
-   "conjunct": "((120 : Int) = (120 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_phonetics",
-   "file": "FamiliesP.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_photography",
-   "file": "FamiliesP.lean",
-   "conjunct": "((400 : Int) = (400 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_pilgrimage",
    "file": "FamiliesP.lean",
    "conjunct": "(((40 : Int) * (1 : Int)) = (40 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_pipeline",
-   "file": "FamiliesP.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 9
   },
   {
    "key": "fam_piston",
@@ -3458,39 +2552,9 @@
    "of": 9
   },
   {
-   "key": "fam_podiatry",
-   "file": "FamiliesP.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_podiatry",
-   "file": "FamiliesP.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_polygon",
-   "file": "FamiliesP.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_polyhedron",
-   "file": "FamiliesP.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_polymer",
    "file": "FamiliesP.lean",
    "conjunct": "(((4 : Int) + (0 : Int)) = (4 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_primatology",
-   "file": "FamiliesP.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
    "of": 8
   },
   {
@@ -3512,18 +2576,6 @@
    "of": 8
   },
   {
-   "key": "fam_probability",
-   "file": "FamiliesP.lean",
-   "conjunct": "((8 : Int) = (8 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_propulsion",
-   "file": "FamiliesP.lean",
-   "conjunct": "((850 : Int) = (850 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_protein",
    "file": "FamiliesP.lean",
    "conjunct": "(((300 : Int) * (1 : Int)) = (300 : Int))",
@@ -3539,12 +2591,6 @@
    "key": "fam_protein",
    "file": "FamiliesP.lean",
    "conjunct": "(((299 : Int) * (1 : Int)) = (299 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_proteomics",
-   "file": "FamiliesP.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
    "of": 8
   },
   {
@@ -3578,18 +2624,6 @@
    "of": 8
   },
   {
-   "key": "fam_psu",
-   "file": "FamiliesP.lean",
-   "conjunct": "((50 : Int) = (50 : Int))",
-   "of": 10
-  },
-  {
-   "key": "fam_psychiatry",
-   "file": "FamiliesP.lean",
-   "conjunct": "((21 : Int) = (21 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_pulley",
    "file": "FamiliesP.lean",
    "conjunct": "(((4 : Int) + (0 : Int)) = (4 : Int))",
@@ -3599,12 +2633,6 @@
    "key": "fam_pulley",
    "file": "FamiliesP.lean",
    "conjunct": "(((4 : Int) * (1 : Int)) = (4 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_pulmonology",
-   "file": "FamiliesP.lean",
-   "conjunct": "((600 : Int) = (600 : Int))",
    "of": 8
   },
   {
@@ -3650,24 +2678,6 @@
    "of": 8
   },
   {
-   "key": "fam_query",
-   "file": "FamiliesQ.lean",
-   "conjunct": "((2 : Int) = (2 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_query",
-   "file": "FamiliesQ.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_query",
-   "file": "FamiliesQ.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_queue",
    "file": "FamiliesQ.lean",
    "conjunct": "(((64 : Int) + (0 : Int)) = (64 : Int))",
@@ -3692,100 +2702,10 @@
    "of": 8
   },
   {
-   "key": "fam_raid",
-   "file": "FamiliesR.lean",
-   "conjunct": "((1 : Int) = (1 : Int))",
-   "of": 11
-  },
-  {
-   "key": "fam_railway",
-   "file": "FamiliesR.lean",
-   "conjunct": "((45 : Int) = (45 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_ram",
-   "file": "FamiliesR.lean",
-   "conjunct": "((8192 : Int) = (8192 : Int))",
-   "of": 10
-  },
-  {
-   "key": "fam_ramsey",
-   "file": "FamiliesR.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 16
-  },
-  {
-   "key": "fam_ramsey",
-   "file": "FamiliesR.lean",
-   "conjunct": "((6 : Int) = (6 : Int))",
-   "of": 16
-  },
-  {
-   "key": "fam_ramsey",
-   "file": "FamiliesR.lean",
-   "conjunct": "((9 : Int) = (9 : Int))",
-   "of": 16
-  },
-  {
-   "key": "fam_ramsey",
-   "file": "FamiliesR.lean",
-   "conjunct": "((14 : Int) = (14 : Int))",
-   "of": 16
-  },
-  {
-   "key": "fam_ramsey",
-   "file": "FamiliesR.lean",
-   "conjunct": "((18 : Int) = (18 : Int))",
-   "of": 16
-  },
-  {
-   "key": "fam_ramsey",
-   "file": "FamiliesR.lean",
-   "conjunct": "((6 : Int) = (6 : Int))",
-   "of": 16
-  },
-  {
-   "key": "fam_ramsey",
-   "file": "FamiliesR.lean",
-   "conjunct": "((13 : Int) = (13 : Int))",
-   "of": 16
-  },
-  {
-   "key": "fam_ramsey",
-   "file": "FamiliesR.lean",
-   "conjunct": "((9 : Int) = (9 : Int))",
-   "of": 16
-  },
-  {
    "key": "fam_rationalism",
    "file": "FamiliesR.lean",
    "conjunct": "(((5 : Int) + (0 : Int)) = (5 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_ray",
-   "file": "FamiliesR.lean",
-   "conjunct": "((32 : Int) = (32 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_ray",
-   "file": "FamiliesR.lean",
-   "conjunct": "((128 : Int) = (128 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_ray",
-   "file": "FamiliesR.lean",
-   "conjunct": "((122 : Int) = (122 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_ray",
-   "file": "FamiliesR.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 9
   },
   {
    "key": "fam_readability",
@@ -3824,58 +2744,16 @@
    "of": 12
   },
   {
-   "key": "fam_remotesensing",
-   "file": "FamiliesR.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_remotesensing",
-   "file": "FamiliesR.lean",
-   "conjunct": "((16 : Int) = (16 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_responsive",
    "file": "FamiliesR.lean",
    "conjunct": "(((1280 : Int) / (0 : Int)) = (0 : Int))",
    "of": 9
   },
   {
-   "key": "fam_rhetoric",
-   "file": "FamiliesR.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_roasting",
-   "file": "FamiliesR.lean",
-   "conjunct": "((205 : Int) = (205 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_roasting",
    "file": "FamiliesR.lean",
    "conjunct": "(((640 : Int) / (1 : Int)) = (640 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_roasting",
-   "file": "FamiliesR.lean",
-   "conjunct": "((55 : Int) = (55 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_robotics",
-   "file": "FamiliesR.lean",
-   "conjunct": "((6 : Int) = (6 : Int))",
-   "of": 10
-  },
-  {
-   "key": "fam_rocketry",
-   "file": "FamiliesR.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
+   "of": 6
   },
   {
    "key": "fam_rotation",
@@ -3894,18 +2772,6 @@
    "file": "FamiliesR.lean",
    "conjunct": "(((48 : Int) + (0 : Int)) = (48 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_routing",
-   "file": "FamiliesR.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_routing",
-   "file": "FamiliesR.lean",
-   "conjunct": "((2 : Int) = (2 : Int))",
-   "of": 9
   },
   {
    "key": "fam_rubik",
@@ -4016,28 +2882,10 @@
    "of": 11
   },
   {
-   "key": "fam_semantics",
-   "file": "FamiliesS.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_semiconductor",
-   "file": "FamiliesS.lean",
-   "conjunct": "((1120 : Int) = (1120 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_semiconductor",
    "file": "FamiliesS.lean",
    "conjunct": "(((5 : Int) / (1 : Int)) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_semiconductor",
-   "file": "FamiliesS.lean",
-   "conjunct": "((700 : Int) = (700 : Int))",
-   "of": 8
+   "of": 6
   },
   {
    "key": "fam_semiotics",
@@ -4067,12 +2915,6 @@
    "key": "fam_shinto",
    "file": "FamiliesS.lean",
    "conjunct": "(((20 : Int) * (1 : Int)) = (20 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_shipping",
-   "file": "FamiliesS.lean",
-   "conjunct": "((72 : Int) = (72 : Int))",
    "of": 8
   },
   {
@@ -4121,30 +2963,6 @@
    "key": "fam_sikhism",
    "file": "FamiliesS.lean",
    "conjunct": "(((5 : Int) + (0 : Int)) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_simulation",
-   "file": "FamiliesS.lean",
-   "conjunct": "((42 : Int) = (42 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_slider",
-   "file": "FamiliesS.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_slider",
-   "file": "FamiliesS.lean",
-   "conjunct": "((300 : Int) = (300 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_sociology",
-   "file": "FamiliesS.lean",
-   "conjunct": "((42 : Int) = (42 : Int))",
    "of": 8
   },
   {
@@ -4226,34 +3044,10 @@
    "of": 8
   },
   {
-   "key": "fam_speleology",
-   "file": "FamiliesS.lean",
-   "conjunct": "((2197 : Int) = (2197 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_speleology",
-   "file": "FamiliesS.lean",
-   "conjunct": "((42 : Int) = (42 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_sports",
-   "file": "FamiliesS.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 10
-  },
-  {
    "key": "fam_spring",
    "file": "FamiliesS.lean",
    "conjunct": "(((20 : Int) * (1 : Int)) = (20 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_ssd",
-   "file": "FamiliesS.lean",
-   "conjunct": "((32 : Int) = (32 : Int))",
-   "of": 9
   },
   {
    "key": "fam_star",
@@ -4266,36 +3060,6 @@
    "file": "FamiliesS.lean",
    "conjunct": "(((7 : Int) + (0 : Int)) = (7 : Int))",
    "of": 8
-  },
-  {
-   "key": "fam_state",
-   "file": "FamiliesS.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_state",
-   "file": "FamiliesS.lean",
-   "conjunct": "((42 : Int) = (42 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_state",
-   "file": "FamiliesS.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_steps",
-   "file": "FamiliesS.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_steps",
-   "file": "FamiliesS.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 9
   },
   {
    "key": "fam_stoichiometry",
@@ -4319,18 +3083,6 @@
    "key": "fam_stream",
    "file": "FamiliesS.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_streaming",
-   "file": "FamiliesS.lean",
-   "conjunct": "((250 : Int) = (250 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_streaming",
-   "file": "FamiliesS.lean",
-   "conjunct": "((1200 : Int) = (1200 : Int))",
    "of": 8
   },
   {
@@ -4376,12 +3128,6 @@
    "of": 8
   },
   {
-   "key": "fam_surgery",
-   "file": "FamiliesS.lean",
-   "conjunct": "((450 : Int) = (450 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_survey",
    "file": "FamiliesS.lean",
    "conjunct": "(((360 : Int) * (1 : Int)) = (360 : Int))",
@@ -4398,12 +3144,6 @@
    "file": "FamiliesS.lean",
    "conjunct": "(((5000 : Int) / (0 : Int)) = (0 : Int))",
    "of": 9
-  },
-  {
-   "key": "fam_swine",
-   "file": "FamiliesS.lean",
-   "conjunct": "((120 : Int) = (120 : Int))",
-   "of": 8
   },
   {
    "key": "fam_syllabary",
@@ -4433,18 +3173,6 @@
    "key": "fam_synapse",
    "file": "FamiliesS.lean",
    "conjunct": "(((6 : Int) + (0 : Int)) = (6 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_syntax",
-   "file": "FamiliesS.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_syntax",
-   "file": "FamiliesS.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
    "of": 8
   },
   {
@@ -4520,18 +3248,6 @@
    "of": 8
   },
   {
-   "key": "fam_tennis",
-   "file": "FamiliesT.lean",
-   "conjunct": "((200 : Int) = (200 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_testing",
-   "file": "FamiliesT.lean",
-   "conjunct": "((4200 : Int) = (4200 : Int))",
-   "of": 8
-  },
-  {
    "key": "fam_theatre",
    "file": "FamiliesT.lean",
    "conjunct": "(((120 : Int) * (1 : Int)) = (120 : Int))",
@@ -4566,12 +3282,6 @@
    "file": "FamiliesT.lean",
    "conjunct": "(((64 : Int) * (1 : Int)) = (64 : Int))",
    "of": 9
-  },
-  {
-   "key": "fam_topology",
-   "file": "FamiliesT.lean",
-   "conjunct": "((3 : Int) = (3 : Int))",
-   "of": 10
   },
   {
    "key": "fam_tornado",
@@ -4610,12 +3320,6 @@
    "of": 9
   },
   {
-   "key": "fam_treasury",
-   "file": "FamiliesT.lean",
-   "conjunct": "((90 : Int) = (90 : Int))",
-   "of": 10
-  },
-  {
    "key": "fam_tree",
    "file": "FamiliesT.lean",
    "conjunct": "(((16 : Int) * (1 : Int)) = (16 : Int))",
@@ -4634,12 +3338,6 @@
    "of": 9
   },
   {
-   "key": "fam_trucking",
-   "file": "FamiliesT.lean",
-   "conjunct": "((6 : Int) = (6 : Int))",
-   "of": 9
-  },
-  {
    "key": "fam_tsunami",
    "file": "FamiliesT.lean",
    "conjunct": "(((200 : Int) * (1 : Int)) = (200 : Int))",
@@ -4655,12 +3353,6 @@
    "key": "fam_unemployment",
    "file": "FamiliesU.lean",
    "conjunct": "(((5000 : Int) * (1 : Int)) = (5000 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_urology",
-   "file": "FamiliesU.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
    "of": 8
   },
   {
@@ -4688,54 +3380,6 @@
    "of": 10
   },
   {
-   "key": "fam_vet",
-   "file": "FamiliesV.lean",
-   "conjunct": "((5 : Int) = (5 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_virality",
-   "file": "FamiliesV.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_virality",
-   "file": "FamiliesV.lean",
-   "conjunct": "((48 : Int) = (48 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_virology",
-   "file": "FamiliesV.lean",
-   "conjunct": "((14 : Int) = (14 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_volcanology",
-   "file": "FamiliesV.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_volcanology",
-   "file": "FamiliesV.lean",
-   "conjunct": "((42 : Int) = (42 : Int))",
-   "of": 9
-  },
-  {
-   "key": "fam_weather",
-   "file": "FamiliesW.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 10
-  },
-  {
-   "key": "fam_weather",
-   "file": "FamiliesW.lean",
-   "conjunct": "((7 : Int) = (7 : Int))",
-   "of": 10
-  },
-  {
    "key": "fam_wind",
    "file": "FamiliesW.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
@@ -4745,18 +3389,6 @@
    "key": "fam_windpower",
    "file": "FamiliesW.lean",
    "conjunct": "(((3 : Int) + (0 : Int)) = (3 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_wireframe",
-   "file": "FamiliesW.lean",
-   "conjunct": "((4 : Int) = (4 : Int))",
-   "of": 8
-  },
-  {
-   "key": "fam_woodworking",
-   "file": "FamiliesW.lean",
-   "conjunct": "((1290 : Int) = (1290 : Int))",
    "of": 8
   },
   {
@@ -4770,12 +3402,6 @@
    "file": "FamiliesZ.lean",
    "conjunct": "(((10 : Int) / (0 : Int)) = (0 : Int))",
    "of": 10
-  },
-  {
-   "key": "fam_zoology",
-   "file": "FamiliesZ.lean",
-   "conjunct": "((12 : Int) = (12 : Int))",
-   "of": 8
   },
   {
    "key": "fam_zoroastrianism",
@@ -6082,7 +4708,7 @@
   {
    "key": "cubes_partition_ledger",
    "file": "Software.lean",
-   "conjunct": "(292 < 72393)",
+   "conjunct": "(292 < 72392)",
    "of": 3
   },
   {
@@ -7004,10 +5630,10 @@
    "of": 4
   }
  ],
- "receipt": "c742426a-dce7-861d-ba40-e36151df3315",
+ "receipt": "af5440d9-e6e5-8679-9351-e4fbe23fe144",
  "crossed": {
-  "sorted": "c742426a-dce7-861d-ba40-e36151df3315",
-  "reversed": "c742426a-dce7-861d-ba40-e36151df3315",
+  "sorted": "af5440d9-e6e5-8679-9351-e4fbe23fe144",
+  "reversed": "af5440d9-e6e5-8679-9351-e4fbe23fe144",
   "agrees": true
  }
 }

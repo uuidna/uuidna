@@ -11733,14 +11733,14 @@
   },
   {
    "key": "the_store_footprint_is_its_folders",
-   "statement": "(73096 + 256 + 44010 + 72933 + 73096 + 1 = 263392) ∧ (263392 > 3 * 73096)",
-   "normalised": "(73096+256+44010+72933+73096+1=263392)∧(263392>3*73096)",
+   "statement": "(73096 + 256 + 44008 + 72933 + 73096 + 1 = 263390) ∧ (263390 > 3 * 73096)",
+   "normalised": "(73096+256+44008+72933+73096+1=263390)∧(263390>3*73096)",
    "rawLength": 73,
    "normalisedLength": 55,
    "rawBytes": 75,
    "normalisedBytes": 57,
-   "address": "1c6ed432-a5c2-8a78-af47-e865688778c3",
-   "sha256": "837c50ac26161fa2971c7eb7bbff9dc2384f04eb29e0c0d5d423b8bfe10547a9"
+   "address": "ee066c4b-df42-854d-89eb-62b4832a69e2",
+   "sha256": "3173c50f7adc8c8d6a62444e9e18b6ab4b96f020cd5280254b8756c9972c5e66"
   },
   {
    "key": "the_third_level_already_shares",
@@ -62784,14 +62784,14 @@
   },
   {
    "key": "the_generated_closure_partitions_into_three_kinds",
-   "statement": "(2773186 + 498 + 767293 = 3540977) ∧ ((2773186 > 3 * 767293) ∧ (2773186 < 4 * 767293))",
-   "normalised": "(2773186+498+767293=3540977)∧((2773186>3*767293)∧(2773186<4*767293))",
+   "statement": "(2769918 + 498 + 766343 = 3536759) ∧ ((2769918 > 3 * 766343) ∧ (2769918 < 4 * 766343))",
+   "normalised": "(2769918+498+766343=3536759)∧((2769918>3*766343)∧(2769918<4*766343))",
    "rawLength": 86,
    "normalisedLength": 68,
    "rawBytes": 90,
    "normalisedBytes": 72,
-   "address": "4bdfcd06-77c7-88b0-bf72-e64d3f7e0415",
-   "sha256": "28af564db9856e62b7497a5e04ad3eccb7a9d9d891c5916f7b4fd50d5c3a7985"
+   "address": "1fdd5af5-914f-8b58-9677-ce7a21631d7d",
+   "sha256": "a21aeab137f81fa169f9c21ef30d7679851e9bc2fda1f92993701368adee7af3"
   },
   {
    "key": "the_arithmetic_alphabet_partitions_by_its_own_algebra",
@@ -62806,25 +62806,25 @@
   },
   {
    "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-   "statement": "((145058 * 5 < 767293) ∧ (145058 * 6 > 767293)) ∧ (145058 < 767293)",
-   "normalised": "((145058*5<767293)∧(145058*6>767293))∧(145058<767293)",
+   "statement": "((144111 * 5 < 766343) ∧ (144111 * 6 > 766343)) ∧ (144111 < 766343)",
+   "normalised": "((144111*5<766343)∧(144111*6>766343))∧(144111<766343)",
    "rawLength": 67,
    "normalisedLength": 53,
    "rawBytes": 71,
    "normalisedBytes": 57,
-   "address": "94ccc569-2423-8027-95f0-70b11259457d",
-   "sha256": "d51bf5ac9d05ba20acc09f9b4260cb2a347386bb802fc3a9e5cc644d3bdc565e"
+   "address": "3e0eb004-fabf-8222-a107-fa30dc1d7d6f",
+   "sha256": "2d904289daacd8ec19b565480c64445de4e0f5cbe72a855cc9d6d2e0e5661e90"
   },
   {
    "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-   "statement": "((498 * 100 < 767293) ∧ (1728 > 114)) ∧ ((114 * 14 ≤ 1674) ∧ (114 * 15 > 1674))",
-   "normalised": "((498*100<767293)∧(1728>114))∧((114*14≤1674)∧(114*15>1674))",
+   "statement": "((498 * 100 < 766343) ∧ (1727 > 114)) ∧ ((114 * 14 ≤ 1674) ∧ (114 * 15 > 1674))",
+   "normalised": "((498*100<766343)∧(1727>114))∧((114*14≤1674)∧(114*15>1674))",
    "rawLength": 79,
    "normalisedLength": 59,
    "rawBytes": 87,
    "normalisedBytes": 67,
-   "address": "7ec1a480-19bd-85d1-b0c0-f282d08d93e2",
-   "sha256": "0d4b56f86e6fa822986f79e3d7dc4e78790cadea3afb740fd76310b7f0ef8e45"
+   "address": "3deb9972-8589-86a6-b4eb-10e2e8779a2d",
+   "sha256": "97b4558d13427504d96d74883b865d632d03de5999cf6dbe8576ca9ac78c1f5f"
   },
   {
    "key": "the_same_arithmetic_answers_more_than_one_domain",

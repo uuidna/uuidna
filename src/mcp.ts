@@ -2329,6 +2329,17 @@ const INSTRUCTIONS = [
   'After the two coins: uuidna_quantum_advantage — the ordered playbook to compute quantum (uuidna_os → uuidna_decide 2^n → uuidna_quantum bell/ghz → uuidna_crypto → uuidna_theorem verify_beats_recompute_by_magnitudes) and read magnitudes over classical re-run (verify O(log N) vs recompute O(N), theorem verify_beats_recompute_by_magnitudes — not hardware supremacy). uuidna_fill_gaps — same law at scale: one receipt over the whole gap census; {verify:true} runs the hook at once; host writes: {run:true} or npm run x -- fill-gaps. Alpine community apps: uuidna_exec one door (/terminal, /catalogue on uuidna.com).',
 ].join(' ')
 
+/** The MCP protocol revisions this server speaks, oldest first. Both doors read this one list: stdio negotiates from
+ *  it below, and the hosted edge (mcp-http.ts) speaks its last entry, so a revision added here is claimed on both. */
+const MCP_PROTOCOLS = ['2024-11-05', '2025-03-26', '2025-06-18'] as const
+/** The latest revision the server speaks: what a client is offered when it asks for one the server does not. */
+export const MCP_PROTOCOL_LATEST = MCP_PROTOCOLS[MCP_PROTOCOLS.length - 1]!
+/** The revision an initialize is answered with (MCP lifecycle, version negotiation): the requested one where the
+ *  server speaks it, the latest otherwise. Never the request echoed back, which told a client asking for a revision
+ *  that does not exist that this server speaks it. */
+const protocolOf = (requested: unknown): (typeof MCP_PROTOCOLS)[number] =>
+  MCP_PROTOCOLS.find((v) => v === requested) ?? MCP_PROTOCOL_LATEST
+
 interface RpcParams { protocolVersion?: string; name?: string; arguments?: Record<string, unknown>; [k: string]: unknown }
 interface RpcMessage { jsonrpc?: string; id?: JsonId; method: string; params?: RpcParams }
 
@@ -2470,7 +2481,7 @@ const hostRun = async (run: 'court-orders' | 'land-state'): Promise<Record<strin
 function handle(msg: RpcMessage) {
   const { id, method, params } = msg
   if (method === 'initialize') {
-    const protocolVersion = params?.protocolVersion || '2024-11-05'
+    const protocolVersion = protocolOf(params?.protocolVersion)
     PAYING_AGENT = String((params?.clientInfo as { name?: unknown } | undefined)?.name ?? 'anonymous') || 'anonymous'
     return ok(id, { protocolVersion, capabilities: { tools: {}, prompts: {} }, serverInfo: { name: 'uuidna', version: VERSION }, instructions: SERVED_INSTRUCTIONS })
   }

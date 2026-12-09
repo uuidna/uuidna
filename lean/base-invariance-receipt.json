@@ -1,12 +1,12 @@
 {
   "kind": "door-receipt",
-  "digest": "a9736317b019bab2f44c62dd46d3f2ce",
+  "digest": "80e11720ee623e686dd0dc3f6a5d1084",
   "value": {
-    "asked": 3950,
-    "invariant": 809,
-    "notational": 1242,
+    "asked": 3949,
+    "invariant": 808,
+    "notational": 1241,
     "declared": 9,
-    "suspect": 1880,
+    "suspect": 1881,
     "unread": 10,
     "findings": [
       {
@@ -2073,11 +2073,6 @@
         "key": "fam_cloud",
         "file": "FamiliesC.lean",
         "how": "base 8: 10000→4096, 1000→512, 999→511, 100→64, 99→63"
-      },
-      {
-        "key": "fam_cloudflare",
-        "file": "FamiliesC.lean",
-        "how": "base 8: 1000→512, 10→8"
       },
       {
         "key": "fam_clustering",
@@ -4277,7 +4272,7 @@
       {
         "key": "fam_notice",
         "file": "FamiliesN.lean",
-        "how": "base 8: 100→64, 10→8"
+        "how": "base 8: 100→64"
       },
       {
         "key": "fam_nuclear",
@@ -6223,8 +6218,8 @@
     "wings": [
       {
         "wing": "FamiliesC.lean",
-        "notational": 113,
-        "suspect": 6,
+        "notational": 112,
+        "suspect": 7,
         "invariant": 2
       },
       {
@@ -6291,7 +6286,7 @@
         "wing": "FamiliesD.lean",
         "notational": 39,
         "suspect": 3,
-        "invariant": 3
+        "invariant": 2
       },
       {
         "wing": "FamiliesH.lean",
@@ -7523,7 +7518,6 @@
       "fam_climatology",
       "fam_climbing",
       "fam_cloud",
-      "fam_cloudflare",
       "fam_clustering",
       "fam_coaching",
       "fam_coagulation",

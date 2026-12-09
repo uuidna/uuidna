@@ -42,6 +42,7 @@ Everything a session needs to remember lives in this repository, which is public
 ## Before you act
 
 - Several sessions share this working tree. Commit by pathspec (`git commit -m … -- <paths>`), never `-a`/`add -A`.
+- A green `npm run ship` comes before any commit or push; `land` commits the generated records itself. Push is the hook chain's step after deploy, never by hand, and `--no-verify` is never used.
 - The tree is not edited while a landing holds it; the PreToolUse hook refuses the edit and names the holder.
 - Ask the captain only for credentials, irreversible outward acts, or a choice no theorem decides. The acts only the
   owner can take are listed in `.claude/lessons.md` § Owner decisions.

@@ -1,0 +1,12 @@
+{
+  "handle": "95945906",
+  "address": "95945906-68cb-880e-b444-3918ac51fc5c",
+  "kind": "chunk",
+  "keys": [
+    "most_of_the_unstated_remainder_stays_inside_one_wing"
+  ],
+  "statement": "((144111 * 5 < 766343) ∧ (144111 * 6 > 766343)) ∧ (144111 < 766343)",
+  "files": [
+    "CrossFormulas.lean"
+  ]
+}
