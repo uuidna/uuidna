@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CorpusFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('corpus: annotationcoverage, balancescore, concordancehits, frequencyperm, hapaxratio, keyness, sampledwords, typetoken — crossing to linguistics', async (t) => {
   assert.equal(CorpusFormulas.annotationcoverage(900, 1000).value, 90)

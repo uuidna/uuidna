@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DentistryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('dentistry: decay, plaque, anesthetic, recall, restoration, pocket, fluoride, extraction — crossing to med', async (t) => {
   assert.equal(DentistryFormulas.decay(3, 32).value, 9, 'three of thirty-two teeth decayed')

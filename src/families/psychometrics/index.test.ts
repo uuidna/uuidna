@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PsychometricsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('psychometrics: reliability, validity, standardscore, percentile, itemdifficulty, discrimination, cronbach, normalization — crossing to psychology', async (t) => {
   assert.equal(PsychometricsFormulas.reliability(85, 100).value, 85)

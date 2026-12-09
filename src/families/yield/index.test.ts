@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { YieldFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('yield: couponrate, current, dividendyield, effective, nominal, realyield, taxequivalent, yieldtomaturity — crossing to accounting', async (t) => {
   assert.equal(YieldFormulas.couponrate(80, 1000).value, 8)

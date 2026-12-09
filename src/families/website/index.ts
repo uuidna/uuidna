@@ -16,7 +16,7 @@ export class WebsiteFormulas {
   /** THE FULL SURFACE of payloadcms/website, read live: its src dirs, blocks, collections and the official plugins — the
    *  whole set the unit should use. value the total (dirs + blocks + collections); the reading lists every one. */
   static async survey(): Promise<CrossFormula> {
-    const { dataOf } = await import('../../mcp/qpu-fused.js')
+    const { dataOf } = await import('../../mcp/qpufused/index.js')
     const r = (await dataOf('payload', {})) as { reading?: { website?: { dirs?: string[]; blocks?: string[]; collections?: string[] }; plugins?: { plugins?: number; notYetFused?: string[] } } }
     const site = r.reading?.website
     const dirs = site?.dirs ?? [], blocks = site?.blocks ?? [], collections = site?.collections ?? []

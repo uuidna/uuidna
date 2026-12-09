@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SedimentologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sedimentology: grainsize, sorting, roundness, settlingvelocity, porosity, sedimentload, bedform, maturity — crossing to geomorphology', async (t) => {
   assert.equal(SedimentologyFormulas.grainsize(500, 100).value, 300, 'mean of the coarse and fine bounds')

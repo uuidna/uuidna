@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ElectrostaticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('electrostatics: coulomb, field, potential, capacitance, energy, flux, dipole, charge — crossing to electrical', async (t) => {
   assert.equal(ElectrostaticsFormulas.coulomb(12, 15, 3).value, 20, 'force falls off as r²')

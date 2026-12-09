@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PublishingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('publishing: royalty, pages, margin, print, returns, readership, backlist, impact — crossing to content', async (t) => {
   assert.equal(PublishingFormulas.royalty(10000, 12).value, 1200, 'twelve percent of sales')

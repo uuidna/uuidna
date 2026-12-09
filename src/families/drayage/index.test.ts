@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DrayageFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('drayage: costpermove, turntime, containersperday, chassisutilization, waittime, milesperload, demurrage, dualmoves — crossing to supplychain', async (t) => {
   assert.equal(DrayageFormulas.costpermove(150, 4).value, 600)

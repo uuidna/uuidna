@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CombustionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('combustion: airfuelratio, excessair, flametemp, heatrelease, stoichiometric, efficiency, emissions, calorific — crossing to thermochemistry', async (t) => {
   assert.equal(CombustionFormulas.airfuelratio(150, 10).value, 15, 'air per unit fuel')

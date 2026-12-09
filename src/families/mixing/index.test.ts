@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MixingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('mixing: gain, headroom, pan, compression, ratio, loudness, crossfade, bus — crossing to acoustics', async (t) => {
   assert.equal(MixingFormulas.gain(100, 3).value, 300, 'a level scaled threefold')

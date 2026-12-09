@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { VolatilityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('volatility: range, annualized, historicalband, beta, variance, impliedmove, zscore, drawdown — crossing to trading', async (t) => {
   assert.equal(VolatilityFormulas.range(150, 90).value, 60, 'the day\'s spread')

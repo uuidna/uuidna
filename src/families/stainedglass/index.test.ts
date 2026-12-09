@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { StainedglassFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('stainedglass: panecount, leadlines, transmittance, colorcombos, cameleadlength, refractionindex, panelsubsets, symmetryorderings — crossing to optics', async (t) => {
   assert.equal(StainedglassFormulas.panecount(12, 8).value, 96)

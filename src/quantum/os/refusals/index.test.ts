@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { REFUSAL_FAMILIES, refusalOf, refusedNames, appletAccounting, versionlessOf } from './index.js'
-import { shellCoverage, shellCommandUniverse } from '../shellapi/index.js'
+import { shellCoverage, shellCommandUniverse, catalogueCommandUniverse } from '../shellapi/index.js'
 import { APPLETS } from '../exec/index.js'
 
 test('the domain is FULLY accounted: every command is ported or refused, none is both', () => {
@@ -63,4 +63,18 @@ test('a versioned alias is refused with its base command', () => {
   assert.equal(versionlessOf('screen-5.0.3'), 'screen')
   assert.equal(versionlessOf('gcc-14'), 'gcc-14')
   assert.deepEqual(appletAccounting(['screen-9.9.9'], []).unaccounted, [])
+})
+
+// A TYPED VERSION ALIAS GOES STALE THE DAY ITS PACKAGE MOVES. screen-5.0.2 was typed into its family, the catalogue
+// moved to screen-5.0.3, and the register refused a name no package provides (the accounting finder, 2026-12-07).
+// The alias is derived from its base command above, so typing it adds nothing except a date on which it is wrong.
+test('every refused name is one an Alpine package provides', () => {
+  const provided = catalogueCommandUniverse()
+  assert.deepEqual([...refusedNames()].filter((n) => !provided.has(n)), [])
+})
+
+test('no family types a version alias, because its base command already carries it', () => {
+  assert.deepEqual([...refusedNames()].filter((n) => versionlessOf(n) !== n), [])
+  for (const alias of ['screen-5.0.3', 'zsh-5.9', 'gawk-5.3.2']) assert.equal(refusalOf(alias), refusalOf(versionlessOf(alias)), alias)
+  assert.match(refusalOf('gawk-5.3.2')!.cause, /INTERPRETER/)
 })

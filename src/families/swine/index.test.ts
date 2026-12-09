@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SwineFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('swine: litter, feedconversion, averagedailygain, weaning, leanness, farrowing, mortality, market — crossing to agriculture', async (t) => {
   assert.equal(SwineFormulas.litter(110, 10).value, 11, 'eleven piglets per sow')

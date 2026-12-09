@@ -1,7 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRegistryOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
-import { MerkabaFormulas, flowFamiliesOf } from './index.js'
+import { MerkabaFormulas, flowArgsOf, flowFamiliesOf, flowIndexOf } from './index.js'
+import { fedWindowOf } from '../../mcp/discovery/index.js'
 import { minOf } from '../../exact.js'
 
 /** A flow passes 3 through three distinct families; mirror(c, b, a) is the flow a → b → c and mirror(a, b, c) its
@@ -51,4 +52,31 @@ test('merkaba: trinity flows cross three families, their mirrors counter-rotate,
     uuidReceiptOf(`merkaba ${name}`, contentUuidOf(run), { uuid })
   }
   t.diagnostic(`${names.length} families flow; ${flows.value} flows, ${star.value} formations, a coil of ${coil.value}/${n} trinities, the rosetta turned each way: ${rosetta.value}`)
+})
+
+/** A LEAN FAMILY IS HANDED THE SMALL NATURALS, IN A FLOW AS IN THE DISCOVERY.
+ *  A Lean formula computes exactly: the first formula of Qpu.Clifford is a product over a range, every digit of it. Until
+ *  2026-12-07 a flow handed it any value inside the flow's own window, and the flow Magic → Grover → Clifford carries 15
+ *  and then 25,735. That product runs to about 660 million bits. The discovery asks flows(11) of this family when the
+ *  job family discovers, so one process holding both families stood on that single product: the whole suite sat on it
+ *  for 80 minutes. The discovery already hands a Lean family only the naturals below fedWindowOf; a flow asks the same
+ *  rule now. The rule is asked first, without running a formula, so a regression fails here in a moment and the flow
+ *  below it is reached only when the rule holds. */
+test('merkaba: a flow hands a Lean family the small naturals only', async (t) => {
+  await hexRegistryOf()
+  const lean = fedWindowOf('Qpu.Clifford'), domain = fedWindowOf('heat')
+  assert.ok(lean < domain, 'the Lean window is the smaller of the two')
+  assert.deepEqual(flowArgsOf('Qpu.Clifford', 1, lean - 1), [BigInt(lean - 1)], 'the last small natural is handed on')
+  assert.equal(flowArgsOf('Qpu.Clifford', 1, lean), null, 'the first natural past the Lean window is withheld')
+  assert.deepEqual(flowArgsOf('heat', 1, lean), [BigInt(lean)], 'a domain family keeps the flow window')
+  assert.deepEqual(flowArgsOf('Qpu.Clifford', 0, domain), [], 'a constant takes nothing, whatever is carried')
+  // the flow that stood: Magic is a constant, Grover takes it and reaches a value past the Lean window, Clifford is withheld
+  const [magic, grover, clifford] = ['Qpu.Magic', 'Qpu.Grover', 'Qpu.Clifford'].map(flowIndexOf) as [number, number, number]
+  const edges = MerkabaFormulas.steps(magic, grover, clifford)
+  assert.equal(edges.value, [magic, grover].length, 'the two edges before Clifford hold and the third is withheld')
+  assert.equal(MerkabaFormulas.trinity(magic, grover, clifford).holds, edges.value === [magic, grover, clifford].length, 'a flow with a withheld edge is no flow')
+  // the widest count the discovery asks is the last small natural, and it returns
+  const widest = MerkabaFormulas.flows(lean - 1)
+  assert.ok(widest.value >= 0 && widest.value <= (lean - 1) * (lean - 2) * (lean - 3), 'flows are ordered triples of distinct families')
+  t.diagnostic(`a Lean family takes naturals below ${lean}, a domain family below ${domain}; flows(${lean - 1}) = ${widest.value}`)
 })

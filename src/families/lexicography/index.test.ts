@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LexicographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('lexicography: headwords, senses, coverage, polysemy, definitionlength, crossref, frequencyrank, lemmaratio — crossing to linguistics', async (t) => {
   assert.equal(LexicographyFormulas.headwords(500, 40).value, 20000, 'entries across the pages')

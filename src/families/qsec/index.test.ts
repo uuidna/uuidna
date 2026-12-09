@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { QsecFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('qsec: keybits, entropybits, attemptpairs, hashrounds, collisionresistance, attackcost, saltlength, strengthmargin — crossing to statistics', async (t) => {
   assert.equal(QsecFormulas.keybits(8).value, 256)

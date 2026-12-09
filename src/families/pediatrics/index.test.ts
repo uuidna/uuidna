@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PediatricsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('pediatrics: dose, bsa, growthpercentile, apgar, bmi, fluidrequirement, heartrate, caloricneed — crossing to physiology', async (t) => {
   assert.equal(PediatricsFormulas.dose(20, 15).value, 300, 'weight-based dose in mg')

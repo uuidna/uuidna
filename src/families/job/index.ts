@@ -46,7 +46,7 @@ export class JobFormulas {
    *  across the optimal agent count for that work, with the makespan and reduce rounds it would take. The first `n`
    *  relations ride in the reading. The discovery is the one job every agent can start from. */
   static async discover(n: number): Promise<CrossFormula> {
-    const { qpuDiscoverOf, discoverMergeOf, DOORS } = await import('../../mcp/discovery.js')
+    const { qpuDiscoverOf, discoverMergeOf, DOORS } = await import('../../mcp/discovery/index.js')
     const { hexFamiliesOf, facesOf } = await import('../../quantum/processing/unit/index.js')
     // BOUNDED: one slice per family over the first `faces` domain families (the Lean Qpu.* families cross in their own domain and the
     // doors run whole readings — Clifford, Galois and Stabilizer alone take minutes), merged back into one discovery.

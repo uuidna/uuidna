@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MacroeconomicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('macroeconomics: gdp, inflation, unemployment, growth, multiplier, velocity, deficit, debt — crossing to econ', async (t) => {
   assert.equal(MacroeconomicsFormulas.gdp(1000, 500).value, 1500, 'output as spending')

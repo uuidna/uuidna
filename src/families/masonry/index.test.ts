@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MasonryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('masonry: bricks, mortar, courses, bond, wall, joint, coverage, waste — crossing to construction', async (t) => {
   assert.equal(MasonryFormulas.bricks(10, 60).value, 600, 'bricks for ten square metres')

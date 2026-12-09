@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ReliabilityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('reliability: mtbf, mttr, availability, failurerate, redundancy, survival, nines, reliability — crossing to code', async (t) => {
   assert.equal(ReliabilityFormulas.mtbf(10000, 5).value, 2000, 'hours between failures')

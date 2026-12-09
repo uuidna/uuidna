@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CovenantFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('covenant: partycount, clausecombos, conditionsubsets, obligationpairs, stageorderings, blessingcurses, renewalcycle, fulfillmentratio — crossing to philosophy', async (t) => {
   assert.equal(CovenantFormulas.partycount(2, 0).value, 2)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SignalingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('signaling: receptoroccupancy, amplification, ec50, cascadegain, secondmessenger, desensitization, dissociation, responsetime — crossing to physiology', async (t) => {
   assert.equal(SignalingFormulas.receptoroccupancy(100, 100).value, 50, 'half the receptors occupied at ligand = kd')

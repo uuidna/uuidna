@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DemographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('demography: birthrate, deathrate, dependencyratio, doublingtime, lifeexpectancy, medianage, naturalincrease, sexratio — crossing to sociology', async (t) => {
   assert.equal(DemographyFormulas.birthrate(600, 50000).value, 12, 'twelve births per thousand')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CrystallographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('crystallography: bragg, spacing, density, packing, coordination, unitcell, symmetry, miller — crossing to materials', async (t) => {
   assert.equal(CrystallographyFormulas.bragg(2, 154).value, 308, 'the first-order reflection, doubled')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OrnithologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('ornithology: wingload, clutch, migration, fledging, aspect, flock, song, survival — crossing to zoology', async (t) => {
   assert.equal(OrnithologyFormulas.wingload(1200, 40).value, 30, 'body mass over wing area')

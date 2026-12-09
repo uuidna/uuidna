@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { StoryboardingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('storyboarding: panels, shotcombos, framesize, sequenceorderings, aspectratio, gridcells, transitiontypes, coverage — crossing to geometry', async (t) => {
   assert.equal(StoryboardingFormulas.panels(40, 6).value, 240)

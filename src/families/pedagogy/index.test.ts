@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PedagogyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('pedagogy: mastery, retention, ratio, completion, engagement, progress, gain, pace — crossing to sociology', async (t) => {
   assert.equal(PedagogyFormulas.mastery(18, 20).value, 90, 'eighteen of twenty correct')

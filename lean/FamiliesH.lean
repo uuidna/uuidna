@@ -8,9 +8,9 @@ def fchoose (n : Nat) : Nat → Nat
   | 0 => 1
   | k + 1 => fchoose n k * (n - k) / (k + 1)
 
-/-- hail: diametermm(20, 1) = 20; layers(10, 5) = 15; updraftspeed(30, 2) = 60; terminalvelocity(900, 10) = 90;
-    kineticenergy(50, 20) = 1000; damagescale(3, 5) = 5; growthtime(600, 60) = 10; massg(1000, 10) = 100 -/
-theorem fam_hail : (((20 : Int) * (1 : Int)) = (20 : Int)) ∧ (((10 : Int) + (5 : Int)) = (15 : Int)) ∧ (((30 : Int) * (2 : Int)) = (60 : Int)) ∧ (((900 : Int) / (10 : Int)) = (90 : Int)) ∧ (((50 : Int) * (20 : Int)) = (1000 : Int)) ∧ ((fmax (3 : Int) (5 : Int)) = (5 : Int)) ∧ (((600 : Int) / (60 : Int)) = (10 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) := by decide
+/-- hail: layers(10, 5) = 15; updraftspeed(30, 2) = 60; terminalvelocity(900, 10) = 90; kineticenergy(50, 20) =
+    1000; damagescale(3, 5) = 5; growthtime(600, 60) = 10; massg(1000, 10) = 100 -/
+theorem fam_hail : (((10 : Int) + (5 : Int)) = (15 : Int)) ∧ (((30 : Int) * (2 : Int)) = (60 : Int)) ∧ (((900 : Int) / (10 : Int)) = (90 : Int)) ∧ (((50 : Int) * (20 : Int)) = (1000 : Int)) ∧ ((fmax (3 : Int) (5 : Int)) = (5 : Int)) ∧ (((600 : Int) / (60 : Int)) = (10 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) := by decide
 
 /-- halflife: elapsedlives(100, 25) = 4; remaining(1000, 3) = 125; decayed(1000, 3) = 875; constant(1000, 10) =
     69; meanlife(1000) = 1443; activity(1000, 69) = 69; fraction(100, 2) = 25; generations(10, 3) = 80 -/
@@ -19,9 +19,8 @@ theorem fam_halflife : (((100 : Int) / (25 : Int)) = (4 : Int)) ∧ (((1000 : In
 /-- handle: space() = 4294967296; pair(16, 16) = 256; trinity(2, 3, 4) = 24 -/
 theorem fam_handle : (((2 : Int) ^ (32 : Nat)) = (4294967296 : Int)) ∧ (((16 : Int) * (16 : Int)) = (256 : Int)) ∧ ((((2 : Int) * (3 : Int)) * (4 : Int)) = (24 : Int)) := by decide
 
-/-- hanoi: disks(10, 0) = 10; movesupperbound(10) = 1024; pegs(3, 0) = 3; recursiondepth(10, 0) = 10;
-    subtowers(10, 2) = 45; moveorderings(5) = 120; statesubsets(8) = 256; transfertime(1024, 1) = 1024 -/
-theorem fam_hanoi : (((10 : Int) + (0 : Int)) = (10 : Int)) ∧ (((2 : Int) ^ (10 : Nat)) = (1024 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((10 : Int) + (0 : Int)) = (10 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (8 : Nat)) = (256 : Int)) ∧ (((1024 : Int) * (1 : Int)) = (1024 : Int)) := by decide
+/-- hanoi: movesupperbound(10) = 1024; subtowers(10, 2) = 45; moveorderings(5) = 120; statesubsets(8) = 256 -/
+theorem fam_hanoi : (((2 : Int) ^ (10 : Nat)) = (1024 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (8 : Nat)) = (256 : Int)) := by decide
 
 /-- hardness: brinell(3000, 10) = 300; vickers(10, 100) = 185; rockwell(100, 30) = 70; knoop(10, 1000) = 142;
     tensileestimate(200) = 690; indentation(3000, 300) = 10; loadratio(150, 10) = 1500; scaleconvert(200, 150) =
@@ -29,8 +28,8 @@ theorem fam_hanoi : (((10 : Int) + (0 : Int)) = (10 : Int)) ∧ (((2 : Int) ^ (1
 theorem fam_hardness : (((3000 : Int) / (10 : Int)) = (300 : Int)) ∧ ((((1854 : Int) * (10 : Int)) / (100 : Int)) = (185 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (30 : Int))) = (70 : Int)) ∧ ((((14229 : Int) * (10 : Int)) / (1000 : Int)) = (142 : Int)) ∧ ((((200 : Int) * (345 : Int)) / (100 : Int)) = (690 : Int)) ∧ (((3000 : Int) / (300 : Int)) = (10 : Int)) ∧ ((((150 : Int) * (100 : Int)) / (10 : Int)) = (1500 : Int)) ∧ ((((200 : Int) * (150 : Int)) / (100 : Int)) = (300 : Int)) := by decide
 
 /-- hardware: threads(8) = 16; cacheLines(4096) = 64; busBytes(64) = 8; lanes(4, 16) = 64; pins(39, 39) = 1521;
-    dies(70000, 100) = 700; dies(70000, 0) = 0; tdpPerCore(125, 8) = 15; addressable(20) = 1048576 -/
-theorem fam_hardware : (((8 : Int) * (2 : Int)) = (16 : Int)) ∧ (((4096 : Int) / (64 : Int)) = (64 : Int)) ∧ (((64 : Int) / (8 : Int)) = (8 : Int)) ∧ (((4 : Int) * (16 : Int)) = (64 : Int)) ∧ (((39 : Int) * (39 : Int)) = (1521 : Int)) ∧ (((70000 : Int) / (100 : Int)) = (700 : Int)) ∧ (((70000 : Int) / (0 : Int)) = (0 : Int)) ∧ (((125 : Int) / (8 : Int)) = (15 : Int)) ∧ (((2 : Int) ^ (20 : Nat)) = (1048576 : Int)) := by decide
+    dies(70000, 100) = 700; tdpPerCore(125, 8) = 15; addressable(20) = 1048576 -/
+theorem fam_hardware : (((8 : Int) * (2 : Int)) = (16 : Int)) ∧ (((4096 : Int) / (64 : Int)) = (64 : Int)) ∧ (((64 : Int) / (8 : Int)) = (8 : Int)) ∧ (((4 : Int) * (16 : Int)) = (64 : Int)) ∧ (((39 : Int) * (39 : Int)) = (1521 : Int)) ∧ (((70000 : Int) / (100 : Int)) = (700 : Int)) ∧ (((125 : Int) / (8 : Int)) = (15 : Int)) ∧ (((2 : Int) ^ (20 : Nat)) = (1048576 : Int)) := by decide
 
 /-- harmony: interval(60, 67) = 7; chordquality(4, 7) = 3; keysignature(7) = 1; tension(3, 4) = 75; inversion(4,
     0) = 8 -/
@@ -69,14 +68,12 @@ theorem fam_heattransfer : ((((50 : Int) * (20 : Int)) / (10 : Int)) = (100 : In
     delta(300, 500) = 0 -/
 theorem fam_hedging : ((((75 : Int) * (100 : Int)) / (100 : Int)) = (75 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (300 : Int))) = (200 : Int)) ∧ (((200 : Int) * (50 : Int)) = (10000 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((fmax (0 : Int) ((105 : Int) - (100 : Int))) = (5 : Int)) ∧ (((10 : Int) * (1000 : Int)) = (10000 : Int)) ∧ ((fmax (0 : Int) ((400 : Int) - (150 : Int))) = (250 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (600 : Int))) = (400 : Int)) ∧ ((fmax (0 : Int) ((300 : Int) - (500 : Int))) = (0 : Int)) := by decide
 
-/-- helicopter: rotordiameter(16, 1) = 16; lift(4000, 2) = 8000; maxspeed(250, 1) = 250; bladecount(4, 0) = 4;
-    bladeorderings(4) = 24; ceiling(5000, 1) = 5000; autorotationrate(600, 10) = 60; powerkw(1000, 1) = 1000 -/
-theorem fam_helicopter : (((16 : Int) * (1 : Int)) = (16 : Int)) ∧ (((4000 : Int) * (2 : Int)) = (8000 : Int)) ∧ (((250 : Int) * (1 : Int)) = (250 : Int)) ∧ (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((5000 : Int) * (1 : Int)) = (5000 : Int)) ∧ (((600 : Int) / (10 : Int)) = (60 : Int)) ∧ (((1000 : Int) * (1 : Int)) = (1000 : Int)) := by decide
+/-- helicopter: lift(4000, 2) = 8000; bladeorderings(4) = 24; autorotationrate(600, 10) = 60 -/
+theorem fam_helicopter : (((4000 : Int) * (2 : Int)) = (8000 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((600 : Int) / (10 : Int)) = (60 : Int)) := by decide
 
 /-- heliophysics: coronalmass(12, 1000) = 12000; cycle(2008, 2025) = 6; flareclass(5000, 1000) = 5; flux(6000,
-    60) = 100; irradiance(1361, 1) = 1361; magneticindex(56, 8) = 7; solarwind(2000, 400) = 5; sunspot(5, 32) =
-    82 -/
-theorem fam_heliophysics : (((12 : Int) * (1000 : Int)) = (12000 : Int)) ∧ (((fmax (0 : Int) ((2025 : Int) - (2008 : Int))) % (11 : Int)) = (6 : Int)) ∧ (((5000 : Int) / (1000 : Int)) = (5 : Int)) ∧ (((6000 : Int) / (60 : Int)) = (100 : Int)) ∧ (((1361 : Int) / (1 : Int)) = (1361 : Int)) ∧ (((56 : Int) / (8 : Int)) = (7 : Int)) ∧ (((2000 : Int) / (400 : Int)) = (5 : Int)) ∧ ((((10 : Int) * (5 : Int)) + (32 : Int)) = (82 : Int)) := by decide
+    60) = 100; magneticindex(56, 8) = 7; solarwind(2000, 400) = 5; sunspot(5, 32) = 82 -/
+theorem fam_heliophysics : (((12 : Int) * (1000 : Int)) = (12000 : Int)) ∧ (((fmax (0 : Int) ((2025 : Int) - (2008 : Int))) % (11 : Int)) = (6 : Int)) ∧ (((5000 : Int) / (1000 : Int)) = (5 : Int)) ∧ (((6000 : Int) / (60 : Int)) = (100 : Int)) ∧ (((56 : Int) / (8 : Int)) = (7 : Int)) ∧ (((2000 : Int) / (400 : Int)) = (5 : Int)) ∧ ((((10 : Int) * (5 : Int)) + (32 : Int)) = (82 : Int)) := by decide
 
 /-- helminthology: eggcount(500, 10) = 5000; wormburden(5000, 50) = 100; prevalence(30, 100) = 30;
     lifecyclestages(4, 1) = 5; hostcombos(6, 2) = 15; treatmentefficacy(95, 100) = 95; fecundity(200, 20) =
@@ -98,8 +95,8 @@ theorem fam_hematology : ((((45 : Int) * (100 : Int)) / (100 : Int)) = (45 : Int
 theorem fam_hemodynamics : (((70 : Int) * (70 : Int)) = (4900 : Int)) ∧ ((fmax (0 : Int) ((120 : Int) - (50 : Int))) = (70 : Int)) ∧ ((((120 : Int) + ((2 : Int) * (80 : Int))) / (3 : Int)) = (93 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (120 : Int)) = (58 : Int)) ∧ ((fmax (0 : Int) ((120 : Int) - (80 : Int))) = (40 : Int)) ∧ ((((93 : Int) * (80 : Int)) / (5 : Int)) = (1488 : Int)) ∧ (((360 : Int) / (5 : Int)) = (72 : Int)) ∧ ((fmax (0 : Int) ((93 : Int) - (13 : Int))) = (80 : Int)) ∧ ((fmax (0 : Int) ((13 : Int) - (93 : Int))) = (0 : Int)) := by decide
 
 /-- heraldry: tincturecount(5, 2) = 7; chargecombos(12, 3) = 220; quarterings(4, 4) = 16; blazonorderings(4) =
-    24; fieldsubsets(4) = 16; marshallingpairs(8, 2) = 28; ordinaries(9, 0) = 9; differencingmarks(3, 3) = 9 -/
-theorem fam_heraldry : (((5 : Int) + (2 : Int)) = (7 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((9 : Int) + (0 : Int)) = (9 : Int)) ∧ (((3 : Int) * (3 : Int)) = (9 : Int)) := by decide
+    24; fieldsubsets(4) = 16; marshallingpairs(8, 2) = 28; differencingmarks(3, 3) = 9 -/
+theorem fam_heraldry : (((5 : Int) + (2 : Int)) = (7 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((3 : Int) * (3 : Int)) = (9 : Int)) := by decide
 
 /-- hermeneutics: interpretivelayers(6) = 64; methodcombos(8, 3) = 56; contextfactors(3, 4, 2) = 9;
     principleorderings(5) = 120; ambiguityspread(100, 60) = 40; lensselections(10, 4) = 210; framingchoices(6,
@@ -111,17 +108,15 @@ theorem fam_hermeneutics : (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((Int.ofNa
     scalation(170, 10) = 17 -/
 theorem fam_herpetology : ((fmax (0 : Int) ((30 : Int) - (20 : Int))) = (10 : Int)) ∧ ((fmax (0 : Int) ((15 : Int) - (20 : Int))) = (0 : Int)) ∧ ((((5 : Int) * (1000 : Int)) / (1000 : Int)) = (5 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((100 : Int) / (25 : Int)) = (4 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (20 : Int))) = (30 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (50 : Int))) = (0 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((170 : Int) / (10 : Int)) = (17 : Int)) := by decide
 
-/-- hieroglyphs: signs(700, 1) = 700; determinatives(100, 0) = 100; cartouchepairs(10, 2) = 45; phonemsigns(24,
-    0) = 24; categorysubsets(6) = 64; readingorderings(5) = 120; biliterals(80, 20) = 100; decipheredratio(90,
-    100) = 90 -/
-theorem fam_hieroglyphs : (((700 : Int) * (1 : Int)) = (700 : Int)) ∧ (((100 : Int) + (0 : Int)) = (100 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((24 : Int) + (0 : Int)) = (24 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((80 : Int) + (20 : Int)) = (100 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
+/-- hieroglyphs: cartouchepairs(10, 2) = 45; categorysubsets(6) = 64; readingorderings(5) = 120; biliterals(80,
+    20) = 100; decipheredratio(90, 100) = 90 -/
+theorem fam_hieroglyphs : ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((80 : Int) + (20 : Int)) = (100 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
 
 /-- highlights: active(3, 10) = 30; scroll(250, 1000) = 25; reveal(2, 8) = 25; parallax(50, 200) = 100 -/
 theorem fam_highlights : ((((3 : Int) * (100 : Int)) / (10 : Int)) = (30 : Int)) ∧ ((((250 : Int) * (100 : Int)) / (1000 : Int)) = (25 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (8 : Int)) = (25 : Int)) ∧ ((((50 : Int) * (200 : Int)) / (100 : Int)) = (100 : Int)) := by decide
 
-/-- hinduism: vedas(4, 0) = 4; deitycombos(33, 2) = 528; yogapaths(4, 0) = 4; mantrarepetitions(108, 1) = 108;
-    chakras(7, 0) = 7; versesum(700, 1) = 700; stageorderings(4) = 24; gunasubsets(3) = 8 -/
-theorem fam_hinduism : (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (33 : Int)) (Int.toNat (2 : Int)))) = (528 : Int)) ∧ (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ (((108 : Int) * (1 : Int)) = (108 : Int)) ∧ (((7 : Int) + (0 : Int)) = (7 : Int)) ∧ (((700 : Int) * (1 : Int)) = (700 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int)) := by decide
+/-- hinduism: deitycombos(33, 2) = 528; stageorderings(4) = 24; gunasubsets(3) = 8 -/
+theorem fam_hinduism : ((Int.ofNat (fchoose (Int.toNat (33 : Int)) (Int.toNat (2 : Int)))) = (528 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int)) := by decide
 
 /-- histology: staining(750, 1000) = 75; magnification(4000, 10) = 400; density(1200, 10) = 120; fibrosis(30,
     100) = 30; necrosis(20, 200) = 10; infiltration(900, 3) = 300 -/
@@ -152,9 +147,9 @@ theorem fam_hosting : (((50 : Int) * (3 : Int)) = (150 : Int)) ∧ (((12 : Int) 
 /-- hover: scale(200, 150) = 300; reveal(40, 100) = 40; stagger(5, 30) = 150; trigger(25, 100) = 25 -/
 theorem fam_hover : ((((200 : Int) * (150 : Int)) / (100 : Int)) = (300 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ (((5 : Int) * (30 : Int)) = (150 : Int)) ∧ ((((25 : Int) * (100 : Int)) / (100 : Int)) = (25 : Int)) := by decide
 
-/-- hovercraft: liftpressure(5000, 2) = 2500; skirtarea(40, 1) = 40; payload(2000, 1) = 2000; speed(60, 1) = 60;
-    fanpower(200, 2) = 400; clearance(300, 1) = 300; cushionforce(2500, 40) = 100000; efficiency(70, 100) = 70 -/
-theorem fam_hovercraft : (((5000 : Int) / (2 : Int)) = (2500 : Int)) ∧ (((40 : Int) * (1 : Int)) = (40 : Int)) ∧ (((2000 : Int) * (1 : Int)) = (2000 : Int)) ∧ (((60 : Int) * (1 : Int)) = (60 : Int)) ∧ (((200 : Int) * (2 : Int)) = (400 : Int)) ∧ (((300 : Int) / (1 : Int)) = (300 : Int)) ∧ (((2500 : Int) * (40 : Int)) = (100000 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) := by decide
+/-- hovercraft: liftpressure(5000, 2) = 2500; fanpower(200, 2) = 400; cushionforce(2500, 40) = 100000;
+    efficiency(70, 100) = 70 -/
+theorem fam_hovercraft : (((5000 : Int) / (2 : Int)) = (2500 : Int)) ∧ (((200 : Int) * (2 : Int)) = (400 : Int)) ∧ (((2500 : Int) * (40 : Int)) = (100000 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) := by decide
 
 /-- huffman: averagelength(100, 25) = 4; codelength(10, 3) = 30; compressionratio(800, 200) = 400;
     efficiency(90, 100) = 90; leafcount(15) = 8; savedbits(1000, 300) = 700; savedbits(300, 1000) = 0;
@@ -190,10 +185,10 @@ theorem fam_hydraulics : (((1000 : Int) / (20 : Int)) = (50 : Int)) ∧ (((20 : 
     reservoir(300, 800) = 0 -/
 theorem fam_hydro : (((((100 : Int) * (50 : Int)) * (981 : Int)) / (1000 : Int)) = (4905 : Int)) ∧ (((2000 : Int) / (1000 : Int)) = (2 : Int)) ∧ ((((45 : Int) * (100 : Int)) / (100 : Int)) = (45 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ (((10000 : Int) / (500 : Int)) = (20 : Int)) ∧ (((60 : Int) * (50 : Int)) = (3000 : Int)) ∧ ((((200 : Int) * (100 : Int)) / (1000 : Int)) = (20 : Int)) ∧ ((fmax (0 : Int) ((800 : Int) - (300 : Int))) = (500 : Int)) ∧ ((fmax (0 : Int) ((300 : Int) - (800 : Int))) = (0 : Int)) := by decide
 
-/-- hydrography: depth(1500, 1) = 1500; soundingdensity(10000, 100) = 100; tidalrange(500, 100) = 400;
-    currentspeed(3000, 60) = 50; chartscale(50000, 1000) = 50; shoalcount(12, 8) = 20; surveycoverage(85, 100) =
-    85; isobathinterval(200, 4) = 50 -/
-theorem fam_hydrography : (((1500 : Int) * (1 : Int)) = (1500 : Int)) ∧ (((10000 : Int) / (100 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (100 : Int))) = (400 : Int)) ∧ (((3000 : Int) / (60 : Int)) = (50 : Int)) ∧ (((50000 : Int) / (1000 : Int)) = (50 : Int)) ∧ (((12 : Int) + (8 : Int)) = (20 : Int)) ∧ ((((85 : Int) * (100 : Int)) / (100 : Int)) = (85 : Int)) ∧ (((200 : Int) / (4 : Int)) = (50 : Int)) := by decide
+/-- hydrography: soundingdensity(10000, 100) = 100; tidalrange(500, 100) = 400; currentspeed(3000, 60) = 50;
+    chartscale(50000, 1000) = 50; shoalcount(12, 8) = 20; surveycoverage(85, 100) = 85; isobathinterval(200, 4)
+    = 50 -/
+theorem fam_hydrography : (((10000 : Int) / (100 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (100 : Int))) = (400 : Int)) ∧ (((3000 : Int) / (60 : Int)) = (50 : Int)) ∧ (((50000 : Int) / (1000 : Int)) = (50 : Int)) ∧ (((12 : Int) + (8 : Int)) = (20 : Int)) ∧ ((((85 : Int) * (100 : Int)) / (100 : Int)) = (85 : Int)) ∧ (((200 : Int) / (4 : Int)) = (50 : Int)) := by decide
 
 /-- hydrology: flow(50, 2) = 100; runoff(200, 60) = 120; volume(1000, 5) = 5000; infiltration(30, 100) = 30;
     watershed(12, 50) = 600; retention(750, 1000) = 75; recharge(20, 100) = 2000; drought(40, 200) = 20 -/

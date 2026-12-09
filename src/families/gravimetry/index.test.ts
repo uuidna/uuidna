@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GravimetryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('gravimetry: anomaly, freeaircorrection, bouguercorrection, densitycontrast, gradient, stationspacing, terraincorrection, surveypoints — crossing to geology', async (t) => {
   assert.equal(GravimetryFormulas.anomaly(9810, 9805).value, 5)

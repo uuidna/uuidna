@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { HeatFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 import { hexRegisterOf } from '../../quantum/processing/unit/index.js'
 import { flowFamiliesOf } from '../merkaba/index.js'
 

@@ -2293,6 +2293,27 @@ async function mint(statement: string) {
   console.log(`✓ one-receipt mint — ${id} VERIFIED via ${a.name}, recorded in trials-receipts.json (deterministic: the same statement, the same id)`)
 }
 
+/** THE KEYS A TEXT CITES BY THE PHRASE `theorem <key>`. NOT the Lean definition form. An emitter WRITES
+ *  `theorem <key> : <prop> := by decide`; that is where a theorem is born. Only a bare mention is a citation.
+ *
+ *  A DEFINITION MAY TAKE PARAMETERS. `theorem <key> (app : Nat) : <prop>` is the same birth with a binder between
+ *  the name and the colon, and the first form of this reader knew only the parameterless shape: it read the qpu
+ *  unit's two universal theorems, printed on the unit's page exactly as index.lean states them, as citations of keys
+ *  the ledger does not hold (2026-12-07). A binder is a bracket, then names, then a colon. Prose that follows a key
+ *  with a parenthesis, `theorem <key> (commission 110 = 2)`, has no names-then-colon and stays a citation.
+ *
+ *  DECLARED ABOVE THE COMMAND DISPATCH (2026-12-08). It was a `const` below the dispatch, so `one-receipt citations`
+ *  reached citationsGaps → this reader during module evaluation, before the const initialised, and died on a
+ *  ReferenceError; guard and state import the module first, so they never saw it. A reader the dispatch needs is
+ *  declared before the dispatch. */
+const DEFINITION_TAIL = String.raw`\s*:|\s*[({⦃\[]\s*[A-Za-z_][\w']*(?:\s+[A-Za-z_][\w']*)*\s*:`
+export const citedTheoremKeysOf = (src: string): string[] => {
+  const cited: string[] = []
+  const mention = new RegExp(String.raw`\btheorem ([a-z][a-z0-9]*(?:_[a-z0-9]+){2,})\b(${DEFINITION_TAIL})?`, 'g')
+  for (const m of src.matchAll(mention)) if (!m[2]) cited.push(m[1]!)
+  return cited
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const cmd = process.argv[2]
   if (cmd === 'legal') report('one-receipt legal', legalGaps().gaps, 'the legal record is internally consistent — one license, terms stated, no overclaim, no rate, one identity, every deposit recomputes. Consistency.')
@@ -2402,9 +2423,7 @@ export function citationsGaps(): Gap[] {
     // key out of six and reporting the other five clean.
     for (const blk of src.matchAll(/export const [A-Z_]*THEOREMS\s*=\s*\[([\s\S]*?)\n\]/g))
       for (const m of blk[1].matchAll(/['`"]([a-z0-9_]+)['`"]/g)) declared.add(m[1])
-    // NOT the Lean definition form. An emitter WRITES `theorem <key> : <prop> := by decide`; that is where a
-    // theorem is born. Only a bare mention is a citation.
-    for (const m of src.matchAll(/\btheorem ([a-z][a-z0-9]*(?:_[a-z0-9]+){2,})\b(\s*:)?/g)) if (!m[2]) declared.add(m[1])
+    for (const key of citedTheoremKeysOf(src)) declared.add(key)
     // A FABRICATED CITATION FED TO THE GATE IS A FIXTURE.ts asserts that a
     // deliberately made-up key scores 0, which REQUIRES a key no ledger will ever hold. (This note named that
     // key in its first draft and the provenance audit rightly flagged the note itself — a comment is not exempt
@@ -2442,9 +2461,19 @@ export function citationsGaps(): Gap[] {
  *  nothing about time, light or verification, so the name is doing work the algebra never does. This is distinct
  *  from vacuousGaps (a proposition true regardless of content) and from a real table entry like (1*2) % 9 = 2,
  *  which computes: the test is that EVERY conjunct compares two bare literals with no operation between them. */
-export function literalGaps(): Gap[] {
+/** The clause the finder reads as a bare literal-vs-literal comparison: an optional paren, a literal, one comparison
+ *  operator, a literal. The operator set carries BOTH spellings of each comparison — the unicode glyph and its ASCII
+ *  twin — because a Lean statement may write `3 ≥ 1` or `3 >= 1`, and a finder blind to one spelling lets the shape
+ *  through under it (mombh_verified_ne_solved reached the ledger as `(3 >= 1) ∧ (0 < 1) ∧ (30 > 3)`, caught 2026-12-08).
+ *  Two-char twins lead the alternation so `>` never matches ahead of `>=`. A function, not a module const, so the
+ *  command dispatch above can call literalGaps() before this line without a TDZ. */
+export function bareLiteralClause(): RegExp {
   const LIT = String.raw`(?:\(\s*\d+\s*:\s*Nat\s*\)|\d+)`
-  const clause = new RegExp('^\\s*\\(?\\s*' + LIT + '\\s*(?:≠|<|>|≤|≥|=)\\s*' + LIT + '\\s*\\)?\\s*$')
+  const OP = '>=|<=|!=|≠|≤|≥|<|>|='
+  return new RegExp('^\\s*\\(?\\s*' + LIT + '\\s*(?:' + OP + ')\\s*' + LIT + '\\s*\\)?\\s*$')
+}
+export function literalGaps(): Gap[] {
+  const clause = bareLiteralClause()
   return theorems()
     .filter((t) => t.statement.split('∧').every((c) => clause.test(c.trim())))
     .map((t) => ({

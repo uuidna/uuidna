@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TectonicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('tectonics: spreadingrate, straindrate, displacement, slip, convergence, elevation, stress, platevelocity — crossing to seismology', async (t) => {
   assert.equal(TectonicsFormulas.spreadingrate(100, 2).value, 50, 'mm of seafloor per year')

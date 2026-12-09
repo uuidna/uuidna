@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { VerificationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('verification: assertions, casecombos, stateorderings, coveragepct, invariantsubsets, counterexamples, proofobligations, passrate — crossing to logic', async (t) => {
   assert.equal(VerificationFormulas.assertions(50, 3).value, 150)

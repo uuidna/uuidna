@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WelfareFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('welfare: poverty, gini, benefit, coverage, replacement, dependency, mobility, transfer — crossing to econ', async (t) => {
   assert.equal(WelfareFormulas.poverty(25, 100).value, 25, 'a quarter below the line')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { KerningFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('kerning: pairadjust, tracking, emratio, sidebearing, advancewidth, wordspacing, units, optical — crossing to typography', async (t) => {
   assert.equal(KerningFormulas.pairadjust(120, 40).value, 80, 'default spacing pulled in by the kern')

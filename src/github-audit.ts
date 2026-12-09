@@ -115,3 +115,113 @@ export const githubAudit = async (owner: string, repos: readonly { name: string;
   const all = audited.flatMap((r) => r.checks)
   return { owner, repos: audited, checked: all.length, failed: all.filter((c) => !c.ok && !c.unread).length, unread: all.filter((c) => c.unread).length }
 }
+
+// ── FINDINGS BECOME ISSUES (the captain, 2026-12-05: "update the pipeline to catch and fix them immediately").
+//
+// The artefact alone told nobody. It is written at the end of the research desk, behind every step that can fail, so
+// while that desk was red it went stale: next.yml failed twice a day from 2026-11-28 and research.yml from 2026-12-02
+// with lean/github-audit.json last refreshed on 2026-11-09. An issue is what GitHub itself notifies about, assigns,
+// and closes with the commit that fixes it, so each finding the audit READ as failing becomes one issue in the
+// repository it concerns.
+//
+// THE TITLE IS THE KEY. It names the repository, the check and, for a workflow, the file, and carries no count, so the
+// same finding keeps the same title while it lasts and is never filed twice: the open issues the audit has just read
+// are compared by title. Open issues and open pull requests are not filed as issues (they already are what an issue
+// would be, and an issue about open issues would count itself). An unread check files nothing and closes nothing.
+// An audit issue closed as "not planned" is the recorded reason a finding stays; it is not filed again.
+//
+// NOTHING IS FILED ON WHAT WAS NOT READ. GitHub answers one page of open issues and pull requests together; a full
+// page may hide the audit's own issue, and filing then would file the same finding again on every run. Where a
+// repository's page is full the finding is named as unfiled and the run fails; where its issues were not read at
+// all, the finding is filed at home, whose open issues were.
+export type AuditIssue = { repo: string; title: string; body: string }
+export type IssueClose = { repo: string; number: number; title: string; because: string }
+export type IssuePlan = { file: AuditIssue[]; close: IssueClose[]; unfiled: string[] }
+export type Post = (method: 'POST' | 'PATCH', path: string, payload: Record<string, string>) => ApiAnswer | Promise<ApiAnswer>
+
+const PREFIX = 'github-audit: '
+const PER_ITEM = 'workflows on the default branch'
+const ALREADY_ISSUES = new Set(['issues', 'pull requests'])
+const PAGE = 100
+
+/** issueTitle(repo, check, item?) → the stable title of one finding */
+export const issueTitle = (repo: string, check: string, item?: string): string => `${PREFIX}${repo} — ${check}${item === undefined ? '' : `: ${item}`}`
+
+const bodyOf = (owner: string, r: RepoAudit, c: AuditCheck, item?: string): string => [
+  `What GitHub holds against \`${owner}/${r.repo}\` (${r.visibility}, default branch \`${r.branch}\`), read by the audit in \`src/github-audit.ts\` of \`${owner}/${owner}\`.`,
+  '',
+  item === undefined ? `**${c.name}**: ${c.measured}` : `**${c.name}**: \`${item}\` fails on \`${r.branch}\` (${c.measured})`,
+  '',
+  `What clears it: ${c.why}.`,
+  ...(item === undefined && c.items?.length ? ['', ...c.items.map((i) => `- ${i}`)] : []),
+  '',
+  'The audit closes this issue when the finding clears. Closed as "not planned", it records that the finding stays, and the audit does not file it again.',
+].join('\n')
+
+/** issuePlan(audit, home, declined) → the issues to file and the issues to close. `home` is the repository the audit
+ *  runs in, where an issue lands when its own repository refuses the write; `declined` holds the titles of audit
+ *  issues closed as not planned */
+export const issuePlan = (audit: GithubAudit, home: string, declined: ReadonlySet<string> = new Set()): IssuePlan => {
+  const openIn = new Map<string, { number: number; title: string }[]>()
+  for (const r of audit.repos) {
+    const items = r.checks.find((c) => c.name === 'issues')?.items ?? []
+    openIn.set(r.repo, items.flatMap((i) => { const m = /^#(\d+) (.*)$/s.exec(i); return m && m[2]!.startsWith(PREFIX) ? [{ number: Number(m[1]), title: m[2]! }] : [] }))
+  }
+  const tracked = (repo: string, title: string): boolean => [repo, home].some((at) => (openIn.get(at) ?? []).some((i) => i.title === title))
+  const checkOf = (repo: string, name: string): AuditCheck | undefined => audit.repos.find((r) => r.repo === repo)?.checks.find((c) => c.name === name)
+  const unreadIssues = (repo: string): boolean => checkOf(repo, 'issues')?.unread === true
+  const fullPage = (repo: string): boolean => (checkOf(repo, 'issues')?.items?.length ?? 0) + (checkOf(repo, 'pull requests')?.items?.length ?? 0) >= PAGE
+
+  const findings: AuditIssue[] = []
+  for (const r of audit.repos) for (const c of r.checks) {
+    if (c.ok || c.unread || ALREADY_ISSUES.has(c.name)) continue
+    if (c.name === PER_ITEM) for (const item of c.items ?? []) findings.push({ repo: r.repo, title: issueTitle(r.repo, c.name, item), body: bodyOf(audit.owner, r, c, item) })
+    else findings.push({ repo: r.repo, title: issueTitle(r.repo, c.name), body: bodyOf(audit.owner, r, c) })
+  }
+  const standing = new Set(findings.map((f) => f.title))
+
+  const close: IssueClose[] = []
+  for (const [repo, open] of openIn) for (const i of open) {
+    if (standing.has(i.title)) continue
+    const m = /^(\S+) — (.+)$/s.exec(i.title.slice(PREFIX.length))
+    const check = m ? audit.repos.find((r) => r.repo === m[1])?.checks.find((c) => c.name === m[2]!.split(': ')[0]) : undefined
+    // closed only on evidence: the check it names was read this run and no longer holds the finding
+    if (check && !check.unread) close.push({ repo, number: i.number, title: i.title, because: `${check.name}: ${check.measured}` })
+  }
+  const file: AuditIssue[] = [], unfiled: string[] = []
+  for (const f of findings) {
+    if (tracked(f.repo, f.title) || declined.has(f.title)) continue
+    const at = unreadIssues(f.repo) ? home : f.repo
+    const hidden = [...new Set([at, home])].find((repo) => fullPage(repo) || unreadIssues(repo))
+    if (hidden === undefined) file.push({ ...f, repo: at })
+    else unfiled.push(`${f.title}: the open issues of ${hidden} were not all read, so filing could file it twice`)
+  }
+  return { file, close, unfiled }
+}
+
+/** declinedIn(closed) → the titles of audit issues closed as not planned, from a repository's closed issues */
+export const declinedIn = (closed: ApiAnswer): string[] =>
+  list(closed).filter((i) => !i.pull_request && i.state_reason === 'not_planned' && String(i.title).startsWith(PREFIX)).map((i) => String(i.title))
+
+/** applyIssuePlan(owner, home, plan, post, note) → what was filed, closed, and refused. `post` is the injected write,
+ *  answering as `api` does; `note` is appended to each new issue's body (the run that filed it) */
+export const applyIssuePlan = async (owner: string, home: string, plan: IssuePlan, post: Post, note = ''): Promise<{ filed: string[]; closed: string[]; failed: string[] }> => {
+  const filed: string[] = [], closed: string[] = [], failed: string[] = []
+  for (const i of plan.file) {
+    const payload = { title: i.title, body: i.body + note }
+    let at = i.repo
+    let answer = await post('POST', `repos/${owner}/${at}/issues`, payload)
+    // the token that may write at home often may not write elsewhere: the finding is filed at home rather than lost
+    if (isError(answer) && at !== home) { at = home; answer = await post('POST', `repos/${owner}/${at}/issues`, payload) }
+    if (isError(answer)) failed.push(`${i.title}: ${answer.error}`)
+    else filed.push(`${owner}/${at}#${String((answer as { number?: unknown }).number)} ${i.title}`)
+  }
+  for (const c of plan.close) {
+    const at = `repos/${owner}/${c.repo}/issues/${c.number}`
+    const said = await post('POST', `${at}/comments`, { body: `Cleared. The audit now reads ${c.because}.` })
+    const answer = isError(said) ? said : await post('PATCH', at, { state: 'closed', state_reason: 'completed' })
+    if (isError(answer)) failed.push(`${c.title}: ${answer.error}`)
+    else closed.push(`${owner}/${c.repo}#${c.number} ${c.title}`)
+  }
+  return { filed, closed, failed }
+}

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ZoningFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('zoning: far, coverage, setback, density, height, parking, openspace, lotsize — crossing to governance', async (t) => {
   assert.equal(ZoningFormulas.far(15000, 10000).value, 150, 'a 1.5 floor-area ratio as a percentage')

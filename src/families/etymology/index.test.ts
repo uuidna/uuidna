@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EtymologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('etymology: cognaterate, borrowingshare, rootdepth, soundchange, attestationage, derivationchain, loanratio, reconstructionscore — crossing to linguistics', async (t) => {
   assert.equal(EtymologyFormulas.cognaterate(300, 1000).value, 30, 'three in ten words are cognate')

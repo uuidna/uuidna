@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BalletFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('ballet: positions, barreexercises, turnrotations, jumpheight, sequenceorderings, portpairs, tempobpm, balancemargin — crossing to kinematics', async (t) => {
   assert.equal(BalletFormulas.positions(5, 0).value, 5)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CombinatoricsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('combinatorics: factorial, permutations, combinations, stars, derangement, catalan, multichoose, binomial — crossing to statistics', async (t) => {
   assert.equal(CombinatoricsFormulas.factorial(5).value, 120, 'five items in order')

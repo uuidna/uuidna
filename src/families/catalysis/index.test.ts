@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CatalysisFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('catalysis: turnover, frequency, selectivity, activation, conversion, loading, rate, surface — crossing to chemistry', async (t) => {
   assert.equal(CatalysisFormulas.turnover(1000, 5).value, 200, 'turnovers per catalyst site')

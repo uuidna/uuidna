@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PlatonicFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** The five solids, each a trinity (V, E, F) under Euler's one law, paired by duality — the trinity pairs. */
 test('platonic: Euler holds for every solid, the duals are the trinity pairs, the tetrahedron is self-dual', async (t) => {

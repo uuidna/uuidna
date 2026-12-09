@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SurveyingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('surveying: bearing, traverse, elevation, grade, area, contour, offset, closure — crossing to civil', async (t) => {
   assert.equal(SurveyingFormulas.bearing(100, 90).value, 190, 'forward bearing wrapped to the circle')

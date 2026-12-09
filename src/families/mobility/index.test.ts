@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MobilityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('mobility: modeshare, commutetime, triprate, accessibility, congestion, vehicleoccupancy, farecost, networkcoverage — crossing to logistics', async (t) => {
   assert.equal(MobilityFormulas.modeshare(45, 100).value, 45, 'mode carries 45% of trips')

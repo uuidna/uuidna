@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FourierFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('fourier: binwidth, fftoperations, frequencyresolution, fundamentalfrequency, harmonics, leakage, nyquist, spectralpower — crossing to signal', async (t) => {
   assert.equal(FourierFormulas.binwidth(44100, 441).value, 100, 'a bin per hertz')

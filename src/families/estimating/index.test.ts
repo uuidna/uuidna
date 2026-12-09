@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EstimatingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('estimating: takeoff, labor, material, overhead, markup, contingency, unitcost, bid — crossing to construction', async (t) => {
   assert.equal(EstimatingFormulas.takeoff(500, 3).value, 1500, 'quantity off the drawings')

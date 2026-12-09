@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { VirtualizationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('virtualization: overcommit, density, consolidation, ballooning, vcpu, allocation, overhead, migration — crossing to concurrency', async (t) => {
   assert.equal(VirtualizationFormulas.overcommit(32, 8).value, 400, '4x overcommit as a percentage')

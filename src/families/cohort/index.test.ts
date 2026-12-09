@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CohortFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cohort: retention, size, engagement, revenue, stickiness, maturation, comparison, decay — crossing to analytics', async (t) => {
   assert.equal(CohortFormulas.retention(850, 1000).value, 85, 'eight-five percent stay')

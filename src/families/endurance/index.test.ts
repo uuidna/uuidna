@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EnduranceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('endurance: vo2proxy, timetoexhaustion, aerobicratio, lactatethreshold, heartratereserve, trainingload, distancecapacity, fatigueindex — crossing to physiology', async (t) => {
   assert.equal(EnduranceFormulas.vo2proxy(3500, 70).value, 50)

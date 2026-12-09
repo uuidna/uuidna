@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ShintoFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('shinto: kamicount, shrinecombos, ritualstages, purificationtypes, festivaldays, offeringsubsets, prayerpairs, harmonyratio — crossing to anthropology', async (t) => {
   assert.equal(ShintoFormulas.kamicount(8, 1000).value, 8000)

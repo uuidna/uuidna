@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PropertyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('property: ltv, cap rate, mortgage, instalment, stamp duty, equity, affordability — crossing to law', async (t) => {
   assert.equal(PropertyFormulas.ltv(80000, 100000).value, 80, 'an 80% loan-to-value')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FeedbackFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('feedback: closedloopgain, dampingratio, errorsignal, looptransfer, overshoot, sensitivity, settlingtime, steadystateerror — crossing to control', async (t) => {
   assert.equal(FeedbackFormulas.closedloopgain(1000, 9).value, 100, 'the gain the loop settles to')

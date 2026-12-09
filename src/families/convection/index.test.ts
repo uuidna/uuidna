@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ConvectionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('convection: heatflux, coefficient, reynolds, prandtl, grashof, rayleigh, filmtemp, boundarylayer — crossing to thermodynamics', async (t) => {
   assert.equal(ConvectionFormulas.heatflux(10, 5, 20).value, 1000, 'heat a surface sheds')

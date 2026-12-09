@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BreedingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('breeding: heritability, inbreeding, selectiondifferential, geneticgain, breedingvalue, effectivepopulation, conceptionrate, progenycount — crossing to zoology', async (t) => {
   assert.equal(BreedingFormulas.heritability(40, 100).value, 40, 'genetic over phenotypic variance')

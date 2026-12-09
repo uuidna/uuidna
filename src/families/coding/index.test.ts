@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CodingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('coding: coderate, redundancy, hammingdistance, blocklength, errorcorrection, codingefficiency, parityanbits, overhead — crossing to signal', async (t) => {
   assert.equal(CodingFormulas.coderate(4, 7).value, 57, 'Hamming(7,4) rate')

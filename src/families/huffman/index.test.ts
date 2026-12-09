@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HuffmanFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('huffman: averagelength, codelength, compressionratio, efficiency, leafcount, savedbits, treenodes, weightedpath — crossing to signal', async (t) => {
   assert.equal(HuffmanFormulas.averagelength(100, 25).value, 4, 'four bits a symbol')

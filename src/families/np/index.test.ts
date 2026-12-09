@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { NpFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** CERTIFICATES AND WIDTHS, EXACT. A Subset Sum certificate is checked in one pass; an adjacency bit read in logspace;
  *  the inductive-counting time is n^5 and its space the bits of n (NL = co-NL); a Shor work register is bits(N) + 2

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TracingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('tracing: spancount, criticalpath, samplerate, latencybudget, fanout, tracedepth, overhead, tailsampling — crossing to observability', async (t) => {
   assert.equal(TracingFormulas.spancount(50, 12).value, 600, 'spans across the services a trace touches')

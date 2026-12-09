@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SoilscienceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('soilscience: porosity, bulkdensity, fieldcapacity, cationexchange, organicmatter, infiltration, salinity, texture — crossing to ecology', async (t) => {
   assert.equal(SoilscienceFormulas.porosity(130, 265).value, 50, 'half the volume is pore space')

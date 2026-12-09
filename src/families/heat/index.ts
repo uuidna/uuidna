@@ -1,6 +1,6 @@
-import { leanSource } from '../../quantum/processing/unit/lean.js'
+import { leanSource } from '../../quantum/processing/unit/lean/index.js'
 import { facesOf, hexFamiliesOf, hexRegisterOf } from '../../quantum/processing/unit/index.js'
-import { leanCallOf, leanModelOf } from '../../quantum/processing/unit/lean-eval.js'
+import { leanCallOf, leanModelOf } from '../../quantum/processing/unit/leaneval/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { flowFamiliesOf } from '../merkaba/index.js'
 import { chooseOf, mintOf, latticeNamesOf, tenOf } from '../../quantum/processing/unit/index.js'

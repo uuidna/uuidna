@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TeleologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('teleology: endscount, meanschains, goalpairs, causallevels, finalcauses, purposesubsets, orderingpaths, directednessratio — crossing to philosophy', async (t) => {
   assert.equal(TeleologyFormulas.endscount(3, 2).value, 5)

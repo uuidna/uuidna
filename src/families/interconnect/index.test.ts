@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { InterconnectFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('interconnect: lanes, bandwidth, line coding, topology and the link picture — crossing to hardware', async (t) => {
   assert.equal(InterconnectFormulas.lanes(4, 16).value, 64, 'links × lanes-per-link')

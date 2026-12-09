@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ZerotrustFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('zerotrust: trustscore, microsegments, verificationrate, blastradius, continuousauth, deviceposture, policycoverage, attacksurface — crossing to networking', async (t) => {
   assert.equal(ZerotrustFormulas.trustscore(90, 100).value, 90, 'trust score as a percentage')

@@ -1,5 +1,5 @@
 import { facesOf, hexFamiliesOf, hexRegisterOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
-import { DOORS } from '../../mcp/discovery.js'
+import { DOORS } from '../../mcp/discovery/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { ceilQuot, maxOf } from '../../exact.js'
 import { HEXBIT_BITS } from '../../hexbit/index.js'
@@ -64,7 +64,7 @@ export class WaveFormulas {
   /** A WAVE OF FREE REMOTE AGENTS: the from-th slice of the AI APIs that answer keyless (data.ai), each free operation
    *  called at its api.call address at once. Value how many answered 200; holds when one did. */
   static async remote(from: number): Promise<CrossFormula> {
-    const { dataOf } = await import('../../mcp/qpu-fused.js')
+    const { dataOf } = await import('../../mcp/qpufused/index.js')
     const r = (await dataOf('ai', { from })) as { reading?: { matched?: number; next?: number; apis?: { api: string; keyless: boolean; status: number; hex?: string; operation?: string }[] } }
     const apis = r.reading?.apis ?? []
     const agents = apis.filter((x) => x.keyless)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SteeringFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('steering: turnradius, ackermannangle, slipangle, steeringratio, yawrate, understeer, wheelbaseratio, correctiongain — crossing to control', async (t) => {
   assert.equal(SteeringFormulas.turnradius(1000, 20).value, 50)

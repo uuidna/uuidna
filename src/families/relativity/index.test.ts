@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RelativityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('relativity: energy, dilation, lorentz, momentum, redshift, curvature, horizon, interval — crossing to gravity', async (t) => {
   assert.equal(RelativityFormulas.energy(2, 300).value, 600, 'E = mc² proxy')

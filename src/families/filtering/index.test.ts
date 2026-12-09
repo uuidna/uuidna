@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FilteringFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('filtering: cutoff, passband, stopband, rolloff, order, groupdelay, attenuation, bandwidth — crossing to signal', async (t) => {
   assert.equal(FilteringFormulas.cutoff(48000, 4).value, 12000, 'a quarter of the sample rate')

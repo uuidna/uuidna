@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TransitFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('transit: ridership, frequency, loadfactor, ontime, coverage, farebox, headway, span — crossing to transport', async (t) => {
   assert.equal(TransitFormulas.ridership(500, 40).value, 20000, 'a day of riders')

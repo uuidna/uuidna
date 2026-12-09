@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AutomotiveFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('automotive: power, economy, acceleration, braking, displacement, emissions, ratio, range — crossing to transport', async (t) => {
   assert.equal(AutomotiveFormulas.power(300, 5252).value, 300, 'horsepower proxy')

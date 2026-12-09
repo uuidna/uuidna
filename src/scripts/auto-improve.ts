@@ -43,6 +43,7 @@ import { join } from 'node:path'
 import { ROOT, GENERATOR_HEAP } from './api.js'
 import { acquire, release, currentWriter } from './one-writer.js'
 import { sha256 } from '../sha256.js'
+import { failureReport } from '../failure-report.js'
 
 /** THE GENERATORS THIS DRIVES, and the derived files each is responsible for. Deliberately a SHORT, NAMED list
  *  rather than "every gen-* on disk": a generator that writes into another session's paths would turn this into
@@ -203,7 +204,8 @@ try {
         failed = true
         const err = e as { stdout?: string; stderr?: string; message?: string }
         console.error('  ✗ docs — vitepress build FAILED:')
-        console.error('      ' + (err.stderr || err.stdout || err.message || 'unknown').trim().split('\n').slice(-8).join('\n      '))
+        // the head names the cause and the tail the place; the tail alone was eight frames of the bundler's stack
+        console.error('      ' + failureReport(err.stderr || err.stdout || err.message || '').join('\n      '))
         console.error('  If this is ERR_MODULE_NOT_FOUND on a .vitepress/.temp chunk, a PEER built concurrently —')
         console.error('  this run held the writer lock, so the other build was started by something that does not take it.')
       }

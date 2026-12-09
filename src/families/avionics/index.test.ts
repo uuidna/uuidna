@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AvionicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('avionics: airspeed, altitudehold, headingerror, glidepath, fuelflow, climbrate, transponder, navtolerance — crossing to aerodynamics', async (t) => {
   assert.equal(AvionicsFormulas.airspeed(4500, 9).value, 500, 'knots over the leg')

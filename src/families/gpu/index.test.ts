@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GpuFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('gpu: cores, warps, occupancy, FLOPS, bandwidth and the roofline model — crossing to hardware', async (t) => {
   assert.equal(GpuFormulas.cores(128, 64).value, 8192, 'SMs × per-SM cores')

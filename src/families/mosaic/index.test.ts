@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MosaicFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('mosaic: tilecount, tessellationangle, groutratio, colorcombos, symmetryorderings, gridcells, tilesubsets, coverage — crossing to geometry', async (t) => {
   assert.equal(MosaicFormulas.tilecount(40, 30).value, 1200)

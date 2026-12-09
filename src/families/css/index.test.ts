@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CssFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('css: the Tailwind/shadcn design tokens as arithmetic — spacing, rem, type, screens, radius, contrast', async (t) => {
   assert.equal(CssFormulas.spacing(4).value, 16, 'p-4 is 16px (4 × 0.25rem)')

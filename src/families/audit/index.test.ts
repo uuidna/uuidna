@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { AuditFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** COMPLIANCE AS FUSION, EXACT. Each formula fuses a few standards' scores: GDPR+ISO+NIST as a plain mean, healthcare
  *  and payment as the weighted sums their frameworks state (HIPAA 0.4 / SOC2 0.35 / NIST 0.25; PCI-DSS 0.45 / CIS 0.3 /

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WindpowerFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('windpower: turbineoutput, sweptarea, capacityfactor, cutinspeed, ratedpower, tipspeedratio, farmoutput, availability — crossing to energy', async (t) => {
   assert.equal(WindpowerFormulas.turbineoutput(2, 1000).value, 2000)

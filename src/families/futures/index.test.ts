@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FuturesFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('futures: forwardprice, basis, marginrequirement, contractvalue, rollyield, notional, maintenancemargin, settlementprice — crossing to trading', async (t) => {
   assert.equal(FuturesFormulas.forwardprice(100, 5, 2).value, 110, 'spot carried two periods')

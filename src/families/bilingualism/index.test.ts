@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BilingualismFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('bilingualism: balanceindex, codeswitchrate, dominanceratio, exposurehours, interferencerate, lexicalaccess, proficiencygap, transferrate — crossing to cognition', async (t) => {
   assert.equal(BilingualismFormulas.balanceindex(60, 40).value, 80, 'near-balanced bilingual')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AssessmentFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('assessment: score, percentile, gradecurve, passrate, weightedmean, rubricscore, masterylevel, improvement — crossing to pedagogy', async (t) => {
   assert.equal(AssessmentFormulas.score(45, 50).value, 90, 'forty-five of fifty correct')

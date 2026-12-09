@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LogogramFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('logogram: symbols, compoundpairs, radicals, strokeorderings, semanticsubsets, readingsper, frequencyrank, literacyratio — crossing to combinatorics', async (t) => {
   assert.equal(LogogramFormulas.symbols(2000, 1).value, 2000)

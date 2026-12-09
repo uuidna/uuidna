@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhoneticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('phonetics: formant, pitch, rate, voicing, duration, intensity, sonority, vowels — crossing to linguistics', async (t) => {
   assert.equal(PhoneticsFormulas.formant(2400, 3).value, 800, 'a formant over its harmonic')

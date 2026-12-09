@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DrillingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('drilling: ropenetration, mudweight, torque, wob, hydrostatic, annular, bitlife, kick — crossing to geology', async (t) => {
   assert.equal(DrillingFormulas.ropenetration(1200, 10).value, 120, 'footage per hour on bottom')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HematocritFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('hematocrit: packedcellvolume, mcv, mch, mchc, redcellcount, hemoglobinratio, plasmafraction, bloodviscosity — crossing to hematology', async (t) => {
   assert.equal(HematocritFormulas.packedcellvolume(45, 100).value, 45, 'packed cells are 45% of whole blood')

@@ -17,9 +17,9 @@ def fgcd : Nat → Nat → Nat → Nat
     surfacebrightness(5000, 100) = 50; metallicity(2, 100) = 2; metallicity(50, 200) = 25 -/
 theorem fam_galactic : (((60000 : Int) / (300 : Int)) = (200 : Int)) ∧ (((200 : Int) * (300 : Int)) = (60000 : Int)) ∧ (((10000 : Int) / (4 : Int)) = (2500 : Int)) ∧ (((50 : Int) * (1000 : Int)) = (50000 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) * (500 : Int)) = (50000 : Int)) ∧ ((((2 : Int) * (60000 : Int)) / (300 : Int)) = (400 : Int)) ∧ (((5000 : Int) / (100 : Int)) = (50 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (200 : Int)) = (25 : Int)) := by decide
 
-/-- galaxy: stars(100, 1000) = 100000; arms(4, 0) = 4; diameter(100, 1000) = 100000; redshift(70, 1000) = 70;
-    types(3, 0) = 3; clusters(50, 20) = 1000; blackholes(1, 0) = 1; combos(6, 2) = 15 -/
-theorem fam_galaxy : (((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ (((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ ((((70 : Int) * (1000 : Int)) / (1000 : Int)) = (70 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((50 : Int) * (20 : Int)) = (1000 : Int)) ∧ (((1 : Int) + (0 : Int)) = (1 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- galaxy: stars(100, 1000) = 100000; diameter(100, 1000) = 100000; redshift(70, 1000) = 70; clusters(50, 20) =
+    1000; combos(6, 2) = 15 -/
+theorem fam_galaxy : (((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ (((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ ((((70 : Int) * (1000 : Int)) / (1000 : Int)) = (70 : Int)) ∧ (((50 : Int) * (20 : Int)) = (1000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- gaming: framerate(3600, 60) = 60; score(1500, 3) = 4500; winrate(45, 60) = 75; kd(30, 12) = 250; xp(10, 100)
     = 10000; damage(50, 20) = 30; damage(20, 50) = 0; accuracy(80, 100) = 80 -/
@@ -48,9 +48,9 @@ theorem fam_gearing : (((60 : Int) / (20 : Int)) = (3 : Int)) ∧ (((10 : Int) *
     4) = 20; pasteclarity(70, 100) = 70 -/
 theorem fam_gelatinization : ((fmax (60 : Int) (65 : Int)) = (65 : Int)) ∧ ((((300 : Int) * (100 : Int)) / (100 : Int)) = (300 : Int)) ∧ ((((150 : Int) * (100 : Int)) / (100 : Int)) = (150 : Int)) ∧ (((200 : Int) * (3 : Int)) = (600 : Int)) ∧ ((((85 : Int) * (100 : Int)) / (100 : Int)) = (85 : Int)) ∧ ((fmax (0 : Int) ((95 : Int) - (50 : Int))) = (45 : Int)) ∧ (((5 : Int) * (4 : Int)) = (20 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) := by decide
 
-/-- gematria: lettervalue(22, 1) = 22; wordtotal(10, 20, 30) = 60; equivalences(22, 2) = 231; cipherorderings(5)
-    = 120; alphabetsize(22, 0) = 22; valuesum(400, 1) = 400; reductionmod(60, 9) = 6 -/
-theorem fam_gematria : (((22 : Int) * (1 : Int)) = (22 : Int)) ∧ ((((10 : Int) + (20 : Int)) + (30 : Int)) = (60 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (22 : Int)) (Int.toNat (2 : Int)))) = (231 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((22 : Int) + (0 : Int)) = (22 : Int)) ∧ (((400 : Int) * (1 : Int)) = (400 : Int)) ∧ (((60 : Int) % (9 : Int)) = (6 : Int)) := by decide
+/-- gematria: wordtotal(10, 20, 30) = 60; equivalences(22, 2) = 231; cipherorderings(5) = 120; reductionmod(60,
+    9) = 6 -/
+theorem fam_gematria : ((((10 : Int) + (20 : Int)) + (30 : Int)) = (60 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (22 : Int)) (Int.toNat (2 : Int)))) = (231 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((60 : Int) % (9 : Int)) = (6 : Int)) := by decide
 
 /-- genealogy: generations(400, 25) = 16; descendants(10) = 1024; lineagepaths(5) = 120; ancestorsatdepth(4) =
     16; siblingpairs(6, 2) = 15; cousindegree(8, 2) = 6; marriagelinks(12, 2) = 24; branchingfactor(1024, 10) =
@@ -62,9 +62,9 @@ theorem fam_genealogy : (((400 : Int) / (25 : Int)) = (16 : Int)) ∧ (((2 : Int
     1000) = 98 -/
 theorem fam_genetics : (((300 : Int) / (3 : Int)) = (100 : Int)) ∧ ((((410 : Int) * (100 : Int)) / (1000 : Int)) = (41 : Int)) ∧ ((((3 : Int) * (100 : Int)) / (4 : Int)) = (75 : Int)) ∧ ((((5 : Int) * (1000000 : Int)) / (1000000 : Int)) = (5 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((20000 : Int) * (2 : Int)) = (40000 : Int)) ∧ (((3000000000 : Int) / (100000000 : Int)) = (30 : Int)) ∧ ((((986 : Int) * (100 : Int)) / (1000 : Int)) = (98 : Int)) := by decide
 
-/-- genome: basepairs(3000, 1000) = 3000000; genes(20000, 1) = 20000; codons(3000, 3) = 1000; chromosomes(23, 0)
-    = 23; gcpct(41, 100) = 41; mutations(1000, 100) = 10; reads(1000, 150) = 150000; combos(8, 2) = 28 -/
-theorem fam_genome : (((3000 : Int) * (1000 : Int)) = (3000000 : Int)) ∧ (((20000 : Int) * (1 : Int)) = (20000 : Int)) ∧ (((3000 : Int) / (3 : Int)) = (1000 : Int)) ∧ (((23 : Int) + (0 : Int)) = (23 : Int)) ∧ ((((41 : Int) * (100 : Int)) / (100 : Int)) = (41 : Int)) ∧ (((1000 : Int) / (100 : Int)) = (10 : Int)) ∧ (((1000 : Int) * (150 : Int)) = (150000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+/-- genome: basepairs(3000, 1000) = 3000000; codons(3000, 3) = 1000; gcpct(41, 100) = 41; mutations(1000, 100) =
+    10; reads(1000, 150) = 150000; combos(8, 2) = 28 -/
+theorem fam_genome : (((3000 : Int) * (1000 : Int)) = (3000000 : Int)) ∧ (((3000 : Int) / (3 : Int)) = (1000 : Int)) ∧ ((((41 : Int) * (100 : Int)) / (100 : Int)) = (41 : Int)) ∧ (((1000 : Int) / (100 : Int)) = (10 : Int)) ∧ (((1000 : Int) * (150 : Int)) = (150000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- genomics: coverage(3000, 100) = 30; gccontent(50, 100) = 50; snp(10, 1000000) = 10; heterozygosity(5, 100) =
     5; assembly(50, 200) = 25; mutation(100, 10) = 10; synteny(8, 10) = 80 -/
@@ -88,13 +88,13 @@ theorem fam_geodesy : (((((298 : Int) - (297 : Int)) * (10000 : Int)) / (298 : I
     45; connectivity(120, 40) = 300 -/
 theorem fam_geography : (((10000 : Int) / (50 : Int)) = (200 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((3 : Int) * (111 : Int)) = (333 : Int)) ∧ (((40 : Int) * (25 : Int)) = (1000 : Int)) ∧ ((fmax (0 : Int) ((8848 : Int) - (5300 : Int))) = (3548 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (200 : Int))) = (0 : Int)) ∧ (((9000 : Int) / (30 : Int)) = (300 : Int)) ∧ ((((45 : Int) * (100 : Int)) / (100 : Int)) = (45 : Int)) ∧ ((((120 : Int) * (100 : Int)) / (40 : Int)) = (300 : Int)) := by decide
 
-/-- geology: depth(10, 25) = 250; porosity(30, 120) = 25; age(5730, 3) = 17190; density(2700, 1) = 2700;
-    erosion(500, 100) = 5; grade(15, 200) = 7 -/
-theorem fam_geology : (((10 : Int) * (25 : Int)) = (250 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int)) ∧ (((5730 : Int) * (3 : Int)) = (17190 : Int)) ∧ (((2700 : Int) / (1 : Int)) = (2700 : Int)) ∧ (((500 : Int) / (100 : Int)) = (5 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (200 : Int)) = (7 : Int)) := by decide
+/-- geology: depth(10, 25) = 250; porosity(30, 120) = 25; age(5730, 3) = 17190; erosion(500, 100) = 5; grade(15,
+    200) = 7 -/
+theorem fam_geology : (((10 : Int) * (25 : Int)) = (250 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int)) ∧ (((5730 : Int) * (3 : Int)) = (17190 : Int)) ∧ (((500 : Int) / (100 : Int)) = (5 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (200 : Int)) = (7 : Int)) := by decide
 
 /-- geometry: area(10, 4) = 20; perimeter(6, 5) = 30; rectangle(8, 3) = 24; circle(10) = 314; volume(24, 5) =
-    120; pythagorean(3, 4) = 25; angle(720, 6) = 120; angle(720, 0) = 0; diagonal(3, 4) = 25 -/
-theorem fam_geometry : ((((10 : Int) * (4 : Int)) / (2 : Int)) = (20 : Int)) ∧ (((6 : Int) * (5 : Int)) = (30 : Int)) ∧ (((8 : Int) * (3 : Int)) = (24 : Int)) ∧ ((((314 : Int) * ((10 : Int) ^ (2 : Nat))) / (100 : Int)) = (314 : Int)) ∧ (((24 : Int) * (5 : Int)) = (120 : Int)) ∧ ((((3 : Int) ^ (2 : Nat)) + ((4 : Int) ^ (2 : Nat))) = (25 : Int)) ∧ (((720 : Int) / (6 : Int)) = (120 : Int)) ∧ (((720 : Int) / (0 : Int)) = (0 : Int)) ∧ ((((3 : Int) ^ (2 : Nat)) + ((4 : Int) ^ (2 : Nat))) = (25 : Int)) := by decide
+    120; pythagorean(3, 4) = 25; angle(720, 6) = 120; diagonal(3, 4) = 25 -/
+theorem fam_geometry : ((((10 : Int) * (4 : Int)) / (2 : Int)) = (20 : Int)) ∧ (((6 : Int) * (5 : Int)) = (30 : Int)) ∧ (((8 : Int) * (3 : Int)) = (24 : Int)) ∧ ((((314 : Int) * ((10 : Int) ^ (2 : Nat))) / (100 : Int)) = (314 : Int)) ∧ (((24 : Int) * (5 : Int)) = (120 : Int)) ∧ ((((3 : Int) ^ (2 : Nat)) + ((4 : Int) ^ (2 : Nat))) = (25 : Int)) ∧ (((720 : Int) / (6 : Int)) = (120 : Int)) ∧ ((((3 : Int) ^ (2 : Nat)) + ((4 : Int) ^ (2 : Nat))) = (25 : Int)) := by decide
 
 /-- geomorphology: slope(30, 100) = 30; erosion(5000, 100) = 50; drainage(240, 60) = 4; relief(2400, 400) =
     2000; relief(400, 2400) = 0; sediment(1000, 50) = 20; sinuosity(150, 100) = 150; incision(50, 200) = 25;
@@ -133,9 +133,9 @@ theorem fam_gis : (((30 : Int) * (20 : Int)) = (600 : Int)) ∧ (((1000 : Int) /
     equilibrium(60, 100) = 60; age(1000, 25) = 40 -/
 theorem fam_glaciology : (((80 : Int) - (50 : Int)) = (30 : Int)) ∧ (((30 : Int) - (50 : Int)) = (-20 : Int)) ∧ (((12 : Int) * (100 : Int)) = (1200 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (450 : Int))) = (50 : Int)) ∧ ((fmax (0 : Int) ((450 : Int) - (500 : Int))) = (0 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((10000 : Int) / (334 : Int)) = (29 : Int)) ∧ (((6000 : Int) / (50 : Int)) = (120 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ (((1000 : Int) / (25 : Int)) = (40 : Int)) := by decide
 
-/-- glider: glideratio(400, 10) = 40; sinkrate(100, 100) = 1; wingspan(15, 1) = 15; aspectratio(225, 15) = 15;
-    stallspeed(60, 1) = 60; liftdragpairs(8, 2) = 28; thermalgain(2000, 1500) = 500; range(40, 1000) = 40000 -/
-theorem fam_glider : (((400 : Int) / (10 : Int)) = (40 : Int)) ∧ (((100 : Int) / (100 : Int)) = (1 : Int)) ∧ (((15 : Int) * (1 : Int)) = (15 : Int)) ∧ (((225 : Int) / (15 : Int)) = (15 : Int)) ∧ (((60 : Int) * (1 : Int)) = (60 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((fmax (0 : Int) ((2000 : Int) - (1500 : Int))) = (500 : Int)) ∧ (((40 : Int) * (1000 : Int)) = (40000 : Int)) := by decide
+/-- glider: glideratio(400, 10) = 40; aspectratio(225, 15) = 15; liftdragpairs(8, 2) = 28; thermalgain(2000,
+    1500) = 500; range(40, 1000) = 40000 -/
+theorem fam_glider : (((400 : Int) / (10 : Int)) = (40 : Int)) ∧ (((225 : Int) / (15 : Int)) = (15 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((fmax (0 : Int) ((2000 : Int) - (1500 : Int))) = (500 : Int)) ∧ (((40 : Int) * (1000 : Int)) = (40000 : Int)) := by decide
 
 /-- global: locales(990, 1000) = 99; versions(10, 5) = 5; size(12, 3) = 36; access(3, 4) = 75; cached(90, 100) =
     90; populated(8, 10) = 80 -/
@@ -150,10 +150,9 @@ theorem fam_glomerular : (((100 : Int) * (2 : Int)) = (200 : Int)) ∧ (((200 : 
     = 10; netatp(5, 10) = 10; netatp(1, 10) = 0; phosphorylation(5) = 10; pyruvate(5) = 10 -/
 theorem fam_glycolysis : (((600 : Int) / (60 : Int)) = (10 : Int)) ∧ (((10 : Int) / (2 : Int)) = (5 : Int)) ∧ (((100 : Int) / (2 : Int)) = (50 : Int)) ∧ (((2 : Int) * (5 : Int)) = (10 : Int)) ∧ (((2 : Int) * (5 : Int)) = (10 : Int)) ∧ ((fmax (0 : Int) (((4 : Int) * (5 : Int)) - (10 : Int))) = (10 : Int)) ∧ ((fmax (0 : Int) (((4 : Int) * (1 : Int)) - (10 : Int))) = (0 : Int)) ∧ (((2 : Int) * (5 : Int)) = (10 : Int)) ∧ (((2 : Int) * (5 : Int)) = (10 : Int)) := by decide
 
-/-- glyphs: count(1000, 1) = 1000; strokeorderings(5) = 120; radicalcombos(10, 2) = 45; unicodeplanes(17, 0) =
-    17; componentsubsets(6) = 64; strokesperglyph(12, 8) = 20; variantcount(12, 3) = 36; rendercoverage(95, 100)
-    = 95 -/
-theorem fam_glyphs : (((1000 : Int) * (1 : Int)) = (1000 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((17 : Int) + (0 : Int)) = (17 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((12 : Int) + (8 : Int)) = (20 : Int)) ∧ (((12 : Int) * (3 : Int)) = (36 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) := by decide
+/-- glyphs: strokeorderings(5) = 120; radicalcombos(10, 2) = 45; componentsubsets(6) = 64; strokesperglyph(12,
+    8) = 20; variantcount(12, 3) = 36; rendercoverage(95, 100) = 95 -/
+theorem fam_glyphs : ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((12 : Int) + (8 : Int)) = (20 : Int)) ∧ (((12 : Int) * (3 : Int)) = (36 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) := by decide
 
 /-- golf: score(68, 72) = -4; score(75, 72) = 3; handicap(108, 20) = 5; fairways(10, 14) = 71; greens(12, 18) =
     66; putts(30, 18) = 1; driving(2700, 10) = 270; scrambling(4, 6) = 66; birdies(15, 5) = 3 -/
@@ -177,14 +176,13 @@ theorem fam_gpu : (((128 : Int) * (64 : Int)) = (8192 : Int)) ∧ ((-((-(100 : I
     norm(3, 4) = 25; clip(100, 30) = 30; clip(20, 30) = 20; decay(100, 30) = 70; epoch(1000, 32) = 32 -/
 theorem fam_gradient : (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - ((3 : Int) * (10 : Int)))) = (70 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ ((((9 : Int) * (10 : Int)) + (5 : Int)) = (95 : Int)) ∧ ((((3 : Int) ^ (2 : Nat)) + ((4 : Int) ^ (2 : Nat))) = (25 : Int)) ∧ ((fmin (100 : Int) (30 : Int)) = (30 : Int)) ∧ ((fmin (20 : Int) (30 : Int)) = (20 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (30 : Int))) = (70 : Int)) ∧ ((-((-(1000 : Int)) / (32 : Int))) = (32 : Int)) := by decide
 
-/-- grammar: rules(100, 3) = 300; posclasses(8, 0) = 8; parsepaths(5) = 120; rulecombos(12, 3) = 220;
-    phrasestructuresubsets(6) = 64; agreementfeatures(3, 2) = 5; recursiondepth(5, 0) = 5;
-    grammaticalityratio(90, 100) = 90 -/
-theorem fam_grammar : (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ (((8 : Int) + (0 : Int)) = (8 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
+/-- grammar: rules(100, 3) = 300; parsepaths(5) = 120; rulecombos(12, 3) = 220; phrasestructuresubsets(6) = 64;
+    agreementfeatures(3, 2) = 5; grammaticalityratio(90, 100) = 90 -/
+theorem fam_grammar : (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
 
-/-- graph: edges(10, 2) = 45; degree(2, 10) = 20; paths(6, 2) = 30; components(3, 0) = 3; spanning(10, 1) = 9;
-    density(18, 45) = 40; cliques(5) = 32; diameter(100, 10) = 10 -/
-theorem fam_graph : ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((2 : Int) * (10 : Int)) = (20 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (6 : Int)))) / (Int.ofNat (ffact (Int.toNat ((6 : Int) - (2 : Int)))))) = (30 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (1 : Int))) = (9 : Int)) ∧ ((((18 : Int) * (100 : Int)) / (45 : Int)) = (40 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) := by decide
+/-- graph: edges(10, 2) = 45; degree(2, 10) = 20; paths(6, 2) = 30; spanning(10, 1) = 9; density(18, 45) = 40;
+    cliques(5) = 32; diameter(100, 10) = 10 -/
+theorem fam_graph : ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((2 : Int) * (10 : Int)) = (20 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (6 : Int)))) / (Int.ofNat (ffact (Int.toNat ((6 : Int) - (2 : Int)))))) = (30 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (1 : Int))) = (9 : Int)) ∧ ((((18 : Int) * (100 : Int)) / (45 : Int)) = (40 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) := by decide
 
 /-- graphql: querydepth(20, 5) = 100; complexity(50, 3) = 150; resolvers(5000, 50) = 100; nplusone(100, 1) =
     101; fieldcount(40, 8) = 320; batchsize(1000, 30) = 34; cachehit(950, 1000) = 95; fragmentreuse(600, 8) = 75 -/
@@ -194,10 +192,10 @@ theorem fam_graphql : (((20 : Int) * (5 : Int)) = (100 : Int)) ∧ (((50 : Int) 
     9; components(10, 7) = 3; planaredges(10) = 24; cyclomatic(15, 10, 1) = 6; density(45, 1) = 0 -/
 theorem fam_graphtheory : ((((10 : Int) * ((10 : Int) - (1 : Int))) / (2 : Int)) = (45 : Int)) ∧ (((((2 : Int) * (45 : Int)) * (100 : Int)) / ((10 : Int) * ((10 : Int) - (1 : Int)))) = (100 : Int)) ∧ ((((2 : Int) * (45 : Int)) / (10 : Int)) = (9 : Int)) ∧ (((2 : Int) * (45 : Int)) = (90 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (1 : Int))) = (9 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (7 : Int))) = (3 : Int)) ∧ ((fmax (0 : Int) (((3 : Int) * (10 : Int)) - (6 : Int))) = (24 : Int)) ∧ ((fmax (0 : Int) (((15 : Int) - (10 : Int)) + (1 : Int))) = (6 : Int)) ∧ (((((2 : Int) * (45 : Int)) * (100 : Int)) / ((1 : Int) * ((1 : Int) - (1 : Int)))) = (0 : Int)) := by decide
 
-/-- gravimetry: anomaly(9810, 9805) = 5; freeaircorrection(3, 100) = 300; bouguercorrection(1, 110) = 110;
-    densitycontrast(2700, 2300) = 400; gradient(500, 10) = 50; stationspacing(10000, 100) = 100;
-    terraincorrection(200, 4) = 50; surveypoints(50, 20) = 1000 -/
-theorem fam_gravimetry : ((fmax (0 : Int) ((9810 : Int) - (9805 : Int))) = (5 : Int)) ∧ (((3 : Int) * (100 : Int)) = (300 : Int)) ∧ (((1 : Int) * (110 : Int)) = (110 : Int)) ∧ ((fmax (0 : Int) ((2700 : Int) - (2300 : Int))) = (400 : Int)) ∧ (((500 : Int) / (10 : Int)) = (50 : Int)) ∧ (((10000 : Int) / (100 : Int)) = (100 : Int)) ∧ (((200 : Int) / (4 : Int)) = (50 : Int)) ∧ (((50 : Int) * (20 : Int)) = (1000 : Int)) := by decide
+/-- gravimetry: anomaly(9810, 9805) = 5; freeaircorrection(3, 100) = 300; densitycontrast(2700, 2300) = 400;
+    gradient(500, 10) = 50; stationspacing(10000, 100) = 100; terraincorrection(200, 4) = 50; surveypoints(50,
+    20) = 1000 -/
+theorem fam_gravimetry : ((fmax (0 : Int) ((9810 : Int) - (9805 : Int))) = (5 : Int)) ∧ (((3 : Int) * (100 : Int)) = (300 : Int)) ∧ ((fmax (0 : Int) ((2700 : Int) - (2300 : Int))) = (400 : Int)) ∧ (((500 : Int) / (10 : Int)) = (50 : Int)) ∧ (((10000 : Int) / (100 : Int)) = (100 : Int)) ∧ (((200 : Int) / (4 : Int)) = (50 : Int)) ∧ (((50 : Int) * (20 : Int)) = (1000 : Int)) := by decide
 
 /-- gravity: weight(70, 10) = 700; force(100, 100, 10) = 100; potential(1000, 50) = 20; freefall(20, 10) = 4;
     center(6000, 100, 61) = 1; equilibrium(6000, 1, 100) = 60 -/

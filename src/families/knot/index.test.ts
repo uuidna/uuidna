@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { KnotFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('knot: crossingnumber, genus, bridgenumber, writhe, unknottingnumber, components, determinant, stickcount — crossing to topology', async (t) => {
   assert.equal(KnotFormulas.crossingnumber(3, 2).value, 3, 'the trefoil T(2,3)')

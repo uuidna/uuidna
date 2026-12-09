@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ProfilingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('profiling: hotspot, throughput, allocation, speedup, overhead, cachehit, flamegraph, gc — crossing to code', async (t) => {
   assert.equal(ProfilingFormulas.hotspot(30, 120).value, 25, 'a quarter of the time in one function')

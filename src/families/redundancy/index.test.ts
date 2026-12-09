@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RedundancyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('redundancy: activepassive, coverage, failover, nplusone, parallelreliability, quorum, sparecount, votingthreshold — crossing to reliability', async (t) => {
   assert.equal(RedundancyFormulas.activepassive(100, 50).value, 50, 'standby at half the primary')

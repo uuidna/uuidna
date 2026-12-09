@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ConvolutionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('convolution: outputsize, receptivefield, padding, stride, kernelparams, featuremap, pooling, dilation — crossing to linearalgebra', async (t) => {
   assert.equal(ConvolutionFormulas.outputsize(28, 5, 1).value, 24, 'a 5×5 kernel over 28 at stride 1')

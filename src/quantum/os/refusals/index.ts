@@ -63,7 +63,7 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
   {
     kind: 'scope',
     cause: 'is an INTERPRETER for its own language, so porting it means porting a language rather than a transform',
-    members: ['awk', 'gawk', 'gawk-5.3.2', 'gawkbug', 'sed', 'sh', 'bash', 'bashbug', 'zsh', 'zsh-5.9', 'fish',
+    members: ['awk', 'gawk', 'gawkbug', 'sed', 'sh', 'bash', 'bashbug', 'zsh', 'fish',
       'fish_indent', 'fish_key_reader', 'cicada', 'shfmt', 'shellharden', 'vint', 'bats', 'shellspec',
       'logcheck', 'logcheck-test', 'nickel', 'xargs'],
   },
@@ -78,7 +78,7 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
   {
     kind: 'scope',
     cause: 'is a terminal multiplexer or session manager: its product is a live terminal, which this tree has no way to hold',
-    members: ['screen', 'screen-5.0.2', 'tmux', 'tmux-rime', 'tmuxinator', 'dtach', 'sk-tmux', 'fzf-tmux',
+    members: ['screen', 'tmux', 'tmux-rime', 'tmuxinator', 'dtach', 'sk-tmux', 'fzf-tmux',
       'byobu', 'byobu-config', 'byobu-ctrl-a', 'byobu-disable', 'byobu-disable-prompt', 'byobu-enable',
       'byobu-enable-prompt', 'byobu-export', 'byobu-janitor', 'byobu-keybindings', 'byobu-launch',
       'byobu-launcher', 'byobu-launcher-install', 'byobu-launcher-uninstall', 'byobu-layout', 'byobu-prompt',
@@ -139,7 +139,9 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
 
 /** the flat index: command → the family that refuses it */
 /** a versioned alias a package manager installs beside its command (screen-5.0.3, zsh-5.9, gawk-5.3.2) is that
- *  command: its family is derived from the base name, so an upgrade on one machine never needs a typed member. */
+ *  command: its family is derived from the base name, so an upgrade on one machine never needs a typed member.
+ *  No family types one. Three were typed before this rule existed, and screen-5.0.2 outlived its package: the
+ *  catalogue moved to 5.0.3 and the register refused a name nothing provides (index.test.ts holds this now). */
 export const versionlessOf = (name: string): string => name.replace(/-\d+(?:\.\d+)+$/, '')
 
 export function refusalOf(name: string): RefusalFamily | null {

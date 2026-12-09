@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FermentationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('fermentation: biomass, conversion, ethanol, inoculation, output, ph, rate, temperature — crossing to biochemistry', async (t) => {
   assert.equal(FermentationFormulas.biomass(10000, 100).value, 100, 'cells per unit volume')

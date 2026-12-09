@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { KinematicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('kinematics: velocity, acceleration, displacement, momentum, kinetic, projectile, freefall, impulse — crossing to gravity', async (t) => {
   assert.equal(KinematicsFormulas.velocity(100, 20).value, 5, 'distance over time')

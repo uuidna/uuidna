@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ErgonomicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('ergonomics: lift, reach, posture, repetition, fatigue, illumination, noise, strain — crossing to med', async (t) => {
   assert.equal(ErgonomicsFormulas.lift(20, 6).value, 120, 'load lifted at a frequency')

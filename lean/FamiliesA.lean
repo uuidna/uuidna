@@ -14,8 +14,8 @@ def flog (b : Nat) : Nat → Nat → Nat
 
 /-- absorption: coefficient(80, 100) = 80; nrc(60, 80) = 70; sabins(200, 75) = 15000; transmissionloss(1000,
     100) = 90; porosity(30, 120) = 25; reductionindex(95, 50) = 45; reductionindex(50, 95) = 0;
-    panelresonance(6000, 40) = 150; impedance(1, 340) = 340 -/
-theorem fam_absorption : ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((((60 : Int) + (80 : Int)) / (2 : Int)) = (70 : Int)) ∧ (((200 : Int) * (75 : Int)) = (15000 : Int)) ∧ ((((fmax (0 : Int) ((1000 : Int) - (100 : Int))) * (100 : Int)) / (1000 : Int)) = (90 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int)) ∧ ((fmax (0 : Int) ((95 : Int) - (50 : Int))) = (45 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (95 : Int))) = (0 : Int)) ∧ (((6000 : Int) / (40 : Int)) = (150 : Int)) ∧ (((1 : Int) * (340 : Int)) = (340 : Int)) := by decide
+    panelresonance(6000, 40) = 150 -/
+theorem fam_absorption : ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((((60 : Int) + (80 : Int)) / (2 : Int)) = (70 : Int)) ∧ (((200 : Int) * (75 : Int)) = (15000 : Int)) ∧ ((((fmax (0 : Int) ((1000 : Int) - (100 : Int))) * (100 : Int)) / (1000 : Int)) = (90 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int)) ∧ ((fmax (0 : Int) ((95 : Int) - (50 : Int))) = (45 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (95 : Int))) = (0 : Int)) ∧ (((6000 : Int) / (40 : Int)) = (150 : Int)) := by decide
 
 /-- accelerometer: gforce(2000, 1000) = 2; sensitivity(1000, 4) = 250; bandwidth(1000) = 500; tilt(500, 1000) =
     45; vibrationrms(1000) = 707; offset(2050, 2048) = 2; offset(2048, 2050) = 0; fullscale(8) = 16;
@@ -64,9 +64,9 @@ theorem fam_actuarial : ((((5 : Int) * (1000 : Int)) / (1000 : Int)) = (5 : Int)
     responsetime(1000, 50) = 20; backlash(10, 3) = 30; stiffness(1000, 4) = 250; thrust(100, 10) = 6280 -/
 theorem fam_actuation : (((50 : Int) * (20 : Int)) = (1000 : Int)) ∧ (((5 : Int) * (100 : Int)) = (500 : Int)) ∧ (((3 : Int) * (50 : Int)) = (150 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ ((((100 : Int) * (628 : Int)) / (10 : Int)) = (6280 : Int)) := by decide
 
-/-- adhesive: bondstrength(500, 2) = 1000; cure(1440, 60) = 24; coverage(100, 3) = 300; viscosity(5000, 1) =
-    5000; peel(1000, 10) = 100; layers(2, 0) = 2; shear(300, 2) = 600; combos(6, 2) = 15 -/
-theorem fam_adhesive : (((500 : Int) * (2 : Int)) = (1000 : Int)) ∧ (((1440 : Int) / (60 : Int)) = (24 : Int)) ∧ (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ (((5000 : Int) * (1 : Int)) = (5000 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((2 : Int) + (0 : Int)) = (2 : Int)) ∧ (((300 : Int) * (2 : Int)) = (600 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- adhesive: bondstrength(500, 2) = 1000; cure(1440, 60) = 24; coverage(100, 3) = 300; peel(1000, 10) = 100;
+    shear(300, 2) = 600; combos(6, 2) = 15 -/
+theorem fam_adhesive : (((500 : Int) * (2 : Int)) = (1000 : Int)) ∧ (((1440 : Int) / (60 : Int)) = (24 : Int)) ∧ (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((300 : Int) * (2 : Int)) = (600 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- admin: columns(3, 5) = 60; components(2, 10) = 20; density(20, 4) = 5; groups(12, 4) = 3; hidden(2, 20) =
     10; load(8, 100) = 800; nav(10, 5) = 2; preview(3, 6) = 50 -/
@@ -102,10 +102,9 @@ theorem fam_agronomy : (((10000 : Int) / (100 : Int)) = (100 : Int)) ∧ (((5000
     100; dispersion(900, 9) = 100 -/
 theorem fam_airquality : (((50 : Int) * (2 : Int)) = (100 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (35 : Int)) = (200 : Int)) ∧ ((((80 : Int) * (8 : Int)) / (8 : Int)) = (80 : Int)) ∧ ((fmax (0 : Int) ((120 : Int) - (100 : Int))) = (20 : Int)) ∧ ((fmax (0 : Int) ((90 : Int) - (100 : Int))) = (0 : Int)) ∧ (((5000 : Int) / (100 : Int)) = (50 : Int)) ∧ (((50 : Int) * (24 : Int)) = (1200 : Int)) ∧ ((((100 : Int) * (60 : Int)) / (60 : Int)) = (100 : Int)) ∧ (((900 : Int) / (9 : Int)) = (100 : Int)) := by decide
 
-/-- airship: lift(1000, 1) = 1000; volume(50, 20, 20) = 20000; heliumfraction(95, 100) = 95; maxspeed(100, 1) =
-    100; payload(10000, 8000) = 2000; ballastratio(10, 100) = 10; lengthm(200, 1) = 200; buoyancymargin(100, 20)
-    = 80 -/
-theorem fam_airship : (((1000 : Int) * (1 : Int)) = (1000 : Int)) ∧ ((((50 : Int) * (20 : Int)) * (20 : Int)) = (20000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ (((100 : Int) * (1 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((10000 : Int) - (8000 : Int))) = (2000 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (100 : Int)) = (10 : Int)) ∧ (((200 : Int) * (1 : Int)) = (200 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int)) := by decide
+/-- airship: volume(50, 20, 20) = 20000; heliumfraction(95, 100) = 95; payload(10000, 8000) = 2000;
+    ballastratio(10, 100) = 10; buoyancymargin(100, 20) = 80 -/
+theorem fam_airship : ((((50 : Int) * (20 : Int)) * (20 : Int)) = (20000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((fmax (0 : Int) ((10000 : Int) - (8000 : Int))) = (2000 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (100 : Int)) = (10 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int)) := by decide
 
 /-- alerting: threshold(80, 70) = 1; threshold(50, 70) = 0; falsepositiverate(30, 200) = 15; mttd(600, 20) = 30;
     escalation(3, 5) = 15; noiseratio(40, 50) = 80; deduplication(1000, 150) = 850; severityscore(4, 5) = 20;
@@ -116,9 +115,9 @@ theorem fam_alerting : ((if (if (80 : Int) ≥ (70 : Int) then (1 : Int) else 0)
     4) = 250; roots(2, 3) = -8 -/
 theorem fam_algebra : (((3 : Int) * (7 : Int)) = (21 : Int)) ∧ (((2 : Int) * ((5 : Int) ^ (2 : Nat))) = (50 : Int)) ∧ ((((2 : Int) ^ (2 : Nat)) - ((4 : Int) * (1 : Int))) = (0 : Int)) ∧ ((((1 : Int) ^ (2 : Nat)) - ((4 : Int) * (1 : Int))) = (-3 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (4 : Int)) = (250 : Int)) ∧ ((((2 : Int) ^ (2 : Nat)) - ((4 : Int) * (3 : Int))) = (-8 : Int)) := by decide
 
-/-- alloy: parts(3, 2) = 5; meltpoint(1500, 300) = 1200; hardness(200, 1) = 200; density(8000, 1) = 8000;
-    ratio(70, 100) = 70; phases(2, 1) = 3; grains(100, 50) = 5000; combos(6, 2) = 15 -/
-theorem fam_alloy : (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((fmax (0 : Int) ((1500 : Int) - (300 : Int))) = (1200 : Int)) ∧ (((200 : Int) * (1 : Int)) = (200 : Int)) ∧ (((8000 : Int) / (1 : Int)) = (8000 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ (((100 : Int) * (50 : Int)) = (5000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- alloy: parts(3, 2) = 5; meltpoint(1500, 300) = 1200; ratio(70, 100) = 70; phases(2, 1) = 3; grains(100, 50)
+    = 5000; combos(6, 2) = 15 -/
+theorem fam_alloy : (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((fmax (0 : Int) ((1500 : Int) - (300 : Int))) = (1200 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ (((100 : Int) * (50 : Int)) = (5000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- alloys: carbonequivalent(20, 60, 50) = 40; composition(88, 100) = 88; conductivity(580, 2, 4) = 290;
     density(16000, 2) = 8000; hardness(600, 3) = 200; meltingpoint(1538, 1085) = 1311; phasefraction(3, 4) = 75;
@@ -158,25 +157,25 @@ theorem fam_anesthesiology : (((70 : Int) + (50 : Int)) = (120 : Int)) ∧ (((70
 theorem fam_animation : (((5 : Int) * (12 : Int)) = (60 : Int)) ∧ ((((48 : Int) * (1000 : Int)) / (24 : Int)) = (2000 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (200 : Int)) = (25 : Int)) ∧ (((24 : Int) * (30 : Int)) = (720 : Int)) ∧ ((-((-(100 : Int)) / (12 : Int))) = (9 : Int)) ∧ ((((2 : Int) + (2 : Int)) + (1 : Int)) = (5 : Int)) ∧ (((720 : Int) / (24 : Int)) = (30 : Int)) ∧ (((fmax (0 : Int) ((100 : Int) - (0 : Int))) / (5 : Int)) = (20 : Int)) := by decide
 
 /-- animism: spiritcount(100, 10) = 1000; entitypairs(12, 2) = 66; ritualtypes(5, 3) = 8; totemsubsets(5) = 32;
-    offeringcombos(8, 2) = 28; seasonalcycles(4, 1) = 4; ancestorlayers(5, 0) = 5; animacyratio(70, 100) = 70 -/
-theorem fam_animism : (((100 : Int) * (10 : Int)) = (1000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((5 : Int) + (3 : Int)) = (8 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((4 : Int) * (1 : Int)) = (4 : Int)) ∧ (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) := by decide
+    offeringcombos(8, 2) = 28; animacyratio(70, 100) = 70 -/
+theorem fam_animism : (((100 : Int) * (10 : Int)) = (1000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((5 : Int) + (3 : Int)) = (8 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) := by decide
 
 /-- annuity: futurevalue(100, 12) = 1200; presentvalue(100, 12, 10) = 1080; payment(1200, 12) = 100;
     totalpaid(100, 12) = 1200; interestportion(1000, 5) = 50; principalportion(100, 50) = 50;
     principalportion(50, 100) = 0; periods(1200, 100) = 12; balance(1000, 300) = 700 -/
 theorem fam_annuity : (((100 : Int) * (12 : Int)) = (1200 : Int)) ∧ ((((100 : Int) * (12 : Int)) - ((((100 : Int) * (12 : Int)) * (10 : Int)) / (100 : Int))) = (1080 : Int)) ∧ (((1200 : Int) / (12 : Int)) = (100 : Int)) ∧ (((100 : Int) * (12 : Int)) = (1200 : Int)) ∧ ((((1000 : Int) * (5 : Int)) / (100 : Int)) = (50 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (50 : Int))) = (50 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (100 : Int))) = (0 : Int)) ∧ (((1200 : Int) / (100 : Int)) = (12 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (300 : Int))) = (700 : Int)) := by decide
 
-/-- antenna: gain(10, 2) = 20; elements(8, 0) = 8; frequency(2400, 1) = 2400; wavelength(300, 2) = 150;
-    arrays(4, 4) = 16; beamwidth(360, 330) = 30; bands(3, 2) = 5; pairs(8, 2) = 28 -/
-theorem fam_antenna : (((10 : Int) * (2 : Int)) = (20 : Int)) ∧ (((8 : Int) + (0 : Int)) = (8 : Int)) ∧ (((2400 : Int) * (1 : Int)) = (2400 : Int)) ∧ (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ ((fmax (0 : Int) ((360 : Int) - (330 : Int))) = (30 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+/-- antenna: gain(10, 2) = 20; wavelength(300, 2) = 150; arrays(4, 4) = 16; beamwidth(360, 330) = 30; bands(3,
+    2) = 5; pairs(8, 2) = 28 -/
+theorem fam_antenna : (((10 : Int) * (2 : Int)) = (20 : Int)) ∧ (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ ((fmax (0 : Int) ((360 : Int) - (330 : Int))) = (30 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- anthropology: kinship(120, 4) = 30; diffusion(30, 120) = 25; lineage(900, 3) = 300; artifacts(500, 10) = 50;
     stratigraphy(240, 8) = 30; language(60, 200) = 30; migration(1000, 25) = 40; ritual(9, 12) = 75 -/
 theorem fam_anthropology : (((120 : Int) / (4 : Int)) = (30 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int)) ∧ (((900 : Int) / (3 : Int)) = (300 : Int)) ∧ (((500 : Int) / (10 : Int)) = (50 : Int)) ∧ (((240 : Int) / (8 : Int)) = (30 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (200 : Int)) = (30 : Int)) ∧ (((1000 : Int) / (25 : Int)) = (40 : Int)) ∧ ((((9 : Int) * (100 : Int)) / (12 : Int)) = (75 : Int)) := by decide
 
-/-- antibody: affinity(1000, 10) = 100; isotypes(5, 0) = 5; chains(2, 2) = 4; epitopes(6, 1) = 6; titer(1000, 2)
-    = 2000; halflife(21, 1) = 21; neutralization(90, 100) = 90; combos(6, 2) = 15 -/
-theorem fam_antibody : (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ (((2 : Int) * (2 : Int)) = (4 : Int)) ∧ (((6 : Int) * (1 : Int)) = (6 : Int)) ∧ (((1000 : Int) * (2 : Int)) = (2000 : Int)) ∧ (((21 : Int) * (1 : Int)) = (21 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- antibody: affinity(1000, 10) = 100; chains(2, 2) = 4; titer(1000, 2) = 2000; neutralization(90, 100) = 90;
+    combos(6, 2) = 15 -/
+theorem fam_antibody : (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((2 : Int) * (2 : Int)) = (4 : Int)) ∧ (((1000 : Int) * (2 : Int)) = (2000 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- antitrust: share(40, 100) = 40; hhi(40, 30) = 2500; concentration(70, 100) = 70; dominance(45, 40) = 1;
     dominance(30, 40) = 0; margin(100, 60) = 40; margin(60, 100) = -67; damages(5, 100000) = 500000;
@@ -192,10 +191,9 @@ theorem fam_api : ((-((-(101 : Int)) / (20 : Int))) = (6 : Int)) ∧ (((600 : In
     5000; mite(30, 1000) = 3; swarming(2, 10) = 20; overwinter(8, 10) = 80; queen(30000, 20) = 1500 -/
 theorem fam_apiculture : (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ (((2000 : Int) * (3 : Int)) = (6000 : Int)) ∧ (((5000 : Int) / (1000 : Int)) = (5 : Int)) ∧ (((100 : Int) * (50 : Int)) = (5000 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (1000 : Int)) = (3 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (10 : Int)) = (20 : Int)) ∧ ((((8 : Int) * (100 : Int)) / (10 : Int)) = (80 : Int)) ∧ (((30000 : Int) / (20 : Int)) = (1500 : Int)) := by decide
 
-/-- apiology: hivepopulation(50000, 1) = 50000; combcells(6000, 8) = 48000; foragerange(5, 1000) = 5000;
-    pollenloads(60000, 100) = 600; dancepaths(8, 2) = 56; honeyyield(30, 1) = 30; broodcycle(16, 5) = 21;
-    swarmthreshold(60, 100) = 60 -/
-theorem fam_apiology : (((50000 : Int) * (1 : Int)) = (50000 : Int)) ∧ (((6000 : Int) * (8 : Int)) = (48000 : Int)) ∧ (((5 : Int) * (1000 : Int)) = (5000 : Int)) ∧ (((60000 : Int) / (100 : Int)) = (600 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (8 : Int)))) / (Int.ofNat (ffact (Int.toNat ((8 : Int) - (2 : Int)))))) = (56 : Int)) ∧ (((30 : Int) * (1 : Int)) = (30 : Int)) ∧ (((16 : Int) + (5 : Int)) = (21 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) := by decide
+/-- apiology: combcells(6000, 8) = 48000; foragerange(5, 1000) = 5000; pollenloads(60000, 100) = 600;
+    dancepaths(8, 2) = 56; broodcycle(16, 5) = 21; swarmthreshold(60, 100) = 60 -/
+theorem fam_apiology : (((6000 : Int) * (8 : Int)) = (48000 : Int)) ∧ (((5 : Int) * (1000 : Int)) = (5000 : Int)) ∧ (((60000 : Int) / (100 : Int)) = (600 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (8 : Int)))) / (Int.ofNat (ffact (Int.toNat ((8 : Int) - (2 : Int)))))) = (56 : Int)) ∧ (((16 : Int) + (5 : Int)) = (21 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) := by decide
 
 /-- apocrypha: bookcount(15, 7) = 22; readingorders(6) = 720; inclusionsubsets(15) = 32768; canonpairs(22, 2) =
     231; disputedratio(7, 22) = 31; versetotal(183, 10) = 1830; manuscriptcombos(10, 3) = 120;
@@ -216,18 +214,18 @@ theorem fam_aquaculture : ((((150 : Int) * (100 : Int)) / (100 : Int)) = (150 : 
     6) = 120; growthrate(500, 50, 90) = 5; harvestweight(900, 250) = 225000 -/
 theorem fam_aquafarming : (((1000 : Int) / (20 : Int)) = (50 : Int)) ∧ (((500 : Int) * (200 : Int)) = (100000 : Int)) ∧ ((((50000 : Int) * (3 : Int)) / (100 : Int)) = (1500 : Int)) ∧ ((((50000 : Int) * (5 : Int)) / (1000 : Int)) = (250 : Int)) ∧ ((((900 : Int) * (100 : Int)) / (1000 : Int)) = (90 : Int)) ∧ ((((500 : Int) * (100 : Int)) / (1000 : Int)) = (50 : Int)) ∧ (((20 : Int) * (6 : Int)) = (120 : Int)) ∧ ((((500 : Int) - (50 : Int)) / (90 : Int)) = (5 : Int)) ∧ (((900 : Int) * (250 : Int)) = (225000 : Int)) := by decide
 
-/-- aquaponics: fishdensity(50, 1) = 50; plantgrowbeds(4, 2) = 8; nitrogencycle(3, 0) = 3; feedratio(2, 100) =
-    2; watervolume(1000, 4) = 4000; bacteriastrains(2, 1) = 3; phbalance(68, 10) = 6; yieldratio(90, 100) = 90 -/
-theorem fam_aquaponics : (((50 : Int) / (1 : Int)) = (50 : Int)) ∧ (((4 : Int) * (2 : Int)) = (8 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ (((1000 : Int) * (4 : Int)) = (4000 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ (((68 : Int) / (10 : Int)) = (6 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
+/-- aquaponics: plantgrowbeds(4, 2) = 8; feedratio(2, 100) = 2; watervolume(1000, 4) = 4000; bacteriastrains(2,
+    1) = 3; phbalance(68, 10) = 6; yieldratio(90, 100) = 90 -/
+theorem fam_aquaponics : (((4 : Int) * (2 : Int)) = (8 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ (((1000 : Int) * (4 : Int)) = (4000 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ (((68 : Int) / (10 : Int)) = (6 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
 
 /-- aquifer: transmissivity(50, 20) = 1000; storativity(3, 10) = 30; drawdown(1000, 50) = 20;
     hydraulicconductivity(600, 3) = 200; porosity(30, 100) = 30; specificyield(18, 100) = 18; rechargerate(5000,
     10) = 500; wellyield(20, 5) = 100 -/
 theorem fam_aquifer : (((50 : Int) * (20 : Int)) = (1000 : Int)) ∧ (((3 : Int) * (10 : Int)) = (30 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ (((600 : Int) / (3 : Int)) = (200 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (100 : Int)) = (30 : Int)) ∧ ((((18 : Int) * (100 : Int)) / (100 : Int)) = (18 : Int)) ∧ (((5000 : Int) / (10 : Int)) = (500 : Int)) ∧ (((20 : Int) * (5 : Int)) = (100 : Int)) := by decide
 
-/-- arachnology: legcount(8, 0) = 8; eyearrangements(4) = 24; silkglands(6, 1) = 6; speciescount(500, 10) =
-    5000; webradials(20, 10) = 30; venomtoxins(10, 3) = 120; moltstages(5, 2) = 7; preycombos(8, 2) = 28 -/
-theorem fam_arachnology : (((8 : Int) + (0 : Int)) = (8 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((6 : Int) * (1 : Int)) = (6 : Int)) ∧ (((500 : Int) * (10 : Int)) = (5000 : Int)) ∧ (((20 : Int) + (10 : Int)) = (30 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (3 : Int)))) = (120 : Int)) ∧ (((5 : Int) + (2 : Int)) = (7 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+/-- arachnology: eyearrangements(4) = 24; speciescount(500, 10) = 5000; webradials(20, 10) = 30; venomtoxins(10,
+    3) = 120; moltstages(5, 2) = 7; preycombos(8, 2) = 28 -/
+theorem fam_arachnology : ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((500 : Int) * (10 : Int)) = (5000 : Int)) ∧ (((20 : Int) + (10 : Int)) = (30 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (3 : Int)))) = (120 : Int)) ∧ (((5 : Int) + (2 : Int)) = (7 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- arbitrage: spread(10050, 10000) = 50; netprofit(5000, 300) = 4700; triangularrate(120, 110, 100) = 132;
     pricedifference(110, 100) = 10; returnrate(250, 1000) = 25; transactioncost(50000, 25) = 125;
@@ -244,22 +242,20 @@ theorem fam_arpeggio : ((fmax (0 : Int) ((72 : Int) - (60 : Int))) = (12 : Int))
 
 /-- assay: concentration(1000, 50) = 20; dilution(100, 10, 50) = 20; recovery(95, 100) = 95;
     limitofdetection(10, 3, 2) = 16; standardcurve(5, 20, 3) = 103; purity(990, 1000) = 99; yield(80, 100) = 80;
-    replicates(300, 3) = 100; concentration(1000, 0) = 0 -/
-theorem fam_assay : (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ ((((100 : Int) * (10 : Int)) / (50 : Int)) = (20 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ (((10 : Int) + ((3 : Int) * (2 : Int))) = (16 : Int)) ∧ ((((5 : Int) * (20 : Int)) + (3 : Int)) = (103 : Int)) ∧ ((((990 : Int) * (100 : Int)) / (1000 : Int)) = (99 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((300 : Int) / (3 : Int)) = (100 : Int)) ∧ (((1000 : Int) / (0 : Int)) = (0 : Int)) := by decide
+    replicates(300, 3) = 100 -/
+theorem fam_assay : (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ ((((100 : Int) * (10 : Int)) / (50 : Int)) = (20 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ (((10 : Int) + ((3 : Int) * (2 : Int))) = (16 : Int)) ∧ ((((5 : Int) * (20 : Int)) + (3 : Int)) = (103 : Int)) ∧ ((((990 : Int) * (100 : Int)) / (1000 : Int)) = (99 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((300 : Int) / (3 : Int)) = (100 : Int)) := by decide
 
 /-- assembly: takt(480, 60) = 8; cycle(600, 120) = 5; balance(100, 8) = 13; stations(100, 25) = 4;
-    throughput(960, 8) = 120; wip(120, 5) = 600; efficiency(90, 10) = 90; yield(980, 1000) = 98; takt(480, 0) =
-    0 -/
-theorem fam_assembly : (((480 : Int) / (60 : Int)) = (8 : Int)) ∧ (((600 : Int) / (120 : Int)) = (5 : Int)) ∧ ((-((-(100 : Int)) / (8 : Int))) = (13 : Int)) ∧ ((-((-(100 : Int)) / (25 : Int))) = (4 : Int)) ∧ (((960 : Int) / (8 : Int)) = (120 : Int)) ∧ (((120 : Int) * (5 : Int)) = (600 : Int)) ∧ ((((90 : Int) * (100 : Int)) / ((90 : Int) + (10 : Int))) = (90 : Int)) ∧ ((((980 : Int) * (100 : Int)) / (1000 : Int)) = (98 : Int)) ∧ (((480 : Int) / (0 : Int)) = (0 : Int)) := by decide
+    throughput(960, 8) = 120; wip(120, 5) = 600; efficiency(90, 10) = 90; yield(980, 1000) = 98 -/
+theorem fam_assembly : (((480 : Int) / (60 : Int)) = (8 : Int)) ∧ (((600 : Int) / (120 : Int)) = (5 : Int)) ∧ ((-((-(100 : Int)) / (8 : Int))) = (13 : Int)) ∧ ((-((-(100 : Int)) / (25 : Int))) = (4 : Int)) ∧ (((960 : Int) / (8 : Int)) = (120 : Int)) ∧ (((120 : Int) * (5 : Int)) = (600 : Int)) ∧ ((((90 : Int) * (100 : Int)) / ((90 : Int) + (10 : Int))) = (90 : Int)) ∧ ((((980 : Int) * (100 : Int)) / (1000 : Int)) = (98 : Int)) := by decide
 
 /-- assessment: score(45, 50) = 90; percentile(80, 100) = 80; gradecurve(72, 8) = 80; passrate(18, 20) = 90;
     weightedmean(350, 4) = 87; rubricscore(5, 4) = 20; masterylevel(7, 10) = 70; improvement(85, 60) = 25;
     improvement(50, 70) = 0 -/
 theorem fam_assessment : ((((45 : Int) * (100 : Int)) / (50 : Int)) = (90 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((72 : Int) + (8 : Int)) = (80 : Int)) ∧ ((((18 : Int) * (100 : Int)) / (20 : Int)) = (90 : Int)) ∧ (((350 : Int) / (4 : Int)) = (87 : Int)) ∧ (((5 : Int) * (4 : Int)) = (20 : Int)) ∧ ((((7 : Int) * (100 : Int)) / (10 : Int)) = (70 : Int)) ∧ ((fmax (0 : Int) ((85 : Int) - (60 : Int))) = (25 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (70 : Int))) = (0 : Int)) := by decide
 
-/-- asteroid: diameter(500, 1) = 500; belt(1, 0) = 1; count(1000, 1000) = 1000000; albedo(15, 100) = 15;
-    rotation(240, 10) = 24; families(5, 0) = 5; mass(1, 1000) = 1000; combos(6, 2) = 15 -/
-theorem fam_asteroid : (((500 : Int) * (1 : Int)) = (500 : Int)) ∧ (((1 : Int) + (0 : Int)) = (1 : Int)) ∧ (((1000 : Int) * (1000 : Int)) = (1000000 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((240 : Int) / (10 : Int)) = (24 : Int)) ∧ (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ (((1 : Int) * (1000 : Int)) = (1000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- asteroid: count(1000, 1000) = 1000000; albedo(15, 100) = 15; rotation(240, 10) = 24; combos(6, 2) = 15 -/
+theorem fam_asteroid : (((1000 : Int) * (1000 : Int)) = (1000000 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((240 : Int) / (10 : Int)) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- astrobiology: habitablezone(4, 25) = 100; drake(7, 2, 100) = 1400; biosignature(3, 4) = 75; metabolism(1000,
     8) = 125; extremophile(80, 122) = 42; panspermia(1000, 60, 100) = 600; oxygenation(21, 100) = 21;
@@ -299,9 +295,8 @@ theorem fam_attention : ((((45 : Int) * (100 : Int)) / (60 : Int)) = (75 : Int))
 theorem fam_auction : ((((150 : Int) * (100 : Int)) / (100 : Int)) = (150 : Int)) ∧ (((90 : Int) / (30 : Int)) = (3 : Int)) ∧ ((((1200 : Int) * (100 : Int)) / (1000 : Int)) = (120 : Int)) ∧ ((((1000 : Int) * (10 : Int)) / (100 : Int)) = (100 : Int)) ∧ ((((1000 : Int) * (25 : Int)) / (100 : Int)) = (250 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (300 : Int))) = (200 : Int)) ∧ ((fmax (0 : Int) ((800 : Int) - (500 : Int))) = (300 : Int)) ∧ ((fmax (0 : Int) ((400 : Int) - (500 : Int))) = (0 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) := by decide
 
 /-- audio: samples(44100, 2) = 88200; streambytes(44100, 2, 2) = 176400; bitrate(44100, 16) = 705600;
-    frames(44100, 1024) = 43; channels(2, 0) = 2; duration(88200, 44100) = 2; bitdepth(16, 1) = 16;
-    blocks(44100, 1152) = 39 -/
-theorem fam_audio : (((44100 : Int) * (2 : Int)) = (88200 : Int)) ∧ ((((44100 : Int) * (2 : Int)) * (2 : Int)) = (176400 : Int)) ∧ (((44100 : Int) * (16 : Int)) = (705600 : Int)) ∧ (((44100 : Int) / (1024 : Int)) = (43 : Int)) ∧ (((2 : Int) + (0 : Int)) = (2 : Int)) ∧ (((88200 : Int) / (44100 : Int)) = (2 : Int)) ∧ (((16 : Int) * (1 : Int)) = (16 : Int)) ∧ ((-((-(44100 : Int)) / (1152 : Int))) = (39 : Int)) := by decide
+    frames(44100, 1024) = 43; duration(88200, 44100) = 2; blocks(44100, 1152) = 39 -/
+theorem fam_audio : (((44100 : Int) * (2 : Int)) = (88200 : Int)) ∧ ((((44100 : Int) * (2 : Int)) * (2 : Int)) = (176400 : Int)) ∧ (((44100 : Int) * (16 : Int)) = (705600 : Int)) ∧ (((44100 : Int) / (1024 : Int)) = (43 : Int)) ∧ (((88200 : Int) / (44100 : Int)) = (2 : Int)) ∧ ((-((-(44100 : Int)) / (1152 : Int))) = (39 : Int)) := by decide
 
 /-- audiology: loss(60, 25) = 240; discrimination(45, 50) = 90; gain(120, 40) = 300; frequency(8000, 2) = 4000;
     masking(80, 20) = 400; reverberation(600, 120) = 5; tinnitus(6000, 4000) = 150; loss(10, 0) = 0 -/
@@ -329,11 +324,10 @@ theorem fam_authorization : (((50 : Int) * (4 : Int)) = (200 : Int)) ∧ (((20 :
     0; savings(40, 8) = 32; oee(90, 80) = 72; payback(10000, 500) = 20; coverage(750, 1000) = 75 -/
 theorem fam_automation : (((600 : Int) / (8 : Int)) = (75 : Int)) ∧ ((((990 : Int) * (100 : Int)) / (1000 : Int)) = (99 : Int)) ∧ ((fmax (0 : Int) ((160 : Int) - (100 : Int))) = (60 : Int)) ∧ ((((3 : Int) * (100 : Int)) / (1000 : Int)) = (0 : Int)) ∧ ((fmax (0 : Int) ((40 : Int) - (8 : Int))) = (32 : Int)) ∧ ((((90 : Int) * (80 : Int)) / (100 : Int)) = (72 : Int)) ∧ (((10000 : Int) / (500 : Int)) = (20 : Int)) ∧ ((((750 : Int) * (100 : Int)) / (1000 : Int)) = (75 : Int)) := by decide
 
-/-- automotive: power(300, 5252) = 300; economy(400, 10) = 40; economy(400, 0) = 0; acceleration(100, 4) = 25;
-    acceleration(100, 0) = 0; braking(20, 5) = 40; braking(20, 0) = 0; displacement(8, 9) = 72; emissions(1000,
-    50) = 20; emissions(1000, 0) = 0; ratio(39, 10) = 390; ratio(39, 0) = 0; range(600, 20) = 30; range(600, 0)
-    = 0 -/
-theorem fam_automotive : ((((300 : Int) * (5252 : Int)) / (5252 : Int)) = (300 : Int)) ∧ (((400 : Int) / (10 : Int)) = (40 : Int)) ∧ (((400 : Int) / (0 : Int)) = (0 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((100 : Int) / (0 : Int)) = (0 : Int)) ∧ ((((20 : Int) ^ (2 : Nat)) / ((2 : Int) * (5 : Int))) = (40 : Int)) ∧ ((((20 : Int) ^ (2 : Nat)) / ((2 : Int) * (0 : Int))) = (0 : Int)) ∧ (((8 : Int) * (9 : Int)) = (72 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ (((1000 : Int) / (0 : Int)) = (0 : Int)) ∧ ((((39 : Int) * (100 : Int)) / (10 : Int)) = (390 : Int)) ∧ ((((39 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((600 : Int) / (20 : Int)) = (30 : Int)) ∧ (((600 : Int) / (0 : Int)) = (0 : Int)) := by decide
+/-- automotive: power(300, 5252) = 300; economy(400, 10) = 40; acceleration(100, 4) = 25; braking(20, 5) = 40;
+    braking(20, 0) = 0; displacement(8, 9) = 72; emissions(1000, 50) = 20; ratio(39, 10) = 390; ratio(39, 0) =
+    0; range(600, 20) = 30 -/
+theorem fam_automotive : ((((300 : Int) * (5252 : Int)) / (5252 : Int)) = (300 : Int)) ∧ (((400 : Int) / (10 : Int)) = (40 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ ((((20 : Int) ^ (2 : Nat)) / ((2 : Int) * (5 : Int))) = (40 : Int)) ∧ ((((20 : Int) ^ (2 : Nat)) / ((2 : Int) * (0 : Int))) = (0 : Int)) ∧ (((8 : Int) * (9 : Int)) = (72 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ ((((39 : Int) * (100 : Int)) / (10 : Int)) = (390 : Int)) ∧ ((((39 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((600 : Int) / (20 : Int)) = (30 : Int)) := by decide
 
 /-- autoscaling: desiredreplicas(100, 30) = 4; targetutilization(140, 200) = 70; scaleout(4, 2) = 6;
     cooldown(300, 5) = 60; headroom(100, 60) = 40; queuebacklog(1000, 900) = 100; queuebacklog(900, 1000) = 0;

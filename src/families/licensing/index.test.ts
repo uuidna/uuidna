@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LicensingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('licensing: seats, utilization, renewal, compliance, truecost, overage, term, entitlement — crossing to law', async (t) => {
   assert.equal(LicensingFormulas.seats(100, 5).value, 20, 'twenty seats for the headcount')

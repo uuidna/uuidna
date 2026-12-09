@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LensesFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('lenses: focallength, magnification, fnumber, power, imagedistance, fieldofview, numericalaperture, depthoffield — crossing to optics', async (t) => {
   assert.equal(LensesFormulas.focallength(30, 60).value, 20, '20mm from a 30/60 conjugate pair')

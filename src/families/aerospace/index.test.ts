@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AerospaceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('aerospace: thrust, lift, range, mach, orbit, escape, payload, apogee — crossing to cern', async (t) => {
   assert.equal(AerospaceFormulas.thrust(1000, 9).value, 9000, 'force from mass and acceleration')

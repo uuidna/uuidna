@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { KarstFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('karst: cavelength, dissolutionrate, sinkholedensity, conduitpairs, porosity, rechargerate, passageorderings, aquiferdepth — crossing to geology', async (t) => {
   assert.equal(KarstFormulas.cavelength(2000, 3).value, 6000)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DiffractionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('diffraction: gratingorder, slitspacing, resolvingpower, fringespacing, braggangle, aperture, rayleighcriterion, pathdifference — crossing to electromagnetism', async (t) => {
   assert.equal(DiffractionFormulas.gratingorder(3, 500).value, 1500, 'third-order path')

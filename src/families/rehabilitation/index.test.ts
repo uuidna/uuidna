@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RehabilitationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('rehabilitation: rangeofmotion, progress, strength, recovery, adherence, loadprogression, painscale, sessions — crossing to physiology', async (t) => {
   assert.equal(RehabilitationFormulas.rangeofmotion(90, 120).value, 75, 'three quarters of normal range')

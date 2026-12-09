@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MaillardFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('maillard: reactionrate, browningindex, temperaturefactor, aminosugarratio, flavorcompounds, phfactor, timetocolor, crustthickness — crossing to chemistry', async (t) => {
   assert.equal(MaillardFormulas.reactionrate(75, 100).value, 75)

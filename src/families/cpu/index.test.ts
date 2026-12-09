@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CpuFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cpu: cores, threads, IPC, MIPS, the pipeline, Amdahl and speedup — crossing to hardware', async (t) => {
   assert.equal(CpuFormulas.cores(4, 8).value, 32, 'dies × per-die')

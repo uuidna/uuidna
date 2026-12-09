@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FloricultureFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('floriculture: bloomrate, stemlength, vaselife, yield, spacing, gradeout, petalcount, forcing — crossing to botany', async (t) => {
   assert.equal(FloricultureFormulas.bloomrate(120, 6).value, 20, 'buds opening per day')

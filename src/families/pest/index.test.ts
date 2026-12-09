@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PestFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('pest: economicthreshold, infestationrate, controlefficacy, damageindex, populationgrowth, treatmentcost, survivingfraction, trapcount — crossing to ecology', async (t) => {
   assert.equal(PestFormulas.economicthreshold(500, 20).value, 25, 'treat above this density')

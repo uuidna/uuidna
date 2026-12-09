@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PropulsionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('propulsion: thrust, efficiency, specificfuel, bypass, compression, power, exhaust, massflow — crossing to aerospace', async (t) => {
   assert.equal(PropulsionFormulas.thrust(300, 20).value, 6000, 'pressure over the nozzle area')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MeiosisFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('meiosis: gametes, haploid, crossovers, recombinants, variation, diploidrestore, chromatids, segregation — crossing to genetics', async (t) => {
   assert.equal(MeiosisFormulas.gametes(10).value, 40, 'ten cells, forty gametes')

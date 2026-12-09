@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BiometricsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('biometrics: far, frr, accuracy, enrollment, matchscore, templatesize, throughput, liveness — crossing to code', async (t) => {
   assert.equal(BiometricsFormulas.far(2, 10000).value, 2, 'false accept rate in basis points')

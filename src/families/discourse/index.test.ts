@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DiscourseFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('discourse: cohesion, coherence, turnlength, referencechains, topicshifts, connectives, anaphoradensity, utterancecount — crossing to linguistics', async (t) => {
   assert.equal(DiscourseFormulas.cohesion(45, 100).value, 45, 'cohesive ties per hundred sentences')

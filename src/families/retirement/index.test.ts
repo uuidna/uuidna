@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RetirementFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('retirement: nestegg, withdrawalrate, replacementratio, contributions, yearsofincome, matchvalue, drawdown, shortfall — crossing to econ', async (t) => {
   assert.equal(RetirementFormulas.nestegg(50000, 30).value, 1500000, 'thirty years of saving')

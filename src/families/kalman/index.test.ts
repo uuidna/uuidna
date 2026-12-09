@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { KalmanFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('kalman: gain, predictedstate, updatedestimate, errorcovariance, innovation, measurementresidual, processnoise, steadygain — crossing to cybernetics', async (t) => {
   assert.equal(KalmanFormulas.gain(3, 1).value, 75, 'trust three quarters of the innovation')

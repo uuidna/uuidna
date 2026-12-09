@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PayablesFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('payables: turnover, dpo, aging, discount, outstanding, accrual, settlement, terms — crossing to accounting', async (t) => {
   assert.equal(PayablesFormulas.turnover(900, 100).value, 9, 'nine times a year')

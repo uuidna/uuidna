@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CinematographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cinematography: fstop, exposure, depthoffield, framerate, shutterangle, focallength, iso, aspect — crossing to optics', async (t) => {
   assert.equal(CinematographyFormulas.fstop(50, 25).value, 2, 'a 50mm at a 25mm aperture is f/2')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AnalyticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('analytics: rate, ctr, bounce, retention, arpu, ltv, cac, funnel — crossing to ml', async (t) => {
   assert.equal(AnalyticsFormulas.rate(50, 1000).value, 5, 'a 5% conversion rate')

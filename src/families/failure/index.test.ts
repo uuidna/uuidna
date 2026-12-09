@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FailureFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('failure: rpn, severity, occurrence, detection, criticality, modecount, rootcauses, escaperate — crossing to quality', async (t) => {
   assert.equal(FailureFormulas.rpn(8, 5, 4).value, 160, 'the FMEA risk priority number')

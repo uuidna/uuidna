@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ShorthandFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('shorthand: strokesperword, compression, symbolcount, speedwpm, abbreviationsubsets, strokesaved, outlinepairs, legibilityratio — crossing to signal', async (t) => {
   assert.equal(ShorthandFormulas.strokesperword(20, 4).value, 5)

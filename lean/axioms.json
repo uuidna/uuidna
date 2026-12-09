@@ -1,12 +1,12 @@
 {
- "audited": 72408,
- "total": 72408,
- "axiomFree": 72408,
+ "audited": 72407,
+ "total": 72407,
+ "axiomFree": 72407,
  "offenders": {},
  "dependencySets": {
-  "(none)": 72408
+  "(none)": 72407
  },
- "asked": "29884284-0cae-883e-a1a5-0730fd8b25d1",
+ "asked": "e7b59ac3-8893-8be3-811b-db9c1410843e",
  "toolchain": "leanprover/lean4:v4.33.0",
  "wings": {
   "45bcb8b0.lean": {
@@ -180,7 +180,7 @@
    }
   },
   "Audit.lean": {
-   "asked": "3a7d45d6-c8e9-896e-b5c7-f01b2f614908",
+   "asked": "ffa1e551-1696-80b6-8302-1f0795eeeca7",
    "verdict": {
     "wall_steady_state": [],
     "flag_truth_table": [],
@@ -666,7 +666,7 @@
    }
   },
   "CrossFormulas.lean": {
-   "asked": "e5905184-e560-811b-adf0-5b80da4f76a6",
+   "asked": "e9d2d056-8bf6-896e-8f26-d6263cae720c",
    "verdict": {
     "the_generated_closure_partitions_into_three_kinds": [],
     "the_arithmetic_alphabet_partitions_by_its_own_algebra": [],
@@ -725,7 +725,7 @@
    }
   },
   "Cyber.lean": {
-   "asked": "b4f94f5c-f9ec-8dbe-8520-69356c6438aa",
+   "asked": "03998773-09b5-880b-9fac-2762f0129945",
    "verdict": {
     "the_store_footprint_is_its_folders": [],
     "the_third_level_already_shares": []
@@ -793,7 +793,7 @@
    }
   },
   "Diving.lean": {
-   "asked": "d9d4a3b2-580d-8c60-b9d1-c0587e71bc87",
+   "asked": "46ba1d91-3214-8323-a178-271692ca13a0",
    "verdict": {
     "trimix_fractions_sum_100": [],
     "absolute_pressure_at_depth": [],
@@ -1370,7 +1370,7 @@
    }
   },
   "FamiliesA.lean": {
-   "asked": "1f3def09-faa2-8b16-b78d-263b93ab1603",
+   "asked": "a8791554-33da-83bb-b5d3-09cc2a7f324b",
    "verdict": {
     "fam_absorption": [],
     "fam_accelerometer": [],
@@ -1451,7 +1451,7 @@
    }
   },
   "FamiliesB.lean": {
-   "asked": "c4ffd821-d4b2-8be5-bc8c-ea01888413b4",
+   "asked": "52664e23-f806-849f-ba21-2c3a87b08397",
    "verdict": {
     "fam_backend": [],
     "fam_backgammon": [],
@@ -1507,7 +1507,7 @@
    }
   },
   "FamiliesC.lean": {
-   "asked": "fbd4aac9-4211-8232-b192-ac0620b9bdec",
+   "asked": "2b383509-f67d-84cc-bbf0-2dec1c6c050d",
    "verdict": {
     "fam_cache": [],
     "fam_caching": [],
@@ -1640,7 +1640,7 @@
    }
   },
   "FamiliesD.lean": {
-   "asked": "4c6a44ac-85ea-8664-b456-1e19b2c3bd87",
+   "asked": "064206d6-20f5-88dd-b235-1dde709e81ae",
    "verdict": {
     "fam_dairy": [],
     "fam_dance": [],
@@ -1691,7 +1691,7 @@
    }
   },
   "FamiliesE.lean": {
-   "asked": "709d59eb-7d0e-8599-b7c8-7848cc33bf43",
+   "asked": "b207ae43-27f3-8066-8b99-8a78a7acd813",
    "verdict": {
     "fam_earnedvalue": [],
     "fam_eclipse": [],
@@ -1758,7 +1758,7 @@
    }
   },
   "FamiliesF.lean": {
-   "asked": "224af74d-0483-88d8-8666-440db8aedf89",
+   "asked": "6e7ff111-7be4-8200-83e7-8fc6a4fc2ce9",
    "verdict": {
     "fam_failure": [],
     "fam_family": [],
@@ -1806,7 +1806,7 @@
    }
   },
   "FamiliesG.lean": {
-   "asked": "788339cd-31a0-87b9-8367-4348de685cde",
+   "asked": "e900bd92-8b5f-8858-91aa-b984d663f2ed",
    "verdict": {
     "fam_galactic": [],
     "fam_galaxy": [],
@@ -1859,7 +1859,7 @@
    }
   },
   "FamiliesH.lean": {
-   "asked": "fc8247ec-ba51-852a-b9f9-7561cea58e70",
+   "asked": "19ac3055-a195-80f1-99d0-7872bd4657c3",
    "verdict": {
     "fam_hail": [],
     "fam_halflife": [],
@@ -1908,7 +1908,7 @@
    }
   },
   "FamiliesI.lean": {
-   "asked": "81fa5a18-c0ef-8a9b-aa6b-79d052002d6f",
+   "asked": "37973de5-6c18-83cc-b0d0-6d4ef78d9b2c",
    "verdict": {
     "fam_ichthyology": [],
     "fam_iconography": [],
@@ -1940,7 +1940,7 @@
    }
   },
   "FamiliesJ.lean": {
-   "asked": "e6b00a61-4c12-82ed-95ca-ff21656cc31b",
+   "asked": "3ab752bb-30ef-8af6-be07-56f354af6a6c",
    "verdict": {
     "fam_jainism": [],
     "fam_jetstream": [],
@@ -1952,7 +1952,7 @@
    }
   },
   "FamiliesK.lean": {
-   "asked": "3b6d549e-0552-812d-a6bb-fe1ea481d7ac",
+   "asked": "917991e4-3d97-8c78-94b3-2ac987414114",
    "verdict": {
     "fam_kalman": [],
     "fam_karst": [],
@@ -1966,7 +1966,7 @@
    }
   },
   "FamiliesL.lean": {
-   "asked": "6f80096d-ccd8-8358-b1df-387356a9d3ee",
+   "asked": "8a5876b2-727f-872b-b79f-6fcc0e62d40e",
    "verdict": {
     "fam_landslide": [],
     "fam_landuse": [],
@@ -2016,7 +2016,7 @@
    }
   },
   "FamiliesM.lean": {
-   "asked": "8ae8d20a-0773-82f0-a81b-eeb700290c52",
+   "asked": "00a3ac9b-99f8-8556-9c23-b1b79677f99b",
    "verdict": {
     "fam_machining": [],
     "fam_macroeconomics": [],
@@ -2088,7 +2088,7 @@
    }
   },
   "FamiliesN.lean": {
-   "asked": "12d77414-4f23-8a3f-a781-44d742797e48",
+   "asked": "19bb34ef-ab2b-81ef-aa2c-e0b8eee14672",
    "verdict": {
     "fam_nanomaterials": [],
     "fam_nanotechnology": [],
@@ -2120,7 +2120,7 @@
    }
   },
   "FamiliesO.lean": {
-   "asked": "131f1fe7-5d6e-8446-8a4a-99995dece567",
+   "asked": "0e8eb109-444d-8067-8d33-6e609e15fb7e",
    "verdict": {
     "fam_obs": [],
     "fam_observability": [],
@@ -2151,7 +2151,7 @@
    }
   },
   "FamiliesP.lean": {
-   "asked": "f03ea632-92df-814d-a0f0-ee9d02e942d2",
+   "asked": "f89aa518-630e-8b83-8eb0-b5772c4027f2",
    "verdict": {
     "fam_pacing": [],
     "fam_packet": [],
@@ -2277,7 +2277,7 @@
    }
   },
   "FamiliesQ.lean": {
-   "asked": "9c172a67-e1ec-8509-a498-9eed3f691270",
+   "asked": "c5ad77f8-387a-8b51-9ba8-320de8f1b195",
    "verdict": {
     "fam_qsec": [],
     "fam_quality": [],
@@ -2290,7 +2290,7 @@
    }
   },
   "FamiliesR.lean": {
-   "asked": "2b406029-26be-8ca5-8e4d-6fdc4da8ac83",
+   "asked": "c1c42c8f-d592-8a17-bffb-3a56046334eb",
    "verdict": {
     "fam_radar": [],
     "fam_radiology": [],
@@ -2353,7 +2353,7 @@
    }
   },
   "FamiliesS.lean": {
-   "asked": "ba0d5a8a-4959-892a-8a82-49f315427e0f",
+   "asked": "1516260a-3782-80bb-a9ba-10684426919a",
    "verdict": {
     "fam_safety": [],
     "fam_sailing": [],
@@ -2472,7 +2472,7 @@
    }
   },
   "FamiliesT.lean": {
-   "asked": "aec2ae05-a5a2-8fed-9858-87ceef158fd7",
+   "asked": "6fac062c-2286-86e8-a810-f94c707c21db",
    "verdict": {
     "fam_tanning": [],
     "fam_taoism": [],
@@ -2539,7 +2539,7 @@
    }
   },
   "FamiliesU.lean": {
-   "asked": "2f3a9f02-1668-8819-9d64-6e1919f5af0f",
+   "asked": "9ee4f7c6-adab-8be5-b40c-6bd06fe1c2e0",
    "verdict": {
     "fam_ui": [],
     "fam_ultrasonics": [],
@@ -2552,7 +2552,7 @@
    }
   },
   "FamiliesV.lean": {
-   "asked": "7856627e-07af-8296-8003-927b6ddfe691",
+   "asked": "4d48b4c9-cf77-8683-be9e-565da001bcc8",
    "verdict": {
     "fam_vaccination": [],
     "fam_vaccine": [],
@@ -2575,7 +2575,7 @@
    }
   },
   "FamiliesW.lean": {
-   "asked": "69ff9564-6960-8b5e-9d21-4f422135474c",
+   "asked": "50cba65f-adec-8368-a237-c41ef9dbee80",
    "verdict": {
     "fam_walkability": [],
     "fam_warehouse": [],
@@ -2601,7 +2601,7 @@
    }
   },
   "FamiliesX.lean": {
-   "asked": "285be09c-4115-8aed-8cbd-3274bd1371bf",
+   "asked": "9b5920b4-9644-85bd-a857-a8ae8334c16d",
    "verdict": {
     "fam_xai": []
    }
@@ -2613,7 +2613,7 @@
    }
   },
   "FamiliesZ.lean": {
-   "asked": "e88460ca-697c-8f26-8ddf-64ffede35c90",
+   "asked": "2cc5b539-1d9c-8168-888c-50ca8da9387a",
    "verdict": {
     "fam_zeroshot": [],
     "fam_zerotrust": [],
@@ -70644,7 +70644,7 @@
    }
   },
   "Infinity.lean": {
-   "asked": "855e4d78-7b99-8d40-9966-a35a5dd51d4a",
+   "asked": "71ea8b61-6971-8531-95d3-040a585e1581",
    "verdict": {
     "zeno_finite_sum": [],
     "uv_partition_closed": [],
@@ -71183,7 +71183,7 @@
    }
   },
   "MoMBHStar1.lean": {
-   "asked": "c61360c5-ca0e-8264-bbe9-30207b907737",
+   "asked": "ea852490-62fa-8f51-8837-58eff22db4d5",
    "verdict": {
     "mombh_balmer_break_exceeds_stellar_ceiling": [],
     "mombh_variability_is_four_sigma": [],
@@ -71191,7 +71191,6 @@
     "mombh_fiducial_gas_dense_and_compton_thick": [],
     "mombh_press_confirmed_is_refuted": [],
     "mombh_black_hole_mass_spans_over_two_dex": [],
-    "mombh_verified_ne_solved": [],
     "mombh_quantum_balmer_edge_is_rydberg_quarter": [],
     "mombh_quantum_edge_redshifts_into_filter_gap": [],
     "mombh_quantum_hbeta_hgamma_are_balmer_lines": [],
@@ -72378,7 +72377,7 @@
    }
   },
   "SiteBuild.lean": {
-   "asked": "c183e37f-2827-8b61-8804-ea509302d612",
+   "asked": "117cc50f-ca7c-8fd5-963e-d31b2159e8f1",
    "verdict": {
     "render_retention_exceeds_the_container": [],
     "counting_beats_composing_by_six_magnitudes": [],
@@ -72398,7 +72397,7 @@
    }
   },
   "Software.lean": {
-   "asked": "375eceea-ca82-8a9d-871f-48e746e720db",
+   "asked": "2701d50f-25ce-8b00-afcf-05b35af8fcf5",
    "verdict": {
     "codec_split_recompose_lossless": [],
     "map_preserves_length": [],
@@ -73883,10 +73882,10 @@
    }
   }
  },
- "receipt": "420859b5-4c92-8c84-a995-39518f019af5",
+ "receipt": "e01d695e-f240-8e53-bafc-e65e872ab313",
  "crossed": {
-  "sorted": "420859b5-4c92-8c84-a995-39518f019af5",
-  "reversed": "420859b5-4c92-8c84-a995-39518f019af5",
+  "sorted": "e01d695e-f240-8e53-bafc-e65e872ab313",
+  "reversed": "e01d695e-f240-8e53-bafc-e65e872ab313",
   "agrees": true
  }
 }

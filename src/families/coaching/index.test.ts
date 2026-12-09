@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CoachingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('coaching: periodization, taper, overload, workratio, readiness, acwr, peaking, deload — crossing to physiology', async (t) => {
   assert.equal(CoachingFormulas.periodization(52, 4).value, 13, 'thirteen weeks a block over a year')

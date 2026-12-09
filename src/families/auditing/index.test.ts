@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { AuditingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('auditing: materiality, samplesize, errorrate, coverage, findings, variance, risk, compliance — crossing to accounting', async (t) => {
   assert.equal(AuditingFormulas.materiality(5, 1000).value, 0, 'threshold a half-percent of the total')

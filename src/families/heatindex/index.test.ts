@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HeatindexFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('heatindex: apparenttemp, humidityfactor, dangerlevel, discomfortindex, coolingload, exposureminutes, riskpct, feelsdelta — crossing to weather', async (t) => {
   assert.equal(HeatindexFormulas.apparenttemp(35, 5).value, 40)

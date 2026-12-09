@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CreedFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('creed: articlecount, clausecombos, affirmationorderings, doctrinesubsets, councilcount, anathemacount, consensusratio, variantcreeds — crossing to sociology', async (t) => {
   assert.equal(CreedFormulas.articlecount(10, 2).value, 12)

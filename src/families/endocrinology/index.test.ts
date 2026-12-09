@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EndocrinologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('endocrinology: homa, a1c, thyroid, cortisol, sensitivity, secretion, halflife, feedback — crossing to med', async (t) => {
   assert.equal(EndocrinologyFormulas.homa(90, 10).value, 2, '⌊900 / 405⌋ — insulin resistance proxy')

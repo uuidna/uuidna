@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GlomerularFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('glomerular: excretion, clearance, filtrationrate, creatinineclearance, filtrationfraction, filteredload, reabsorption, plasmaflow — crossing to nephrology', async (t) => {
   assert.equal(GlomerularFormulas.excretion(100, 2).value, 200, 'mass excreted per minute')

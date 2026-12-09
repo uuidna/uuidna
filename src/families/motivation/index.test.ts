@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MotivationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('motivation: expectancy, valence, instrumentality, drive, incentive, persistence, goalgradient, selfefficacy — crossing to psychology', async (t) => {
   assert.equal(MotivationFormulas.expectancy(8, 10).value, 80, 'effort likely to perform')

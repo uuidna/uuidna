@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NeuralnetFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('neuralnet: parameters, layers, neurons, weights, relu, fanin, flops, capacity — crossing to neuroscience', async (t) => {
   assert.equal(NeuralnetFormulas.parameters(100, 10).value, 1010, 'weights plus biases of a dense layer')

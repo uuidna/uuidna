@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GraphtheoryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('graphtheory: edges, density, degree, handshake, treeedges, components, planaredges, cyclomatic — crossing to algebra', async (t) => {
   assert.equal(GraphtheoryFormulas.edges(10).value, 45, 'K_10 edges')

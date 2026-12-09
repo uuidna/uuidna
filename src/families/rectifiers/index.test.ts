@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RectifiersFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('rectifiers: average, ripple, efficiency, pivrating, formfactor, ripplefactor, regulation, conductionangle — crossing to electrical', async (t) => {
   assert.equal(RectifiersFormulas.average(1000, 8).value, 125, 'DC level averaged over the samples')

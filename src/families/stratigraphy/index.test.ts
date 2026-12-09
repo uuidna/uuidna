@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { StratigraphyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('stratigraphy: depositionrate, age, thickness, compaction, unconformity, correlation, sequence, subsidence — crossing to geology', async (t) => {
   assert.equal(StratigraphyFormulas.depositionrate(600, 300).value, 2, 'mm of sediment per year')

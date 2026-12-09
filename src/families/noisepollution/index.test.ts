@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NoisepollutionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('noisepollution: leq, daynight, exceedance, exposuredose, distanceattenuation, barrierloss, limitmargin, annoyanceindex — crossing to acoustics', async (t) => {
   assert.equal(NoisepollutionFormulas.leq(3600, 60).value, 60, 'equivalent level over the window')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RoastingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('roasting: weightloss, developmenttime, rampspeed, charge, moisture, density, agtron, batchsize — crossing to cuisine', async (t) => {
   assert.equal(RoastingFormulas.weightloss(1000, 850).value, 15, 'fifteen percent shed')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BasketballFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('basketball: fieldgoal, freethrow, efficiency, rebounds, assists, pace, truepct, plusminus — crossing to sports', async (t) => {
   assert.equal(BasketballFormulas.fieldgoal(9, 20).value, 45, 'field-goal percentage')

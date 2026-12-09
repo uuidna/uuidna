@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ProteomicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('proteomics: abundance, massspec, coverage, foldchange, isoelectric, digestion, interaction, expression — crossing to biochemistry', async (t) => {
   assert.equal(ProteomicsFormulas.abundance(25, 100).value, 25, 'a peptide quarter of the total')
