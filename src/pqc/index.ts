@@ -1,4 +1,5 @@
-// pqc — post-quantum stack in pure TS (nobles): ML-KEM, X25519, ML-DSA, SLH-DSA, hybrid KEM presets.
+// pqc — post-quantum stack in pure TS (nobles): ML-KEM, X25519, ML-DSA, SLH-DSA, hybrid KEM presets, and the CNSA 2.0
+// v5 envelope (ML-KEM-1024, AES-256-GCM, HKDF-SHA384, ML-DSA-87).
 import { toUuid } from '../address.js'
 import { merkleGravity } from '../gravity/index.js'
 import { GROVER_FLOOR_BITS, KEY_BITS, ITER } from '../crypt.js'
@@ -9,10 +10,18 @@ import {
 
 export {
   cryptSuites, suiteById, suitePolicy, missingAsymmetricSlots,
-  SYMMETRIC_SUITE_ID, HYBRID_SUITE_ID,
+  SYMMETRIC_SUITE_ID, HYBRID_SUITE_ID, CNSA_SUITE_ID,
   type CryptoSuite, type AsymmetricSlot,
 } from '../crypt-suites.js'
-export { hkdfExtract, hkdfExpand, hkdfSha256 } from '../hkdf.js'
+export { hkdfExtract, hkdfExpand, hkdfSha256, hmacSha384, hkdfSha384 } from '../hkdf.js'
+export {
+  aes256GcmEncrypt, aes256GcmDecrypt, AES_256_KEY_BYTES, GCM_NONCE_BYTES, GCM_TAG_BYTES,
+} from './aesgcm/index.js'
+export {
+  cnsaDerive, sealCnsa, sealCnsaAuto, openCnsa, openCnsaAuto,
+  type CnsaEnvelope, type CnsaContext, type CnsaKemFields, type CnsaSignature, type CnsaSigner,
+  type CnsaSealInput, type CnsaSealAutoInput, type CnsaOpenOptions, type CnsaRecipientKeys, type CnsaSubkeys,
+} from './cnsa/index.js'
 export {
   hybridDerive, hybridDeriveReceipt, canonicalHybridContext,
   type HybridSecrets, type HybridContext, type HybridSubkeys,
@@ -24,11 +33,13 @@ export {
 } from './envelope/index.js'
 export {
   ml_kem768, kem768Keygen, kem768Encapsulate, kem768Decapsulate,
-  type Kem768KeyPair, type Kem768Encap,
+  ml_kem1024, kem1024Keygen, kem1024Encapsulate, kem1024Decapsulate,
+  type Kem768KeyPair, type Kem768Encap, type Kem1024KeyPair, type Kem1024Encap,
 } from './mlkem/index.js'
 export {
   ml_dsa65, dsa65Keygen, dsa65Sign, dsa65Verify,
-  type Dsa65KeyPair,
+  ml_dsa87, dsa87Keygen, dsa87Sign, dsa87Verify,
+  type Dsa65KeyPair, type Dsa87KeyPair,
 } from './mldsa/index.js'
 export {
   x25519, x25519Keygen, x25519PublicKey, x25519SharedSecret,
