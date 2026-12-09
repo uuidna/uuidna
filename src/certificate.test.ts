@@ -116,7 +116,9 @@ test('a scope holds the certificate of every connection that carried ITS request
   assert.equal(a.value, 'a')
   assert.deepEqual(a.certificates.map((c) => c.read && [c.origin, c.sha256]), [['https://scope-a.test', addressOf(first)]])
   assert.equal(b.value, 'b')
-  assert.deepEqual(b.certificates.map((c) => (c.read ? c.origin : c.why.includes('http://scope-b-plain.test'))), [true, 'https://scope-b.test'],
+  // the reason is compared whole: a reason that merely CONTAINS the origin would also pass for another host's
+  assert.deepEqual(b.certificates.map((c) => (c.read ? c.origin : c.why)),
+    ['http://scope-b-plain.test is not asked over TLS, so no certificate is presented', 'https://scope-b.test'],
     'in the order of their origins, never the network\u2019s: plain http is named as carrying none')
   const quiet = await certifiedBy(async () => 'asked nobody')
   assert.deepEqual(quiet.certificates, [], 'a scope that asked nobody holds nothing')
