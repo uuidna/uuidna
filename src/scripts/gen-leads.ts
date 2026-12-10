@@ -63,7 +63,7 @@ const say = (text: string): string => text.replace(/</g, '&lt;').replace(/>/g, '
 const line = (l: Lead): string =>
   `- **\`${handleOf(toUuid(l.lead))}\`** <q>${say(l.lead)}</q>${bound(l.lead)}` +
   (l.owes ? `\n  <br>_owes:_ ${say(l.owes)}` : '') +
-  (l.killed_by ? `\n  <br>_killed by:_ ${say(l.killed_by)}` : '') +
+  (l.killed_by ? `\n  <br>_killed by:_ <q>${say(l.killed_by)}</q>` : '') +
   further(l)
 const reopenedLine = ({ l, s }: { l: Lead; s: Settlement | null }): string =>
   `- **\`${handleOf(toUuid(l.lead))}\`** <q>${say(l.lead)}</q>${bound(l.lead)}` +

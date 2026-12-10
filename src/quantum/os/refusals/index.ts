@@ -78,7 +78,7 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
   {
     kind: 'scope',
     cause: 'is a terminal multiplexer or session manager: its product is a live terminal, which this tree has no way to hold',
-    members: ['screen', 'screen-5.0.2', 'tmux', 'tmux-rime', 'tmuxinator', 'dtach', 'sk-tmux', 'fzf-tmux',
+    members: ['screen', 'tmux', 'tmux-rime', 'tmuxinator', 'dtach', 'sk-tmux', 'fzf-tmux',
       'byobu', 'byobu-config', 'byobu-ctrl-a', 'byobu-disable', 'byobu-disable-prompt', 'byobu-enable',
       'byobu-enable-prompt', 'byobu-export', 'byobu-janitor', 'byobu-keybindings', 'byobu-launch',
       'byobu-launcher', 'byobu-launcher-install', 'byobu-launcher-uninstall', 'byobu-layout', 'byobu-prompt',

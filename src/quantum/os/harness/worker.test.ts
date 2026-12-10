@@ -64,6 +64,8 @@ test('the additions are ADDITIVE — the protocol path is untouched', () => {
   assert.match(src, /url\.pathname === '\/mcp'/)
   assert.match(src, /access-control-allow-origin/)
   assert.match(src, /POST a JSON-RPC message to \/mcp \(or GET for discovery\)/)
+  assert.match(src, /'cache-control': 'no-store', vary: 'Accept'/, 'JSON responses on /mcp must not poison browser HTML cache')
+  assert.match(src, /res\.headers\.set\('vary', 'Accept'\)/, 'HTML response on /mcp must vary on Accept')
 })
 
 test('the worker graph never static-imports Node builtins Cloudflare refuses (code 10021)', () => {

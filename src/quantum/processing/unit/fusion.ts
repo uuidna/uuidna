@@ -5,6 +5,7 @@
  * The target is |x⟩|0⟩ ↦ exp(2πi·β/√x)|x⟩|0⟩ on the register x, for x in [1, max x]. The score is S = Q × C, with
  * C = Toffolis + T/4 per shot. Lower is better. No circuit is built here and no kickmix verifier is run, so no entry is scored.
  */
+import { HEXBIT_BITS, HEXBIT_STATES } from '../../../hexbit/index.js'
 
 /** The quoted baseline. The paper does not itemise its C, so C is kept as quoted. */
 export const baseline = { Q: 260, toffoli: 7735, T: 1, rotations: 37, C: 7988 } as const
@@ -98,8 +99,12 @@ const log2Of = (x: number): number => {
   if (!(x > 0) || x === Infinity) return NaN
   let whole = 0
   let y = x
-  while (y >= 2) { y /= 2; whole += 1 }
-  while (y < 1) { y *= 2; whole -= 1 }
+  // Scale by one hexbit tile (HEXBIT_STATES = 2^HEXBIT_BITS) per step, then settle the 0..3 residual bits.
+  while (y >= HEXBIT_STATES) { y /= HEXBIT_STATES; whole += HEXBIT_BITS }
+  while (y < 1) { y *= HEXBIT_STATES; whole -= HEXBIT_BITS }
+  for (let i = 0; i < HEXBIT_BITS - 1; i += 1) {
+    if (y >= 2) { y /= 2; whole += 1 }
+  }
   let frac = 0
   let bit = 0.5
   for (let i = 0; i < 52; i += 1) {

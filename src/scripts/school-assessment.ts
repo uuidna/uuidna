@@ -8,6 +8,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from '../boundary.js'
 import { theorems } from '../theorems/index.js'
+import { statementCensus } from '../editorial.js'
 import { mirrorRows, type Leg } from '../rosetta-legs.js'
 import { exerciseOf, checkAnswer } from '../school/lesson/index.js'
 import { LEARNING_AREAS } from '../school-areas.js'
@@ -15,6 +16,7 @@ import { ASSESSMENT, UNDECIDABLE_AREAS, cohortVacuity, multiAnswerCriteria, type
 
 // ── the live leg distribution, which is what predicts the difficulty of each dimension
 const rows = mirrorRows()
+const census = statementCensus()
 const legShare = (leg: Leg): { n: number; pct: string } => {
   const n = rows.filter((r) => r.legs.includes(leg)).length
   return { n, pct: `${((n / rows.length) * 100).toFixed(2)}%` }
@@ -74,7 +76,7 @@ const doc = [
   '## The four dimensions are the five legs',
   '',
   'Every sealed theorem here is assessed by independent legs: a kernel proof, an independent falsifier, a content',
-  'address, an external witness, a symbolic form. The captain\'s transversal dimensions ask for those same kinds of',
+  'address, an external witness, a symbolic form ([`provenance_integrity_not_content_truth`](/theorem/provenance_integrity_not_content_truth)). The captain\'s transversal dimensions ask for those same kinds of',
   'evidence about a student\'s work instead of a theorem\'s.',
   '',
   '| dimension | means | leg | evidence | fails when |',
@@ -83,7 +85,7 @@ const doc = [
   '',
   '## The ledger\'s own distribution predicts the difficulty',
   '',
-  `Measured across ${rows.length} sealed theorems:`,
+  `Measured across ${census.distinct} distinct propositions under ${rows.length} keys (${census.renamings} deliberate re-namings):`,
   '',
   '| leg | carried by | share |',
   '| --- | --- | --- |',
@@ -98,7 +100,7 @@ const doc = [
   '',
   '## Assessment is a vector, never an average',
   '',
-  'The seal this repository mints is refused unless every component of its equilibrium holds. An average is what lets a',
+  'The seal this repository mints is refused unless every component of its equilibrium holds (`theorem drift_is_named_or_caught` / [`drift_is_named_or_caught`](/theorem/drift_is_named_or_caught)). An average is what lets a',
   'strong Making conceal an absent Reflecting, so a project\'s assessment is the set of cells it CLAIMS, each holding or',
   'not. No cell is self-certifiable: ' + ASSESSMENT.map((d) => d.name).join(', ') + ' each require a second party.',
   '',

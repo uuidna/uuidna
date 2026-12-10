@@ -1858,7 +1858,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "deletes": false,
    "spawns": false
   },
-  "description": "Compute engine. Returns {op,input,output,address,receipt,ok,error}.",
+  "description": "Compute engine. Returns {op,input,output,address,receipt,ok}.",
   "outputSchema": {
    "type": "object",
    "properties": {
@@ -1867,10 +1867,22 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
     },
     "input": {
      "type": "object",
-     "properties": {}
+     "properties": {
+      "content": {
+       "type": "string"
+      }
+     }
     },
     "output": {
-     "type": "null"
+     "type": "object",
+     "properties": {
+      "address": {
+       "type": "string"
+      },
+      "coin": {
+       "type": "string"
+      }
+     }
     },
     "address": {
      "type": "string"
@@ -1880,18 +1892,18 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
     },
     "ok": {
      "type": "boolean"
-    },
-    "error": {
-     "type": "string"
     }
    }
   },
   "status": "documented",
   "example": {
    "args": {
-    "op": "theorem"
+    "op": "uuidna_spin",
+    "args": {
+     "content": "hello"
+    }
    },
-   "excerpt": "{\"op\":\"theorem\",\"input\":{},\"output\":null,\"address\":\"\",\"receipt\":\"\",\"ok\":false,\"error\":\"unknown tool: theorem\"}"
+   "excerpt": "{\"op\":\"uuidna_spin\",\"input\":{\"content\":\"hello\"},\"output\":{\"address\":\"5b344fcd-5b13-8a6f-a3f8-39582c45e246\",\"coin\":\"5b344fcd5b138a6f\"},\"address\":\"eadad6be-514d-…"
   }
  },
  "uuidna_pentagram_monographs": {
@@ -3005,8 +3017,8 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   }
  },
  "uuidna_quantum_sailing_weather": {
-  "name": "get_quantum_sailing_weather",
-  "title": "Get quantum sailing weather",
+  "name": "compute_quantum_sailing_weather",
+  "title": "Compute quantum sailing weather",
   "annotations": {
    "readOnlyHint": true,
    "destructiveHint": false,
@@ -3019,24 +3031,32 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "deletes": false,
    "spawns": false
   },
-  "description": "Get quantum sailing weather. Returns {error}.",
+  "description": "Compute quantum sailing weather. Returns {apis,receipt}.",
   "outputSchema": {
    "type": "object",
    "properties": {
-    "error": {
+    "apis": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "receipt": {
      "type": "string"
     }
    }
   },
   "status": "documented",
   "example": {
-   "args": {},
-   "excerpt": "{\"error\":\"invalid action\"}"
+   "args": {
+    "action": "discover"
+   },
+   "excerpt": "{\"apis\":[{\"name\":\"NOAA Tide Predictions\",\"endpoint\":\"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter\",\"facts\":[\"tide_height_m\",\"tide_time\",\"current_s…"
   }
  },
  "uuidna_quantum_sailing_cross_book": {
-  "name": "get_quantum_sailing_cross_book",
-  "title": "Get quantum sailing cross book",
+  "name": "compute_quantum_sailing_cross_book",
+  "title": "Compute quantum sailing cross book",
   "annotations": {
    "readOnlyHint": true,
    "destructiveHint": false,
@@ -3049,19 +3069,45 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "deletes": false,
    "spawns": false
   },
-  "description": "Get quantum sailing cross book. Returns {error}.",
+  "description": "Compute quantum sailing cross book. Returns {pairs,resonances,ledgerCited,novel,receipt,pairDetails}.",
   "outputSchema": {
    "type": "object",
    "properties": {
-    "error": {
+    "pairs": {
+     "type": "integer"
+    },
+    "resonances": {
+     "type": "integer"
+    },
+    "ledgerCited": {
+     "type": "integer"
+    },
+    "novel": {
+     "type": "integer"
+    },
+    "receipt": {
      "type": "string"
+    },
+    "pairDetails": {
+     "type": "array"
     }
    }
   },
   "status": "documented",
   "example": {
-   "args": {},
-   "excerpt": "{\"error\":\"invalid action or missing books\"}"
+   "args": {
+    "action": "correlate",
+    "books": [
+     {
+      "id": 1,
+      "text": "theorem",
+      "facts": [
+       "theorem"
+      ]
+     }
+    ]
+   },
+   "excerpt": "{\"pairs\":0,\"resonances\":0,\"ledgerCited\":0,\"novel\":0,\"receipt\":\"93929a2d-4810-8ac6-9f32-4ed07d9e016c\",\"pairDetails\":[]}"
   }
  },
  "uuidna_report": {
@@ -13618,7 +13664,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"stations\":65536,\"occupied\":7121,\"vacant\":58415,\"theoremsSeated\":6872,\"axiomsSeated\":680,\"problemsSeated\":18,\"collisions\":[{\"station\":\"000e\",\"keys\":[\"euler_ph…"
+   "excerpt": "{\"stations\":65536,\"occupied\":7120,\"vacant\":58416,\"theoremsSeated\":6872,\"axiomsSeated\":680,\"problemsSeated\":18,\"collisions\":[{\"station\":\"000e\",\"keys\":[\"euler_ph…"
   }
  },
  "uuidna_skills": {
@@ -15002,7 +15048,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"polarities\":{\"minus\":29058,\"neutral\":14399,\"plus\":28951,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4182,\"neutral\":2036,\"plus\":4140…"
+   "excerpt": "{\"polarities\":{\"minus\":29057,\"neutral\":14399,\"plus\":28952,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4182,\"neutral\":2037,\"plus\":4140…"
   }
  },
  "uuidna_treason": {
@@ -15488,7 +15534,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72408,\"total\":true,\"failures\":[],\"receipt\":\"08d6d9ae-c3f1-8a9e-948b-4f4d20c7d77e\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
+   "excerpt": "{\"count\":72408,\"total\":true,\"failures\":[],\"receipt\":\"08739e3f-0ff6-8502-8264-7a6ea71ff1a6\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
   }
  },
  "uuidna_dictionary": {
@@ -15530,7 +15576,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"terms\":72408,\"skills\":133,\"principles\":293,\"receipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
+   "excerpt": "{\"terms\":72408,\"skills\":133,\"principles\":293,\"receipt\":\"aacd12d4-88c1-8f9b-b411-7c1fb7be8c0c\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
   }
  },
  "uuidna_quantum_voting": {
@@ -16702,7 +16748,37 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
     "data": {
      "type": "object",
      "properties": {
-      "error": {
+      "path": {
+       "type": "string"
+      },
+      "entries": {
+       "type": "array"
+      },
+      "count": {
+       "type": "integer"
+      },
+      "receipt": {
+       "type": "string"
+      },
+      "handle": {
+       "type": "string"
+      },
+      "hexbits": {
+       "type": "array"
+      },
+      "door": {
+       "type": "string"
+      },
+      "coin": {
+       "type": "array"
+      },
+      "place": {
+       "type": "object"
+      },
+      "sealed": {
+       "type": "string"
+      },
+      "honest": {
        "type": "string"
       }
      }
@@ -16762,9 +16838,9 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {
-    "line": "theorem"
+    "line": "ls"
    },
-   "excerpt": "{\"line\":\"theorem\",\"applet\":\"theorem\",\"args\":[],\"ok\":false,\"mode\":\"executed\",\"unrunArgs\":[],\"output\":[\"exec: theorem: not a ported applet (try `help`); surface …"
+   "excerpt": "{\"line\":\"ls\",\"applet\":\"ls\",\"args\":[],\"ok\":true,\"mode\":\"executed\",\"unrunArgs\":[],\"output\":[\"apk\",\"capabilities\",\"compression\",\"core\",\"crypto\",\"devices\",\"keys\",\"…"
   }
  },
  "uuidna_run": {
@@ -18370,7 +18446,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"verifiedAll\":{\"theorems\":72408,\"verified\":72408,\"unverified\":0,\"receipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
+   "excerpt": "{\"verifiedAll\":{\"theorems\":72408,\"verified\":72408,\"unverified\":0,\"receipt\":\"aacd12d4-88c1-8f9b-b411-7c1fb7be8c0c\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
   }
  },
  "uuidna_cloudflare_audit": {
@@ -18691,7 +18767,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72408,\"fnvReceipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\",\"sha256\":\"34ad76b1ab3c9da4047f22b213b7c995b08e0ae9d94bd7c5e03edf1ef2cb3ae7\",\"tamperCost\":\"A …"
+   "excerpt": "{\"count\":72408,\"fnvReceipt\":\"aacd12d4-88c1-8f9b-b411-7c1fb7be8c0c\",\"sha256\":\"89cd2de5b8dfe82d17027c107b59fa06edde758d84163696569491943bff4323\",\"tamperCost\":\"A …"
   }
  },
  "uuidna_forensics": {
@@ -19107,7 +19183,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72408,\"verified\":72408,\"unverified\":0,\"leanBacked\":72408,\"receipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
+   "excerpt": "{\"count\":72408,\"verified\":72408,\"unverified\":0,\"leanBacked\":72408,\"receipt\":\"aacd12d4-88c1-8f9b-b411-7c1fb7be8c0c\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
   }
  },
  "uuidna_css": {
@@ -20176,7 +20252,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"tools\":257,\"zeroArgReusable\":123,\"totalRequiredKeys\":196,\"reusablePerKey\":1.311,\"avgRequiredKeys\":0.763,\"avgRating\":4.237,\"hardest\":[{\"name\":\"uuidna_crt\",\"re…"
+   "excerpt": "{\"tools\":257,\"zeroArgReusable\":121,\"totalRequiredKeys\":199,\"reusablePerKey\":1.291,\"avgRequiredKeys\":0.774,\"avgRating\":4.226,\"hardest\":[{\"name\":\"uuidna_crt\",\"re…"
   }
  },
  "uuidna_unify": {
@@ -20254,7 +20330,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"f3e42fa6\",\"theorems\":{\"count\":72408,\"verified\":72408,\"receipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
+   "excerpt": "{\"handle\":\"9ed8b64c\",\"theorems\":{\"count\":72408,\"verified\":72408,\"receipt\":\"aacd12d4-88c1-8f9b-b411-7c1fb7be8c0c\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
   }
  },
  "uuidna_quantum_profile": {
@@ -20369,7 +20445,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"78f4d1b6\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
+   "excerpt": "{\"handle\":\"4f9cc5ee\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
   }
  },
  "uuidna_social_profile": {
@@ -21623,7 +21699,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"fingerprint\":{\"count\":72408,\"fnvReceipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\",\"sha256\":\"34ad76b1ab3c9da4047f22b213b7c995b08e0ae9d94bd7c5e03edf1ef2cb3ae7\",\"…"
+   "excerpt": "{\"fingerprint\":{\"count\":72408,\"fnvReceipt\":\"aacd12d4-88c1-8f9b-b411-7c1fb7be8c0c\",\"sha256\":\"89cd2de5b8dfe82d17027c107b59fa06edde758d84163696569491943bff4323\",\"…"
   }
  },
  "uuidna_audit_agent_statement": {
@@ -23851,7 +23927,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "spawns": false
   },
   "why": {
-   "network": "qcFromWitnessDoor (mcp.ts)"
+   "network": "run"
   },
   "observed": [
    "network"

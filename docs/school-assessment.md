@@ -7,7 +7,7 @@
 ## The four dimensions are the five legs
 
 Every sealed theorem here is assessed by independent legs: a kernel proof, an independent falsifier, a content
-address, an external witness, a symbolic form. The captain's transversal dimensions ask for those same kinds of
+address, an external witness, a symbolic form ([`provenance_integrity_not_content_truth`](/theorem/provenance_integrity_not_content_truth)). The captain's transversal dimensions ask for those same kinds of
 evidence about a student's work instead of a theorem's.
 
 | dimension | means | leg | evidence | fails when |
@@ -19,13 +19,13 @@ evidence about a student's work instead of a theorem's.
 
 ## The ledger's own distribution predicts the difficulty
 
-Measured across 72409 sealed theorems:
+Measured across 72322 distinct propositions under 72408 keys (86 deliberate re-namings):
 
 | leg | carried by | share |
 | --- | --- | --- |
-| `proof` | 72409 | 100.00% |
-| `falsifier` | 72409 | 100.00% |
-| `address` | 72409 | 100.00% |
+| `proof` | 72408 | 100.00% |
+| `falsifier` | 72408 | 100.00% |
+| `address` | 72408 | 100.00% |
 | `symbol` | 1419 | 1.96% |
 | `witness` | 51 | 0.07% |
 
@@ -35,7 +35,7 @@ is claiming what the analogous system achieves in a fraction of one percent of c
 
 ## Assessment is a vector, never an average
 
-The seal this repository mints is refused unless every component of its equilibrium holds. An average is what lets a
+The seal this repository mints is refused unless every component of its equilibrium holds (`theorem drift_is_named_or_caught` / [`drift_is_named_or_caught`](/theorem/drift_is_named_or_caught)). An average is what lets a
 strong Making conceal an absent Reflecting, so a project's assessment is the set of cells it CLAIMS, each holding or
 not. No cell is self-certifiable: Making, Understanding, Reflecting, Encountering each require a second party.
 
@@ -63,7 +63,7 @@ asked as a one-answer question. That guard tests two neighbours. A congruence pa
 `x % 9 = 4` refuses 3 and 5 and accepts 13, 22, 31 and every further step of nine. Sweeping a window derived from
 the answer finds these.
 
-Measured now: **71 of 3242 offered exercises have more than one right answer** (2.2%), sweeping values below 64. A wider sweep would find more: the bound is carried in every finding, so "none found" is never "none exists".
+Measured now: **71 of 3241 offered exercises have more than one right answer** (2.2%), sweeping values below 64. A wider sweep would find more: the bound is carried in every finding, so "none found" is never "none exists".
 
 **Nobody ever fails it.** A criterion at zero failures may be teaching that worked, or an instrument that is not
 measuring, and the two are indistinguishable without failures — so this half needs a cohort.

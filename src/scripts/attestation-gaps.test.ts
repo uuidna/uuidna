@@ -36,6 +36,9 @@ test('the finder FIRES on the exact line reconcile shipped, and stays quiet on t
 
   const path = write('path.ts', "const RECEIPT = join(ROOT, 'gate-receipt.json')\n")
   assert.deepEqual(attestationGaps([path]), [], 'reading the receipt FILE is not writing one')
+
+  const jsonBlob = write('blob.ts', '{"source":"gate-receipt.json","next":"foo.js"}\n')
+  assert.deepEqual(attestationGaps([jsonBlob]), [], 'a .json path followed later on the same line by another .js file is not an invocation')
 })
 
 test('every declared attestor names both the flag it needs and the reader flags that are exempt', () => {

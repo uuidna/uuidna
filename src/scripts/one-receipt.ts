@@ -2404,7 +2404,7 @@ export function citationsGaps(): Gap[] {
       for (const m of blk[1].matchAll(/['`"]([a-z0-9_]+)['`"]/g)) declared.add(m[1])
     // NOT the Lean definition form. An emitter WRITES `theorem <key> : <prop> := by decide`; that is where a
     // theorem is born. Only a bare mention is a citation.
-    for (const m of src.matchAll(/\btheorem ([a-z][a-z0-9]*(?:_[a-z0-9]+){2,})\b(\s*:)?/g)) if (!m[2]) declared.add(m[1])
+    for (const m of src.matchAll(/\btheorem ([a-z][a-z0-9]*(?:_[a-z0-9]+){2,})\b([ \t]*(?:\([^)\n]+\)[ \t]*)*:)?/g)) if (!m[2]) declared.add(m[1])
     // A FABRICATED CITATION FED TO THE GATE IS A FIXTURE.ts asserts that a
     // deliberately made-up key scores 0, which REQUIRES a key no ledger will ever hold. (This note named that
     // key in its first draft and the provenance audit rightly flagged the note itself — a comment is not exempt

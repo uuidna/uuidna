@@ -537,8 +537,8 @@ const TOOLS: Tool[] = ([
     } },
   { name: 'uuidna_quantum_sailing_weather',
     description: 'DISCOVER and CORRELATE weather data to sealed theorems. Pass {action:"discover"} to list public APIs (NOAA, Open-Meteo, no keys required). Pass {action:"correlate", facts:[{source,measurement,value,unit}]} to LINK weather facts to the ledger — sealed-match (already a theorem) vs. novel (research lead). PURE correlation: no network calls, only checks. Pass {action:"sample"} for fixed sample data (same call → same facts). Returns {correlated,novel,receipt}.',
-    inputSchema: { type: 'object', properties: { action: { type: 'string', enum: ['discover', 'correlate', 'sample'], description: 'discover APIs, correlate facts, or return fixed sample data' }, facts: { type: 'array', items: { type: 'object', properties: { source: { type: 'string' }, measurement: { type: 'string' }, value: { type: 'number' }, unit: { type: 'string' } } }, description: 'weather facts to correlate (required for "correlate" action)' } } },
-    run: async (a) => {
+    inputSchema: { type: 'object', properties: { action: { type: 'string', enum: ['discover', 'correlate', 'sample'], description: 'discover APIs, correlate facts, or return fixed sample data' }, facts: { type: 'array', items: { type: 'object', properties: { source: { type: 'string' }, measurement: { type: 'string' }, value: { type: 'number' }, unit: { type: 'string' } } }, description: 'weather facts to correlate (required for "correlate" action)' } }, required: ['action'] },
+    run: (a) => {
       if (a.action === 'discover') {
         const result = discoverQuantumSailingAPIs()
         return { apis: result.apis.map(api => ({ name: api.name, endpoint: api.endpoint, facts: api.decidableFacts })), receipt: result.receipt }
@@ -564,7 +564,7 @@ const TOOLS: Tool[] = ([
     } },
   { name: 'uuidna_quantum_sailing_cross_book',
     description: 'CROSS-BOOK CORRELATION: theorems that RESONATE only when two or more books are read together. The captain reads across the whole library to find them. Pass {action:"correlate", books:[{id,text,facts}]} to find shared theorems and decidable facts that appear in multiple books. Pass {action:"cluster"} to GROUP theorems by their citations across books — which sealed theorems appear in multiple books? PURE correlation: all logic deterministic and recomputable; network (if fetching books) is application-layer. Shared theorems cite sealed proofs; novel patterns are research leads. Returns {pairs,resonances,ledgerCited,novel,receipt} or {count,clusters}.',
-    inputSchema: { type: 'object', properties: { action: { type: 'string', enum: ['correlate', 'cluster'], description: 'correlate across books or cluster by theorem' }, books: { type: 'array', items: { type: 'object', properties: { id: { type: 'integer' }, text: { type: 'string' }, facts: { type: 'array', items: { type: 'string' } } } }, description: 'books to correlate (required for "correlate" action): {id, text, facts}' } } },
+    inputSchema: { type: 'object', properties: { action: { type: 'string', enum: ['correlate', 'cluster'], description: 'correlate across books or cluster by theorem' }, books: { type: 'array', items: { type: 'object', properties: { id: { type: 'integer' }, text: { type: 'string' }, facts: { type: 'array', items: { type: 'string' } } } }, description: 'books to correlate (required for "correlate" action): {id, text, facts}' } }, required: ['action', 'books'] },
     run: (a) => {
       if (a.action === 'correlate' && a.books) {
         const books = (a.books as Record<string, unknown>[]).map(b => ({ id: Number(b.id), text: String(b.text), facts: (b.facts as string[]) || [] }))
@@ -2284,11 +2284,11 @@ const TOOLS: Tool[] = ([
       : a.subject !== undefined ? priorArtByDoi(String(a.subject), a.limit === undefined ? 5 : Number(a.limit), a.enrich === true)
       : doiTagCensus() },
   { name: 'uuidna_qc',
-    description: 'What a quantum computer is, read off an external document, and exactly where this tree stands against it. Pass {of:\'audit\'} for the external audit run as a guard, {of:\'census\'} for every quantum-flavoured seal counted, or nothing for the demarcation. The demarcation answers NO to "is uuidna a quantum computer" and shows the working: which of the document’s ingredients have an arithmetic analogue here, which of its stages are reached, which of its metrics could ever be sealed, and which matching counts are refused as numerology.',
-    detail: 'The document is an eight-page answer with fifteen references, mostly NIST and the National Academies, and it is used because it states the definition plainly — a definition stated plainly is the only thing a demarcation can be measured against. Its lists are transcribed rather than paraphrased into this tree’s vocabulary, and the file is content-addressed so the transcription is checkable against the bytes it came from. The verdict: no qubit is prepared here, no coherence preserved, no pulse calibrated, nothing measured; two of five ingredients have an exact-arithmetic analogue on the address lattice, three have none, and none of the four build stages is reached. What IS claimed names a sealed theorem each time, and a citation whose key is absent from the ledger reports itself as refused rather than resolving to prose. The characterisation metrics are judged by the rule this tree already applies to its own numbers: a decade class is sealable arithmetic and a stopwatch reading is not, so T1, T2 and gate fidelity are evidence and the leakage COUNT is arithmetic. The matching counts the document offers — seven build steps beside seven gate arms, five platforms beside a pentagram — are recorded as refused, because a refusal nobody can see is indistinguishable from never having noticed.',
+    description: 'What a quantum computer is, compared against embedded reference checklists (an 8-page Perplexity summary of 15 NIST/National Academies links) and qpu\'s verify-witnesses door. Pass {of:\'audit\'} for the external scope audit, {of:\'census\'} for quantum-vocabulary seals, or nothing for the demarcation. Returns isQuantumComputer: null (UNDECIDED) unless qpu\'s witness door verifies ISO/IEC 4879 3.4.10; scores 2/5 ingredients (lattice-arithmetic analogies), 0/4 build stages, and 2/8 metrics, with coincidental counts refused.',
+    detail: 'The reference checklists in QC_DOCUMENT and QC_AUDIT are embedded transcriptions of two external Perplexity summaries whose source PDF bytes are not bundled in this repository (and are not fetched live). The demarcation scores 2/5 ingredients as exact-arithmetic analogies on the address lattice, 0/4 build stages reached, and 2/8 metrics sealable, so definitionMet.all is false; isQuantumComputer remains null (UNDECIDED) unless qpu\'s verify {witnesses:true} door returns ISO/IEC 4879 3.4.10 verified by both NIST and CERN (qpu reads its own sealed build verification receipt rather than querying NIST/CERN live). Coincidental counts (7 build steps vs 7 gate arms, 5 platforms vs pentagram) are explicitly recorded as refused.',
     inputSchema: { type: 'object', properties: { of: { type: 'string', enum: ['demarcation', 'audit', 'census'] } } },
     // the demarcation's one decision is NIST's and CERN's, asked through qpu's witness door on every call
-    run: async (a) => a.of === 'audit' ? auditConformance() : a.of === 'census' ? quantumClaimCensus() : await qcFromWitnessDoor() },
+    run: async (a, ctx) => a.of === 'audit' ? auditConformance() : a.of === 'census' ? quantumClaimCensus() : await qcFromWitnessDoor(ctx?.fetch) },
   { name: 'uuidna_port_all',
     description: 'Every package in the catalogue, ported. All 28,635 carry a port identity; 11,370 are also placed in a named domain and 17,265 are not. Both numbers, never averaged.',
     detail: 'Identity is arithmetic over published metadata — name, version, checksum, repo, branch, arch folded to an address — so it needs no pattern and no opinion, and that half was complete before anyone asked. Classification is a measurement with known failures. Widening the patterns to close the gap raises the second number and lowers its meaning: loosening bio collects ovmf and dmidecode because their descriptions contain BIOS, loosening chemistry collects btrbk and newsboat because theirs say atomic. The unclassified remainder is described by name prefix rather than dismissed — language bindings, vendored SDKs, desktop stacks, fonts.',
@@ -2328,6 +2328,17 @@ const INSTRUCTIONS = [
   'Every result is TWO content blocks: the answer, then ONE ledger line — `gate CLEAN|DRAINED f d v · <gate receipt> · deposit 2 · <deposit id> · receipt <receipt> · seq <n>`. Those ids are the whole audit; the constants behind them (the two deposit theorems above) and the referer (the PRIOR receipt) are not re-sent per call, and full detail stays in _meta.messaging (gate, deposit, hexbits, channel, ledger, receipt chain). Multi-agent coordination: declare clientInfo.name at initialize, hold the receipt chain, poll uuidna_gate_status {messaging:true} or uuidna_coin_ledger. Recompute the gate: uuidna_gate_status (theorem anti_fraud_check_deterministic).',
   'After the two coins: uuidna_quantum_advantage — the ordered playbook to compute quantum (uuidna_os → uuidna_decide 2^n → uuidna_quantum bell/ghz → uuidna_crypto → uuidna_theorem verify_beats_recompute_by_magnitudes) and read magnitudes over classical re-run (verify O(log N) vs recompute O(N), theorem verify_beats_recompute_by_magnitudes — not hardware supremacy). uuidna_fill_gaps — same law at scale: one receipt over the whole gap census; {verify:true} runs the hook at once; host writes: {run:true} or npm run x -- fill-gaps. Alpine community apps: uuidna_exec one door (/terminal, /catalogue on uuidna.com).',
 ].join(' ')
+
+/** The MCP protocol revisions this server speaks, oldest first. Both doors read this one list: stdio negotiates from
+ *  it below, and the hosted edge (mcp-http.ts) speaks its last entry, so a revision added here is claimed on both. */
+const MCP_PROTOCOLS = ['2024-11-05', '2025-03-26', '2025-06-18'] as const
+/** The latest revision the server speaks: what a client is offered when it asks for one the server does not. */
+export const MCP_PROTOCOL_LATEST = MCP_PROTOCOLS[MCP_PROTOCOLS.length - 1]!
+/** The revision an initialize is answered with (MCP lifecycle, version negotiation): the requested one where the
+ *  server speaks it, the latest otherwise. Never the request echoed back, which told a client asking for a revision
+ *  that does not exist that this server speaks it. */
+const protocolOf = (requested: unknown): (typeof MCP_PROTOCOLS)[number] =>
+  MCP_PROTOCOLS.find((v) => v === requested) ?? MCP_PROTOCOL_LATEST
 
 interface RpcParams { protocolVersion?: string; name?: string; arguments?: Record<string, unknown>; [k: string]: unknown }
 interface RpcMessage { jsonrpc?: string; id?: JsonId; method: string; params?: RpcParams }
@@ -2436,9 +2447,9 @@ const LOCK_READER = ['.', 'scripts', 'one-writer.js'].join('/')
 const QPU_WITNESS_DOOR = 'https://qpu.uuidna.com/api/mcp'
 // qpu's own tool, asked over the wire: a remote name, not a uuidna tool, so it is not written as a declaration.
 const QPU_WITNESS_TOOL = 'verify'
-const qcFromWitnessDoor = async (): Promise<ReturnType<typeof qcVerdict>> => {
+const qcFromWitnessDoor = async (fetchImpl: typeof fetch = fetch): Promise<ReturnType<typeof qcVerdict>> => {
   try {
-    const res = await fetch(QPU_WITNESS_DOOR, {
+    const res = await fetchImpl(QPU_WITNESS_DOOR, {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: QPU_WITNESS_TOOL, arguments: { witnesses: true } } }),
@@ -2470,7 +2481,7 @@ const hostRun = async (run: 'court-orders' | 'land-state'): Promise<Record<strin
 function handle(msg: RpcMessage) {
   const { id, method, params } = msg
   if (method === 'initialize') {
-    const protocolVersion = params?.protocolVersion || '2024-11-05'
+    const protocolVersion = protocolOf(params?.protocolVersion)
     PAYING_AGENT = String((params?.clientInfo as { name?: unknown } | undefined)?.name ?? 'anonymous') || 'anonymous'
     return ok(id, { protocolVersion, capabilities: { tools: {}, prompts: {} }, serverInfo: { name: 'uuidna', version: VERSION }, instructions: SERVED_INSTRUCTIONS })
   }

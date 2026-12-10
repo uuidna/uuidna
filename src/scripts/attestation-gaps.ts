@@ -34,8 +34,9 @@ export function attestationGaps(files: readonly string[]): { what: string; fix: 
         const call = line.slice(at)
         if (call.includes(a.names)) continue
         if (a.readerFlags.some((f) => call.includes(f))) continue             // the reader asserts nothing
-        // only an INVOCATION counts: the name followed by end-of-string, a quote, or a flag — not a path read
-        if (!/\.js(['"`]|\s+-)/.test(call)) continue
+        // only an INVOCATION counts: the name itself followed by end-of-string, a quote, or a flag — not a path read (e.g. gate-receipt.json)
+        const after = call.slice(a.invocation.length)
+        if (after.length > 0 && !/^(['"`]|\s+-)/.test(after)) continue
         gaps.push({
           what: `${rel} invokes ${a.invocation} without ${a.names} — it would write an attestation naming nothing`,
           fix: `pass ${a.names} <arms> listing exactly what THIS chain ran (e.g. --verified guard,build); a receipt naming fewer arms is weaker and honest, one naming an unrun arm is the failure the writer refuses`,
