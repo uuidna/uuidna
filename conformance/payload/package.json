@@ -7,21 +7,21 @@
     "conform": "node --experimental-strip-types conform.ts"
   },
   "devDependencies": {
-    "payload": "canary",
-    "@payloadcms/db-d1-sqlite": "canary",
-    "@payloadcms/db-sqlite": "canary",
-    "@payloadcms/richtext-lexical": "canary",
-    "@payloadcms/storage-r2": "canary",
-    "@payloadcms/translations": "canary",
-    "@payloadcms/plugin-seo": "canary",
-    "@payloadcms/plugin-nested-docs": "canary",
-    "@payloadcms/plugin-search": "canary",
-    "@payloadcms/plugin-form-builder": "canary",
-    "@payloadcms/plugin-redirects": "canary",
-    "@payloadcms/plugin-sentry": "canary",
-    "@payloadcms/plugin-stripe": "canary",
-    "@payloadcms/plugin-cloud-storage": "canary",
-    "@payloadcms/plugin-multi-tenant": "canary",
-    "@payloadcms/plugin-import-export": "canary"
+    "payload": "beta",
+    "@payloadcms/db-d1-sqlite": "beta",
+    "@payloadcms/db-sqlite": "beta",
+    "@payloadcms/richtext-lexical": "beta",
+    "@payloadcms/storage-r2": "beta",
+    "@payloadcms/translations": "beta",
+    "@payloadcms/plugin-seo": "beta",
+    "@payloadcms/plugin-nested-docs": "beta",
+    "@payloadcms/plugin-search": "beta",
+    "@payloadcms/plugin-form-builder": "beta",
+    "@payloadcms/plugin-redirects": "beta",
+    "@payloadcms/plugin-sentry": "beta",
+    "@payloadcms/plugin-stripe": "beta",
+    "@payloadcms/plugin-cloud-storage": "beta",
+    "@payloadcms/plugin-multi-tenant": "beta",
+    "@payloadcms/plugin-import-export": "beta"
   }
 }
