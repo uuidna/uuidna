@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HermeneuticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('hermeneutics: interpretivelayers, methodcombos, contextfactors, principleorderings, ambiguityspread, lensselections, framingchoices, consensusratio — crossing to philosophy', async (t) => {
   assert.equal(HermeneuticsFormulas.interpretivelayers(6).value, 64)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WaveletFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('wavelet: levels, scale, coefficients, compression, decomposition, energy, vanishingmoments, detailcoeffs — crossing to signal', async (t) => {
   assert.equal(WaveletFormulas.levels(1024, 128).value, 8, 'eight levels for the signal')

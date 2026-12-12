@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AquacultureFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('aquaculture: fcr, density, oxygen, growth, survival, biomass, feeding, ammonia — crossing to fishery', async (t) => {
   assert.equal(AquacultureFormulas.fcr(150, 100).value, 150, 'feed per gain ·100')

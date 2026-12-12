@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LatencyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('latency: oneway, processing, propagation, queuing, roundtrip, serialization, total, transmission — crossing to networking', async (t) => {
   assert.equal(LatencyFormulas.oneway(15, 8, 2).value, 25, 'prop + trans + queue')

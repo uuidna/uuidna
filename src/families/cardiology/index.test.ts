@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CardiologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cardiology: ejection, output, map, qtc, target, bmi, risk, pulse — crossing to med', async (t) => {
   assert.equal(CardiologyFormulas.ejection(60, 120).value, 50, 'half the diastolic volume')

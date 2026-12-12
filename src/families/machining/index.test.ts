@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MachiningFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('machining: chipload, cuttingspeed, feedrate, materialremoval, passrate, surfacefinish, toollife, tolerance — crossing to manufacturing', async (t) => {
   assert.equal(MachiningFormulas.chipload(100, 4).value, 25, 'feed per tooth')

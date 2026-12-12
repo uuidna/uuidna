@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RationalismFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('rationalism: axioms, deductionchains, innateideas, proofpaths, premisesubsets, inferencepairs, aprioriratio, necessitylevels — crossing to logic', async (t) => {
   assert.equal(RationalismFormulas.axioms(5, 0).value, 5)

@@ -1,0 +1,12 @@
+{
+  "handle": "497aa3c0",
+  "address": "497aa3c0-1112-8068-8f6b-3f4c8ad0b8a2",
+  "statement": "((Int.ofNat (fchoose (Int.toNat (2 : Int)) (Int.toNat (2 : Int)))) = (1 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_zoroastrianism"
+  ],
+  "files": [
+    "FamiliesZ.lean"
+  ]
+}

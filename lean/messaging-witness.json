@@ -1,12 +1,12 @@
 {
  "total": true,
- "keys": 72408,
- "distinct": 72322,
- "covers": "72322 distinct propositions under 72408 keys (86 deliberate re-namings); the carrier round-trip runs once per key",
- "receipt": "19595049-ca7a-8ab2-a7ea-d33f79008555",
+ "keys": 72407,
+ "distinct": 72321,
+ "covers": "72321 distinct propositions under 72407 keys (86 deliberate re-namings); the carrier round-trip runs once per key",
+ "receipt": "19f10d1e-ce4a-84e2-bf6d-39ea28de48b0",
  "crossed": {
-  "sorted": "19595049-ca7a-8ab2-a7ea-d33f79008555",
-  "reversed": "19595049-ca7a-8ab2-a7ea-d33f79008555",
+  "sorted": "19f10d1e-ce4a-84e2-bf6d-39ea28de48b0",
+  "reversed": "19f10d1e-ce4a-84e2-bf6d-39ea28de48b0",
   "agrees": true
  }
 }

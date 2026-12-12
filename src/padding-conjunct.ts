@@ -103,6 +103,16 @@ const couldBeShapeTrue = (conjunct: string): boolean =>
   && !/\bfun\b|\bList\.|\ball\b|\bany\b|\bfilter\b|\bmap\b|\bfoldl\b|\[/.test(conjunct)
   && /\d/.test(conjunct)
 
+/**
+ * cannotFail(conjunct) → the census's question of ONE term: short arithmetic that holds whatever its numerals are.
+ *
+ * Exported because a finder that is the only one able to ask its question learns of a defect after it is sealed. The
+ * families emitter wrote 441 witnesses of the form `a + 0 = a`, `a × 1 = a` and `a ÷ 1 = a` (a formula read at an
+ * argument of 0 or 1), and the census reported every one of them from the ledger. An emitter that asks this first never
+ * seals them. The census below asks the same function, so the two cannot come to disagree.
+ */
+export const cannotFail = (conjunct: string): boolean => couldBeShapeTrue(conjunct) && shapeTrue(conjunct)
+
 export interface Padding { key: string; file: string; conjunct: string; of: number }
 
 export interface PaddingCensus {
@@ -127,7 +137,7 @@ export function paddingCensus(sealed: readonly SealedStatement[]): PaddingCensus
     for (const c of parts) {
       // A LONE CONJUNCT IS NOT PADDING. A statement of one term is simply that claim; padding is a term carried
       // BESIDE others, where it inflates a conjunction it does not constrain.
-      if (couldBeShapeTrue(c) && shapeTrue(c)) findings.push({ key: t.key, file: t.file, conjunct: c, of: parts.length })
+      if (cannotFail(c)) findings.push({ key: t.key, file: t.file, conjunct: c, of: parts.length })
     }
   }
   return {

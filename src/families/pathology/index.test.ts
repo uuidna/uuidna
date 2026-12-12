@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PathologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('pathology: sensitivity, specificity, precision, prevalence, mitotic, cellularity, concordance, positivity — crossing to med', async (t) => {
   assert.equal(PathologyFormulas.sensitivity(90, 100).value, 90, 'catches 90 of 100 diseased')

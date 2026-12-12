@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PomologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('pomology: yield, brix, fruitset, thinning, caliper, firmness, harvestindex, treedensity — crossing to botany', async (t) => {
   assert.equal(PomologyFormulas.yield(200, 150).value, 30000, 'a block of trees bearing fruit')

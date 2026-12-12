@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AquiferFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('aquifer: transmissivity, storativity, drawdown, hydraulicconductivity, porosity, specificyield, rechargerate, wellyield — crossing to hydrology', async (t) => {
   assert.equal(AquiferFormulas.transmissivity(50, 20).value, 1000, 'conductivity over the saturated thickness')

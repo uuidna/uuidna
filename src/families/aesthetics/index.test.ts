@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AestheticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('aesthetics: golden, symmetry, balance, contrast, harmony, rhythm, proportion, unity — crossing to layout', async (t) => {
   assert.equal(AestheticsFormulas.golden(1618).value, 1000, 'a width divided by φ')

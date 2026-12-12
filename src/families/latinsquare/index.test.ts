@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LatinSquareFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('latinsquare: cells, symbols, rows, mols, transversal, conjugates, reduced and the isotopy/paratopy groups — crossing to combinatorics', async (t) => {
   assert.equal(LatinSquareFormulas.cells(4).value, 16, 'n² cells')

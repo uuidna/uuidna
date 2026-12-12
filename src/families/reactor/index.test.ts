@@ -1,9 +1,9 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { HeatFormulas, heatThresholdOf } from '../heat/index.js'
 import { ReactorFormulas, heatIdentifiableOf } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('reactor: heat identifiable at kind; refactor cools; coldfusion is plasma.fusion of signal gain', async (t) => {
   const id = HeatFormulas.identity(100)

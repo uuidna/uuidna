@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FlightdynamicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('flightdynamics: loadfactor, stallspeed, turnrate, climbgradient, wingloading, thrusttoweight, rangefactor, bankangle — crossing to dynamics', async (t) => {
   assert.equal(FlightdynamicsFormulas.loadfactor(2400, 1000).value, 240, '2.4 g pull-up')

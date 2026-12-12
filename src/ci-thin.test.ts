@@ -51,3 +51,21 @@ test('control: a job that calls the door unbuilt is named; a build earlier in th
   const text = ['jobs:', '  a:', '    steps:', `      - run: ${door}`, '  b:', '    steps:', '      - run: npm run build', `      - run: ${door}`, '  c:', '    steps:', `      - run: npm run build && ${door}`].join('\n')
   assert.deepEqual(unbuiltDoorGaps('w.yml', text), ['w.yml:4'])
 })
+
+test('control: a build inside one branch of a shell conditional covers that branch only; a build in every branch covers what follows', () => {
+  const door = "npm run -s mcp -- uuidna_ci '{\"step\":\"npm:next\"}' --local"
+  const job = (...steps: string[]): string => ['jobs:', '  a:', '    steps:', ...steps].join('\n')
+  const cases: [string, string, string[]][] = [
+    ['the else branch calls the door unbuilt (next.yml, red on every schedule since 2026-11-28)',
+      job('      - run: |', '          if [ "$FULL" = "true" ]; then', `            npm run build && ${door}`, '          else', `            ${door}`, '          fi'), ['w.yml:8']],
+    ['a build in the taken branch does not build the step after the conditional',
+      job('      - run: |', '          if [ "$FULL" = "true" ]; then', '            npm run build', '          fi', `      - run: ${door}`), ['w.yml:8']],
+    ['every branch builds, so the step after the conditional is built',
+      job('      - run: |', '          if [ "$FULL" = "true" ]; then', '            npm run build', '          else', '            npm run build', '          fi', `      - run: ${door}`), []],
+    ['a one-line conditional is read the same way',
+      job(`      - run: if [ "$FULL" = "true" ]; then npm run build && ${door}; else ${door}; fi`), ['w.yml:4']],
+    ['a build before the conditional covers every branch',
+      job('      - run: npm run build', '      - run: |', '          if [ "$FULL" = "true" ]; then', `            ${door}`, '          else', `            ${door}`, '          fi'), []],
+  ]
+  for (const [name, text, expected] of cases) assert.deepEqual(unbuiltDoorGaps('w.yml', text), expected, name)
+})

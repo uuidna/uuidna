@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RefrigerationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('refrigeration: capacity, cooling, cop, defrost, load, pulldown, subcool, superheat — crossing to cuisine', async (t) => {
   assert.equal(RefrigerationFormulas.capacity(5, 12000).value, 60000, 'five tons at 12000 BTU/h each')

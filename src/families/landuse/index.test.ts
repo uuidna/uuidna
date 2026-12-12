@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LanduseFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('landuse: buildableratio, developable, impervious, openspaceratio, parcelcount, residentialshare, setbackarea, zoningmix — crossing to geography', async (t) => {
   assert.equal(LanduseFormulas.buildableratio(650, 1000).value, 65)

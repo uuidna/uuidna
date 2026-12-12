@@ -1,0 +1,12 @@
+{
+  "handle": "b8d0e409",
+  "address": "b8d0e409-eef5-87e4-b200-e4796a7e5376",
+  "statement": "(((600 : Int) + (400 : Int)) = (1000 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ ((((5 : Int) * (1000000 : Int)) / (1000000 : Int)) = (5 : Int)) ∧ ((((1000 : Int) * (100 : Int)) / (10 : Int)) = (10000 : Int)) ∧ (((1400 : Int) / (2 : Int)) = (700 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_semiconductor"
+  ],
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

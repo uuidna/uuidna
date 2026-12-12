@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ChocolateFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('chocolate: cacaopercent, cocoabutter, conche, crystalseed, meltpoint, sugarratio, temper, viscosity — crossing to chemistry', async (t) => {
   assert.equal(ChocolateFormulas.cacaopercent(70, 100).value, 70, 'a 70% dark bar')

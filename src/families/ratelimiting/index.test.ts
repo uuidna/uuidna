@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RatelimitingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('ratelimiting: tokenbucket, leakyrate, windowcount, throttlemargin, refillrate, burstcapacity, retryafter, quotaremaining — crossing to networking', async (t) => {
   assert.equal(RatelimitingFormulas.tokenbucket(10, 5, 100).value, 50, 'rate · seconds, capped at capacity')

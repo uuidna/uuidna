@@ -1,5 +1,5 @@
 import { hexRegisterOf, hexFamiliesOf } from '../../quantum/processing/unit/index.js'
-import { DOORS } from '../../mcp/discovery.js'
+import { DOORS } from '../../mcp/discovery/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { quot } from '../../exact.js'
 

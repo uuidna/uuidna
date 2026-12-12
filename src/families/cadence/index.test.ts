@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CadenceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cadence: rootmotion, resolutionstrength, chordspan, phraselength, harmonicrhythm, tensionrelease, approachinterval, finalitytype — crossing to music', async (t) => {
   assert.equal(CadenceFormulas.rootmotion(0, 7).value, 7, 'root up a fifth')

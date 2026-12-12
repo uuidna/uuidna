@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PharmacokineticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('pharmacokinetics: volume, clearancerate, auc, cmax, steadystate, loadingdose, accumulation, extraction — crossing to pharmacology', async (t) => {
   assert.equal(PharmacokineticsFormulas.volume(1000, 10).value, 100, 'the dose fills 100 units of volume')

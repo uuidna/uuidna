@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MalacologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('malacology: shellwhorls, spiralratio, speciescount, radulateeth, chambercount, growthlines, shellcombos, aperturesize — crossing to zoology', async (t) => {
   assert.equal(MalacologyFormulas.shellwhorls(5, 2).value, 7)

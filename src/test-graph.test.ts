@@ -172,7 +172,7 @@ test('a path assembled from literals is read as the import it names; an open var
   assert.ok(joined.imports.includes('dist/scripts/reader.js'), 'the joined constant resolves to the module it names')
   const template = moduleOf(root, write('template.js', 'export const src = (m) => `await import(${JSON.stringify(m)});`\n'))
   assert.equal(template.importsUnknown, false, 'an import written into a template string is a mention')
-  const label = moduleOf(root, write('label.js', "import { readFileSync } from 'node:fs'\nexport const at = 'src/mcp/print-chips.ts#printChipsOf'\nexport const r = () => readFileSync('x')\n"))
+  const label = moduleOf(root, write('label.js', "import { readFileSync } from 'node:fs'\nexport const at = 'src/mcp/printchips/index.ts#printChipsOf'\nexport const r = () => readFileSync('x')\n"))
   assert.equal(label.readsSourceTree, false, 'a file#export label names one file, not the source tree')
   // controls: a variable that is not a joined literal stays unknown, and a bare src directory still reads the tree
   assert.equal(moduleOf(root, write('open.js', 'export const r = (p) => import(p)\n')).importsUnknown, true)

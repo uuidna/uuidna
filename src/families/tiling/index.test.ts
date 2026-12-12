@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TilingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('tiling: tilecount, coverage, gapratio, vertexconfig, symmetryorder, rowtiles, waste, aspectfit — crossing to geometry', async (t) => {
   assert.equal(TilingFormulas.tilecount(100, 50, 10).value, 50, 'ten by five tiles cover the surface')

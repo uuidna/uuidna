@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+// @non-harmonic: writes lean/vectors/*.lean and lean/vectors/receipts.json, and speaks to qpu's door.
+//
+// vector-receipts — checks every product's Lean source through qpu's `lean` tool, one at a time and in catalog order,
+// each source opening `-- after <the previous receipt>` — the receipts passed to each other (uuidna/uuidna#26). A
+// source whose bytes and predecessor are unchanged keeps its receipt without a new call; the first one that changes
+// re-chains every source after it. A chained variant (too large for one kernel check) follows its product's single
+// sources, one source per step, in step order (src/vector-lean.ts stepPartsOf). It stops at the first source the
+// prover rejects and prints the prover's messages.
+// Each answer is sealed on the spot (vector-host verdictOf): a rejection the door throws is recorded as the verdict it
+// is, and an answer qpu does not seal to THIS source's content was given for another text and is asked again.
+// Then one `seal {texts, brief}` records each receipt content's SHA-256 beside its address (qpu's fold separates
+// content but is not collision-resistant; the digest is). Its record goes to UUIDNA_EXIT_OUT.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { ROOT } from '../boundary.js'
+import { theoremOf } from '../vector-catalog.js'
+import { PORTS, partsOf, sourceOf, stepPartsOf, stepTheoremOf, type Part } from '../vector-lean.js'
+import { receiptContentOf, type ReceiptEntry } from '../vector-gate.js'
+import { recordExit } from './exit-out.js'
+import { STORE, noVerdictOf, readCatalog, readStore, sealBrief, verdictOf } from './vector-host.js'
+
+/** the receipts store, written whole: the entries in chain order */
+function saveStore(es: readonly ReceiptEntry[]): void {
+  mkdirSync(dirname(join(ROOT, STORE)), { recursive: true })
+  writeFileSync(join(ROOT, STORE), JSON.stringify({ entries: es }, null, 2) + '\n')
+}
+
+const meta = recordExit('vector-receipts', { sources: 0, checked: 0, kept: 0, rejected: '' as string, noVerdict: '' as string, next: '' as string })
+const prior = new Map(readStore().entries.map((e) => [e.file, e]))
+const entries: ReceiptEntry[] = []
+let after = 'genesis'
+
+const catalog = readCatalog().filter((c) => PORTS[c.product.lean]).sort((a, b) => (a.product.slug < b.product.slug ? -1 : 1))
+/** a product's sources in chain order: its single-check sources, then each chained variant's steps (walked once) */
+const walked = new Map<string, Part[]>()
+const partsIn = (c: (typeof catalog)[number]): Part[] => {
+  if (!walked.has(c.product.slug)) walked.set(c.product.slug, [...partsOf(c), ...stepPartsOf(c)])
+  return walked.get(c.product.slug)!
+}
+outer: for (const c of catalog) {
+  for (const part of partsIn(c)) {
+    const source = sourceOf(c, part, after)
+    const cases = part.step ? [stepTheoremOf(part.variants[0]!, part.step)] : part.variants.map((v) => theoremOf(v))
+    meta.sources++
+    const old = prior.get(part.file)
+    let e: ReceiptEntry
+    // kept only when the file on disk — the bytes written when its receipt was recorded — is the source generated now,
+    // after the same predecessor; a file edited since, or a catalog changed since, is checked again
+    const path = join(ROOT, part.file)
+    const onDisk = existsSync(path) ? readFileSync(path, 'utf8') : null
+    if (old && old.ok && old.after === after && onDisk === source && old.cases.join() === cases.join() && JSON.stringify(old.step) === JSON.stringify(part.step)) {
+      e = old
+      meta.kept++
+    } else {
+      const t0 = Date.now()
+      let a: Awaited<ReturnType<typeof verdictOf>>
+      try { a = await verdictOf(source) } catch (err) {
+        // no verdict on this source (time_limit, an unreachable or cold prover): the run stops here, and its exit record
+        // says why and what to run next, rather than a crash with no next command
+        const why = noVerdictOf(err)
+        meta.checked++
+        meta.noVerdict = `${part.file}: ${why.code}`
+        meta.next = why.next
+        process.stdout.write(`NO VERDICT ${part.file} (${why.code}): ${String((err as Error).message).split('\n')[0]!.slice(0, 300)}\n`)
+        break outer
+      }
+      meta.checked++
+      e = { file: part.file, product: c.product.slug, cases, after, ok: a.ok, messages: a.messages, toolchain: a.toolchain, receipt: a.receipt.address, sha256: a.sha256, ...(part.step ? { step: part.step } : {}) }
+      process.stdout.write(`${a.ok ? 'accepted' : 'REJECTED'} ${part.file} (${cases.length} variants, ${a.ms} ms, ${Date.now() - t0} ms round trip) → ${a.receipt.address}\n`)
+    }
+    mkdirSync(dirname(path), { recursive: true })
+    writeFileSync(path, source)
+    entries.push(e)
+    after = e.receipt
+    // the chain so far, after every source: each entry carries the SHA-256 qpu sealed when it answered (verdictOf), so a
+    // run stopped part-way keeps every receipt it was given, and the next run starts where it stopped. MEASURED
+    // 2026-12-09: a run stopped after 114 accepted sources, 1.7 h in, had kept none, because the store was written once
+    saveStore(entries)
+    if (!e.ok) {
+      meta.rejected = part.file
+      for (const m of e.messages) process.stdout.write(`  ${JSON.stringify(m).slice(0, 600)}\n`)
+      break outer
+    }
+  }
+}
+
+const seal = await sealBrief(entries.map((e) => receiptContentOf({ ...e, source: sourceOfEntry(e) })))
+function sourceOfEntry(e: ReceiptEntry): string {
+  const c = catalog.find((x) => x.product.slug === e.product)!
+  return sourceOf(c, partsIn(c).find((p) => p.file === e.file)!, e.after)
+}
+seal.forEach((s, i) => {
+  if (s.address !== entries[i]!.receipt) throw new Error(`qpu seals ${entries[i]!.file} to ${s.address}, its prover receipt is ${entries[i]!.receipt}`)
+  entries[i]!.sha256 = s.sha256
+})
+saveStore(entries)
+if (!meta.noVerdict) meta.next = meta.rejected ? `fix ${meta.rejected} (messages above), then npm run x -- vector-receipts` : 'npm run x -- vector-gate'
+process.stdout.write(`vector-receipts: ${entries.length} source(s), ${meta.checked} checked by qpu, ${meta.kept} kept — next: ${meta.next}\n`)
+process.exitCode = meta.rejected || meta.noVerdict ? 1 : 0

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ObsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('obs: uptime, errorrate, latencyp99, throughput, alertcombos, sloburn, samplingrate, dashboardsubsets — crossing to statistics', async (t) => {
   assert.equal(ObsFormulas.uptime(999, 1000).value, 99)

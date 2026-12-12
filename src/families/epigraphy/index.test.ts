@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EpigraphyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('epigraphy: characters, lineorderings, restorationpairs, damageratio, scriptsubsets, datingrange, wordcount, lacunae — crossing to archaeology', async (t) => {
   assert.equal(EpigraphyFormulas.characters(20, 30).value, 600)

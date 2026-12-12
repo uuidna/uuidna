@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AcousticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('acoustics: wavelength, frequency, decibel, doppler, reverb, attenuation, impedance, resonance — crossing to seismology', async (t) => {
   assert.equal(AcousticsFormulas.wavelength(343, 7).value, 49, 'speed over frequency')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EmbryologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('embryology: gestation, cleavage, viability, implantation, blastocyst, fragmentation, morphology, differentiation — crossing to med', async (t) => {
   assert.equal(EmbryologyFormulas.gestation(280).value, 280, 'the days carried')

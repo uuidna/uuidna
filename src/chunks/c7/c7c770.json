@@ -1,0 +1,12 @@
+{
+  "handle": "c7c7c770",
+  "address": "c7c7c770-09dc-8f04-a6bf-a4e3b018a585",
+  "statement": "((List.range 26).all (fun i => (List.range i).all (fun j => nthS installNames i != nthS installNames j))) ∧ ((List.range 26).all (fun i => (List.range i).all (fun j => nthS installRoutes i != nthS installRoutes j))) ∧ (installRoutes.length = installNames.length)",
+  "tactic": "decide",
+  "keys": [
+    "every_install_and_its_path_named_once"
+  ],
+  "files": [
+    "Installs.lean"
+  ]
+}

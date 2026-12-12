@@ -65,7 +65,7 @@ These numbers are read from the sealed ledger at build time, so the page says on
 **Permanence.** The handle is DOI-class (the worker serves HANDLES); completeness cites handle and DOI.
 
 <!-- unlocks:begin -->
-**Each theorem unlocks.** Every sealed `by decide` key unlocks exactly what it states — the ledger is the unlock board (**72322** distinct / **72408** keys). No curated exception list. World solutions stack as waves of automation — [/waves](/waves) · [doctrine](/doctrine#world-solutions--waves-of-automation). Illustrations: [`rosette_quantum_doubling_is_two_coins`](/theorem/rosette_quantum_doubling_is_two_coins) · [`euler_characteristic_two`](/theorem/euler_characteristic_two) · [`ve_twelve_vertices`](/theorem/ve_twelve_vertices) · [`metonic_is_the_intercalation`](/theorem/metonic_is_the_intercalation) · [`fock_window_exceeds_a_monthly_toll`](/theorem/fock_window_exceeds_a_monthly_toll) · [`grover_quadratic_bound`](/theorem/grover_quadratic_bound) · [`sha256_grover_margin_is_the_address`](/theorem/sha256_grover_margin_is_the_address) · [`handle_capacity_is_quantum_by_architecture`](/theorem/handle_capacity_is_quantum_by_architecture). Full board: [/unlocks](/unlocks). Unsealed ≠ “still locked.”
+**Each theorem unlocks.** Every sealed `by decide` key unlocks exactly what it states — the ledger is the unlock board (**72321** distinct / **72407** keys). No curated exception list. World solutions stack as waves of automation — [/waves](/waves) · [doctrine](/doctrine#world-solutions--waves-of-automation). Illustrations: [`rosette_quantum_doubling_is_two_coins`](/theorem/rosette_quantum_doubling_is_two_coins) · [`euler_characteristic_two`](/theorem/euler_characteristic_two) · [`ve_twelve_vertices`](/theorem/ve_twelve_vertices) · [`metonic_is_the_intercalation`](/theorem/metonic_is_the_intercalation) · [`fock_window_exceeds_a_monthly_toll`](/theorem/fock_window_exceeds_a_monthly_toll) · [`grover_quadratic_bound`](/theorem/grover_quadratic_bound) · [`sha256_grover_margin_is_the_address`](/theorem/sha256_grover_margin_is_the_address) · [`handle_capacity_is_quantum_by_architecture`](/theorem/handle_capacity_is_quantum_by_architecture). Full board: [/unlocks](/unlocks). Unsealed ≠ “still locked.”
 <!-- unlocks:end -->
 
 
@@ -74,23 +74,23 @@ These numbers are read from the sealed ledger at build time, so the page says on
 **Hexbit-fast.** Push verifies sealed receipts (no full QA remeasure on the critical path). Stock VitePress chrome — links in cards, buttons, nav, sidebar only.
 
 <!-- ports:begin -->
-**Alpine ported into 9 APIs.** 3501 packages, each domain answering through one door —
+**Alpine ported into 9 APIs.** 3581 packages, each domain answering through one door —
 provenance from Alpine's own published metadata, and one API of uuidna's own beside it.
 
 | domain | packages | origins | the one API offers |
 | --- | ---: | ---: | --- |
-| `shell` | 1282 | 683 | one exec door over uuidnaOS applets |
-| `driver` | 631 | 461 | the machine and the published bundle behind one door |
-| `database` | 438 | 325 | one query door where the address is the key |
-| `network` | 332 | 237 | fetch-and-address, so a read becomes citable |
-| `social` | 303 | 164 | a post addressed FOR an audience — attribution, order, no alteration |
-| `chat` | 241 | 130 | one sealed channel, no bridge |
-| `filesystem` | 215 | 112 | one question: are these the bytes that were sealed |
+| `shell` | 1319 | 703 | one exec door over uuidnaOS applets |
+| `driver` | 637 | 465 | the machine and the published bundle behind one door |
+| `database` | 440 | 326 | one query door where the address is the key |
+| `network` | 342 | 243 | fetch-and-address, so a read becomes citable |
+| `social` | 310 | 168 | a post addressed FOR an audience — attribution, order, no alteration |
+| `chat` | 253 | 136 | one sealed channel, no bridge |
+| `filesystem` | 221 | 116 | one question: are these the bytes that were sealed |
 | `engineering` | 30 | 15 | exact dimensioned arithmetic — and the refusal that makes it worth having |
 | `blockchain` | 29 | 19 | inclusion without disclosure |
 
 Package counts are per domain and the domains overlap — a chat bridge is also network — so these totals
-over-count rather than partition. Computed from the committed mirror on every build; receipt `83a5f6c7-9ee7-8ffb-8f00-f5bee5902b08`.
+over-count rather than partition. Computed from the committed mirror on every build; receipt `9a8536a2-15c0-8bc5-a598-d4cc0129a17f`.
 <!-- ports:end -->
 
 <!-- clay:begin -->

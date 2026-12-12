@@ -7,7 +7,7 @@ description: Every uuidna.com path given its exact meaning — the packages a de
 
 > Each uuidna.com path has an **exact meaning**: the specification of one package in Alpine's repository. The set of paths is the set a **default
 > Alpine install** carries — `alpine-base` followed dependency by dependency through the published index until
-> it closes at **25 packages** ([`default_install_is_dependency_closed`](/theorem/default_install_is_dependency_closed)). uuidna never installs,
+> it closes at **26 packages** ([`default_install_is_dependency_closed`](/theorem/default_install_is_dependency_closed)). uuidna never installs,
 > links, boots, or executes any of them: the port is the port of the **integrity** and the **meaning**.
 
 **Architecture of this page:** TypeScript (`src/quantum/os`, `src/hexbit`) computes exact-integer folds to
@@ -19,8 +19,8 @@ that exists only to name the others. Opening `/` is installing the default set
 ([`home_is_the_meta_package`](/theorem/home_is_the_meta_package)), and every member is reachable from the front page
 ([`home_reaches_every_install`](/theorem/home_reaches_every_install)).
 
-The base: Alpine **3.24.4** (`latest-stable`, main/x86_64), minirootfs
-`sha256:cdaa38cb8de3537967ee5b6c9b6cd00cc962da2b018e6eea48696bb274923012` — always Alpine **latest**: the mirror regenerates from upstream at the
+The base: Alpine **3.25.0** (`latest-stable`, main/x86_64), minirootfs
+`sha256:2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568` — always Alpine **latest**: the mirror regenerates from upstream at the
 named `src/os` boundary on every lean run, never hand-frozen.
 
 ## Monitor — Alpine hexbit port (TypeScript computes · VitePress shows)
@@ -32,27 +32,28 @@ distro membership. Provenance meters still recompute below so every published ro
 
 | surface | role | packages | witnessed / ported | coverage | seals |
 |---------|------|----------|--------------------|----------|-------|
-| **man → app → hexbit** | **completeness** | 4,762 | **4,762** / 4,762 | **100%** | [`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits) |
-| **MCP · `uuidna_exec` · man→app** | **MCP port** | 4,762 | **4,762** / 4,762 | **100%** · 1 wire door (not 4,762) | [`the_os_is_bootable_quantum`](/theorem/the_os_is_bootable_quantum) |
-| community (compile) | provenance | 22,701 | 22,701 | 100% | [`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits) |
-| main + community (compile) | provenance | 28,665 | 28,665 | 100% | [`hexbit_is_four_qubits`](/theorem/hexbit_is_four_qubits) |
-| man pages (compile) | provenance | 4,762 | 4,762 | 100% | [`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits) |
-| man pages · community | provenance | 3,673 | 3,673 | 100% | — |
-| man pages · main | provenance | 1,089 | 1,089 | 100% | — |
-| **package self-test** | **catalogue closure** | 28,669 | **28,669** / 28,669 | **100%** | [`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits) |
+| **man → app → hexbit** | **completeness** | 4,822 | **4,822** / 4,822 | **100%** | [`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits) |
+| **MCP · `uuidna_exec` · man→app** | **MCP port** | 4,822 | **4,822** / 4,822 | **100%** · 1 wire door (not 4,822) | [`the_os_is_bootable_quantum`](/theorem/the_os_is_bootable_quantum) |
+| community (compile) | provenance | 22,538 | 22,538 | 100% | [`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits) |
+| main + community (compile) | provenance | 28,638 | 28,638 | 100% | [`hexbit_is_four_qubits`](/theorem/hexbit_is_four_qubits) |
+| man pages (compile) | provenance | 4,822 | 4,822 | 100% | [`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits) |
+| man pages · community | provenance | 3,713 | 3,713 | 100% | — |
+| man pages · main | provenance | 1,109 | 1,109 | 100% | — |
+| **package self-test** | **catalogue closure** | 28,642 | **28,632** / 28,642 | **99%** | [`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits) |
 | **overlay · man→app→hexbit** | **npm/curl (NOT apk)** | 1 | **1** / 1 | **100%** | separate from APKINDEX |
 | overlay (compile) | provenance | 2 | 2 | 100% | repo=overlay |
 | **overlay · MCP · `uuidna_exec`** | **npm/curl MCP** | 1 | **1** / 1 | **100%** | same door, NOT apk |
 
+**Package self-test gaps** (10 — 10 upstream APKINDEX omissions, not uuidna): `ocaml-arp`, `ocaml-dns`, `ocaml-happy-eyeballs-lwt`, `ocaml-mirage-time`, `ocaml-ocp-indent`, `ocaml-reason`, `ocaml-tcpip`, `ocaml-utop`, `pandoc-cli-pdf-extra`, `reason-rtop`.
 
 
 
 
-**MCP surface:** one door — [`uuidna_exec`](/mcp#uuidna-exec) — carries the whole man corpus (`man <topic>` + `apk info <app>`). A naive per-app tool catalogue would be 4,762 wire entries and blow the MCP context ceiling; coverage is **4,762 / 4,762** through that one door (`mcpManDrivenCoverage`).
+**MCP surface:** one door — [`uuidna_exec`](/mcp#uuidna-exec) — carries the whole man corpus (`man <topic>` + `apk info <app>`). A naive per-app tool catalogue would be 4,822 wire entries and blow the MCP context ceiling; coverage is **4,822 / 4,822** through that one door (`mcpManDrivenCoverage`).
 
 **Architectural advantage (scale · time)** — declared and measured in TypeScript, monitored here:
 
-- **Scale:** every package address lives in **2^128** usable states ([`handle_capacity_is_quantum_by_architecture`](/theorem/handle_capacity_is_quantum_by_architecture) decides 16^8 = 2^32, 2^32 · 2^96 = 2^128 and 2^7 = 128). 22,701 community packages ≪ 2^128.
+- **Scale:** every package address lives in **2^128** usable states ([`handle_capacity_is_quantum_by_architecture`](/theorem/handle_capacity_is_quantum_by_architecture) decides 16^8 = 2^32, 2^32 · 2^96 = 2^128 and 2^7 = 128). 22,538 community packages ≪ 2^128.
 - **Time:** community compile sweep in the **10,000,000 ns** decade (~**100 ns**/package decade); man-page corpus **1,000,000 ns** (~**100 ns**/doc), measured on the build host.
 - **State-vector cost:** [`n_qubit_dimension`](/theorem/n_qubit_dimension) decides 2^n for n = 1..5.
   **Each theorem unlocks** what it seals `by decide` — the ledger is the unlock board; Alpine's hexbit port is one
@@ -66,7 +67,7 @@ resolved by the `man <topic>` applet in uuidnaOS. Completeness walks each docume
 app it documents, and requires **both** to compile to 32 hexbit states — man pages testing apps,
 never the manpage bytes ([`the_os_is_bootable_quantum`](/theorem/the_os_is_bootable_quantum)).
 
-Monitor receipt `b9a0e0a4-b2ae-8adf-8e7e-8e8dcd9d9e0b` · structured form [/alpine-hexbit-monitor.jsonld](/alpine-hexbit-monitor.jsonld)
+Monitor receipt `026d02ce-7bd3-878e-9526-bb0c0ecfef4b` · structured form [/alpine-hexbit-monitor.jsonld](/alpine-hexbit-monitor.jsonld)
 
 ## Port status — pinned release
 
@@ -147,7 +148,7 @@ and a readback cost hundreds of microseconds of fixed overhead. If it does, that
 
 ## Catalogue — every published package, searchable
 
-The default install is **25 paths**; Alpine publishes **28,665** packages on the pinned branch. Browse the full census on the dedicated [**/catalogue**](/catalogue) page (primes the same committed TSV the terminal and MCP use). Integrity and meaning — nothing installs or executes ([`the_os_is_bootable_quantum`](/theorem/the_os_is_bootable_quantum)). Each package also has an editorial path `/catalogue/<name>` — audited like the install routes.
+The default install is **26 paths**; Alpine publishes **28,638** packages on the pinned branch. Browse the full census on the dedicated [**/catalogue**](/catalogue) page (primes the same committed TSV the terminal and MCP use). Integrity and meaning — nothing installs or executes ([`the_os_is_bootable_quantum`](/theorem/the_os_is_bootable_quantum)). Each package also has an editorial path `/catalogue/<name>` — audited like the install routes.
 
 ## Ported lowest level first — firmware and up
 
@@ -168,31 +169,32 @@ names are.
 
 | # | path | package | version | exact meaning (published) | address |
 |---|------|---------|---------|---------------------------|---------|
-| 1 | `/layout/data` | `uuidna/alpine-baselayout-data` | 3.7.2-r1 | Alpine base dir structure and init scripts | `0dfdf197-363d-82cf-8e0a-06e173faaa88` |
-| 2 | `/keys` | `uuidna/alpine-keys` | 2.6-r0 | Public keys for Alpine Linux packages | `d150a670-063b-8203-a5d4-c3c6218b1016` |
-| 3 | `/release` | `uuidna/alpine-release` | 3.24.4-r0 | Alpine release data | `c84d9eb9-8e56-86ae-b5e3-b23873940411` |
-| 4 | `/terminal/network` | `uuidna/busybox-ifupdown` | 1.37.0-r32 | placeholder package for busybox ifupdown | `0849f4ae-1f77-8ace-88d4-88adfb8fbe2f` |
-| 5 | `/trust` | `uuidna/ca-certificates-bundle` | 20261020-r0 | Pre generated bundle of Mozilla certificates | `c479610b-ae91-8f3c-a9ed-05ac2174702f` |
-| 6 | `/devices` | `uuidna/mdev-conf` | 4.10-r0 | Configuration files for mdev and mdevd | `d08265bd-90a1-856c-9be9-8c29437932e6` |
-| 7 | `/core` | `uuidna/musl` | 1.2.6-r3 | the musl c library (libc) implementation | `5ff4f83b-97d2-8efb-ac40-b86b095d3a35` |
-| 8 | `/terminal` | `uuidna/busybox` | 1.37.0-r32 | Size optimized toolbox of many common UNIX utilities | `37ceb2b4-9c97-8e5f-ac7d-2c0dd9a840b9` |
-| 9 | `/terminal/sh` | `uuidna/busybox-binsh` | 1.37.0-r32 | busybox ash /bin/sh | `8dd63e9c-3804-85e2-ba5a-f35490d1dd2a` |
-| 10 | `/layout` | `uuidna/alpine-baselayout` | 3.7.2-r1 | Alpine base dir structure and init scripts | `5e553aec-ee00-8b36-afdd-c61cad3be6d7` |
-| 11 | `/terminal/privileged` | `uuidna/busybox-suid` | 1.37.0-r32 | suid binaries of Busybox | `f57ea6d4-4247-8aeb-9881-78a683ddd7c8` |
-| 12 | `/capabilities` | `uuidna/libcap2` | 2.78-r0 | POSIX 1003.1e capabilities (libraries) | `033f3aaa-63d5-8dc3-a40d-7fa9546dc1a9` |
-| 13 | `/crypto` | `uuidna/libcrypto3` | 3.5.10-r0 | Crypto library from openssl | `8f5a71e1-33c8-8560-a6de-79454920d349` |
-| 14 | `/tls` | `uuidna/libssl3` | 3.5.10-r0 | SSL shared libraries | `8e5187c6-9579-8574-a977-ca4238e75291` |
-| 15 | `/scan` | `uuidna/scanelf` | 1.3.9-r1 | Scan ELF binaries for stuff | `98d78b50-7905-8dbb-b809-3dbb502ac41a` |
-| 16 | `/core/utils` | `uuidna/musl-utils` | 1.2.6-r3 | the musl c library (libc) implementation | `e74ddf76-5f73-8a64-96c1-c9877afbf032` |
-| 17 | `/compression` | `uuidna/zlib` | 1.4-r0 | A compression/decompression Library | `852b3b42-dc94-8c5f-bf1a-5f5648dc393b` |
-| 18 | `/apk` | `uuidna/libapk` | 3.0.11-r0 | Alpine Package Keeper - package manager for alpine | `2a09cbad-b0be-8393-98cb-e30c48bfa95a` |
-| 19 | `/packages` | `uuidna/apk-tools` | 3.0.11-r0 | Alpine Package Keeper - package manager for alpine | `ed918aa3-f4a7-8e3d-89ae-97b408863105` |
-| 20 | `/services` | `uuidna/openrc` | 0.63.2-r0 | OpenRC manages the services, startup and shutdown of a host | `dad7cb0f-8c31-8a9b-97e0-94f3ef18a622` |
-| 21 | `/setup` | `uuidna/alpine-conf` | 3.22.0-r0 | Alpine configuration management scripts | `a4a973fc-5260-8a26-9f1a-41bc61b76372` |
-| 22 | `/terminal/devices` | `uuidna/busybox-mdev-openrc` | 1.37.0-r32 | Size optimized toolbox of many common UNIX utilities | `ce151a49-db5b-8b13-a7bb-ab28cbefd7af` |
-| 23 | `/terminal/services` | `uuidna/busybox-openrc` | 1.37.0-r32 | Size optimized toolbox of many common UNIX utilities | `d8b702af-d2b7-8744-a0e1-9b4f491c45bf` |
-| 24 | `/services/user` | `uuidna/openrc-user` | 0.63.2-r0 | OpenRC user services without PAM support | `c5299842-c41d-832b-9759-0011150d8604` |
-| 25 | `/` | `uuidna/alpine-base` | 3.24.4-r0 | Meta package for minimal alpine base | `600dfc18-e990-8d99-9ed0-3a007c208812` |
+| 1 | `/layout/data` | `uuidna/alpine-baselayout-data` | 3.8.0-r0 | Alpine base dir structure and init scripts | `83843941-3cd3-871b-a576-785a87d4f6ff` |
+| 2 | `/keys` | `uuidna/alpine-keys` | 2.6-r0 | Public keys for Alpine Linux packages | `306a84b4-03d4-8fd1-92ed-3180936b3f9c` |
+| 3 | `/release` | `uuidna/alpine-release` | 3.25.0-r0 | Alpine release data | `cc028271-751e-8f03-9b9d-5a304209390a` |
+| 4 | `/network/bridge` | `uuidna/bridge` | 1.5-r5 | Scripts for configuring network bridge interfaces | `757ca095-5245-8ecb-89e5-ac1c9921aa11` |
+| 5 | `/trust` | `uuidna/ca-certificates-bundle` | 20261020-r0 | Pre generated bundle of Mozilla certificates | `b7faad51-9752-884d-abaa-80232a6f9e87` |
+| 6 | `/network` | `uuidna/ifupdown-ng` | 0.13.0-r0 | tools for managing network configuration | `596d8473-be7d-83ea-8fc1-e6edcb883fb2` |
+| 7 | `/devices` | `uuidna/mdev-conf` | 4.11.1-r0 | Configuration files for mdev and mdevd | `8611a9ba-30fe-8231-956a-f57d003d6860` |
+| 8 | `/core` | `uuidna/musl` | 1.2.6-r7 | the musl c library (libc) implementation | `d798f908-9a87-8d78-af7c-22e0d3f31798` |
+| 9 | `/terminal` | `uuidna/busybox` | 1.38.0-r9 | Size optimized toolbox of many common UNIX utilities | `b0c94c8c-c3da-89fc-94bf-3d7b1b97fdb8` |
+| 10 | `/terminal/sh` | `uuidna/busybox-binsh` | 1.38.0-r9 | busybox ash /bin/sh | `1bedf355-7635-8233-a147-b1b07ced21e2` |
+| 11 | `/layout` | `uuidna/alpine-baselayout` | 3.8.0-r0 | Alpine base dir structure and init scripts | `1287b516-1721-810b-9332-6c4b3a856fb8` |
+| 12 | `/terminal/privileged` | `uuidna/busybox-suid` | 1.38.0-r9 | suid binaries of Busybox | `258d8395-2433-8b0a-9a3b-aec23734682d` |
+| 13 | `/capabilities` | `uuidna/libcap2` | 2.78-r1 | POSIX 1003.1e capabilities (libraries) | `e367e3f6-dbd6-8cb1-91bf-a14248f3feed` |
+| 14 | `/crypto` | `uuidna/libcrypto3` | 3.5.10-r0 | Crypto library from openssl | `5fe754f9-3e2b-8fd2-bc03-daa3ab671314` |
+| 15 | `/tls` | `uuidna/libssl3` | 3.5.10-r0 | SSL shared libraries | `1a849927-d5bf-8490-8cc1-cfb5da03b6d7` |
+| 16 | `/scan` | `uuidna/scanelf` | 1.3.11-r0 | Scan ELF binaries for stuff | `84a3f4d6-5c3f-8d81-a961-1795e433c987` |
+| 17 | `/core/utils` | `uuidna/musl-utils` | 1.2.6-r7 | the musl c library (libc) implementation | `f3e79aaa-ba8b-8cfe-a1fc-a8a87b613406` |
+| 18 | `/compression` | `uuidna/zlib` | 1.4-r0 | A compression/decompression Library | `d535147e-3273-8182-b892-1bc8e9721986` |
+| 19 | `/apk` | `uuidna/libapk` | 3.0.12-r0 | Alpine Package Keeper - package manager for alpine | `610ab0b5-eba5-8cd3-911e-90203e247751` |
+| 20 | `/packages` | `uuidna/apk-tools` | 3.0.12-r0 | Alpine Package Keeper - package manager for alpine | `441a5597-76f2-891f-9b82-3625e9b5d0e7` |
+| 21 | `/services` | `uuidna/openrc` | 0.64.3-r1 | OpenRC manages the services, startup and shutdown of a host | `ff25cd1c-e41a-8e78-b86a-18e9f0651046` |
+| 22 | `/setup` | `uuidna/alpine-conf` | 3.23.0-r0 | Alpine configuration management scripts | `81cfe5b6-03ac-86b2-8c30-2d58de5d5f3b` |
+| 23 | `/terminal/devices` | `uuidna/busybox-mdev-openrc` | 1.38.0-r9 | Size optimized toolbox of many common UNIX utilities | `443204af-5560-8d63-b86b-b89c6df4d347` |
+| 24 | `/terminal/services` | `uuidna/busybox-openrc` | 1.38.0-r9 | Size optimized toolbox of many common UNIX utilities | `8b058ae4-2b63-8104-afbb-df38cd7dd48b` |
+| 25 | `/services/user` | `uuidna/openrc-user` | 0.64.3-r1 | OpenRC user services without PAM support | `be038a0d-95d4-85cf-b6d0-72efa323a417` |
+| 26 | `/` | `uuidna/alpine-base` | 3.25.0-r0 | Meta package for minimal alpine base | `f76b4bc7-e2d5-8237-a8f7-413ad3d38b9b` |
 
 ## Compiled from source to hexbit — the OS is bootable, quantum
 
@@ -200,16 +202,16 @@ names are.
 address = **32 hexbit states** of 16 = 2⁴ ([`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits)) — and the compiled OS is
 **bootable** ([`the_os_is_bootable_quantum`](/theorem/the_os_is_bootable_quantum)): the boot image lays every spec's states down in the sealed
 build order — firmware and up, the floor first, home last — and closes with the port receipt's 32 states.
-**832 states** = 32·(25+1), each on the lattice, sealed **verbatim** in
+**864 states** = 32·(26+1), each on the lattice, sealed **verbatim** in
 [lean/Installs.lean](/theorem/the_os_is_bootable_quantum). On this computer *booting is the verified loading of
 the compiled states* — the standard hexbit app loads and sounds the image deterministically, the same for every
 observer; no Alpine binary is ever executed. Bootable on the lattice, not on a CPU.
 
-**Port receipt** `e3ff79a1-0206-83ee-a846-a21791b12e0e` · **boot image** `7312f98f-aecb-8444-a0be-96a5a0eb013f`
+**Port receipt** `0ef91797-9845-89ef-969b-99a200650ef9` · **boot image** `59e56f2c-b0aa-8a5c-9c20-b1652119578b`
 
 Boot it — the whole default install, lowest level first, receipt-closed:
 
-<HexbitPlayer :states="[0, 13, 15, 13, 15, 1, 9, 7, 3, 6, 3, 13, 8, 2, 12, 15, 8, 14, 0, 10, 0, 6, 14, 1, 7, 3, 15, 10, 10, 10, 8, 8, 13, 1, 5, 0, 10, 6, 7, 0, 0, 6, 3, 11, 8, 2, 0, 3, 10, 5, 13, 4, 12, 3, 12, 6, 2, 1, 8, 11, 1, 0, 1, 6, 12, 8, 4, 13, 9, 14, 11, 9, 8, 14, 5, 6, 8, 6, 10, 14, 11, 5, 14, 3, 11, 2, 3, 8, 7, 3, 9, 4, 0, 4, 1, 1, 0, 8, 4, 9, 15, 4, 10, 14, 1, 15, 7, 7, 8, 10, 12, 14, 8, 8, 13, 4, 8, 8, 10, 13, 15, 11, 8, 15, 11, 14, 2, 15, 12, 4, 7, 9, 6, 1, 0, 11, 10, 14, 9, 1, 8, 15, 3, 12, 10, 9, 14, 13, 0, 5, 10, 12, 2, 1, 7, 4, 7, 0, 2, 15, 13, 0, 8, 2, 6, 5, 11, 13, 9, 0, 10, 1, 8, 5, 6, 12, 9, 11, 14, 9, 8, 12, 2, 9, 4, 3, 7, 9, 3, 2, 14, 6, 5, 15, 15, 4, 15, 8, 3, 11, 9, 7, 13, 2, 8, 14, 15, 11, 10, 12, 4, 0, 11, 8, 6, 11, 0, 9, 5, 13, 3, 10, 3, 5, 3, 7, 12, 14, 11, 2, 11, 4, 9, 12, 9, 7, 8, 14, 5, 15, 10, 12, 7, 13, 2, 12, 0, 13, 13, 9, 10, 8, 4, 0, 11, 9, 8, 13, 13, 6, 3, 14, 9, 12, 3, 8, 0, 4, 8, 5, 14, 2, 11, 10, 5, 10, 15, 3, 5, 4, 9, 0, 13, 1, 13, 13, 2, 10, 5, 14, 5, 5, 3, 10, 14, 12, 14, 14, 0, 0, 8, 11, 3, 6, 10, 15, 13, 13, 12, 6, 1, 12, 10, 13, 3, 11, 14, 6, 13, 7, 15, 5, 7, 14, 10, 6, 13, 4, 4, 2, 4, 7, 8, 10, 14, 11, 9, 8, 8, 1, 7, 8, 10, 6, 8, 3, 13, 13, 13, 7, 12, 8, 0, 3, 3, 15, 3, 10, 10, 10, 6, 3, 13, 5, 8, 13, 12, 3, 10, 4, 0, 13, 7, 15, 10, 9, 5, 4, 6, 13, 12, 1, 10, 9, 8, 15, 5, 10, 7, 1, 14, 1, 3, 3, 12, 8, 8, 5, 6, 0, 10, 6, 13, 14, 7, 9, 4, 5, 4, 9, 2, 0, 13, 3, 4, 9, 8, 14, 5, 1, 8, 7, 12, 6, 9, 5, 7, 9, 8, 5, 7, 4, 10, 9, 7, 7, 12, 10, 4, 2, 3, 8, 14, 7, 5, 2, 9, 1, 9, 8, 13, 7, 8, 11, 5, 0, 7, 9, 0, 5, 8, 13, 11, 11, 11, 8, 0, 9, 3, 13, 11, 11, 5, 0, 2, 10, 12, 4, 1, 10, 14, 7, 4, 13, 13, 15, 7, 6, 5, 15, 7, 3, 8, 10, 6, 4, 9, 6, 12, 1, 12, 9, 8, 7, 7, 10, 15, 11, 15, 0, 3, 2, 8, 5, 2, 11, 3, 11, 4, 2, 13, 12, 9, 4, 8, 12, 5, 15, 11, 15, 1, 10, 5, 15, 5, 6, 4, 8, 13, 12, 3, 9, 3, 11, 2, 10, 0, 9, 12, 11, 10, 13, 11, 0, 11, 14, 8, 3, 9, 3, 9, 8, 12, 11, 14, 3, 0, 12, 4, 8, 11, 15, 10, 9, 5, 10, 14, 13, 9, 1, 8, 10, 10, 3, 15, 4, 10, 7, 8, 14, 3, 13, 8, 9, 10, 14, 9, 7, 11, 4, 0, 8, 8, 6, 3, 1, 0, 5, 13, 10, 13, 7, 12, 11, 0, 15, 8, 12, 3, 1, 8, 10, 9, 11, 9, 7, 14, 0, 9, 4, 15, 3, 14, 15, 1, 8, 10, 6, 2, 2, 10, 4, 10, 9, 7, 3, 15, 12, 5, 2, 6, 0, 8, 10, 2, 6, 9, 15, 1, 10, 4, 1, 11, 12, 6, 1, 11, 7, 6, 3, 7, 2, 12, 14, 1, 5, 1, 10, 4, 9, 13, 11, 5, 11, 8, 11, 1, 3, 10, 7, 11, 11, 10, 11, 2, 8, 12, 11, 14, 15, 13, 7, 10, 15, 13, 8, 11, 7, 0, 2, 10, 15, 13, 2, 11, 7, 8, 7, 4, 4, 10, 0, 14, 1, 9, 11, 4, 15, 4, 9, 1, 12, 4, 5, 11, 15, 12, 5, 2, 9, 9, 8, 4, 2, 12, 4, 1, 13, 8, 3, 2, 11, 9, 7, 5, 9, 0, 0, 1, 1, 1, 5, 0, 13, 8, 6, 0, 4, 6, 0, 0, 13, 15, 12, 1, 8, 14, 9, 9, 0, 8, 13, 9, 9, 9, 14, 13, 0, 3, 10, 0, 0, 7, 12, 2, 0, 8, 8, 1, 2, 14, 3, 15, 15, 7, 9, 10, 1, 0, 2, 0, 6, 8, 3, 14, 14, 10, 8, 4, 6, 10, 2, 1, 7, 9, 1, 11, 1, 2, 14, 0, 14]" />
+<HexbitPlayer :states="[8, 3, 8, 4, 3, 9, 4, 1, 3, 12, 13, 3, 8, 7, 1, 11, 10, 5, 7, 6, 7, 8, 5, 10, 8, 7, 13, 4, 15, 6, 15, 15, 3, 0, 6, 10, 8, 4, 11, 4, 0, 3, 13, 4, 8, 15, 13, 1, 9, 2, 14, 13, 3, 1, 8, 0, 9, 3, 6, 11, 3, 15, 9, 12, 12, 12, 0, 2, 8, 2, 7, 1, 7, 5, 1, 14, 8, 15, 0, 3, 9, 11, 9, 13, 5, 10, 3, 0, 4, 2, 0, 9, 3, 9, 0, 10, 7, 5, 7, 12, 10, 0, 9, 5, 5, 2, 4, 5, 8, 14, 12, 11, 8, 9, 14, 5, 10, 12, 1, 12, 9, 9, 2, 1, 10, 10, 1, 1, 11, 7, 15, 10, 10, 13, 5, 1, 9, 7, 5, 2, 8, 8, 4, 13, 10, 11, 10, 10, 8, 0, 2, 3, 2, 10, 6, 15, 9, 14, 8, 7, 5, 9, 6, 13, 8, 4, 7, 3, 11, 14, 7, 13, 8, 3, 14, 10, 8, 15, 12, 1, 14, 6, 14, 13, 12, 11, 8, 8, 3, 15, 11, 2, 8, 6, 1, 1, 10, 9, 11, 10, 3, 0, 15, 14, 8, 2, 3, 1, 9, 5, 6, 10, 15, 5, 7, 13, 0, 0, 3, 13, 6, 8, 6, 0, 13, 7, 9, 8, 15, 9, 0, 8, 9, 10, 8, 7, 8, 13, 7, 8, 10, 15, 7, 12, 2, 2, 14, 0, 13, 3, 15, 3, 1, 7, 9, 8, 11, 0, 12, 9, 4, 12, 8, 12, 12, 3, 13, 10, 8, 9, 15, 12, 9, 4, 11, 15, 3, 13, 7, 11, 1, 11, 9, 7, 15, 13, 11, 8, 1, 11, 14, 13, 15, 3, 5, 5, 7, 6, 3, 5, 8, 2, 3, 3, 10, 1, 4, 7, 11, 1, 11, 0, 7, 12, 14, 13, 2, 1, 14, 2, 1, 2, 8, 7, 11, 5, 1, 6, 1, 7, 2, 1, 8, 1, 0, 11, 9, 3, 3, 2, 6, 12, 4, 11, 3, 10, 8, 5, 6, 15, 11, 8, 2, 5, 8, 13, 8, 3, 9, 5, 2, 4, 3, 3, 8, 11, 0, 10, 9, 10, 3, 11, 10, 14, 12, 2, 3, 7, 3, 4, 6, 8, 2, 13, 14, 3, 6, 7, 14, 3, 15, 6, 13, 11, 13, 6, 8, 12, 11, 1, 9, 1, 11, 15, 10, 1, 4, 2, 4, 8, 15, 3, 15, 14, 14, 13, 5, 15, 14, 7, 5, 4, 15, 9, 3, 14, 2, 11, 8, 15, 13, 2, 11, 12, 0, 3, 13, 10, 10, 3, 10, 11, 6, 7, 1, 3, 1, 4, 1, 10, 8, 4, 9, 9, 2, 7, 13, 5, 11, 15, 8, 4, 9, 0, 8, 12, 12, 1, 12, 15, 11, 5, 13, 10, 0, 3, 11, 6, 13, 7, 8, 4, 10, 3, 15, 4, 13, 6, 5, 12, 3, 15, 8, 13, 8, 1, 10, 9, 6, 1, 1, 7, 9, 5, 14, 4, 3, 3, 12, 9, 8, 7, 15, 3, 14, 7, 9, 10, 10, 10, 11, 10, 8, 11, 8, 12, 15, 14, 10, 1, 15, 12, 10, 8, 10, 8, 7, 11, 6, 1, 3, 4, 0, 6, 13, 5, 3, 5, 1, 4, 7, 14, 3, 2, 7, 3, 8, 1, 8, 2, 11, 8, 9, 2, 1, 11, 12, 8, 14, 9, 7, 2, 1, 9, 8, 6, 6, 1, 0, 10, 11, 0, 11, 5, 14, 11, 10, 5, 8, 12, 13, 3, 9, 1, 1, 14, 9, 0, 2, 0, 3, 14, 2, 4, 7, 7, 5, 1, 4, 4, 1, 10, 5, 5, 9, 7, 7, 6, 15, 2, 8, 9, 1, 15, 9, 11, 8, 2, 3, 6, 2, 5, 14, 9, 11, 5, 13, 0, 14, 7, 15, 15, 2, 5, 12, 13, 1, 12, 14, 4, 1, 10, 8, 14, 7, 8, 11, 8, 6, 10, 1, 8, 14, 9, 15, 0, 6, 5, 1, 0, 4, 6, 8, 1, 12, 15, 14, 5, 11, 6, 0, 3, 10, 12, 8, 6, 11, 2, 8, 12, 3, 0, 2, 13, 5, 8, 13, 14, 5, 13, 5, 15, 3, 11, 4, 4, 3, 2, 0, 4, 10, 15, 5, 5, 6, 0, 8, 13, 6, 3, 11, 8, 6, 11, 11, 8, 9, 12, 6, 13, 15, 4, 13, 3, 4, 7, 8, 11, 0, 5, 8, 10, 14, 4, 2, 11, 6, 3, 8, 1, 0, 4, 10, 15, 11, 11, 13, 15, 3, 8, 12, 13, 7, 13, 13, 4, 8, 11, 11, 14, 0, 3, 8, 10, 0, 13, 9, 5, 13, 4, 8, 5, 12, 15, 11, 6, 13, 0, 7, 2, 14, 15, 10, 3, 2, 3, 10, 4, 1, 7, 15, 7, 6, 11, 4, 11, 12, 7, 14, 2, 13, 5, 8, 2, 3, 7, 10, 8, 15, 7, 4, 1, 3, 10, 13, 3, 13, 3, 8, 11, 9, 11, 0, 14, 15, 9, 1, 7, 9, 7, 9, 8, 4, 5, 8, 9, 14, 15, 9, 6, 9, 11, 9, 9, 10, 2, 0, 0, 6, 5, 0, 14, 15, 9]" />
 
 Verify it yourself: `defaultInstalls()` recomputes every address, the receipt, and the boot image from the
 committed mirror in [`src/quantum/os`](https://github.com/uuidna/uuidna/tree/main/src/quantum/os); the live

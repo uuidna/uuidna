@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EnterpriseFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('enterprise: po, approval, sla, procurement, leadtime, turnover, utilization, reorder — crossing to accounting', async (t) => {
   assert.equal(EnterpriseFormulas.po(1000, 50).value, 50000, 'a purchase order line total')

@@ -19,21 +19,25 @@ evidence about a student's work instead of a theorem's.
 
 ## The ledger's own distribution predicts the difficulty
 
-Measured across 72409 sealed theorems:
+Measured per key: 72322 distinct propositions under 72408 keys (86 deliberate re-namings).
 
 | leg | carried by | share |
 | --- | --- | --- |
-| `proof` | 72409 | 100.00% |
-| `falsifier` | 72409 | 100.00% |
-| `address` | 72409 | 100.00% |
+| `proof` | 72408 | 100.00% |
+| `falsifier` | 72408 | 100.00% |
+| `address` | 72408 | 100.00% |
 | `symbol` | 1419 | 1.96% |
 | `witness` | 51 | 0.07% |
+
+The first of the 51 that carry a witness, in key order: [`abo_klein_four`](/theorem/abo_klein_four).
 
 So Making and Understanding are cheap to evidence, Reflecting harder, and **Encountering by far the scarcest** —
 an anchor outside the institution is the expensive kind. A curriculum claiming rich Encountering across twelve areas
 is claiming what the analogous system achieves in a fraction of one percent of cases.
 
 ## Assessment is a vector, never an average
+
+The rule is sealed as [`publish_gate_is_conjunction`](/theorem/publish_gate_is_conjunction): A report ships only when verified AND trinity-audited AND quorate — the AND of the three, so any one failing blocks it: (true∧true∧true) publishes, (true∧true∧false) does not.
 
 The seal this repository mints is refused unless every component of its equilibrium holds. An average is what lets a
 strong Making conceal an absent Reflecting, so a project's assessment is the set of cells it CLAIMS, each holding or
@@ -63,7 +67,9 @@ asked as a one-answer question. That guard tests two neighbours. A congruence pa
 `x % 9 = 4` refuses 3 and 5 and accepts 13, 22, 31 and every further step of nine. Sweeping a window derived from
 the answer finds these.
 
-Measured now: **71 of 3242 offered exercises have more than one right answer** (2.2%), sweeping values below 64. A wider sweep would find more: the bound is carried in every finding, so "none found" is never "none exists".
+Measured now: **71 of 3241 offered exercises have more than one right answer** (2.2%), sweeping values below 64. A wider sweep would find more: the bound is carried in every finding, so "none found" is never "none exists".
+
+The first three, each a sealed theorem a reader can open and sweep again: [`mod9_arithmetic`](/theorem/mod9_arithmetic) holds 9 and also accepts 0, 1, 3; [`division_by_zero`](/theorem/division_by_zero) holds 9 and also accepts 0, 1, 3; [`three_no_inverse`](/theorem/three_no_inverse) holds 9 and also accepts 0, 1, 3.
 
 **Nobody ever fails it.** A criterion at zero failures may be teaching that worked, or an instrument that is not
 measuring, and the two are indistinguishable without failures — so this half needs a cohort.

@@ -2,9 +2,9 @@
   "timestamp": "2026-08-15T00:00:00Z",
   "trinities": {
     "sealed": {
-      "theorems": "e41847d287713af4",
-      "principles": "5e7ff24b0e0f89ec",
-      "monographs": "bfdd810bd45b5715"
+      "theorems": "b07fd93444063946",
+      "principles": "e647d7f10df50cb8",
+      "monographs": "728deedc428b4c73"
     },
     "served": {
       "packages": "068aa5b6c7f3b962",
@@ -18,44 +18,44 @@
     },
     "record": {
       "legal": "e934fa226bd178c4",
-      "prose": "ca0a2d9d55efaf95",
+      "prose": "9eac2533c0ccbeaa",
       "deposits": "22d0031523359f9f"
     },
     "walks": {
       "star_walk": "00dcb9ca1eb1d2be",
       "rosette_receipts": "4d988bc7c4e58bc0740e49ccc3cf30f4",
-      "rosette_audit": "02f69de70d487302"
+      "rosette_audit": "62f01863ce68096a"
     }
   },
   "trinity_folds": {
-    "sealed": "d70ef9a1a8edad03988daaea1d614677",
+    "sealed": "7ad38b8cf2d30d718d4f1feee120ccbd",
     "served": "2b2c04536d5130c43e564d1356d8cc56",
     "proven": "65b94142221a0948f87ca3002d3d9f06",
-    "record": "81e16d9c8a125b9a67e9db9276bf347e",
-    "walks": "76804784c049d1577bb77837dc0a7446"
+    "record": "54a3f35738bde7db9fde0ba4ab9761c2",
+    "walks": "c336492a01d0e89bc87de8516021e3d3"
   },
-  "unified_fold": "6f4108c24b54b825",
-  "receipt": "0ca1f9bc5e9d25c1",
+  "unified_fold": "91600e4877ffde4f",
+  "receipt": "b61908ae90c8a4d9",
   "rosette_receipt": {
     "rays": [
-      "ce6f72bc848a7457",
+      "26e998d2cd2777d6",
       "bf0a979de9af126f",
-      "2ff0d2923437ad58",
+      "b3a5ab7814a44553",
       "a20454282e566346",
-      "e98c09a208969fd1",
+      "8f813083ee8ba34b",
       "a761502744407dcd",
       "d30b9876b16ab69e"
     ],
-    "concurrence": "2c90c19af0626e5d1deffa22471c95b6"
+    "concurrence": "9a1821d449332aa52af352ce6eeae300"
   },
   "aura": {
-    "rgb": "#d531d8",
-    "hsl": "hsl(299, 68%, 52%)",
+    "rgb": "#e147bd",
+    "hsl": "hsl(46, 72%, 58%)",
     "alphabet": "4c12110e5c171d38",
-    "movie": "6b3aa8e6079e84fb",
-    "lessons": "9b3f8cd35199c41f",
+    "movie": "08897740ca46895e",
+    "lessons": "73be39e81d9834a9",
     "report": "940001b6ff9bd2fc",
-    "session": "2f0c3ba30fc2e07e",
+    "session": "85a3937ac29bd204",
     "coverage": {
       "site-default-layout": "vitepress dead-links (build fails) + prose path-claims",
       "served-assets": "copy-lean-to-site html scan",
@@ -72,12 +72,12 @@
     },
     "dimensions": {
       "residue": 4,
-      "ray": 3,
-      "wave": 2,
-      "hue": 299,
-      "sat": 68,
-      "light": 52,
-      "period": 18,
+      "ray": 5,
+      "wave": 7,
+      "hue": 46,
+      "sat": 72,
+      "light": 58,
+      "period": 22,
       "rotation": 360,
       "glow_inner": 24,
       "glow_outer": 64

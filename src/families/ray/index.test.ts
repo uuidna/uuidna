@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RayFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** A v8 UUID as 32 programmable rays: each nibble a ray from the centre, a stream a walk that closes on its double-opposite. */
 test('ray: 32 rays, each carrying a nibble; opposites across the centre, every stream closes; crossing to merkaba', async (t) => {

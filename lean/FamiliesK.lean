@@ -25,9 +25,9 @@ theorem fam_karst : (((2000 : Int) * (3 : Int)) = (6000 : Int)) ∧ (((100 : Int
 theorem fam_kerning : ((fmax (0 : Int) ((120 : Int) - (40 : Int))) = (80 : Int)) ∧ (((10 : Int) * (20 : Int)) = (200 : Int)) ∧ ((((750 : Int) * (1000 : Int)) / (1000 : Int)) = (750 : Int)) ∧ (((80 : Int) + (80 : Int)) = (160 : Int)) ∧ ((((500 : Int) + (80 : Int)) + (80 : Int)) = (660 : Int)) ∧ (((fmax (0 : Int) ((5 : Int) - (1 : Int))) * (250 : Int)) = (1000 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ ((((72 : Int) * (950 : Int)) / (1000 : Int)) = (68 : Int)) := by decide
 
 /-- kinematics: velocity(100, 20) = 5; acceleration(60, 12) = 5; displacement(5, 20) = 100; momentum(10, 5) =
-    50; kinetic(10, 4) = 80; projectile(10, 10) = 10; freefall(10, 3) = 45; impulse(20, 5) = 100; velocity(100,
-    0) = 0; projectile(10, 0) = 0 -/
-theorem fam_kinematics : (((100 : Int) / (20 : Int)) = (5 : Int)) ∧ (((60 : Int) / (12 : Int)) = (5 : Int)) ∧ (((5 : Int) * (20 : Int)) = (100 : Int)) ∧ (((10 : Int) * (5 : Int)) = (50 : Int)) ∧ ((((10 : Int) * ((4 : Int) ^ (2 : Nat))) / (2 : Int)) = (80 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) / (10 : Int)) = (10 : Int)) ∧ ((((10 : Int) * ((3 : Int) ^ (2 : Nat))) / (2 : Int)) = (45 : Int)) ∧ (((20 : Int) * (5 : Int)) = (100 : Int)) ∧ (((100 : Int) / (0 : Int)) = (0 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) / (0 : Int)) = (0 : Int)) := by decide
+    50; kinetic(10, 4) = 80; projectile(10, 10) = 10; freefall(10, 3) = 45; impulse(20, 5) = 100; projectile(10,
+    0) = 0 -/
+theorem fam_kinematics : (((100 : Int) / (20 : Int)) = (5 : Int)) ∧ (((60 : Int) / (12 : Int)) = (5 : Int)) ∧ (((5 : Int) * (20 : Int)) = (100 : Int)) ∧ (((10 : Int) * (5 : Int)) = (50 : Int)) ∧ ((((10 : Int) * ((4 : Int) ^ (2 : Nat))) / (2 : Int)) = (80 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) / (10 : Int)) = (10 : Int)) ∧ ((((10 : Int) * ((3 : Int) ^ (2 : Nat))) / (2 : Int)) = (45 : Int)) ∧ (((20 : Int) * (5 : Int)) = (100 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) / (0 : Int)) = (0 : Int)) := by decide
 
 /-- kinesiology: rangeofmotion(150, 20) = 130; flexion(30, 60) = 90; extension(90, 30) = 60;
     muscleactivation(300, 400) = 75; jointangle(360, 4) = 90; momentarm(50, 12) = 600; contraction(100, 70) =

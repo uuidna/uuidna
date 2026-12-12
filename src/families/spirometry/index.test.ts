@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SpirometryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('spirometry: fev1fvcratio, vitalcapacity, fev1, peakflow, forcedvitalcapacity, tidalvolume, residualvolume, totalcapacity — crossing to pulmonology', async (t) => {
   assert.equal(SpirometryFormulas.fev1fvcratio(4000, 5000).value, 80, 'a normal FEV1/FVC ratio')

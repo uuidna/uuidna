@@ -1,0 +1,12 @@
+{
+  "handle": "e1376bc0",
+  "address": "e1376bc0-1219-81f5-b9b5-59df114cb65f",
+  "kind": "chunk",
+  "keys": [
+    "fam_asteroid"
+  ],
+  "statement": "(((1000 : Int) * (1000 : Int)) = (1000000 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((240 : Int) / (10 : Int)) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

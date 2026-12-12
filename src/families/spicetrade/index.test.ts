@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SpicetradeFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('spicetrade: spicecount, routepairs, priceindex, originsubsets, traderoutes, volumetons, blendcombos, marginpct — crossing to statistics', async (t) => {
   assert.equal(SpicetradeFormulas.spicecount(40, 20).value, 60)

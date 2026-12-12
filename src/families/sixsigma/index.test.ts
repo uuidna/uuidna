@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SixsigmaFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sixsigma: cpk, defects, dpmo, dpu, opportunities, rolledthroughput, sigma, yield — crossing to quality', async (t) => {
   assert.equal(SixsigmaFormulas.cpk(400, 300).value, 133, 'Cpk 1.33, ×100')

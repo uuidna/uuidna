@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EvapotranspirationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('evapotranspiration: reference, cropcoefficient, actual, waterdeficit, irrigationneed, potential, cropwateruse, netirrigation — crossing to hydrology', async (t) => {
   assert.equal(EvapotranspirationFormulas.reference(25, 200).value, 50, 'baseline demand from heat and radiation')

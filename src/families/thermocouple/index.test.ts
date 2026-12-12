@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ThermocoupleFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('thermocouple: emf, temperature, coldjunction, sensitivity, linearization, resolution, driftcompensation, rangespan — crossing to electronics', async (t) => {
   assert.equal(ThermocoupleFormulas.emf(41, 100).value, 4100, 'type-K emf over 100°C')

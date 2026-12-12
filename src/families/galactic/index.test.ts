@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GalacticFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('galactic: rotationvelocity, masswithinradius, starcount, diskmass, virialmass, escapevelocity, surfacebrightness, metallicity — crossing to astrophysics', async (t) => {
   assert.equal(GalacticFormulas.rotationvelocity(60000, 300).value, 200, 'a flat rotation curve')

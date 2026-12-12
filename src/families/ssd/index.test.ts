@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SsdFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('ssd: IOPS, throughput, TBW, over-provisioning, wear-levelling and DWPD — crossing to hardware', async (t) => {
   assert.equal(SsdFormulas.iops(32, 100).value, 320000, 'queue depth over latency')

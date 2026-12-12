@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MembraneFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('membrane: restingpotential, nernst, permeability, fluidity, surfacearea, transportrate, capacitance, selectivity — crossing to biochemistry', async (t) => {
   assert.equal(MembraneFormulas.restingpotential(90, 20).value, 70, 'the standing charge difference')

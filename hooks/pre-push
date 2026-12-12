@@ -12,9 +12,51 @@
 # the one hole left in "no push unless all green", and it belongs in the open.
 # GIT LFS carries src/seeds/payload-sync.json and payload-sync-blocks.json, each over GitHub's 100 MB file limit.
 # Their objects must upload on EVERY push this hook lets through, the fused one below included, or GitHub refuses
-# pointers to objects it never received — so the documented LFS step runs first, before any exit.
+# pointers to objects it never received — so the documented LFS step runs first of every step that lets a push
+# through. The two refusals below run before it: a push they refuse sends nothing, so it has nothing to upload.
+#
+# A PUSH IS THE CHAIN'S, AND IT COMES AFTER DEPLOY (the captain, 2026-12-08: "push comes after deploy via hook and
+# not manually"). A push without UUIDNA_CHAIN was typed by hand: post-commit starts the chain and the chain pushes.
+# And every commit this push sends must name a tree with a green local deploy receipt. Both run before the fuse,
+# because a fused court exits 0 below and a check after that exit never runs (issue #22). git hands this hook the
+# pushed refs on stdin once, so they are read here and handed to each reader.
+refs=$(cat)
+if [ -z "$UUIDNA_CHAIN" ]; then
+  echo "pre-push: a push comes from the hook chain, never by hand (the captain, 2026-12-08). Push BLOCKED. next: node dist/scripts/chain.js start   # what post-commit runs: deploy → land → pull request"
+  exit 1
+fi
+if [ ! -f dist/scripts/chain.js ]; then
+  echo "pre-push: HARD — dist/scripts/chain.js missing. Push BLOCKED. next: npm run reconcile -- --derive-only   # builds dist without committing or pushing; this hook does not spend tsc"
+  exit 1
+fi
+# NOT ONE VECTOR UNVERIFIED BY LEAN (the captain, 2026-12-08: "fail commit and push if even a single vector is
+# unverivied via lean"; uuidna/uuidna#26). Every published vector is a variant in src/tests/vectors/, proved by a Lean
+# product checked through qpu's `lean` tool with chained receipts; vector-gate refuses while one is not, in one qpu
+# call. It runs before the deploy check, being the cheaper, and before the fuse, for the reason the fuse note gives.
+if [ ! -f dist/scripts/vector-gate.js ]; then
+  echo "pre-push: HARD — dist/scripts/vector-gate.js missing. Push BLOCKED. next: npm run reconcile -- --derive-only"
+  exit 1
+fi
+node dist/scripts/vector-gate.js || {
+  echo "pre-push: a vector is not verified by Lean — push BLOCKED (uuidna/uuidna#26). next: the command vector-gate named above"
+  exit 1
+}
+# NOT ONE THEOREM UNVERIFIED BY LEAN (the same words: "each claim and vector"; uuidna/uuidna#25). Every theorem of every
+# wing is in a source qpu's `lean` tool accepted, chained and sealed; claim-gate refuses while one is not.
+if [ ! -f dist/scripts/claim-gate.js ]; then
+  echo "pre-push: HARD — dist/scripts/claim-gate.js missing. Push BLOCKED. next: npm run reconcile -- --derive-only"
+  exit 1
+fi
+node dist/scripts/claim-gate.js || {
+  echo "pre-push: a theorem is not verified by Lean — push BLOCKED (uuidna/uuidna#25). next: the command claim-gate named above"
+  exit 1
+}
+printf '%s\n' "$refs" | node dist/scripts/chain.js deployed --pushed || {
+  echo "pre-push: a pushed tree has no green local deploy — push BLOCKED (push comes after deploy). next: the command chain.js named above"
+  exit 1
+}
 command -v git-lfs >/dev/null 2>&1 || { printf >&2 "\n%s\n\n" "This repository is configured for Git LFS but 'git-lfs' was not found on your path. If you no longer wish to use Git LFS, remove this hook by deleting the 'pre-push' file in the hooks directory (set by 'core.hookspath'; usually '.git/hooks')."; exit 2; }
-git lfs pre-push "$@" || exit $?
+printf '%s\n' "$refs" | git lfs pre-push "$@" || exit $?
 if [ -n "$UUIDNA_OS_MCP" ]; then
   echo "pre-push: fused — uuidnaOS court already ran ($UUIDNA_OS_MCP)"
   exit 0

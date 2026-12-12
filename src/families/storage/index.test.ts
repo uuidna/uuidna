@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { StorageFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('storage: capacity, used, redundancy, iops, throughput, dedup, tier, cost — crossing to cloud', async (t) => {
   assert.equal(StorageFormulas.capacity(1000, 5).value, 5000, 'objects at a size each')

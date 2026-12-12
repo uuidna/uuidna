@@ -3,7 +3,7 @@
 import type { BoundSlice } from './index.js'
 
 export const BOUND_SLICE: BoundSlice = {
- "digest": "f0ba5c786b4dc626",
+ "digest": "e27f8d6f3f03597e",
  "rows": [
   {
    "key": "z7rays_seven",

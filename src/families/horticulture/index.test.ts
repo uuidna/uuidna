@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HorticultureFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('horticulture: spacing, germination, pruning, irrigation, fertilizer, ph, lightdays, propagation — crossing to botany', async (t) => {
   assert.equal(HorticultureFormulas.spacing(1000, 40).value, 25, 'ground per plant')

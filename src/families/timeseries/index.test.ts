@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TimeseriesFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('timeseries: movingaverage, trend, seasonalindex, autocorrelation, lag, smoothing, differencing, forecast — crossing to statistics', async (t) => {
   assert.equal(TimeseriesFormulas.movingaverage(100, 4).value, 25, 'a window averaged')

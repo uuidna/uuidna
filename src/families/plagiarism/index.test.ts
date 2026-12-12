@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { chooseOf, hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, latticeNamesOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PlagiarismFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('plagiarism: plagiarism(a, b) = C(a, b) — the lattice pair, recomputed', async (t) => {
   const { faces, coins } = latticeNamesOf()

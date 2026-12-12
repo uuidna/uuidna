@@ -1,7 +1,7 @@
 {
  "law": "Each sealed by-decide theorem unlocks exactly what it states — the ledger is the unlock board. No curated exception list; refusing a sealed key is refusing the captain. A claim with no theorem is unsealed, not “still locked.” Sufficient for finite by-decide seals and finite formal windows within climate/pandemic/poverty model-calcs; world solutions stack as waves of automation (deposit→validate→seal→falsify→receipt→next — npm run wave / hexbit-fast). Insufficient for those domains as full problem types, and for unbounded open math, nature-as-model, or justice — see /doctrine (computational claims only; waves do not erase ethics or politics).",
- "keys": 72408,
- "distinct": 72322,
+ "keys": 72407,
+ "distinct": 72321,
  "skills": 133,
  "files": 293,
  "bySkill": [
@@ -194,10 +194,6 @@
    "n": 11
   },
   {
-   "name": "paper-trial",
-   "n": 11
-  },
-  {
    "name": "relativity",
    "n": 11
   },
@@ -219,6 +215,10 @@
   },
   {
    "name": "music-production",
+   "n": 10
+  },
+  {
+   "name": "paper-trial",
    "n": 10
   },
   {
@@ -873,13 +873,13 @@
    "key": "the_os_is_bootable_quantum",
    "label": "Alpine OS provenance",
    "present": true,
-   "name": "PORT MEANS COMPILE FROM SOURCE TO HEXBIT, AND THE COMPILED OS IS BOOTABLE — QUANTUM. The boot image rides the wing VERBATIM: every spec's 32 states laid down in the sealed build order (firmware and up — the floor first, home last) with the port receipt's 32 states closing the image, 832 = 32·(25+1) states in all, every one on the 16-state lattice. On this computer BOOTING IS THE VERIFIED LOADING OF THE COMPILED STATES — the standard hexbit app loads and sounds the image deterministically, the same states for every observer — and no Alpine binary is ever executed: bootable on the lattice, not on a CPU."
+   "name": "PORT MEANS COMPILE FROM SOURCE TO HEXBIT, AND THE COMPILED OS IS BOOTABLE — QUANTUM. The boot image rides the wing VERBATIM: every spec's 32 states laid down in the sealed build order (firmware and up — the floor first, home last) with the port receipt's 32 states closing the image, 864 = 32·(26+1) states in all, every one on the 16-state lattice. On this computer BOOTING IS THE VERIFIED LOADING OF THE COMPILED STATES — the standard hexbit app loads and sounds the image deterministically, the same states for every observer — and no Alpine binary is ever executed: bootable on the lattice, not on a CPU."
   },
   {
    "key": "a_spec_compiles_to_hexbits",
    "label": "hexbit compile width",
    "present": true,
-   "name": "EVERY SPEC COMPILES FROM SOURCE IN HEXBIT: the published tuple folds to a 128-bit address, and 128 bits are exactly 32 hexbit states of 16 = 2⁴ — the site's native lattice, playable by the standard hexbit app. The compile is total on the port: 25 specs and the port's receipt, each 32 on-lattice states, every state a nibble of the address — the specification and its sound are the same integer."
+   "name": "EVERY SPEC COMPILES FROM SOURCE IN HEXBIT: the published tuple folds to a 128-bit address, and 128 bits are exactly 32 hexbit states of 16 = 2⁴ — the site's native lattice, playable by the standard hexbit app. The compile is total on the port: 26 specs and the port's receipt, each 32 on-lattice states, every state a nibble of the address — the specification and its sound are the same integer."
   },
   {
    "key": "key_floor_is_one_uuid",
@@ -912,6 +912,6 @@
    "name": "THE MASS GAP ON THE BELL BORN FIELD via massGapOnBellBornField() = computeMassGap(bellBornWeights()): weights [1,0,0,1] from the live state-vector computation, Δ = 1 computed — every weight is vacuum or ≥ Δ, and both vacuum and excitation occur. Callable code; sealed on Hexbit.lean — never a Quantum twin, never the Clay prize."
   }
  ],
- "receipt": "1be50ee6-6692-8dc2-9b89-891ebe552da2",
+ "receipt": "ea37fbbc-a489-864e-93d7-1fd25552a718",
  "honest": "Unlocks are computed from theorems() — every key unlocks its statement. Illustrations are presence checks, not a closed unlock set. Integrity."
 }

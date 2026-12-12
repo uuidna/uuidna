@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TextilesFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('textiles: threadcount, gsm, tensile, elongation, yarn, shrinkage, coverage, drape — crossing to materials', async (t) => {
   assert.equal(TextilesFormulas.threadcount(80, 60).value, 140, 'warp plus weft per inch')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PowerfactorFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('powerfactor: ratio, realpower, apparentpower, reactivepower, correction, phaseangle, capacitorkvar, efficiency — crossing to electronics', async (t) => {
   assert.equal(PowerfactorFormulas.ratio(80, 100).value, 80)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TranscriptionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('transcription: codons, elongationtime, expressionlevel, gcontent, mrnalength, promoterstrength, readthrough, splicevariants — crossing to genetics', async (t) => {
   assert.equal(TranscriptionFormulas.codons(300).value, 100, '100 codons from 300 bases')

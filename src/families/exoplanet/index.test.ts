@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ExoplanetFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('exoplanet: transitdepth, orbitalperiod, habitablezone, radiusratio, transitduration, equilibriumtemp, massratio, semiamplitude — crossing to astronomy', async (t) => {
   assert.equal(ExoplanetFormulas.transitdepth(10, 100).value, 10000, 'a 1% dip, in ppm')

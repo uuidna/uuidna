@@ -1,0 +1,12 @@
+{
+  "handle": "f4e2cdf9",
+  "address": "f4e2cdf9-476e-8103-86b6-0ca1893daa26",
+  "kind": "chunk",
+  "keys": [
+    "the_generated_closure_partitions_into_three_kinds"
+  ],
+  "statement": "(2766657 + 501 + 764836 = 3531994) ∧ ((2766657 > 3 * 764836) ∧ (2766657 < 4 * 764836))",
+  "files": [
+    "CrossFormulas.lean"
+  ]
+}

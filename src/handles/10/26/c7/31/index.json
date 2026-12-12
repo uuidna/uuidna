@@ -1,0 +1,12 @@
+{
+  "handle": "1026c731",
+  "address": "1026c731-97a3-8082-a71b-f815f793f77c",
+  "kind": "chunk",
+  "keys": [
+    "fam_telescope"
+  ],
+  "statement": "(((2000 : Int) / (25 : Int)) = (80 : Int)) ∧ (((2000 : Int) / (200 : Int)) = (10 : Int)) ∧ (((200 : Int) * (200 : Int)) = (40000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesT.lean"
+  ]
+}

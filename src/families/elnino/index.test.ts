@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ElninoFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('elnino: oni, ssttanomaly, phasecount, cycleyears, teleconnections, intensityindex, durationmonths, rainfallshift — crossing to climate', async (t) => {
   assert.equal(ElninoFormulas.oni(20, 10).value, 2)

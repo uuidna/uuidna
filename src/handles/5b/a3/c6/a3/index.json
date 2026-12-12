@@ -1,0 +1,12 @@
+{
+  "handle": "5ba3c6a3",
+  "address": "5ba3c6a3-22b7-8e88-9d6e-cef7a885b9a4",
+  "kind": "chunk",
+  "keys": [
+    "mombh_fiducial_gas_dense_and_compton_thick"
+  ],
+  "statement": "(11 - 9 = 2) ∧ (258 - 241 = 17)",
+  "files": [
+    "MoMBHStar1.lean"
+  ]
+}

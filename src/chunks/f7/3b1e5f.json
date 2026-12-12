@@ -1,0 +1,12 @@
+{
+  "handle": "f73b1e5f",
+  "address": "f73b1e5f-5201-88a9-9b99-ee3f16219418",
+  "statement": "(((6 : Int) * (9 : Int)) = (54 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (8 : Int)))) = (40320 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((((100 : Int) * (100 : Int)) / (100 : Int)) = (100 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_rubik"
+  ],
+  "files": [
+    "FamiliesR.lean"
+  ]
+}

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhotodiodeFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('photodiode: responsivity, photocurrent, quantumefficiency, darkcurrent, snr, risetime, shuntresistance, saturation — crossing to optics', async (t) => {
   assert.equal(PhotodiodeFormulas.responsivity(1000, 2).value, 500, 'milliamps per watt')

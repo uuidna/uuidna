@@ -1,0 +1,12 @@
+{
+  "handle": "17b9d039",
+  "address": "17b9d039-b3b3-8c80-9c14-63e252fb4fbf",
+  "statement": "((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ ((((4 : Int) * (100 : Int)) / (100 : Int)) = (4 : Int)) ∧ (((90 : Int) / (10 : Int)) = (9 : Int)) ∧ (((10 : Int) * (2 : Int)) = (20 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (2 : Int))) = (8 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_bond"
+  ],
+  "files": [
+    "FamiliesB.lean"
+  ]
+}

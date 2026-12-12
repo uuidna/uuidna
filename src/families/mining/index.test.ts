@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MiningFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('mining: grade, recovery, reserves, stripping, cutoff, throughput, yield, cost — crossing to econ', async (t) => {
   assert.equal(MiningFormulas.grade(5, 1000).value, 5000, 'ppm of metal in the ore')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TrajectoryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('trajectory: displacement, peakvelocity, acceleration, jerklimit, pathlength, segmenttime, blendradius, traversaltime — crossing to kinematics', async (t) => {
   assert.equal(TrajectoryFormulas.displacement(20, 5).value, 100)

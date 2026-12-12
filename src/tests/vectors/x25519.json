@@ -1,0 +1,29 @@
+{
+  "category": {
+    "slug": "kex",
+    "title": "Key agreement"
+  },
+  "product": {
+    "slug": "x25519",
+    "title": "X25519",
+    "enableVariants": true,
+    "variantTypes": [
+      "source",
+      "case"
+    ],
+    "lean": "X25519"
+  },
+  "variants": [
+    {
+      "options": {
+        "source": "RFC 7748",
+        "case": "scalar times u-coordinate"
+      },
+      "input": {
+        "scalar": "a546e36bf0527c9d3b16154b82465edd62144c0ac1fc5a18506a2244ba449ac4",
+        "u": "e6db6867583030db3594c1a424b15f7c726624ec26b3353b10a903a6d0ab1c4c"
+      },
+      "output": "c3da55379de9c6908e94ea4df28d084f32eccf03491c71f754b4075577a28552"
+    }
+  ]
+}

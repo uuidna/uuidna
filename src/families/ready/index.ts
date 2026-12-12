@@ -1,7 +1,7 @@
 import { hexRegisterOf, hexFamiliesOf } from '../../quantum/processing/unit/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
-import { apiRegistryOf } from '../../mcp/api-door.js'
-import { DOORS } from '../../mcp/discovery.js'
+import { apiRegistryOf } from '../../mcp/apidoor/index.js'
+import { DOORS } from '../../mcp/discovery/index.js'
 import { quot } from '../../exact.js'
 
 /** READY — THE SKILLS THAT FIND THE GAPS AND PROVE NOT READY. The unit does not decide for itself what it still lacks: it

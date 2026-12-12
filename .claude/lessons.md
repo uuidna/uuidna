@@ -216,6 +216,19 @@ full in the Appendix. File:line references were read on 2026-09-14 at HEAD 59e5f
 - **2026-08-22 — Only MCP use is allowed.** uuidna_send seals a message into a chain and uuidna_receive opens it. Any
   other hop is a doorbell carrying only the chain and the session name. Prefer MCP tools (uuidna_unify,
   uuidna_verify_statement) over local greps. [mcp-only-communication.md]
+- **2026-12-08 — Commit; the hook chain pushes, and every exit hands its metadata on.** The captain: "always deploy
+  green before commit and push. always!!!", "push comes after deploy via hook and not manually", and "continue
+  autonomously fixing every exit to pass metadata to next command". Before this, `core.hooksPath` was unset in a
+  clone, so the tracked courts never ran, and every push was typed (`npm run land`, a bare `git push`, `next --push`).
+  Now the clone installs the hooks; deploy receipts are keyed by git tree id, so another session's open edits in the
+  shared directory never count as deployed, and re-committing a tree costs O(1). The chain lands the branch by SHA.
+  Each step writes what it established to the chain record. open-pr and ship act on the commit land's exit record
+  names: reading HEAD after land returned could ship a commit a neighbour made, one land never proved. Hooks name
+  `npm run reconcile`, never `npm run build`: tsc on a hook path is a bypass (os-hex-gate.test). next's readiness
+  receipt had ridden in UUIDNA_NEXT_FUSED, an environment variable no process read; it now goes to the chain as an
+  argument and into the record. In code: src/exit-record.ts + src/scripts/exit-out.ts (the one exit convention),
+  src/hook-chain.ts (finder, plan, StepExit/nextCommand/landExitOf), src/deploy-receipt.ts, src/scripts/chain.ts,
+  the two laws in src/laws.ts. [issue #22]
 - **2026-09-07 — The host is shared, the lanes are not.** `capacity(reserve, perJobBytes)` returns the smaller of what
   cores and memory afford, and names `binds` (src/os/host/index.ts:143). A one-point measurement can only overstate
   (sealed in Pentagram.lean). The shared budget across sessions is an open lead. [host-is-shared-lanes-are-not.md]

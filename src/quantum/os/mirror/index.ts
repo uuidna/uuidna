@@ -18,20 +18,20 @@ export const INSTALLS_MIRROR: InstallsMirror = {
  "repo": "main",
  "arch": "x86_64",
  "release": {
-  "version": "3.24.4",
-  "rootfsSha256": "cdaa38cb8de3537967ee5b6c9b6cd00cc962da2b018e6eea48696bb274923012"
+  "version": "3.25.0",
+  "rootfsSha256": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568"
  },
  "driver": {
   "flavor": "alpine-netboot",
-  "file": "alpine-netboot-3.24.4-x86_64.tar.gz",
-  "sha256": "1502e776d9ce8cebd5e71f50b9b50b2779757409d4ee471011a56ec8c34951a8"
+  "file": "alpine-netboot-3.25.0-x86_64.tar.gz",
+  "sha256": "9ca4996d1626e902db1a842fe987daef68ffb4b88d3aecefe723e8072e479481"
  },
- "count": 25,
+ "count": 26,
  "packages": [
   {
    "name": "alpine-base",
-   "version": "3.24.4-r0",
-   "checksum": "Q18/DMF4YofAkvvvknCuD7WIsTgyQ=",
+   "version": "3.25.0-r0",
+   "checksum": "Q1EgYn4sYE7Kj5G3MIKOYpplZi9Oc=",
    "desc": "Meta package for minimal alpine base",
    "deps": [
     "alpine-baselayout",
@@ -48,8 +48,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "alpine-baselayout",
-   "version": "3.7.2-r1",
-   "checksum": "Q18Pz9wvTaBYr2RzvEXE6rYpFiJbI=",
+   "version": "3.8.0-r0",
+   "checksum": "Q1fxg/t+GqwBxHOPY6LeAUU2u7fNI=",
    "desc": "Alpine base dir structure and init scripts",
    "deps": [
     "alpine-baselayout-data",
@@ -58,15 +58,15 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "alpine-baselayout-data",
-   "version": "3.7.2-r1",
-   "checksum": "Q1xvm97RfYRLbxsLtXZtLDXA1chQg=",
+   "version": "3.8.0-r0",
+   "checksum": "Q1g+VjkMb0zFtt7b4/WzaSolH3rdo=",
    "desc": "Alpine base dir structure and init scripts",
    "deps": []
   },
   {
    "name": "alpine-conf",
-   "version": "3.22.0-r0",
-   "checksum": "Q16CliiBBKgwsiM/O3ucF5orx3JuQ=",
+   "version": "3.23.0-r0",
+   "checksum": "Q1e7Ke8Rf8uC3+pgMW54xxz+cg/zA=",
    "desc": "Alpine configuration management scripts",
    "deps": [
     "busybox",
@@ -77,14 +77,14 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   {
    "name": "alpine-keys",
    "version": "2.6-r0",
-   "checksum": "Q12Na4DlPAWad+SRXaeLqWTz/+okA=",
+   "checksum": "Q11s9gbLftwihYvzYEEaIBC4jXbeY=",
    "desc": "Public keys for Alpine Linux packages",
    "deps": []
   },
   {
    "name": "alpine-release",
-   "version": "3.24.4-r0",
-   "checksum": "Q1h7+HsQcocLeEQ30mu7t6tN+FFZA=",
+   "version": "3.25.0-r0",
+   "checksum": "Q1k8Mj9+umYkdAv0TgXhrTBtQUWZw=",
    "desc": "Alpine release data",
    "deps": [
     "alpine-keys"
@@ -92,8 +92,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "apk-tools",
-   "version": "3.0.11-r0",
-   "checksum": "Q1LW8sRkO+IC5SzEEXBDFJZ8htVKM=",
+   "version": "3.0.12-r0",
+   "checksum": "Q1QrYzUfRUItYqThejjfw5MsQtCQM=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "ca-certificates-bundle",
@@ -104,9 +104,16 @@ export const INSTALLS_MIRROR: InstallsMirror = {
    ]
   },
   {
+   "name": "bridge",
+   "version": "1.5-r5",
+   "checksum": "Q1yHjpQ0gTsRtiQszZvn6oYlUfYtw=",
+   "desc": "Scripts for configuring network bridge interfaces",
+   "deps": []
+  },
+  {
    "name": "busybox",
-   "version": "1.37.0-r32",
-   "checksum": "Q1Ka9nTpjodDZNtwcyx2biecwq7Lw=",
+   "version": "1.38.0-r9",
+   "checksum": "Q1BxzC9zo4BrORZKDsIMwBQ6LHFXA=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "musl"
@@ -114,24 +121,17 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-binsh",
-   "version": "1.37.0-r32",
-   "checksum": "Q1viLH9/ClfO3oEZyBE2+wChHtF6M=",
+   "version": "1.38.0-r9",
+   "checksum": "Q1RSHghCjTdWNrIVL1CEKFUhko2ws=",
    "desc": "busybox ash /bin/sh",
    "deps": [
     "busybox"
    ]
   },
   {
-   "name": "busybox-ifupdown",
-   "version": "1.37.0-r32",
-   "checksum": "Q1bqDmq7zBpZGS429CPPrDjul8cdY=",
-   "desc": "placeholder package for busybox ifupdown",
-   "deps": []
-  },
-  {
    "name": "busybox-mdev-openrc",
-   "version": "1.37.0-r32",
-   "checksum": "Q1BXbe41R2zgHPrdJwO4Qyp+YxJ0Q=",
+   "version": "1.38.0-r9",
+   "checksum": "Q1kRBJRVFj65TFqCMPvUoZ4rW3qyA=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "mdev-conf",
@@ -140,8 +140,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-openrc",
-   "version": "1.37.0-r32",
-   "checksum": "Q1toyLM7X3qDFRfzLBLLLaFVvUFls=",
+   "version": "1.38.0-r9",
+   "checksum": "Q1pVi/nSMTJfevR2pOxdXT+LKlA58=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "openrc"
@@ -149,8 +149,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-suid",
-   "version": "1.37.0-r32",
-   "checksum": "Q1N5jgzc7gYuehieqLgicDvsDShzc=",
+   "version": "1.38.0-r9",
+   "checksum": "Q1OBvKRsP7Ejn80/rqBCMkaP66kDQ=",
    "desc": "suid binaries of Busybox",
    "deps": [
     "busybox",
@@ -160,14 +160,23 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   {
    "name": "ca-certificates-bundle",
    "version": "20261020-r0",
-   "checksum": "Q1fG5jX4aq+0bLOwFdhQWzpfYRVr0=",
+   "checksum": "Q1aBKfNNh3rvkqGkksdsyLXQ1x7vQ=",
    "desc": "Pre generated bundle of Mozilla certificates",
    "deps": []
   },
   {
+   "name": "ifupdown-ng",
+   "version": "0.13.0-r0",
+   "checksum": "Q1HMm2th9veIfGQ8Do1uMd8PNFxuk=",
+   "desc": "tools for managing network configuration",
+   "deps": [
+    "bridge"
+   ]
+  },
+  {
    "name": "libapk",
-   "version": "3.0.11-r0",
-   "checksum": "Q1Wk+x0HKpKZzcW+TeQKm3v9VwAtg=",
+   "version": "3.0.12-r0",
+   "checksum": "Q14avpeMmbyIL81qSeZsyv22/4W4g=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "libcrypto3",
@@ -178,8 +187,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "libcap2",
-   "version": "2.78-r0",
-   "checksum": "Q1Vi3y8KkXpS2XsFrXvtM0FK2izUs=",
+   "version": "2.78-r1",
+   "checksum": "Q1bjmq2o+WYH+sUB8DpmeI8LQ1Xb0=",
    "desc": "POSIX 1003.1e capabilities (libraries)",
    "deps": [
     "musl"
@@ -188,7 +197,7 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   {
    "name": "libcrypto3",
    "version": "3.5.10-r0",
-   "checksum": "Q12DIotz1BRwXHvzuX/0smESEbadw=",
+   "checksum": "Q1Rl8HLZ7bLqezeWb6m5/VnkRL9yg=",
    "desc": "Crypto library from openssl",
    "deps": [
     "musl"
@@ -197,7 +206,7 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   {
    "name": "libssl3",
    "version": "3.5.10-r0",
-   "checksum": "Q1IFFMjb8Nw35w9C5uz7N2tpnl970=",
+   "checksum": "Q1wi6e9Q2jwjyj9+MqJa30O2rHtO8=",
    "desc": "SSL shared libraries",
    "deps": [
     "libcrypto3",
@@ -206,22 +215,22 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "mdev-conf",
-   "version": "4.10-r0",
-   "checksum": "Q1KLmZv7/kWrWBUERvJrmnJvxXnRk=",
+   "version": "4.11.1-r0",
+   "checksum": "Q1Ic8efG9kAhq6UpIpGdWzFQh7q08=",
    "desc": "Configuration files for mdev and mdevd",
    "deps": []
   },
   {
    "name": "musl",
-   "version": "1.2.6-r3",
-   "checksum": "Q1dw6DBNlY3O2Y12mX356Podtcoy8=",
+   "version": "1.2.6-r7",
+   "checksum": "Q1VPLhJlEs16glt3PVwsn8AmZb1OI=",
    "desc": "the musl c library (libc) implementation",
    "deps": []
   },
   {
    "name": "musl-utils",
-   "version": "1.2.6-r3",
-   "checksum": "Q1UTctqvsjRkaWDspNehP3BjJPJNY=",
+   "version": "1.2.6-r7",
+   "checksum": "Q1PqA0zPLDOpESxGDH2/VujEtCBx4=",
    "desc": "the musl c library (libc) implementation",
    "deps": [
     "musl",
@@ -230,12 +239,12 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "openrc",
-   "version": "0.63.2-r0",
-   "checksum": "Q1sbrKI+PLDCITuRsoERGsT/DcUuo=",
+   "version": "0.64.3-r1",
+   "checksum": "Q13859nDJw5U04TrH/QMPWyqpd4aU=",
    "desc": "OpenRC manages the services, startup and shutdown of a host",
    "deps": [
     "busybox-binsh",
-    "busybox-ifupdown",
+    "ifupdown-ng",
     "libcap2",
     "musl",
     "openrc-user"
@@ -243,8 +252,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "openrc-user",
-   "version": "0.63.2-r0",
-   "checksum": "Q1pNbfg2vFC2aIXpxZNbF/zlSZeG8=",
+   "version": "0.64.3-r1",
+   "checksum": "Q1IxAPGRHr62tgKjNUoNK3oXEnX0M=",
    "desc": "OpenRC user services without PAM support",
    "deps": [
     "musl",
@@ -253,8 +262,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "scanelf",
-   "version": "1.3.9-r1",
-   "checksum": "Q1AT+QPQuiGWc6673QT3S7XtgrAfA=",
+   "version": "1.3.11-r0",
+   "checksum": "Q1th6zC9Qgn66izg3QK0LyfAHBDnY=",
    "desc": "Scan ELF binaries for stuff",
    "deps": [
     "musl"
@@ -263,7 +272,7 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   {
    "name": "zlib",
    "version": "1.4-r0",
-   "checksum": "Q14j+c5OMsvdJ78cidhOg7phxCkLw=",
+   "checksum": "Q1qDG2JUDatFRrLWszVx3sU+o38Qo=",
    "desc": "A compression/decompression Library",
    "deps": [
     "musl"

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EarnedvalueFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('earnedvalue: cpi, spi, costvariance, schedulevariance, eac, etc, tcpi, vac — crossing to econ', async (t) => {
   assert.equal(EarnedvalueFormulas.cpi(800, 1000).value, 80, 'under cost: 0.80 index')

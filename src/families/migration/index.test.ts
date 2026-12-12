@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MigrationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('migration: netmigration, grossflow, rate, pushpull, remittanceshare, settlementratio, returnrate, integrationindex — crossing to sociology', async (t) => {
   assert.equal(MigrationFormulas.netmigration(5000, 3000).value, 2000, 'arrivals over departures')

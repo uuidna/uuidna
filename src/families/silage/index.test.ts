@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SilageFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('silage: drymatter, density, fermentationloss, phlevel, packingdensity, feedout, capacity, moisture — crossing to agriculture', async (t) => {
   assert.equal(SilageFormulas.drymatter(350, 1000).value, 35, 'a third-dry-matter grass silage')

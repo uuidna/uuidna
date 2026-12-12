@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CrossDomainPaths, pathHexOf } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 // path is the cross-domain path mechanism: each named path is a real chain of two or more hops across domains whose
 // transform composes to a finite value. Its law (holds) is what makes a path a workflow and not a single step.

@@ -1,0 +1,12 @@
+{
+  "handle": "4b0d0b31",
+  "address": "4b0d0b31-8c47-8e27-999d-404d5b4a70c3",
+  "kind": "chunk",
+  "keys": [
+    "fam_melody"
+  ],
+  "statement": "((fmax (0 : Int) ((60 : Int) - (48 : Int))) = (12 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (8 : Int))) = (12 : Int)) ∧ ((((80 : Int) * (100 : Int)) / ((80 : Int) + (20 : Int))) = (80 : Int)) ∧ (((64 : Int) / (8 : Int)) = (8 : Int)) ∧ (((48 : Int) / (4 : Int)) = (12 : Int)) ∧ (((64 : Int) % (12 : Int)) = (4 : Int)) ∧ ((((60 : Int) + (7 : Int)) % (12 : Int)) = (7 : Int)) ∧ ((((100 : Int) * (100 : Int)) / (50 : Int)) = (200 : Int))",
+  "files": [
+    "FamiliesM.lean"
+  ]
+}

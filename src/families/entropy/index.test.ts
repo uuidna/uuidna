@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EntropyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('entropy: shannon, maxentropy, jointentropy, conditionalentropy, mutualinformation, relativeentropy, informationgain, perplexity — crossing to statistics', async (t) => {
   assert.equal(EntropyFormulas.shannon(1000).value, 9, 'bits for a thousand symbols')

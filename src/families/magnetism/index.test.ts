@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MagnetismFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('magnetism: field, force, flux, induction, torque, permeability, reluctance, dipole — crossing to energy', async (t) => {
   assert.equal(MagnetismFormulas.field(5, 200).value, 1000, 'ampere-turns of a solenoid')

@@ -1,0 +1,12 @@
+{
+  "handle": "74f6cc71",
+  "address": "74f6cc71-6402-8a61-9e45-0da4043e311c",
+  "statement": "(((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_grammar"
+  ],
+  "files": [
+    "FamiliesG.lean"
+  ]
+}

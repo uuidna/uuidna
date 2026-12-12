@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CivilFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('civil: beamload, bearing, concrete, deflection, runoff, settlement, slope, trafficflow — crossing to construction', async (t) => {
   assert.equal(CivilFormulas.beamload(1000, 5).value, 200, 'load per span')

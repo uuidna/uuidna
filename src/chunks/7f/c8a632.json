@@ -1,0 +1,12 @@
+{
+  "handle": "7fc8a632",
+  "address": "7fc8a632-d712-8e7d-b4b2-f7203d048971",
+  "statement": "(((500 : Int) / (10 : Int)) = (50 : Int)) ∧ ((((75 : Int) * (100 : Int)) / (50 : Int)) = (150 : Int)) ∧ (((240 : Int) / (10 : Int)) = (24 : Int)) ∧ (((300 : Int) / (50 : Int)) = (6 : Int)) ∧ ((((300 : Int) * (100 : Int)) / (50 : Int)) = (600 : Int)) ∧ (((120 : Int) / (2 : Int)) = (60 : Int)) ∧ ((((180 : Int) * (100 : Int)) / (20 : Int)) = (900 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_cricket"
+  ],
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BathymetryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('bathymetry: depth, soundingtime, slope, echodelay, gridresolution, swathwidth, profilearea, contourinterval — crossing to oceanography', async (t) => {
   assert.equal(BathymetryFormulas.depth(1500, 4).value, 3000, 'two-way echo at 1500 m/s over 4 s')

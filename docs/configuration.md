@@ -47,6 +47,7 @@ the ISO paywall; the claim rests on the published previews and is stated as such
 
 | Workflow | File | Started by |
 |---|---|---|
+| audit | `audit.yml` | workflow_run, schedule, workflow_dispatch |
 | books | `books.yml` | schedule, workflow_dispatch |
 | CodeQL Advanced | `codeql.yml` | pull_request, schedule, workflow_dispatch |
 | deploy | `deploy.yml` | push, workflow_dispatch |

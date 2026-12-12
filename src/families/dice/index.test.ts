@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DiceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('dice: outcomes, expectedsum, probabilitypct, range, combinations, variance, mode, advantage — crossing to probability', async (t) => {
   assert.equal(DiceFormulas.outcomes(6, 2).value, 36, 'faces two d6 can show')

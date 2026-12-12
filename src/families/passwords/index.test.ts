@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PasswordsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('passwords: entropybits, keyspacebits, lockoutwindow, rotationdays, minlengthscore, hashcost, mfabonus, reuserisk — crossing to hashing', async (t) => {
   assert.equal(PasswordsFormulas.entropybits(16, 95).value, 96, 'sixteen chars from a 95-symbol alphabet')

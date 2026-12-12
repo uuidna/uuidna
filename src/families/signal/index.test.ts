@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { SignalFormulas as S } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** THE SIGNALLING FORMULAS, EXACT. The BB84 key generation is random, but the registered formulas are the arithmetic
  *  around it: a keyspace of 2^bits, the sifted half (raw/2, Bob guesses the basis right half the time), the key that

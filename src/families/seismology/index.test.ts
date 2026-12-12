@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SeismologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('seismology: magnitude, energy, distance, intensity, aftershocks, epicenter, frequency, moment — crossing to cern', async (t) => {
   assert.equal(SeismologyFormulas.magnitude(750).value, 7, 'Richter proxy')

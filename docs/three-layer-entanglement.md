@@ -12,7 +12,7 @@
 > set by the fold's collision bound ([`seats_pigeonhole`](/theorem/seats_pigeonhole)), never a proof that
 > forgery is impossible. And the layers verify integrity, not truth: the seal is the kernel's judgment on
 > the stated proposition, never the world's judgment on the problem
-> ([`mombh_verified_ne_solved`](/theorem/mombh_verified_ne_solved)).
+> ([`provenance_integrity_not_content_truth`](/theorem/provenance_integrity_not_content_truth)).
 
 ---
 
@@ -272,7 +272,7 @@ if (layer1Sealed && layer2.allLegsPresent && layer3.topologyComplete) {
 
 All three layers measure **INTEGRITY**, not truth — the seal is the kernel's judgment on the stated
 proposition, never the world's judgment on the named problem
-([`mombh_verified_ne_solved`](/theorem/mombh_verified_ne_solved)):
+([`provenance_integrity_not_content_truth`](/theorem/provenance_integrity_not_content_truth)):
 
 - **Layer 1 (Lean seal):** The theorem is sealed and its address recomputes
 - **Layer 2 (Six legs + eight hexbits):** Theorem is complete and recomputable

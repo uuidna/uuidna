@@ -1,6 +1,6 @@
-import { leanSource } from '../../quantum/processing/unit/lean.js'
+import { leanSource } from '../../quantum/processing/unit/lean/index.js'
 import { facesOf, hexFamiliesOf, hexRegisterOf } from '../../quantum/processing/unit/index.js'
-import { leanCallOf, leanModelOf } from '../../quantum/processing/unit/lean-eval.js'
+import { leanCallOf, leanModelOf } from '../../quantum/processing/unit/leaneval/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { flowFamiliesOf } from '../merkaba/index.js'
 import { chooseOf, mintOf, latticeNamesOf, tenOf } from '../../quantum/processing/unit/index.js'
@@ -9,7 +9,7 @@ import { floorMulLn2, ln2Real, log2Real } from '../../exact-real.js'
 const L = { ...latticeNamesOf(), mintOf, chooseOf, tenOf }
 
 /** Code quality by temperature and time, as Qpu.Physics measures a qubit. A file is hot when it keeps changing: its
- *  temperature in millikelvin is commits per thousand days (one commit a day is 1000 mK). Its signal is the unit's
+ *  temperature in millikelvin is changes per thousand days of its life (one change a day is 1000 mK). Its signal is the unit's
  *  `photon / thermal T` (theorem temperature: 23 at 10 mK, 2 at 100 mK, 0 at 4000 mK, where noise drowns the signal). Its
  *  coherence time is how many days it holds between fixes. Cooling is splitting: a file split k ways carries T / k each
  *  (theorem cooling_stays_positive). The constants are the Lean source's own. Registered as the hex family `heat`. */
@@ -147,10 +147,13 @@ export const heatOf = (readings: HeatReading[]) => {
   const threshold = heatThresholdOf()
   const rows = readings
     .map((r) => {
-      const t = HeatFormulas.temperature(r.commits, r.days)
+      // CHANGES, NOT COMMITS: the commit that creates a file is its arrival, not a change. Counted as one, every new file
+      // read 1000 mK on its first day, so each part a split makes was born hot and the split cure could never cool anything.
+      const changes = maxOf(r.commits - 1, 0)
+      const t = HeatFormulas.temperature(changes, r.days)
       const s = HeatFormulas.signal(t.value)
       const c = HeatFormulas.coherence(r.days, r.fixes)
-      const q = HeatFormulas.quality(r.commits, r.days, r.fixes)
+      const q = HeatFormulas.quality(changes, r.days, r.fixes)
       const k = HeatFormulas.ways(t.value, threshold)
       const id = HeatFormulas.identity(t.value)
       return { ...r, kind: HEAT as typeof HEAT, temperature: t.value, signal: s.value, coherence: c.value, quality: q.value, ways: k.value, hot: s.value === 0, hex: id.hex ?? q.hex, identity: id.hex, receipt: q.receipt }

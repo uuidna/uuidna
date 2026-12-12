@@ -17,6 +17,7 @@ import { signCommit } from './sign.js'
 import { slimGate } from './slimgate.js'
 import { memoryHomeGaps } from './memory-home.js'
 import { leadsMissingFrom } from './leads-conservation.js'
+import { carried, chainPlan, hookChainGaps, landExitOf, nextCommand, pendingSteps } from './hook-chain.js'
 
 /** `said` keeps the captain's own words and date beside the law, so every client of uuidna_laws reads the rule as it
  *  was given — not an agent's paraphrase in a private note */
@@ -161,6 +162,45 @@ export function laws(): Laws {
         && leadsMissingFrom(head, { trial: [], refuted: [{ lead: 'b' }] }).length === 1
         && leadsMissingFrom(head, null).length === 2)(),
       detail: 'a lead that moves between lists is conserved, one that vanishes is named, and an unreadable record names every lead at HEAD; whether a passage blocks the Lean stream (leads → kernel → ledger → seals) is a judgement no function decides, so the law recomputes its checkable half: nothing leaves the record unseen' },
+    { law: 'A push comes from the hook chain after a green local deploy, never by hand: pre-commit deploys the staged tree, post-commit starts the chain, the chain lands the branch by SHA, the push applet (next --push) hands HEAD to the chain, and pre-push refuses a push from outside the chain or of a tree with no green deploy receipt.',
+      said: 'the captain, 2026-12-08: "push comes after deploy via hook and not manually" · "always deploy green before commit and push. always!!!"',
+      enforcedBy: 'hook-chain hookChainGaps + its guard finder (hook-chain) + the deploy receipts keyed by git tree id (deploy-receipt, scripts/chain.ts)',
+      holds: ((whole = new Map([
+        ['package.json', JSON.stringify({ scripts: { prepare: 'node hooks/install.mjs' } })],
+        ['hooks/install.mjs', "['core.hooksPath', 'hooks']"],
+        ['hooks/pre-commit', 'node dist/scripts/chain.js deployed --index || exit 1\necho "pre-commit: fused — court"'],
+        ['hooks/post-commit', '[ -n "$UUIDNA_CHAIN" ] && exit 0\nnode dist/scripts/chain.js start'],
+        ['hooks/pre-push', 'if [ -z "$UUIDNA_CHAIN" ]; then exit 1; fi\nnode dist/scripts/chain.js deployed --pushed || exit 1\necho "pre-push: fused — court"'],
+        ['src/quantum/os/exec/index.ts', "push: 'node dist/scripts/chain.js start',"],
+      ])) =>
+        hookChainGaps(whole).length === 0
+        && hookChainGaps(new Map()).length === 7
+        && hookChainGaps(new Map([...whole, ['src/quantum/os/exec/index.ts', 'push: `git push origin main`,']])).length === 1
+        && hookChainGaps(new Map([...whole, ['hooks/pre-push', 'node dist/scripts/chain.js deployed --pushed']])).length === 1
+        && hookChainGaps(new Map([...whole, ['hooks/post-commit', 'node dist/scripts/chain.js start']])).length === 1
+        && chainPlan('main').join() === 'deploy-local,land,ship'
+        && chainPlan('hook-chain').join() === 'deploy-local,land,open-pr'
+        && chainPlan('HEAD').length === 0)(),
+      detail: 'a whole chain reads clean; an empty tree names all seven pieces, and a pre-push that lets a hand through, a post-commit that would restart on its own commits, or a push applet that pushes by itself is named; the plan deploys before it lands on main and on a branch, and a detached HEAD plans nothing; the tree\'s own hooks are read by the guard finder on the host' },
+    { law: 'Every exit of the push chain passes its metadata to the next command: each step writes what it established to the chain record, the next step reads it instead of asking git again, open-pr and ship act on the commit land pushed and never on HEAD, and every exit, green or red, names the exact next command.',
+      said: 'the captain, 2026-12-08: "continue autonomously fixing every exit to pass metadata to next command"',
+      enforcedBy: 'exit-record exitRecordOf (one record per exit, its verdict agreeing with its code; the host half scripts/exit-out recordExit) + hook-chain StepExit · carried · pendingSteps · nextCommand · landExitOf + the record .uuidna/chain/<sha>.json rewritten at every exit (scripts/chain.ts)',
+      holds: ((c = 'c'.repeat(40), t = 'd'.repeat(40), p = 'e'.repeat(40), at = '2026-12-08T00:00:00.000Z') => {
+        const plan = chainPlan('hook-chain')
+        const deploy = { step: 'deploy-local' as const, ok: true, at, tree: t, receipt: `.uuidna/deploy/${t}.json` }
+        const landRed = { step: 'land' as const, ok: false, at, why: 'land stopped at mint' }
+        const landOk = { step: 'land' as const, ok: true, at, tree: t, pushed: p }
+        return pendingSteps(plan, [deploy, landRed]).join() === 'land,open-pr'
+          && carried([deploy, landRed]).pushed === undefined
+          && carried([deploy, landRed, landOk]).pushed === p
+          && nextCommand({ sha: c, branch: 'hook-chain', plan, exits: [deploy, landRed] }) === `node dist/scripts/chain.js resume ${c}`
+          && nextCommand({ sha: c, branch: 'main', plan: chainPlan('main'), exits: [deploy, landOk, { step: 'ship', ok: true, at }] }) === 'npm run state'
+          && landExitOf(JSON.stringify({ kind: 'land', ok: true, code: 0, stage: 'landed', branch: 'x', pushed: p, tree: t }))?.pushed === p
+          && landExitOf(JSON.stringify({ kind: 'land', ok: true, code: 0, stage: 'landed', branch: 'x', pushed: p })) === null
+          && landExitOf(JSON.stringify({ kind: 'land', ok: true, code: 1, stage: 'landed', branch: 'x', pushed: p, tree: t })) === null
+          && landExitOf('not json') === null
+      })(),
+      detail: 'a red step is resumed from itself with what the green steps before it established, a red exit hands nothing on, the next command is named at every exit, and a green land that does not name the commit and tree it pushed is no record; the records the host writes under .uuidna/chain are read by the chain itself, not recomputed here' },
   ]
 
   const allHold = L.every((l) => l.holds)

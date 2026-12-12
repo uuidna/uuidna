@@ -1,0 +1,12 @@
+{
+  "handle": "0943d5cc",
+  "address": "0943d5cc-78b5-8056-aca0-dfc4e0d4f971",
+  "statement": "(((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_comet"
+  ],
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

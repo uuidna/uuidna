@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BurndownFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('burndown: remaining, idealrate, actualrate, completionforecast, scopecreep, velocity, sprintprogress, variance — crossing to statistics', async (t) => {
   assert.equal(BurndownFormulas.remaining(100, 40).value, 60, 'sixty points left')

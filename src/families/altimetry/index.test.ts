@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AltimetryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('altimetry: pressurealtitude, densityaltitude, elevationgain, slope, contourinterval, verticalspeed, hypsometric, grade — crossing to cartography', async (t) => {
   assert.equal(AltimetryFormulas.pressurealtitude(500, 1003).value, 770, 'field elevation off standard pressure')

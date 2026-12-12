@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { bypassesOf, gapOf, judge, recordGap, sitesOf, tokenize, wordsOf, GAP_FILE, type Suggestion } from './mcp-bypass.js'
+import { bypassesOf, gapOf, judge, readsOf, recordGap, sitesOf, tokenize, wordsOf, GAP_FILE, type Suggestion } from './mcp-bypass.js'
 
 const ROOT = '/repo/uuidna'
 const asked: string[][] = []
@@ -127,4 +127,16 @@ test('the tokenizer resolves quotes, here-docs and fd duplication', () => {
 test('the words asked of the search split identifiers and leave out what every call shares', () => {
   assert.deepEqual(wordsOf(['handleOf', 'toUuid', 'merkle_roots', 'mcp', 'callTool']), ['handle', 'uuid', 'merkle', 'root'])
   assert.deepEqual(bypassesOf(`node -p "require('./dist/address.js').toUuid('a')"`, ROOT, ROOT)[0]?.ids, ['toUuid', 'address'])
+})
+
+// uuidna/uuidna#28: a drain path is named where it stands as a path, not wherever its letters occur. `lean`, `packages`
+// and `zenodo` are drain paths, and matching them as substrings refused `clean`, `cleanup` and `harden-clay-lean`.
+const DRAINED = ['lean', 'packages', 'zenodo', 'src/seeds', 'lean/proof-cache.json']
+test('a command reading a drain path as a path is refused, from the root, through ./ or from an absolute path', () => {
+  for (const command of ['cat lean/proof-cache.json', 'grep -c theorem lean/Uuidna.lean', 'ls ./zenodo', `wc -l ${ROOT}/packages/x.json`, 'python3 -c "open(\'src/seeds/a.json\')"'])
+    assert.equal(readsOf(command, DRAINED, []).length, 1, command)
+})
+test('a word that only contains a drain path\'s name is not a read of it', () => {
+  for (const command of ['git branch -d harden-clay-lean', 'npm cache clean --force', 'rm -rf cleanup', 'ls node_modules/@scope/packages-x', 'echo zenodo-like', 'cat lean.json'])
+    assert.deepEqual(readsOf(command, DRAINED, []), [], command)
 })

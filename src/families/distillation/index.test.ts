@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DistillationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('distillation: purity, reflux, plates, volatility, recovery, cut, temperature, azeotrope — crossing to chemistry', async (t) => {
   assert.equal(DistillationFormulas.purity(95, 100).value, 95, 'a 95% cut')

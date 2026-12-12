@@ -1,0 +1,12 @@
+{
+  "handle": "bc25287b",
+  "address": "bc25287b-84f1-8648-b994-89c8da669cb1",
+  "kind": "chunk",
+  "keys": [
+    "fam_fluid"
+  ],
+  "statement": "(((50 : Int) * (60 : Int)) = (3000 : Int)) ∧ ((((10 : Int) * (5 : Int)) * (2 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int)) ∧ (((6000 : Int) / (60 : Int)) = (100 : Int)) ∧ (((1000 : Int) * (5 : Int)) = (5000 : Int)) ∧ ((fmax (0 : Int) ((300 : Int) - (120 : Int))) = (180 : Int)) ∧ (((4 : Int) + (2 : Int)) = (6 : Int))",
+  "files": [
+    "FamiliesF.lean"
+  ]
+}

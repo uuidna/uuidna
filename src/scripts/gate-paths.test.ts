@@ -239,15 +239,17 @@ test('land commits the drain, mints over a clean worktree of the PINNED commit, 
   const commitReceipt = land.indexOf("' -- gate-receipt.json'")
   // THE PUSH NAMES A COMMIT, so the locator names one too: `push origin main')` matched a form that sent the REF and
   // is deliberately gone — pushing a ref sends whatever it points at when git reads it, which is not necessarily what
-  // the receipt two lines above covers.
-  const push = land.indexOf('push origin ${before}:main')
+  // the receipt two lines above covers. Since 2026-12-08 the hook chain lands the branch the commit was made on (issue
+  // #22), so the destination is that branch's full ref; the commit is still named by SHA, never by a ref.
+  const push = land.indexOf('push origin ${before}:refs/heads/${BRANCH}')
   for (const [name, i] of Object.entries({ stage, commitDrain, verify, worktree, mint, commitReceipt, push })) assert.ok(i > 0, `land must ${name}`)
   assert.ok(stage < commitDrain, 'the drain is staged, then committed — the receipt must cover the ledger the push carries')
   assert.ok(commitDrain < verify && verify < worktree && worktree < mint, 'the mint runs over a worktree of the NEW head, only when its receipt is stale')
   assert.ok(land.indexOf("pinned = run('git rev-parse HEAD')") < worktree, 'the SHA is resolved BEFORE the worktree opens — a name resolved after a 50-minute walk is a different commit')
   assert.ok(mint < commitReceipt && commitReceipt < push, 'the minted receipt is committed and rides with the push')
   assert.match(land, /git worktree prune/, 'the worktree is removed whatever the verdict')
-  assert.match(land, /git rev-parse origin\/main/, 'and the remote ref is read back after the push — "Everything up-to-date" is also a success')
+  assert.match(land, /git rev-parse origin\/\$\{BRANCH\}/, 'and the remote ref is read back after the push — "Everything up-to-date" is also a success')
+  assert.ok(land.indexOf('git rev-parse origin/${BRANCH}') > push, 'and it is read back AFTER the push, of the very branch the push sent')
   assert.ok(land.includes("run('git add gate-receipt.json')"), 'the minted receipt must itself be staged')
 })
 

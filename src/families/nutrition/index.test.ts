@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NutritionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('nutrition: energy, protein, carbs, fat, deficit, macros, hydration, bmr — crossing to med', async (t) => {
   assert.equal(NutritionFormulas.energy(100, 4).value, 400, 'grams at calories per gram')

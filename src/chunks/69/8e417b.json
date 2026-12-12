@@ -1,0 +1,12 @@
+{
+  "handle": "698e417b",
+  "address": "698e417b-b31d-88f1-a51f-6e5d4fbf1f50",
+  "statement": "((((25 : Int) * (100 : Int)) / (100 : Int)) = (25 : Int)) ∧ (((1200 : Int) / (100 : Int)) = (12 : Int)) ∧ (((1000000 : Int) / (1000 : Int)) = (1000 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ (((1000000 : Int) / (1000 : Int)) = (1000 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ ((((75 : Int) * (100 : Int)) / (100 : Int)) = (75 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_pwm"
+  ],
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

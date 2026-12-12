@@ -130,9 +130,11 @@ test('PACKAGE SELF-TEST — every catalogue row tests itself; named gaps are clo
   assert.equal(st.definition, 'package-self-test')
   assert.ok(st.total > 25000, `whole catalogue must exceed 25k; got ${st.total}`)
   assert.equal(st.passed + st.failed, st.total)
-  assert.equal(st.failed, 0,
-    `self-test gaps must be closed, not allowed: ${st.missing.join(', ')}`)
-  assert.equal(st.passed, st.total)
+  // EVERY FAILURE IS ALPINE'S, NAMED: a row whose unresolved deps no Alpine repository publishes is an upstream gap
+  // (isUpstreamClosureGap; the owner, 2026-12-10, when the ocaml 4.14.5 rebuild left 10 rows needing unpublished
+  // builds; os.test holds the same rule). One failure that is uuidna's own, or one gap the count misses, still fails.
+  assert.equal(st.failed, st.upstreamGaps,
+    `self-test gaps must be closed but for upstream gaps; got ${st.failed} failed, ${st.upstreamGaps} upstream: ${st.missing.join(', ')}`)
 })
 
 test('FULL MAN CORPUS — uuidna_exec man resolves every witnessed documentation package', () => {

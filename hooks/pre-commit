@@ -1,5 +1,41 @@
 #!/bin/sh
 # pre-commit — HARD. Audits + trial only via uuidnaOS. Missing dist is a denial (no tsc on this path).
+#
+# DEPLOY BEFORE COMMIT (the captain, 2026-12-08: "push comes after deploy via hook and not manually", beside
+# "always deploy green before commit and push"). The staged tree must hold a green local deploy receipt; with none,
+# the local deploy runs here on exactly the staged tree (`git write-tree` of the index this commit is made from) and
+# writes it, so a tree deployed once commits in O(1). It runs BEFORE the fuse, because a fused court exits 0 below and
+# a check placed after that exit never runs (issue #22).
+if [ ! -f dist/scripts/chain.js ]; then
+  echo "pre-commit: HARD — dist/scripts/chain.js missing. Commit BLOCKED. next: npm run reconcile -- --derive-only   # builds dist without committing or pushing; this hook does not spend tsc"
+  exit 1
+fi
+# NOT ONE VECTOR UNVERIFIED BY LEAN (the captain, 2026-12-08: "fail commit and push if even a single vector is
+# unverivied via lean"; uuidna/uuidna#26). Every published vector is a variant in src/tests/vectors/, proved by a Lean
+# product checked through qpu's `lean` tool with chained receipts; vector-gate refuses while one is not, in one qpu
+# call. It runs before the deploy check, being the cheaper, and before the fuse, for the reason the fuse note gives.
+if [ ! -f dist/scripts/vector-gate.js ]; then
+  echo "pre-commit: HARD — dist/scripts/vector-gate.js missing. Commit BLOCKED. next: npm run reconcile -- --derive-only"
+  exit 1
+fi
+node dist/scripts/vector-gate.js || {
+  echo "pre-commit: a vector is not verified by Lean — commit BLOCKED (uuidna/uuidna#26). next: the command vector-gate named above"
+  exit 1
+}
+# NOT ONE THEOREM UNVERIFIED BY LEAN (the same words: "each claim and vector"; uuidna/uuidna#25). Every theorem of every
+# wing is in a source qpu's `lean` tool accepted, chained and sealed; claim-gate refuses while one is not.
+if [ ! -f dist/scripts/claim-gate.js ]; then
+  echo "pre-commit: HARD — dist/scripts/claim-gate.js missing. Commit BLOCKED. next: npm run reconcile -- --derive-only"
+  exit 1
+fi
+node dist/scripts/claim-gate.js || {
+  echo "pre-commit: a theorem is not verified by Lean — commit BLOCKED (uuidna/uuidna#25). next: the command claim-gate named above"
+  exit 1
+}
+node dist/scripts/chain.js deployed --index || {
+  echo "pre-commit: the staged tree has no green local deploy — commit BLOCKED (always deploy green before commit and push). next: the command chain.js named above"
+  exit 1
+}
 if [ -n "$UUIDNA_OS_MCP" ]; then
   echo "pre-commit: fused — uuidnaOS court already ran ($UUIDNA_OS_MCP)"
   exit 0

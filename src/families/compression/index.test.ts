@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CompressionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('compression: ratio, savings, entropy, bitrate, redundancy, throughput, dictionary, fidelity — crossing to storage', async (t) => {
   assert.equal(CompressionFormulas.ratio(1000, 250).value, 400, 'four to one, as a percentage')

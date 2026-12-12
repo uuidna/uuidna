@@ -1,0 +1,12 @@
+{
+  "handle": "e017a4f5",
+  "address": "e017a4f5-1024-87a8-b961-77d901e442aa",
+  "kind": "chunk",
+  "keys": [
+    "fam_tornado"
+  ],
+  "statement": "((fmax (3 : Int) (5 : Int)) = (5 : Int)) ∧ (((800 : Int) / (2 : Int)) = (400 : Int)) ∧ (((60 : Int) / (2 : Int)) = (30 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((fmax (0 : Int) ((1013 : Int) - (900 : Int))) = (113 : Int)) ∧ (((30 : Int) * (3 : Int)) = (90 : Int))",
+  "files": [
+    "FamiliesT.lean"
+  ]
+}

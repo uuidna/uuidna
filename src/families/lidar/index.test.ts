@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LidarFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('lidar: range, pointdensity, accuracy, returns, penetration, swath, resolution, noise — crossing to geophysics', async (t) => {
   assert.equal(LidarFormulas.range(300, 1000).value, 150000, 'round-trip time-of-flight halved')

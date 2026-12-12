@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TitrationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('titration: equivalence, concentration, endpoint, normality, titer, buffer, indicator, backtitration — crossing to chemistry', async (t) => {
   assert.equal(TitrationFormulas.equivalence(25, 2, 1).value, 50, 'titrant volume to the equivalence point')

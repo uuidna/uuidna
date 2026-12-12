@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FrontogenesisFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('frontogenesis: temperaturegradient, frontspeed, fronttypes, convergencerate, baroclinicity, pressuretrough, liftingindex, intensification — crossing to meteorology', async (t) => {
   assert.equal(FrontogenesisFormulas.temperaturegradient(100, 4).value, 25)

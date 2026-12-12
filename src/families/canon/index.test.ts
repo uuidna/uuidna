@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CanonFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** THE NUMBERING IS EXACT; THE MEANING IS A LEAD. The counts are facts — 66 books of the Protestant Bible in 1189
  *  chapters, 114 suras, 150 psalms, 4 Gospels, 2 testaments — and the ways to read a canon are exact combinatorics:

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NanotechnologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('nanotechnology: aspectratio, bandgap, coating, dispersion, particlecount, quantumconfinement, surfacevolume, yieldrate — crossing to materials', async (t) => {
   assert.equal(NanotechnologyFormulas.aspectratio(1000, 10).value, 10000, 'a long thin rod')

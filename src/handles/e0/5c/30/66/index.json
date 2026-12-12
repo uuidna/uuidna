@@ -1,0 +1,12 @@
+{
+  "handle": "e05c3066",
+  "address": "e05c3066-f466-8999-8a9e-186dcaf0c57e",
+  "kind": "chunk",
+  "keys": [
+    "fam_cyclone"
+  ],
+  "statement": "((fmax (4 : Int) (5 : Int)) = (5 : Int)) ∧ ((fmax (0 : Int) ((1013 : Int) - (950 : Int))) = (63 : Int)) ∧ (((50 : Int) * (2 : Int)) = (100 : Int)) ∧ (((600 : Int) / (100 : Int)) = (6 : Int)) ∧ (((60 : Int) / (2 : Int)) = (30 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int))",
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

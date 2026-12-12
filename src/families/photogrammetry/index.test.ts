@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhotogrammetryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('photogrammetry: scale, overlap, gsd, basedistance, parallax, accuracy, tiepoints, reconstruction — crossing to cartography', async (t) => {
   assert.equal(PhotogrammetryFormulas.scale(50, 10000).value, 5000, 'image scale from focal and altitude')

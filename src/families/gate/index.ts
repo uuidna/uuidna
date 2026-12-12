@@ -1,12 +1,12 @@
 import { facesOf, hexFamiliesOf, hexFamilyCapOf, hexRegisterOf, hexRunOf, qpuHexUuidOf, mcpErrorsOf, proveHolds } from '../../quantum/processing/unit/index.js'
 import { SignalFormulas } from '../signal/index.js'
-import { apiCallOf, apiSearchOf } from '../../mcp/api-door.js'
+import { apiCallOf, apiSearchOf } from '../../mcp/apidoor/index.js'
 import { MerkabaFormulas } from '../merkaba/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
-import { DOORS, discoverMergeOf, qpuDiscoverOf } from '../../mcp/discovery.js'
-import { DataFormulas, dataOf, dataSourcesOf, discoverLiveOf } from '../../mcp/qpu-fused.js'
+import { DOORS, discoverMergeOf, qpuDiscoverOf } from '../../mcp/discovery/index.js'
+import { DataFormulas, dataOf, dataSourcesOf, discoverLiveOf } from '../../mcp/qpufused/index.js'
 import { RuleFormulas } from '../rule/index.js'
-import { leanSource } from '../../quantum/processing/unit/lean.js'
+import { leanSource } from '../../quantum/processing/unit/lean/index.js'
 import { maxOf, minOf, quot } from '../../exact.js'
 
 /** THE GATES ARE CROSS FORMULAS. What a commit, a push or a deploy must satisfy is not a script that blocks but a

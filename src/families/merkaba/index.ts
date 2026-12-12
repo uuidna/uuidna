@@ -1,5 +1,5 @@
 import { hexFamiliesOf, hexRegisterOf, hexRunOf, qpuHexUuidOf, latticeNamesOf } from '../../quantum/processing/unit/index.js'
-import { DOORS } from '../../mcp/discovery.js'
+import { DOORS, fedWindowOf } from '../../mcp/discovery/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { minOf } from '../../exact.js'
 
@@ -30,11 +30,19 @@ const edges = new Map<string, { value: number; holds: boolean | null; formula: s
 // ~5·10^14 — and feeding that to the next formula, which may do O(value) work, is a heat the flow must not pay. Beyond
 // the window the flow stops (the step does not hold) instead of handing the next family an explosive input: cool by
 // construction, split not swept. An arity-0 formula ignores the value, so it is never capped — it resets the flow.
+//
+// A LEAN FAMILY TAKES LESS (2026-12-07). Its formulas compute exactly, and the window above was still explosive for one
+// of them: the flow Magic → Grover → Clifford carries 15 and then 25,735, and Clifford's first formula is a product over
+// that range, about 660 million bits of it. The discovery asks flows(11) when the job family discovers, so a process
+// holding both families stood on that one product (the whole suite, for 80 minutes). The discovery hands a Lean family
+// only the small naturals, fedWindowOf; a flow asks the same rule, and a domain family keeps the window above.
 const FLOWCAP = 2 ** 16
-const callArgs = (arity: number, value: number): bigint[] | null => {
+const handedOf = (family: string, value: number): boolean => value <= FLOWCAP && (!family.startsWith('Qpu.') || value < fedWindowOf(family))
+/** The arguments one edge is called with: nothing for a constant, the carried value when the family is handed it. */
+export const flowArgsOf = (family: string, arity: number, value: number): bigint[] | null => {
   if (!Number.isSafeInteger(value) || value < 0) return null
   if (arity <= 0) return []
-  if (arity === 1) return value > FLOWCAP ? null : [BigInt(value)]
+  if (arity === 1) return handedOf(family, value) ? [BigInt(value)] : null
   return null
 }
 const stepOf = (family: string, value: number): { value: number; holds: boolean | null; formula: string } => {
@@ -43,7 +51,7 @@ const stepOf = (family: string, value: number): { value: number; holds: boolean 
   if (known) return known
   const first = hexFamiliesOf().get(family)?.[0]
   let out: { value: number; holds: boolean | null; formula: string }
-  const args = first ? callArgs(first.arity, value) : null
+  const args = first ? flowArgsOf(family, first.arity, value) : null
   if (!first || !args) out = { value: 0, holds: null, formula: first?.name ?? '' }   // no formula or no arguments: nothing decided
   else {
     try {
@@ -123,7 +131,7 @@ export class MerkabaFormulas {
     if (!family || !formula || s >= 2 * n) return f('merkaba-develop', 'develop(a, j, s)', 0, false, 'develop', [a, j, s], { rotations: 2 * n })
     const at = (fam: string, value: number): { value: number; holds: boolean | null; formula: string } => {
       if (fam !== family) return stepOf(fam, value)
-      const args = callArgs(formula.arity, value)
+      const args = flowArgsOf(fam, formula.arity, value)
       if (!args) return { value: 0, holds: null, formula: formula.name }
       try { const r = formula.run(args); const v = numberOf(r); return { value: Number.isSafeInteger(v) && v >= 0 ? v : 0, holds: holdsOf(r) && Number.isSafeInteger(v) && v >= 0, formula: formula.name } } catch { return { value: 0, holds: null, formula: formula.name } }
     }

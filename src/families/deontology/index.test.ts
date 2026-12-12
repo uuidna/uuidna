@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DeontologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('deontology: duties, maximorderings, dutypairs, universalizability, imperativesubsets, obligationchains, rightsduties, conflictcount — crossing to philosophy', async (t) => {
   assert.equal(DeontologyFormulas.duties(7, 3).value, 10)

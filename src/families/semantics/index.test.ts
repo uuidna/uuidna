@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SemanticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('semantics: similarity, polysemy, entailment, ambiguity, density, distance, coherence, sentiment — crossing to linguistics', async (t) => {
   assert.equal(SemanticsFormulas.similarity(3, 4).value, 75, 'shared over total')

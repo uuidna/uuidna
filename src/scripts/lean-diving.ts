@@ -25,9 +25,9 @@ const FACTS = [
     lean: 'theorem partial_pressures_sum_to_absolute : 18*4 + 45*4 + 37*4 = 100*4 := by decide' },
 
   { key: 'air_ppO2_in_window_at_surface',
-    why: 'The breathable oxygen window is a partial pressure of about 0.16 to 1.60 atm (×100: 16 to 160). Air at the surface sits inside it — 16 ≤ 21 ≤ 160 — neither hypoxic below nor toxic above.',
-    js: () => 16 <= 21 && 21 <= 160,
-    lean: 'theorem air_ppO2_in_window_at_surface : (16 <= 21) ∧ (21 <= 160) := by decide' },
+    why: 'The breathable oxygen window is a partial pressure of about 0.16 to 1.60 atm (×100: 16 to 160). Air at the surface (1 atm) sits inside it — ppO₂ = 21·1, so 16 ≤ 21·1 ≤ 160 — neither hypoxic below nor toxic above. Same fraction·pressure product as air_oxygen_toxic_deep, read at 1 atm.',
+    js: () => 16 <= 21 * 1 && 21 * 1 <= 160,
+    lean: 'theorem air_ppO2_in_window_at_surface : (16 <= 21 * 1) ∧ (21 * 1 <= 160) := by decide' },
 
   { key: 'air_oxygen_toxic_deep',
     why: 'Why deep dives blend trimix: air is 21% O₂, and at 70 m (8 atm) its ppO₂ is 0.21·8 = 1.68 atm — above the 1.60 ceiling (21·8 = 168 > 160). Reducing the oxygen fraction (trimix) keeps ppO₂ in range at depth.',

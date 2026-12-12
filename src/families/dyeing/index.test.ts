@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DyeingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('dyeing: shade, liquorratio, exhaustion, fixation, concentration, temperature, fastness, uptake — crossing to chemistry', async (t) => {
   assert.equal(DyeingFormulas.shade(3, 100).value, 3, 'three percent on weight of fabric')

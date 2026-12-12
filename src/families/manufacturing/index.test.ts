@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ManufacturingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('manufacturing: throughput, oee, defects, cycletime, yield, takt, inventory, capacity — crossing to econ', async (t) => {
   assert.equal(ManufacturingFormulas.throughput(1200, 8).value, 150, 'units per hour')

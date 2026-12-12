@@ -1,0 +1,12 @@
+{
+  "handle": "d9ed68cc",
+  "address": "d9ed68cc-ad3f-86d0-9a44-2daa446a63b9",
+  "kind": "chunk",
+  "keys": [
+    "fam_nephrology"
+  ],
+  "statement": "(((12000 : Int) / (100 : Int)) = (120 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((1200 : Int) / (120 : Int)) = (10 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ ((((99 : Int) * (100 : Int)) / (100 : Int)) = (99 : Int))",
+  "files": [
+    "FamiliesN.lean"
+  ]
+}

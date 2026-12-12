@@ -47,12 +47,14 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: build (the door is dist/scripts/mcp-call.js; a fresh runner has none, whichever branch runs)
+        run: npm run build
       - name: "next — hexbit-fast verify, or full self-trial when dispatched with full=true"
         env:
           FULL: ${{ inputs.full }}
         run: |
           if [ "$FULL" = "true" ]; then
-            npm run build && npm run -s mcp -- uuidna_ci '{"step":"npm:next:full"}' --local
+            npm run -s mcp -- uuidna_ci '{"step":"npm:next:full"}' --local
           else
             npm run -s mcp -- uuidna_ci '{"step":"npm:next"}' --local
           fi

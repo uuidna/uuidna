@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CytologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cytology: mitosis, ratio, viability, confluence, apoptosis, doubling, diameter, passage — crossing to med', async (t) => {
   assert.equal(CytologyFormulas.mitosis(5, 200).value, 2, 'mitotic index per hundred')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SculptureFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sculpture: volume, masskg, removalratio, facetcount, supportpoints, scaleratio, toolpasses, balancemargin — crossing to materials', async (t) => {
   assert.equal(SculptureFormulas.volume(20, 20, 40).value, 16000)

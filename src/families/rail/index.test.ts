@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RailFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('rail: capacity, headway, gradient, gauge, tonnage, dwell, throughput, consist — crossing to transport', async (t) => {
   assert.equal(RailFormulas.capacity(10, 80).value, 800, 'ten cars at eighty seats')

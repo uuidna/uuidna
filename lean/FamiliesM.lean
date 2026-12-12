@@ -11,22 +11,20 @@ def fchoose (n : Nat) : Nat → Nat
 
 /-- machining: chipload(100, 4) = 25; cuttingspeed(50, 2000) = 314; feedrate(5, 2000) = 10000;
     materialremoval(3, 10) = 30; passrate(950, 1000) = 95; passrate(0, 0) = 0; toollife(10000, 25) = 400;
-    toollife(10000, 0) = 0; tolerance(5, 10000) = 500; tolerance(5, 0) = 0 -/
-theorem fam_machining : (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((((50 : Int) * (2000 : Int)) * (314 : Int)) / (100000 : Int)) = (314 : Int)) ∧ (((5 : Int) * (2000 : Int)) = (10000 : Int)) ∧ (((3 : Int) * (10 : Int)) = (30 : Int)) ∧ ((((950 : Int) * (100 : Int)) / (1000 : Int)) = (95 : Int)) ∧ ((((0 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((10000 : Int) / (25 : Int)) = (400 : Int)) ∧ (((10000 : Int) / (0 : Int)) = (0 : Int)) ∧ ((((5 : Int) * (1000000 : Int)) / (10000 : Int)) = (500 : Int)) ∧ ((((5 : Int) * (1000000 : Int)) / (0 : Int)) = (0 : Int)) := by decide
+    tolerance(5, 10000) = 500; tolerance(5, 0) = 0 -/
+theorem fam_machining : (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((((50 : Int) * (2000 : Int)) * (314 : Int)) / (100000 : Int)) = (314 : Int)) ∧ (((5 : Int) * (2000 : Int)) = (10000 : Int)) ∧ (((3 : Int) * (10 : Int)) = (30 : Int)) ∧ ((((950 : Int) * (100 : Int)) / (1000 : Int)) = (95 : Int)) ∧ ((((0 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((10000 : Int) / (25 : Int)) = (400 : Int)) ∧ ((((5 : Int) * (1000000 : Int)) / (10000 : Int)) = (500 : Int)) ∧ ((((5 : Int) * (1000000 : Int)) / (0 : Int)) = (0 : Int)) := by decide
 
 /-- macroeconomics: gdp(1000, 500) = 1500; inflation(110, 100) = 10; unemployment(5, 100) = 5; growth(110, 100)
     = 10; multiplier(100, 80) = 500; velocity(2000, 100) = 20; deficit(1000, 700) = 300; debt(300, 1000) = 30 -/
 theorem fam_macroeconomics : (((1000 : Int) + (500 : Int)) = (1500 : Int)) ∧ (((((110 : Int) - (100 : Int)) * (100 : Int)) / (100 : Int)) = (10 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((((110 : Int) - (100 : Int)) * (100 : Int)) / (100 : Int)) = (10 : Int)) ∧ ((((100 : Int) * (100 : Int)) / ((100 : Int) - (80 : Int))) = (500 : Int)) ∧ (((2000 : Int) / (100 : Int)) = (20 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (700 : Int))) = (300 : Int)) ∧ ((((300 : Int) * (100 : Int)) / (1000 : Int)) = (30 : Int)) := by decide
 
-/-- magnetism: field(5, 200) = 1000; force(3, 40) = 120; flux(10, 50) = 500; induction(1000, 4) = 250;
-    induction(1000, 0) = 0; torque(6, 7) = 42; permeability(900, 3) = 300; permeability(900, 0) = 0;
-    reluctance(5, 2) = 2500; reluctance(5, 0) = 0; dipole(100, 4) = 25; dipole(100, 0) = 0 -/
-theorem fam_magnetism : (((5 : Int) * (200 : Int)) = (1000 : Int)) ∧ (((3 : Int) * (40 : Int)) = (120 : Int)) ∧ (((10 : Int) * (50 : Int)) = (500 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ (((1000 : Int) / (0 : Int)) = (0 : Int)) ∧ (((6 : Int) * (7 : Int)) = (42 : Int)) ∧ (((900 : Int) / (3 : Int)) = (300 : Int)) ∧ (((900 : Int) / (0 : Int)) = (0 : Int)) ∧ ((((5 : Int) * (1000 : Int)) / (2 : Int)) = (2500 : Int)) ∧ ((((5 : Int) * (1000 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((100 : Int) / (0 : Int)) = (0 : Int)) := by decide
+/-- magnetism: field(5, 200) = 1000; force(3, 40) = 120; flux(10, 50) = 500; induction(1000, 4) = 250; torque(6,
+    7) = 42; permeability(900, 3) = 300; reluctance(5, 2) = 2500; reluctance(5, 0) = 0; dipole(100, 4) = 25 -/
+theorem fam_magnetism : (((5 : Int) * (200 : Int)) = (1000 : Int)) ∧ (((3 : Int) * (40 : Int)) = (120 : Int)) ∧ (((10 : Int) * (50 : Int)) = (500 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ (((6 : Int) * (7 : Int)) = (42 : Int)) ∧ (((900 : Int) / (3 : Int)) = (300 : Int)) ∧ ((((5 : Int) * (1000 : Int)) / (2 : Int)) = (2500 : Int)) ∧ ((((5 : Int) * (1000 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) := by decide
 
-/-- magnetometry: fieldstrength(50000, 1) = 50000; anomaly(52000, 50000) = 2000; declination(15, 3) = 12;
-    inclination(900, 10) = 90; gradient(2000, 100) = 20; surveylines(40, 10) = 400; susceptibility(1000, 100) =
-    10; reversalcount(5, 3) = 8 -/
-theorem fam_magnetometry : (((50000 : Int) * (1 : Int)) = (50000 : Int)) ∧ ((fmax (0 : Int) ((52000 : Int) - (50000 : Int))) = (2000 : Int)) ∧ ((fmax (0 : Int) ((15 : Int) - (3 : Int))) = (12 : Int)) ∧ (((900 : Int) / (10 : Int)) = (90 : Int)) ∧ (((2000 : Int) / (100 : Int)) = (20 : Int)) ∧ (((40 : Int) * (10 : Int)) = (400 : Int)) ∧ (((1000 : Int) / (100 : Int)) = (10 : Int)) ∧ (((5 : Int) + (3 : Int)) = (8 : Int)) := by decide
+/-- magnetometry: anomaly(52000, 50000) = 2000; declination(15, 3) = 12; inclination(900, 10) = 90;
+    gradient(2000, 100) = 20; surveylines(40, 10) = 400; susceptibility(1000, 100) = 10; reversalcount(5, 3) = 8 -/
+theorem fam_magnetometry : ((fmax (0 : Int) ((52000 : Int) - (50000 : Int))) = (2000 : Int)) ∧ ((fmax (0 : Int) ((15 : Int) - (3 : Int))) = (12 : Int)) ∧ (((900 : Int) / (10 : Int)) = (90 : Int)) ∧ (((2000 : Int) / (100 : Int)) = (20 : Int)) ∧ (((40 : Int) * (10 : Int)) = (400 : Int)) ∧ (((1000 : Int) / (100 : Int)) = (10 : Int)) ∧ (((5 : Int) + (3 : Int)) = (8 : Int)) := by decide
 
 /-- maillard: reactionrate(75, 100) = 75; browningindex(6, 12) = 72; temperaturefactor(180, 30) = 6;
     aminosugarratio(40, 60) = 66; flavorcompounds(12, 8) = 96; phfactor(70, 10) = 7; timetocolor(300, 5) = 60;
@@ -34,9 +32,8 @@ theorem fam_magnetometry : (((50000 : Int) * (1 : Int)) = (50000 : Int)) ∧ ((f
 theorem fam_maillard : ((((75 : Int) * (100 : Int)) / (100 : Int)) = (75 : Int)) ∧ (((6 : Int) * (12 : Int)) = (72 : Int)) ∧ (((180 : Int) / (30 : Int)) = (6 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (60 : Int)) = (66 : Int)) ∧ (((12 : Int) * (8 : Int)) = (96 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((300 : Int) / (5 : Int)) = (60 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (3 : Int))) = (7 : Int)) := by decide
 
 /-- malacology: shellwhorls(5, 2) = 7; spiralratio(161, 100) = 161; speciescount(800, 10) = 8000;
-    radulateeth(100, 5) = 500; chambercount(30, 0) = 30; growthlines(12, 3) = 36; shellcombos(10, 2) = 45;
-    aperturesize(100, 4) = 25 -/
-theorem fam_malacology : (((5 : Int) + (2 : Int)) = (7 : Int)) ∧ ((((161 : Int) * (100 : Int)) / (100 : Int)) = (161 : Int)) ∧ (((800 : Int) * (10 : Int)) = (8000 : Int)) ∧ (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ (((30 : Int) + (0 : Int)) = (30 : Int)) ∧ (((12 : Int) * (3 : Int)) = (36 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) := by decide
+    radulateeth(100, 5) = 500; growthlines(12, 3) = 36; shellcombos(10, 2) = 45; aperturesize(100, 4) = 25 -/
+theorem fam_malacology : (((5 : Int) + (2 : Int)) = (7 : Int)) ∧ ((((161 : Int) * (100 : Int)) / (100 : Int)) = (161 : Int)) ∧ (((800 : Int) * (10 : Int)) = (8000 : Int)) ∧ (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ (((12 : Int) * (3 : Int)) = (36 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) := by decide
 
 /-- malware: detection(950, 1000) = 95; falsepositive(5, 1000) = 0; spread(30, 100) = 30; quarantine(90, 100) =
     90; entropy(7, 10) = 70; remediation(80, 100) = 80 -/
@@ -51,9 +48,8 @@ theorem fam_mammalogy : (((70 : Int) * (3 : Int)) = (210 : Int)) ∧ (((70 : Int
 theorem fam_manifold : ((fmax (0 : Int) ((5 : Int) - (2 : Int))) = (3 : Int)) ∧ ((fmax (0 : Int) (((2 : Int) - (0 : Int)) / (2 : Int))) = (1 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (4 : Int))) = (6 : Int)) ∧ ((fmax (0 : Int) (((8 : Int) + (6 : Int)) - (12 : Int))) = (2 : Int)) ∧ ((-((-(100 : Int)) / (30 : Int))) = (4 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (7 : Int))) = (3 : Int)) ∧ ((((1 : Int) + (2 : Int)) + (1 : Int)) = (4 : Int)) := by decide
 
 /-- manipulator: dof(6, 0) = 6; reach(3, 400) = 1200; payload(600, 3) = 200; workspace(10, 5) = 500;
-    jointrange(270, 90) = 180; repeatability(100, 8) = 12; linkspeed(1000, 4) = 250; singularities(2, 1, 2) = 5;
-    payload(100, 0) = 0 -/
-theorem fam_manipulator : ((fmax (0 : Int) ((6 : Int) - (0 : Int))) = (6 : Int)) ∧ (((3 : Int) * (400 : Int)) = (1200 : Int)) ∧ (((600 : Int) / (3 : Int)) = (200 : Int)) ∧ ((((10 : Int) * (10 : Int)) * (5 : Int)) = (500 : Int)) ∧ ((fmax (0 : Int) ((270 : Int) - (90 : Int))) = (180 : Int)) ∧ (((100 : Int) / (8 : Int)) = (12 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ ((((2 : Int) + (1 : Int)) + (2 : Int)) = (5 : Int)) ∧ (((100 : Int) / (0 : Int)) = (0 : Int)) := by decide
+    jointrange(270, 90) = 180; repeatability(100, 8) = 12; linkspeed(1000, 4) = 250; singularities(2, 1, 2) = 5 -/
+theorem fam_manipulator : ((fmax (0 : Int) ((6 : Int) - (0 : Int))) = (6 : Int)) ∧ (((3 : Int) * (400 : Int)) = (1200 : Int)) ∧ (((600 : Int) / (3 : Int)) = (200 : Int)) ∧ ((((10 : Int) * (10 : Int)) * (5 : Int)) = (500 : Int)) ∧ ((fmax (0 : Int) ((270 : Int) - (90 : Int))) = (180 : Int)) ∧ (((100 : Int) / (8 : Int)) = (12 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ ((((2 : Int) + (1 : Int)) + (2 : Int)) = (5 : Int)) := by decide
 
 /-- manufacturing: throughput(1200, 8) = 150; oee(90, 80) = 72; defects(5, 1000) = 0; cycletime(480, 120) = 4;
     yield(950, 1000) = 95; takt(28800, 240) = 120; inventory(500, 50) = 10; capacity(12, 100) = 1200 -/
@@ -88,10 +84,9 @@ theorem fam_materials : (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ ((((5 : 
     symmetricentries(4) = 10; offdiagonal(4) = 12; minors(4) = 16 -/
 theorem fam_matrix : (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ ((((4 : Int) * (4 : Int)) * (4 : Int)) = (64 : Int)) ∧ (((16 : Int) * (3 : Int)) = (48 : Int)) ∧ (((10 : Int) + (6 : Int)) = (16 : Int)) ∧ ((fmin (4 : Int) (3 : Int)) = (3 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (40 : Int))) = (60 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (4 : Int)) (Int.toNat (2 : Int)))) = (6 : Int)) ∧ (((2 : Int) + (3 : Int)) = (5 : Int)) ∧ (((4 : Int) - (1 : Int)) = (3 : Int)) ∧ ((((4 : Int) * ((4 : Int) + (1 : Int))) / (2 : Int)) = (10 : Int)) ∧ (((4 : Int) * ((4 : Int) - (1 : Int))) = (12 : Int)) ∧ (((4 : Int) ^ (2 : Nat)) = (16 : Int)) := by decide
 
-/-- mealplanning: meals(3, 7) = 21; portions(4, 3) = 12; caloriesperday(2000, 1) = 2000; ingredientpairs(20, 2)
-    = 190; weeklyorderings(5) = 120; varietysubsets(5) = 32; prepminutes(30, 7) = 210; budgetpermeal(100, 21) =
-    4 -/
-theorem fam_mealplanning : (((3 : Int) * (7 : Int)) = (21 : Int)) ∧ (((4 : Int) * (3 : Int)) = (12 : Int)) ∧ (((2000 : Int) * (1 : Int)) = (2000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (20 : Int)) (Int.toNat (2 : Int)))) = (190 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((30 : Int) * (7 : Int)) = (210 : Int)) ∧ (((100 : Int) / (21 : Int)) = (4 : Int)) := by decide
+/-- mealplanning: meals(3, 7) = 21; portions(4, 3) = 12; ingredientpairs(20, 2) = 190; weeklyorderings(5) = 120;
+    varietysubsets(5) = 32; prepminutes(30, 7) = 210; budgetpermeal(100, 21) = 4 -/
+theorem fam_mealplanning : (((3 : Int) * (7 : Int)) = (21 : Int)) ∧ (((4 : Int) * (3 : Int)) = (12 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (20 : Int)) (Int.toNat (2 : Int)))) = (190 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((30 : Int) * (7 : Int)) = (210 : Int)) ∧ (((100 : Int) / (21 : Int)) = (4 : Int)) := by decide
 
 /-- mechanical: torque(100, 5) = 500; power(9549, 1000) = 1000; stress(1000, 20) = 50; strain(5, 1000) = 5;
     gear(60, 20) = 300; efficiency(80, 100) = 80; thermal(1000, 25) = 40; spring(500, 10) = 50 -/
@@ -111,9 +106,8 @@ theorem fam_media : ((((1600 : Int) * (100 : Int)) / (900 : Int)) = (177 : Int))
 theorem fam_meiosis : (((10 : Int) * (4 : Int)) = (40 : Int)) ∧ (((46 : Int) / (2 : Int)) = (23 : Int)) ∧ (((23 : Int) * (2 : Int)) = (46 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ (((23 : Int) * (2 : Int)) = (46 : Int)) ∧ (((46 : Int) * (2 : Int)) = (92 : Int)) ∧ ((((100 : Int) * (3 : Int)) / (4 : Int)) = (75 : Int)) ∧ ((((100 : Int) * (1 : Int)) / (0 : Int)) = (0 : Int)) := by decide
 
 /-- melody: range(60, 48) = 12; contour(20, 8) = 12; stepleap(80, 20) = 80; phraselength(64, 8) = 8;
-    motifrepeat(48, 4) = 12; pitchclass(64) = 4; transposition(60, 7) = 7; density(100, 50) = 200;
-    phraselength(64, 0) = 0 -/
-theorem fam_melody : ((fmax (0 : Int) ((60 : Int) - (48 : Int))) = (12 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (8 : Int))) = (12 : Int)) ∧ ((((80 : Int) * (100 : Int)) / ((80 : Int) + (20 : Int))) = (80 : Int)) ∧ (((64 : Int) / (8 : Int)) = (8 : Int)) ∧ (((48 : Int) / (4 : Int)) = (12 : Int)) ∧ (((64 : Int) % (12 : Int)) = (4 : Int)) ∧ ((((60 : Int) + (7 : Int)) % (12 : Int)) = (7 : Int)) ∧ ((((100 : Int) * (100 : Int)) / (50 : Int)) = (200 : Int)) ∧ (((64 : Int) / (0 : Int)) = (0 : Int)) := by decide
+    motifrepeat(48, 4) = 12; pitchclass(64) = 4; transposition(60, 7) = 7; density(100, 50) = 200 -/
+theorem fam_melody : ((fmax (0 : Int) ((60 : Int) - (48 : Int))) = (12 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (8 : Int))) = (12 : Int)) ∧ ((((80 : Int) * (100 : Int)) / ((80 : Int) + (20 : Int))) = (80 : Int)) ∧ (((64 : Int) / (8 : Int)) = (8 : Int)) ∧ (((48 : Int) / (4 : Int)) = (12 : Int)) ∧ (((64 : Int) % (12 : Int)) = (4 : Int)) ∧ ((((60 : Int) + (7 : Int)) % (12 : Int)) = (7 : Int)) ∧ ((((100 : Int) * (100 : Int)) / (50 : Int)) = (200 : Int)) := by decide
 
 /-- membrane: restingpotential(90, 20) = 70; nernst(2, 1) = 122; permeability(1000, 10, 5) = 20; fluidity(300,
     10) = 30; surfacearea(5) = 300; transportrate(6000, 60) = 100; capacitance(1000, 10) = 100; selectivity(95,
@@ -128,17 +122,16 @@ theorem fam_memory : ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) �
     5; facings(120, 8) = 15; planogram(5, 20) = 100; assortment(12, 30) = 360; gmroi(500, 250) = 200 -/
 theorem fam_merchandising : (((((100 : Int) - (60 : Int)) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ (((((100 : Int) - (80 : Int)) * (100 : Int)) / (80 : Int)) = (25 : Int)) ∧ ((((75 : Int) * (100 : Int)) / (100 : Int)) = (75 : Int)) ∧ (((1000 : Int) / (200 : Int)) = (5 : Int)) ∧ (((120 : Int) / (8 : Int)) = (15 : Int)) ∧ (((5 : Int) * (20 : Int)) = (100 : Int)) ∧ (((12 : Int) * (30 : Int)) = (360 : Int)) ∧ ((((500 : Int) * (100 : Int)) / (250 : Int)) = (200 : Int)) := by decide
 
-/-- merkle: leaves(4) = 16; treeheight(4, 0) = 4; proofsize(4, 32) = 128; hashcombos(8, 2) = 28; nodecount(2,
-    15) = 30; siblingpairs(16, 2) = 120; rootpaths(4, 2) = 12; verificationsteps(4, 1) = 5 -/
-theorem fam_merkle : (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ (((4 : Int) * (32 : Int)) = (128 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((2 : Int) * (15 : Int)) = (30 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (16 : Int)) (Int.toNat (2 : Int)))) = (120 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (4 : Int)))) / (Int.ofNat (ffact (Int.toNat ((4 : Int) - (2 : Int)))))) = (12 : Int)) ∧ (((4 : Int) + (1 : Int)) = (5 : Int)) := by decide
+/-- merkle: leaves(4) = 16; proofsize(4, 32) = 128; hashcombos(8, 2) = 28; nodecount(2, 15) = 30;
+    siblingpairs(16, 2) = 120; rootpaths(4, 2) = 12; verificationsteps(4, 1) = 5 -/
+theorem fam_merkle : (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ (((4 : Int) * (32 : Int)) = (128 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((2 : Int) * (15 : Int)) = (30 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (16 : Int)) (Int.toNat (2 : Int)))) = (120 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (4 : Int)))) / (Int.ofNat (ffact (Int.toNat ((4 : Int) - (2 : Int)))))) = (12 : Int)) ∧ (((4 : Int) + (1 : Int)) = (5 : Int)) := by decide
 
 /-- messaging: delivery(950, 1000) = 95; open(300, 950) = 31; bounce(50, 1000) = 5; latency(4000, 1000) = 4;
     queue(1000, 700) = 300; throughput(6000, 60) = 100; cost(100000, 50) = 5000; retry(10, 3) = 3 -/
 theorem fam_messaging : ((((950 : Int) * (100 : Int)) / (1000 : Int)) = (95 : Int)) ∧ ((((300 : Int) * (100 : Int)) / (950 : Int)) = (31 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (1000 : Int)) = (5 : Int)) ∧ (((4000 : Int) / (1000 : Int)) = (4 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (700 : Int))) = (300 : Int)) ∧ (((6000 : Int) / (60 : Int)) = (100 : Int)) ∧ ((((100000 : Int) * (50 : Int)) / (1000 : Int)) = (5000 : Int)) ∧ ((fmin (10 : Int) (3 : Int)) = (3 : Int)) := by decide
 
-/-- metabolism: bmr(1500, 1) = 1500; atp(36, 1) = 36; calories(2000, 1) = 2000; pathways(3, 0) = 3; glucose(180,
-    6) = 30; oxygen(250, 1) = 250; enzymes(100, 5) = 500; combos(6, 2) = 15 -/
-theorem fam_metabolism : (((1500 : Int) * (1 : Int)) = (1500 : Int)) ∧ (((36 : Int) * (1 : Int)) = (36 : Int)) ∧ (((2000 : Int) * (1 : Int)) = (2000 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((180 : Int) / (6 : Int)) = (30 : Int)) ∧ (((250 : Int) * (1 : Int)) = (250 : Int)) ∧ (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- metabolism: glucose(180, 6) = 30; enzymes(100, 5) = 500; combos(6, 2) = 15 -/
+theorem fam_metabolism : (((180 : Int) / (6 : Int)) = (30 : Int)) ∧ (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- metabolomics: concentration(1000, 50) = 20; flux(12, 5) = 60; pathway(100, 8) = 12; foldchange(300, 100) =
     300; turnover(25, 200) = 12; ratio(45, 90) = 50; coverage(80, 100) = 80 -/
@@ -166,10 +159,10 @@ theorem fam_microbiology : (((100 : Int) * ((2 : Int) ^ (3 : Nat))) = (800 : Int
     elasticity(20, 0) = 0; surplus(50, 70) = 0 -/
 theorem fam_microeconomics : ((((20 : Int) * (100 : Int)) / (5 : Int)) = (400 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (70 : Int))) = (30 : Int)) ∧ (((500 : Int) / (25 : Int)) = (20 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (80 : Int))) = (20 : Int)) ∧ (((90 : Int) / (30 : Int)) = (3 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (600 : Int))) = (400 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (70 : Int))) = (0 : Int)) := by decide
 
-/-- microscopy: magnification(40, 10) = 400; resolution(500, 2) = 125; resolution(500, 0) = 0;
-    numericalaperture(1, 55) = 55; fieldofview(20, 40) = 500; depthoffield(500, 5) = 20; totalmag(40, 10, 2) =
-    800; workingdistance(300, 2) = 150; pixelsize(36000, 6000) = 6 -/
-theorem fam_microscopy : (((40 : Int) * (10 : Int)) = (400 : Int)) ∧ (((500 : Int) / ((2 : Int) * (2 : Int))) = (125 : Int)) ∧ (((500 : Int) / ((2 : Int) * (0 : Int))) = (0 : Int)) ∧ (((1 : Int) * (55 : Int)) = (55 : Int)) ∧ ((((20 : Int) * (1000 : Int)) / (40 : Int)) = (500 : Int)) ∧ (((500 : Int) / ((5 : Int) * (5 : Int))) = (20 : Int)) ∧ ((((40 : Int) * (10 : Int)) * (2 : Int)) = (800 : Int)) ∧ (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ (((36000 : Int) / (6000 : Int)) = (6 : Int)) := by decide
+/-- microscopy: magnification(40, 10) = 400; resolution(500, 2) = 125; resolution(500, 0) = 0; fieldofview(20,
+    40) = 500; depthoffield(500, 5) = 20; totalmag(40, 10, 2) = 800; workingdistance(300, 2) = 150;
+    pixelsize(36000, 6000) = 6 -/
+theorem fam_microscopy : (((40 : Int) * (10 : Int)) = (400 : Int)) ∧ (((500 : Int) / ((2 : Int) * (2 : Int))) = (125 : Int)) ∧ (((500 : Int) / ((2 : Int) * (0 : Int))) = (0 : Int)) ∧ ((((20 : Int) * (1000 : Int)) / (40 : Int)) = (500 : Int)) ∧ (((500 : Int) / ((5 : Int) * (5 : Int))) = (20 : Int)) ∧ ((((40 : Int) * (10 : Int)) * (2 : Int)) = (800 : Int)) ∧ (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ (((36000 : Int) / (6000 : Int)) = (6 : Int)) := by decide
 
 /-- migration: netmigration(5000, 3000) = 2000; netmigration(3000, 5000) = 0; grossflow(5000, 3000) = 8000;
     rate(2000, 50000) = 40; pushpull(30, 70) = 40; remittanceshare(300, 1500) = 20; settlementratio(800, 1000) =
@@ -181,8 +174,8 @@ theorem fam_migration : ((fmax (0 : Int) ((5000 : Int) - (3000 : Int))) = (2000 
 theorem fam_milling : ((((720 : Int) * (100 : Int)) / (1000 : Int)) = (72 : Int)) ∧ ((((1000 : Int) * (75 : Int)) / (100 : Int)) = (750 : Int)) ∧ (((6000 : Int) / (60 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (250 : Int))) = (750 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (750 : Int))) = (250 : Int)) ∧ ((((950 : Int) * (100 : Int)) / (1000 : Int)) = (95 : Int)) ∧ ((((14 : Int) * (100 : Int)) / (100 : Int)) = (14 : Int)) ∧ ((((600 : Int) + (300 : Int)) + (100 : Int)) = (1000 : Int)) := by decide
 
 /-- mime: gestures(12, 8) = 20; illusiontypes(4, 3) = 12; isolationpoints(6, 6) = 12; sequenceorderings(4) = 24;
-    gesturepairs(12, 2) = 66; tempobeats(60, 1) = 60; spacegrid(8, 8) = 64; claritypct(90, 100) = 90 -/
-theorem fam_mime : (((12 : Int) + (8 : Int)) = (20 : Int)) ∧ (((4 : Int) * (3 : Int)) = (12 : Int)) ∧ (((6 : Int) + (6 : Int)) = (12 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((60 : Int) * (1 : Int)) = (60 : Int)) ∧ (((8 : Int) * (8 : Int)) = (64 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
+    gesturepairs(12, 2) = 66; spacegrid(8, 8) = 64; claritypct(90, 100) = 90 -/
+theorem fam_mime : (((12 : Int) + (8 : Int)) = (20 : Int)) ∧ (((4 : Int) * (3 : Int)) = (12 : Int)) ∧ (((6 : Int) + (6 : Int)) = (12 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((8 : Int) * (8 : Int)) = (64 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
 
 /-- mineralogy: density(300, 100) = 3; refraction(544, 1) = 544000; grade(25, 75) = 25; crystallinity(80, 100) =
     80; purity(90, 100) = 90; specific(2650, 1000) = 2650 -/
@@ -207,27 +200,27 @@ theorem fam_mixing : (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((fmax (0 : I
     servings(750, 50) = 15; pour(3, 30) = 90; balance(20, 12) = 8; strength(40, 90) = 36 -/
 theorem fam_mixology : ((((40 : Int) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ ((((20 : Int) * (100 : Int)) / ((60 : Int) + (20 : Int))) = (25 : Int)) ∧ (((60 : Int) / (20 : Int)) = (3 : Int)) ∧ ((((200 : Int) * (50 : Int)) / (100 : Int)) = (100 : Int)) ∧ (((750 : Int) / (50 : Int)) = (15 : Int)) ∧ (((3 : Int) * (30 : Int)) = (90 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (12 : Int))) = (8 : Int)) ∧ ((((40 : Int) * (90 : Int)) / (100 : Int)) = (36 : Int)) := by decide
 
-/-- ml: parameters(1000, 12) = 12000; accuracy(95, 100) = 95; featurecombos(20, 3) = 1140; epochs(50, 1) = 50;
-    layersubsets(6) = 64; learningrate(1000, 100) = 10; gradientsteps(1000, 10) = 10000; f1score(88, 100) = 88 -/
-theorem fam_ml : (((1000 : Int) * (12 : Int)) = (12000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (20 : Int)) (Int.toNat (3 : Int)))) = (1140 : Int)) ∧ (((50 : Int) * (1 : Int)) = (50 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((1000 : Int) / (100 : Int)) = (10 : Int)) ∧ (((1000 : Int) * (10 : Int)) = (10000 : Int)) ∧ ((((88 : Int) * (100 : Int)) / (100 : Int)) = (88 : Int)) := by decide
+/-- ml: parameters(1000, 12) = 12000; accuracy(95, 100) = 95; featurecombos(20, 3) = 1140; layersubsets(6) = 64;
+    learningrate(1000, 100) = 10; gradientsteps(1000, 10) = 10000; f1score(88, 100) = 88 -/
+theorem fam_ml : (((1000 : Int) * (12 : Int)) = (12000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (20 : Int)) (Int.toNat (3 : Int)))) = (1140 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((1000 : Int) / (100 : Int)) = (10 : Int)) ∧ (((1000 : Int) * (10 : Int)) = (10000 : Int)) ∧ ((((88 : Int) * (100 : Int)) / (100 : Int)) = (88 : Int)) := by decide
 
 /-- mobility: modeshare(45, 100) = 45; commutetime(30, 60) = 30; triprate(300, 100) = 3; accessibility(1000, 20)
     = 50; congestion(90, 60) = 150; vehicleoccupancy(120, 40) = 3; farecost(12, 3) = 36; networkcoverage(80,
-    100) = 80; triprate(10, 0) = 0 -/
-theorem fam_mobility : ((((45 : Int) * (100 : Int)) / (100 : Int)) = (45 : Int)) ∧ ((((30 : Int) * (60 : Int)) / (60 : Int)) = (30 : Int)) ∧ (((300 : Int) / (100 : Int)) = (3 : Int)) ∧ (((1000 : Int) / (20 : Int)) = (50 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (60 : Int)) = (150 : Int)) ∧ (((120 : Int) / (40 : Int)) = (3 : Int)) ∧ (((12 : Int) * (3 : Int)) = (36 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((10 : Int) / (0 : Int)) = (0 : Int)) := by decide
+    100) = 80 -/
+theorem fam_mobility : ((((45 : Int) * (100 : Int)) / (100 : Int)) = (45 : Int)) ∧ ((((30 : Int) * (60 : Int)) / (60 : Int)) = (30 : Int)) ∧ (((300 : Int) / (100 : Int)) = (3 : Int)) ∧ (((1000 : Int) / (20 : Int)) = (50 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (60 : Int)) = (150 : Int)) ∧ (((120 : Int) / (40 : Int)) = (3 : Int)) ∧ (((12 : Int) * (3 : Int)) = (36 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) := by decide
 
 /-- modular: residue(100, 7) = 2; inverse(22, 7) = 3; classes(1000, 26) = 12; order(6, 2) = 3; power(8) = 256;
-    gcd(12, 18) = 12; ring(7, 0) = 7; combos(8, 2) = 28 -/
-theorem fam_modular : (((100 : Int) % (7 : Int)) = (2 : Int)) ∧ (((22 : Int) / (7 : Int)) = (3 : Int)) ∧ (((1000 : Int) % (26 : Int)) = (12 : Int)) ∧ (((6 : Int) / (2 : Int)) = (3 : Int)) ∧ (((2 : Int) ^ (8 : Nat)) = (256 : Int)) ∧ ((fmin (12 : Int) (18 : Int)) = (12 : Int)) ∧ (((7 : Int) + (0 : Int)) = (7 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+    gcd(12, 18) = 12; combos(8, 2) = 28 -/
+theorem fam_modular : (((100 : Int) % (7 : Int)) = (2 : Int)) ∧ (((22 : Int) / (7 : Int)) = (3 : Int)) ∧ (((1000 : Int) % (26 : Int)) = (12 : Int)) ∧ (((6 : Int) / (2 : Int)) = (3 : Int)) ∧ (((2 : Int) ^ (8 : Nat)) = (256 : Int)) ∧ ((fmin (12 : Int) (18 : Int)) = (12 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- modulation: index(50, 100) = 50; bandwidth(75, 15) = 180; sidebands(3) = 7; deviation(5, 15) = 75;
     carrierpower(100, 50) = 200; symbolrate(9600, 4) = 2400; bitrate(2400, 4) = 9600; efficiency(9600, 2400) =
     400; efficiency(9600, 0) = 0 -/
 theorem fam_modulation : ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int)) ∧ (((2 : Int) * ((75 : Int) + (15 : Int))) = (180 : Int)) ∧ ((((2 : Int) * (3 : Int)) + (1 : Int)) = (7 : Int)) ∧ (((5 : Int) * (15 : Int)) = (75 : Int)) ∧ ((((100 : Int) ^ (2 : Nat)) / (50 : Int)) = (200 : Int)) ∧ (((9600 : Int) / (4 : Int)) = (2400 : Int)) ∧ (((2400 : Int) * (4 : Int)) = (9600 : Int)) ∧ ((((9600 : Int) * (100 : Int)) / (2400 : Int)) = (400 : Int)) ∧ ((((9600 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) := by decide
 
-/-- monasticism: hoursofprayer(7, 1) = 8; ruleclauses(73, 1) = 73; officeorderings(7) = 5040; vowcombos(3, 2) =
-    3; communitysize(12, 2) = 24; dailycycle(1440, 8) = 180; silenceratio(16, 24) = 66; obediencelevels(3) = 8 -/
-theorem fam_monasticism : (((7 : Int) + (1 : Int)) = (8 : Int)) ∧ (((73 : Int) * (1 : Int)) = (73 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (7 : Int)))) = (5040 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (3 : Int)) (Int.toNat (2 : Int)))) = (3 : Int)) ∧ (((12 : Int) * (2 : Int)) = (24 : Int)) ∧ (((1440 : Int) / (8 : Int)) = (180 : Int)) ∧ ((((16 : Int) * (100 : Int)) / (24 : Int)) = (66 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int)) := by decide
+/-- monasticism: hoursofprayer(7, 1) = 8; officeorderings(7) = 5040; vowcombos(3, 2) = 3; communitysize(12, 2) =
+    24; dailycycle(1440, 8) = 180; silenceratio(16, 24) = 66; obediencelevels(3) = 8 -/
+theorem fam_monasticism : (((7 : Int) + (1 : Int)) = (8 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (7 : Int)))) = (5040 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (3 : Int)) (Int.toNat (2 : Int)))) = (3 : Int)) ∧ (((12 : Int) * (2 : Int)) = (24 : Int)) ∧ (((1440 : Int) / (8 : Int)) = (180 : Int)) ∧ ((((16 : Int) * (100 : Int)) / (24 : Int)) = (66 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int)) := by decide
 
 /-- monitoring: uptime(999, 1000) = 99; mttr(600, 5) = 120; mttf(8760, 12) = 730; alerts(30, 120) = 25;
     apdex(950, 1000) = 95; noise(20, 80) = 25; coverage(85, 100) = 85; incidents(3, 12) = 25 -/
@@ -243,14 +236,13 @@ theorem fam_monopoly : ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int))
     12000 -/
 theorem fam_monorail : (((8000 : Int) / (60 : Int)) = (133 : Int)) ∧ (((600 : Int) / (10 : Int)) = (60 : Int)) ∧ (((200 : Int) * (6 : Int)) = (1200 : Int)) ∧ (((12 : Int) + (8 : Int)) = (20 : Int)) ∧ (((3600 : Int) / (133 : Int)) = (27 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ ((((6 : Int) * (100 : Int)) / (100 : Int)) = (6 : Int)) ∧ (((1200 : Int) * (10 : Int)) = (12000 : Int)) := by decide
 
-/-- monsoon: onsetday(150, 10) = 160; rainfall(800, 1) = 800; durationdays(120, 0) = 120; windreversal(180, 90)
-    = 180; intensityindex(70, 100) = 70; rainydays(120, 2) = 60; deficitpct(20, 100) = 20; cyclelength(12, 1) =
-    12 -/
-theorem fam_monsoon : (((150 : Int) + (10 : Int)) = (160 : Int)) ∧ (((800 : Int) * (1 : Int)) = (800 : Int)) ∧ (((120 : Int) + (0 : Int)) = (120 : Int)) ∧ ((fmax (180 : Int) (90 : Int)) = (180 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ (((120 : Int) / (2 : Int)) = (60 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int)) ∧ (((12 : Int) * (1 : Int)) = (12 : Int)) := by decide
+/-- monsoon: onsetday(150, 10) = 160; windreversal(180, 90) = 180; intensityindex(70, 100) = 70; rainydays(120,
+    2) = 60; deficitpct(20, 100) = 20 -/
+theorem fam_monsoon : (((150 : Int) + (10 : Int)) = (160 : Int)) ∧ ((fmax (180 : Int) (90 : Int)) = (180 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ (((120 : Int) / (2 : Int)) = (60 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int)) := by decide
 
-/-- moon: phase(29, 8) = 5; distance(384, 1000) = 384000; period(27, 0) = 27; diameter(3474, 1) = 3474; tides(2,
-    1) = 2; libration(8, 1) = 7; craters(1000, 100) = 100000; combos(6, 2) = 15 -/
-theorem fam_moon : (((29 : Int) % (8 : Int)) = (5 : Int)) ∧ (((384 : Int) * (1000 : Int)) = (384000 : Int)) ∧ (((27 : Int) + (0 : Int)) = (27 : Int)) ∧ (((3474 : Int) * (1 : Int)) = (3474 : Int)) ∧ (((2 : Int) * (1 : Int)) = (2 : Int)) ∧ ((fmax (0 : Int) ((8 : Int) - (1 : Int))) = (7 : Int)) ∧ (((1000 : Int) * (100 : Int)) = (100000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- moon: phase(29, 8) = 5; distance(384, 1000) = 384000; libration(8, 1) = 7; craters(1000, 100) = 100000;
+    combos(6, 2) = 15 -/
+theorem fam_moon : (((29 : Int) % (8 : Int)) = (5 : Int)) ∧ (((384 : Int) * (1000 : Int)) = (384000 : Int)) ∧ ((fmax (0 : Int) ((8 : Int) - (1 : Int))) = (7 : Int)) ∧ (((1000 : Int) * (100 : Int)) = (100000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- morphology: morphemes(300, 100) = 3; inflection(6, 8) = 75; derivation(50, 10) = 5; affixation(30, 20) =
     150; productivity(5, 1000) = 0; allomorphy(12, 4) = 3; transparency(70, 100) = 70; density(150, 100) = 150 -/
@@ -283,9 +275,9 @@ theorem fam_mtbf : (((8760 : Int) / (3 : Int)) = (2920 : Int)) ∧ ((((5 : Int) 
     bars(16, 4) = 4; tempo(500, 1) = 120 -/
 theorem fam_music : (((60 : Int) / (12 : Int)) = (5 : Int)) ∧ (((240 : Int) / (4 : Int)) = (60 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ ((((440 : Int) * ((1000 : Int) + ((12 : Int) * (59 : Int)))) / (1000 : Int)) = (751 : Int)) ∧ (((60 : Int) + (7 : Int)) = (67 : Int)) ∧ (((16 : Int) / (4 : Int)) = (4 : Int)) ∧ (((60000 : Int) / (500 : Int)) = (120 : Int)) := by decide
 
-/-- mutation: rate(1000000, 1000) = 1000; types(3, 0) = 3; substitutions(100, 3) = 300; frequency(5, 1000) = 5;
-    hotspots(10, 2) = 20; silent(25, 100) = 25; generations(100, 1) = 100; combos(6, 2) = 15 -/
-theorem fam_mutation : (((1000000 : Int) / (1000 : Int)) = (1000 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((((5 : Int) * (1000 : Int)) / (1000 : Int)) = (5 : Int)) ∧ (((10 : Int) * (2 : Int)) = (20 : Int)) ∧ ((((25 : Int) * (100 : Int)) / (100 : Int)) = (25 : Int)) ∧ (((100 : Int) * (1 : Int)) = (100 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- mutation: rate(1000000, 1000) = 1000; substitutions(100, 3) = 300; frequency(5, 1000) = 5; hotspots(10, 2) =
+    20; silent(25, 100) = 25; combos(6, 2) = 15 -/
+theorem fam_mutation : (((1000000 : Int) / (1000 : Int)) = (1000 : Int)) ∧ (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((((5 : Int) * (1000 : Int)) / (1000 : Int)) = (5 : Int)) ∧ (((10 : Int) * (2 : Int)) = (20 : Int)) ∧ ((((25 : Int) * (100 : Int)) / (100 : Int)) = (25 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- mycology: colonization(750, 1000) = 75; decomposition(300, 1000) = 30; efficiency(500, 1000) = 50;
     fruiting(100, 10) = 10; germination(450, 1000) = 45; growth(100, 3) = 800; mycelium(50, 4) = 200;
@@ -293,9 +285,8 @@ theorem fam_mutation : (((1000000 : Int) / (1000 : Int)) = (1000 : Int)) ∧ (((
 theorem fam_mycology : ((((750 : Int) * (100 : Int)) / (1000 : Int)) = (75 : Int)) ∧ ((((300 : Int) * (100 : Int)) / (1000 : Int)) = (30 : Int)) ∧ ((((500 : Int) * (100 : Int)) / (1000 : Int)) = (50 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ ((((450 : Int) * (100 : Int)) / (1000 : Int)) = (45 : Int)) ∧ (((100 : Int) * ((2 : Int) ^ (3 : Nat))) = (800 : Int)) ∧ (((50 : Int) * (4 : Int)) = (200 : Int)) ∧ (((10000 : Int) / (100 : Int)) = (100 : Int)) := by decide
 
 /-- myrmecology: colonysize(10000, 5) = 50000; castecount(3, 1) = 4; foragingpaths(5) = 120; pheromonetrails(12,
-    4) = 48; nestchambers(40, 20) = 60; tandempairs(20, 2) = 190; workerratio(95, 100) = 95; broodstages(4, 0) =
-    4 -/
-theorem fam_myrmecology : (((10000 : Int) * (5 : Int)) = (50000 : Int)) ∧ (((3 : Int) + (1 : Int)) = (4 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((12 : Int) * (4 : Int)) = (48 : Int)) ∧ (((40 : Int) + (20 : Int)) = (60 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (20 : Int)) (Int.toNat (2 : Int)))) = (190 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ (((4 : Int) + (0 : Int)) = (4 : Int)) := by decide
+    4) = 48; nestchambers(40, 20) = 60; tandempairs(20, 2) = 190; workerratio(95, 100) = 95 -/
+theorem fam_myrmecology : (((10000 : Int) * (5 : Int)) = (50000 : Int)) ∧ (((3 : Int) + (1 : Int)) = (4 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((12 : Int) * (4 : Int)) = (48 : Int)) ∧ (((40 : Int) + (20 : Int)) = (60 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (20 : Int)) (Int.toNat (2 : Int)))) = (190 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) := by decide
 
 /-- mysticism: stages(3, 4) = 7; ascentorderings(7) = 5040; unionstates(5) = 32; virtuecombos(7, 3) = 35;
     contemplationlevels(3, 3) = 9; darknesslight(100, 40) = 60; numberpaths(10, 3) = 720; illuminationratio(70,

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { VaccinationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('vaccination: coverage, herdthreshold, efficacy, dosesneeded, titer, boosterinterval, seroconversion, campaignreach — crossing to immunology', async (t) => {
   assert.equal(VaccinationFormulas.coverage(950, 1000).value, 95, '95% of the population vaccinated')

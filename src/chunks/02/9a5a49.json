@@ -1,0 +1,12 @@
+{
+  "handle": "029a5a49",
+  "address": "029a5a49-a250-8814-9a02-4cd76269234c",
+  "statement": "(((98 : Int) / (10 : Int)) = (9 : Int)) ∧ ((fmax (0 : Int) ((90 : Int) - (23 : Int))) = (67 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_planet"
+  ],
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

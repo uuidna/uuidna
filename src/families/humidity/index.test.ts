@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HumidityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('humidity: relative, absolute, specific, ratio, saturation, deficit, comfortindex, mixingratio — crossing to meteorology', async (t) => {
   assert.equal(HumidityFormulas.relative(15, 20).value, 75, 'three quarters of saturation')

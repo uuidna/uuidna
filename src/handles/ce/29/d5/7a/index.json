@@ -1,0 +1,12 @@
+{
+  "handle": "ce29d57a",
+  "address": "ce29d57a-87ce-80e2-979b-fa75f7a311ed",
+  "kind": "chunk",
+  "keys": [
+    "fam_straingauge"
+  ],
+  "statement": "(((2000 : Int) / (1000 : Int)) = (2 : Int)) ∧ ((((2 : Int) * (1000000 : Int)) / (2000 : Int)) = (1000 : Int)) ∧ (((2 : Int) * (1000 : Int)) = (2000 : Int)) ∧ ((((5000 : Int) * (2000 : Int)) / (4000 : Int)) = (2500 : Int)) ∧ (((1000 : Int) * (200 : Int)) = (200000 : Int)) ∧ (((2000 : Int) / (2 : Int)) = (1000 : Int)) ∧ ((((10 : Int) * (1000 : Int)) / (5000 : Int)) = (2 : Int)) ∧ (((50 : Int) * (20 : Int)) = (1000 : Int))",
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

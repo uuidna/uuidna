@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RemotesensingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('remotesensing: ndvi, resolution, reflectance, classification, bands, revisit, cloudcover, swath — crossing to geography', async (t) => {
   assert.equal(RemotesensingFormulas.ndvi(80, 40).value, 33, 'vegetation index of a healthy scene')

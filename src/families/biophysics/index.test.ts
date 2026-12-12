@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BiophysicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('biophysics: diffusion, membrane, elasticity, osmosis, binding, conductance, folding, tension — crossing to materials', async (t) => {
   assert.equal(BiophysicsFormulas.diffusion(10, 4).value, 25, 'mean-square reach')

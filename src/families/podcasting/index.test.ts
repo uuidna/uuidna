@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PodcastingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('podcasting: downloads, completion, retention, cadence, adload, bitrate, rank, growth — crossing to media', async (t) => {
   assert.equal(PodcastingFormulas.downloads(50, 2000).value, 100000, 'downloads across the run')

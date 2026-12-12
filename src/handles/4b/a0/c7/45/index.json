@@ -1,0 +1,12 @@
+{
+  "handle": "4ba0c745",
+  "address": "4ba0c745-8630-8cb7-b6d0-d2eef88c011a",
+  "kind": "chunk",
+  "keys": [
+    "fam_assembly"
+  ],
+  "statement": "(((480 : Int) / (60 : Int)) = (8 : Int)) ∧ (((600 : Int) / (120 : Int)) = (5 : Int)) ∧ ((-((-(100 : Int)) / (8 : Int))) = (13 : Int)) ∧ ((-((-(100 : Int)) / (25 : Int))) = (4 : Int)) ∧ (((960 : Int) / (8 : Int)) = (120 : Int)) ∧ (((120 : Int) * (5 : Int)) = (600 : Int)) ∧ ((((90 : Int) * (100 : Int)) / ((90 : Int) + (10 : Int))) = (90 : Int)) ∧ ((((980 : Int) * (100 : Int)) / (1000 : Int)) = (98 : Int))",
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

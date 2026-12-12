@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WalkabilityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('walkability: walkscore, amenityaccess, sidewalkratio, crossingdensity, walkshed, pedestriansafety, transitproximity, slopepenalty — crossing to sociology', async (t) => {
   assert.equal(WalkabilityFormulas.walkscore(45, 50).value, 90, 'amenities reached against the most on offer')

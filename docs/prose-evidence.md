@@ -82,9 +82,9 @@ Each entry below quotes one phrase and lists the sealed theorems filtered for it
 
 **Backing theorems (1):**
 
-- **[the_same_arithmetic_answers_more_than_one_domain](/theorem/the_same_arithmetic_answers_more_than_one_domain)** — "CLAIMED: 1674 formula-shaped statements carry 1602 distinct byte-strings and 1469 distinct algebraic forms, so 205 statements restate a form another already holds — and those split 129 copies against 15 crosses, the widest cross spanning 3 wings. Most repetition is waste; a small part of it is a bridge."
+- **[the_same_arithmetic_answers_more_than_one_domain](/theorem/the_same_arithmetic_answers_more_than_one_domain)** — "CLAIMED: 1671 formula-shaped statements carry 1599 distinct byte-strings and 1466 distinct algebraic forms, so 205 statements restate a form another already holds — and those split 129 copies against 15 crosses, the widest cross spanning 3 wings. Most repetition is waste; a small part of it is a bridge."
   - File: CrossFormulas.lean
-  - Statement: `((1469 < 1602) ∧ (1674 - 1469 = 205)) ∧ ((129 > 8 * 15) ∧ (3 > 2))...`
+  - Statement: `((1466 < 1599) ∧ (1671 - 1466 = 205)) ∧ ((129 > 8 * 15) ∧ (3 > 2))...`
 
 
 ## no wing buys its own ceiling

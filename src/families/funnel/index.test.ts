@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FunnelFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('funnel: conversion, dropoff, steprate, velocity, bottleneck, value, abandonment, throughput — crossing to analytics', async (t) => {
   assert.equal(FunnelFormulas.conversion(250, 1000).value, 25, 'a quarter convert')

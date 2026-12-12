@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NumeracyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('numeracy: problemsolved, accuracy, factfluency, placevalue, operationspeed, errorrate, masterypercent, growth — crossing to pedagogy', async (t) => {
   assert.equal(NumeracyFormulas.problemsolved(20, 15).value, 300, 'problems over the sessions')

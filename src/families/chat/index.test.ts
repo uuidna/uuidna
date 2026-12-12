@@ -1,4 +1,4 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { facesOf, hexFamiliesOf, hexRunOf, qpuHexUuidOf, messageOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ChatFormulas } from './index.js'

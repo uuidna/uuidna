@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GeodesyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('geodesy: flattening, arc, geoid, datum, convergence, elevation, baseline, precision — crossing to geography', async (t) => {
   assert.equal(GeodesyFormulas.flattening(298, 297).value, 33, 'ten-thousandths of flattening')

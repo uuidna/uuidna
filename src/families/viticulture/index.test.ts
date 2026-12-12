@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ViticultureFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('viticulture: acidity, brix, cropload, density, fermentation, gdd, ripeness, tannin — crossing to agriculture', async (t) => {
   assert.equal(ViticultureFormulas.acidity(6, 1000).value, 6)

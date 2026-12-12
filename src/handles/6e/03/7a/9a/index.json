@@ -1,0 +1,12 @@
+{
+  "handle": "6e037a9a",
+  "address": "6e037a9a-83ce-8264-aaa6-d46e3fa4e731",
+  "kind": "chunk",
+  "keys": [
+    "fam_budget"
+  ],
+  "statement": "(((10000 : Int) * (12 : Int)) = (120000 : Int)) ∧ ((fmax (0 : Int) ((120000 : Int) - (90000 : Int))) = (30000 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (85 : Int))) = (15 : Int)) ∧ ((fmax (0 : Int) ((120000 : Int) - (110000 : Int))) = (10000 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesB.lean"
+  ]
+}

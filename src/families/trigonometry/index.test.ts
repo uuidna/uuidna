@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TrigonometryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('trigonometry: sine, cosine, tangent, hypotenuse, radians, period, amplitude, phase — crossing to code', async (t) => {
   assert.equal(TrigonometryFormulas.sine(90).value, 1000, 'sin 90° = 1')

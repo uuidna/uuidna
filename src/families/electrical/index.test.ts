@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ElectricalFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('electrical: power, resistance, impedance, powerfactor, transformer, load, efficiency, frequency — crossing to energy', async (t) => {
   assert.equal(ElectricalFormulas.power(120, 10).value, 1200, 'watts from volts and amps')

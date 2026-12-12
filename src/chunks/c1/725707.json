@@ -1,0 +1,12 @@
+{
+  "handle": "c1725707",
+  "address": "c1725707-f064-846a-977e-3b9dda90a3b7",
+  "statement": "(((500 : Int) * (4 : Int)) = (2000 : Int)) ∧ (((100 : Int) * (4 : Int)) = (400 : Int)) ∧ (((4 : Int) + (2 : Int)) = (6 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_engine"
+  ],
+  "files": [
+    "FamiliesE.lean"
+  ]
+}

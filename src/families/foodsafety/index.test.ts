@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FoodsafetyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('foodsafety: dangerzonehours, pathogenpairs, cookingtempc, coolingtime, contaminationrate, haccppoints, logreduction, compliancepct — crossing to microbiology', async (t) => {
   assert.equal(FoodsafetyFormulas.dangerzonehours(2, 2).value, 4)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WinemakingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('winemaking: abv, brix, acidity, sulfite, yield, extraction, fermentation, blend — crossing to cuisine', async (t) => {
   assert.equal(WinemakingFormulas.abv(24, 6).value, 9, 'alcohol from the sugar drop')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OrbitFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('orbit: period, semimajoraxis, eccentricity, apoapsis, periapsis, velocity, inclination, meananomaly — crossing to astronomy', async (t) => {
   assert.equal(OrbitFormulas.period(62800, 8).value, 7850, 'the path at speed')

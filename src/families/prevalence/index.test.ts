@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PrevalenceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('prevalence: adjustedrate, burden, caseload, confidencewidth, lifetimeprevalence, periodprevalence, pointprevalence, ratio — crossing to statistics', async (t) => {
   assert.equal(PrevalenceFormulas.adjustedrate(150, 120, 100).value, 125, 'standardised to the expected count')

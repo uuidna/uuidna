@@ -1,0 +1,128 @@
+{
+  "category": {
+    "slug": "hash",
+    "title": "Hash function"
+  },
+  "product": {
+    "slug": "sha-256",
+    "title": "SHA-256",
+    "enableVariants": true,
+    "variantTypes": [
+      "source",
+      "case"
+    ],
+    "lean": "Sha256"
+  },
+  "variants": [
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "\"abc\""
+      },
+      "input": {
+        "message": "616263"
+      },
+      "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "\"\" (empty)"
+      },
+      "input": {
+        "message": ""
+      },
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "\"a\""
+      },
+      "input": {
+        "message": "61"
+      },
+      "output": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "448-bit multi-block"
+      },
+      "input": {
+        "message": "6162636462636465636465666465666765666768666768696768696a68696a6b696a6b6c6a6b6c6d6b6c6d6e6c6d6e6f6d6e6f706e6f7071"
+      },
+      "output": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "896-bit multi-block"
+      },
+      "input": {
+        "message": "61626364656667686263646566676869636465666768696a6465666768696a6b65666768696a6b6c666768696a6b6c6d6768696a6b6c6d6e68696a6b6c6d6e6f696a6b6c6d6e6f706a6b6c6d6e6f70716b6c6d6e6f7071726c6d6e6f707172736d6e6f70717273746e6f707172737475"
+      },
+      "output": "cf5b16a778af8380036ce59e7b0492370b249b11e8f07a51afac45037afee9d1"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "quick-brown-fox"
+      },
+      "input": {
+        "message": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67"
+      },
+      "output": "d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "quick-brown-fox, trailing period"
+      },
+      "input": {
+        "message": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f672e"
+      },
+      "output": "ef537f25c895bfa782526529a9b63d97aa631564d5d789c2b765448c8635fb6c"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "\"hello\""
+      },
+      "input": {
+        "message": "68656c6c6f"
+      },
+      "output": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "55-byte block boundary"
+      },
+      "input": {
+        "message": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161"
+      },
+      "output": "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "56-byte forces 2nd block"
+      },
+      "input": {
+        "message": "6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161"
+      },
+      "output": "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"
+    },
+    {
+      "options": {
+        "source": "FIPS 180-4 and the widely-published set",
+        "case": "64-byte block spill"
+      },
+      "input": {
+        "message": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161"
+      },
+      "output": "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"
+    }
+  ]
+}

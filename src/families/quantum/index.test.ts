@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { QuantumFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('quantum: qubits, states, gatecount, entanglementpairs, superposition, circuitdepth, shots, fidelity — crossing to physics', async (t) => {
   assert.equal(QuantumFormulas.qubits(5, 0).value, 5)

@@ -1,6 +1,6 @@
 {
   "frozen": true,
-  "generated": "ca8af76c-9",
+  "generated": "d8815c88-7",
   "entries": [
     {
       "route": "/",
@@ -4093,9 +4093,9 @@
       "kind": "publication",
       "identity": "acoustics",
       "canonical": "https://uuidna.com/publications/acoustics",
-      "address": "655557f3-591a-8b86-9c6a-d37d8abd3090",
-      "handle": "655557f3",
-      "hexbitDoor": "https://uuidna.com/655557f3"
+      "address": "494cc959-8937-8e2f-bb88-cb6d276f2405",
+      "handle": "494cc959",
+      "hexbitDoor": "https://uuidna.com/494cc959"
     },
     {
       "route": "/publications/affect-trinity",
@@ -4129,9 +4129,9 @@
       "kind": "publication",
       "identity": "anthem",
       "canonical": "https://uuidna.com/publications/anthem",
-      "address": "f6e9d2f0-fb18-832a-9126-45b103a1f05d",
-      "handle": "f6e9d2f0",
-      "hexbitDoor": "https://uuidna.com/f6e9d2f0"
+      "address": "d2b983ef-22b5-859d-9a7e-9fd7ff63f95e",
+      "handle": "d2b983ef",
+      "hexbitDoor": "https://uuidna.com/d2b983ef"
     },
     {
       "route": "/publications/anti-fraud",
@@ -4156,27 +4156,27 @@
       "kind": "publication",
       "identity": "asked",
       "canonical": "https://uuidna.com/publications/asked",
-      "address": "a30f1450-207d-80d9-9622-a598f3d04eb7",
-      "handle": "a30f1450",
-      "hexbitDoor": "https://uuidna.com/a30f1450"
+      "address": "1696bc3e-f3f2-8905-ac26-a288a36ee96c",
+      "handle": "1696bc3e",
+      "hexbitDoor": "https://uuidna.com/1696bc3e"
     },
     {
       "route": "/publications/astronomy",
       "kind": "publication",
       "identity": "astronomy",
       "canonical": "https://uuidna.com/publications/astronomy",
-      "address": "cc9e4f35-0a79-8dda-9f1b-3f706cfeff3c",
-      "handle": "cc9e4f35",
-      "hexbitDoor": "https://uuidna.com/cc9e4f35"
+      "address": "5927ac52-fc9d-8223-a9f3-d5b62aa72185",
+      "handle": "5927ac52",
+      "hexbitDoor": "https://uuidna.com/5927ac52"
     },
     {
       "route": "/publications/audit",
       "kind": "publication",
       "identity": "audit",
       "canonical": "https://uuidna.com/publications/audit",
-      "address": "0c60a27b-3c31-8ab5-a3ca-4029f878bf2e",
-      "handle": "0c60a27b",
-      "hexbitDoor": "https://uuidna.com/0c60a27b"
+      "address": "8e25a617-ded1-8ab6-b426-96c5fea89f3b",
+      "handle": "8e25a617",
+      "hexbitDoor": "https://uuidna.com/8e25a617"
     },
     {
       "route": "/publications/audit-game",
@@ -4201,18 +4201,18 @@
       "kind": "publication",
       "identity": "binding-point",
       "canonical": "https://uuidna.com/publications/binding-point",
-      "address": "011fd9b3-c84d-8926-9e53-35927b2be79c",
-      "handle": "011fd9b3",
-      "hexbitDoor": "https://uuidna.com/011fd9b3"
+      "address": "cab00099-7a0d-8f33-a2aa-296e70f2d7be",
+      "handle": "cab00099",
+      "hexbitDoor": "https://uuidna.com/cab00099"
     },
     {
       "route": "/publications/bio-physics",
       "kind": "publication",
       "identity": "bio-physics",
       "canonical": "https://uuidna.com/publications/bio-physics",
-      "address": "23da6c9b-ff2d-800f-bce2-1f8f9811feeb",
-      "handle": "23da6c9b",
-      "hexbitDoor": "https://uuidna.com/23da6c9b"
+      "address": "238e335a-815c-8b61-b42b-a96f340b6f4c",
+      "handle": "238e335a",
+      "hexbitDoor": "https://uuidna.com/238e335a"
     },
     {
       "route": "/publications/boolean",
@@ -4246,18 +4246,18 @@
       "kind": "publication",
       "identity": "cern",
       "canonical": "https://uuidna.com/publications/cern",
-      "address": "cd480ffc-e2c8-83ae-aad0-54b668666e83",
-      "handle": "cd480ffc",
-      "hexbitDoor": "https://uuidna.com/cd480ffc"
+      "address": "d664a07c-1857-876f-83eb-174bf7e4dd06",
+      "handle": "d664a07c",
+      "hexbitDoor": "https://uuidna.com/d664a07c"
     },
     {
       "route": "/publications/cern-links",
       "kind": "publication",
       "identity": "cern-links",
       "canonical": "https://uuidna.com/publications/cern-links",
-      "address": "99c709ce-93ce-8389-a43d-2753fc8628ba",
-      "handle": "99c709ce",
-      "hexbitDoor": "https://uuidna.com/99c709ce"
+      "address": "ceb16f6d-3447-86f4-86a9-7487d6a8e9dd",
+      "handle": "ceb16f6d",
+      "hexbitDoor": "https://uuidna.com/ceb16f6d"
     },
     {
       "route": "/publications/channel",
@@ -4273,9 +4273,9 @@
       "kind": "publication",
       "identity": "chemistry",
       "canonical": "https://uuidna.com/publications/chemistry",
-      "address": "cb5e5740-9d4b-876c-b71b-0ab3b002e90f",
-      "handle": "cb5e5740",
-      "hexbitDoor": "https://uuidna.com/cb5e5740"
+      "address": "faad3d71-6e55-8d52-9065-4c1189d7c7d4",
+      "handle": "faad3d71",
+      "hexbitDoor": "https://uuidna.com/faad3d71"
     },
     {
       "route": "/publications/chess",
@@ -4291,9 +4291,9 @@
       "kind": "publication",
       "identity": "chessgames",
       "canonical": "https://uuidna.com/publications/chessgames",
-      "address": "c72ea4b5-5322-8512-ad5c-7cf59851f9f6",
-      "handle": "c72ea4b5",
-      "hexbitDoor": "https://uuidna.com/c72ea4b5"
+      "address": "7d48cd9c-e16d-863e-9280-c2a8f934b60a",
+      "handle": "7d48cd9c",
+      "hexbitDoor": "https://uuidna.com/7d48cd9c"
     },
     {
       "route": "/publications/cipher",
@@ -4354,9 +4354,9 @@
       "kind": "publication",
       "identity": "colour",
       "canonical": "https://uuidna.com/publications/colour",
-      "address": "998245a7-3328-8b82-b90e-9b99bd678d58",
-      "handle": "998245a7",
-      "hexbitDoor": "https://uuidna.com/998245a7"
+      "address": "7b2faff7-52ee-8dc0-93d1-98b23b0f1fd3",
+      "handle": "7b2faff7",
+      "hexbitDoor": "https://uuidna.com/7b2faff7"
     },
     {
       "route": "/publications/command",
@@ -4399,9 +4399,9 @@
       "kind": "publication",
       "identity": "cross-formulas",
       "canonical": "https://uuidna.com/publications/cross-formulas",
-      "address": "0c1b0d59-94ae-8bc2-8695-27d12d8ab70a",
-      "handle": "0c1b0d59",
-      "hexbitDoor": "https://uuidna.com/0c1b0d59"
+      "address": "da9efa7c-e977-83cb-8fab-7761125dab80",
+      "handle": "da9efa7c",
+      "hexbitDoor": "https://uuidna.com/da9efa7c"
     },
     {
       "route": "/publications/cross-proof",
@@ -4417,9 +4417,9 @@
       "kind": "publication",
       "identity": "crosslink",
       "canonical": "https://uuidna.com/publications/crosslink",
-      "address": "ce41fa54-5491-80e9-b8db-35418ff2cc68",
-      "handle": "ce41fa54",
-      "hexbitDoor": "https://uuidna.com/ce41fa54"
+      "address": "5b6d7edc-9ac5-8131-b534-c9ff1ca12b51",
+      "handle": "5b6d7edc",
+      "hexbitDoor": "https://uuidna.com/5b6d7edc"
     },
     {
       "route": "/publications/crt",
@@ -4444,9 +4444,9 @@
       "kind": "publication",
       "identity": "cyber",
       "canonical": "https://uuidna.com/publications/cyber",
-      "address": "f30410a1-69dc-8601-bd5b-395f0fc77d29",
-      "handle": "f30410a1",
-      "hexbitDoor": "https://uuidna.com/f30410a1"
+      "address": "9e6c19f4-588c-873a-b063-9a2ba2c0ea02",
+      "handle": "9e6c19f4",
+      "hexbitDoor": "https://uuidna.com/9e6c19f4"
     },
     {
       "route": "/publications/decipher",
@@ -4480,18 +4480,18 @@
       "kind": "publication",
       "identity": "div-by-zero",
       "canonical": "https://uuidna.com/publications/div-by-zero",
-      "address": "92a17382-168b-8bbd-830d-1ea189c6de5f",
-      "handle": "92a17382",
-      "hexbitDoor": "https://uuidna.com/92a17382"
+      "address": "af4cfeeb-bcdd-8a3f-b2e4-145b4a12ae36",
+      "handle": "af4cfeeb",
+      "hexbitDoor": "https://uuidna.com/af4cfeeb"
     },
     {
       "route": "/publications/diving",
       "kind": "publication",
       "identity": "diving",
       "canonical": "https://uuidna.com/publications/diving",
-      "address": "9c83f16b-8edd-8e26-ab5c-8053922caf29",
-      "handle": "9c83f16b",
-      "hexbitDoor": "https://uuidna.com/9c83f16b"
+      "address": "dae4ea58-06bc-821d-81a6-aeb389b91ce2",
+      "handle": "dae4ea58",
+      "hexbitDoor": "https://uuidna.com/dae4ea58"
     },
     {
       "route": "/publications/doctrine",
@@ -4507,9 +4507,9 @@
       "kind": "publication",
       "identity": "door-surface",
       "canonical": "https://uuidna.com/publications/door-surface",
-      "address": "8341272b-b096-8070-abf7-656d998a837c",
-      "handle": "8341272b",
-      "hexbitDoor": "https://uuidna.com/8341272b"
+      "address": "2f815bd4-ef49-830e-99da-5df32172fcad",
+      "handle": "2f815bd4",
+      "hexbitDoor": "https://uuidna.com/2f815bd4"
     },
     {
       "route": "/publications/double-torus",
@@ -4525,9 +4525,9 @@
       "kind": "publication",
       "identity": "editing",
       "canonical": "https://uuidna.com/publications/editing",
-      "address": "aeafba5f-fe9d-89d9-a9fd-809f1ce84a99",
-      "handle": "aeafba5f",
-      "hexbitDoor": "https://uuidna.com/aeafba5f"
+      "address": "9e5f9ac2-7e62-8be9-8857-4ee77f5d2ae7",
+      "handle": "9e5f9ac2",
+      "hexbitDoor": "https://uuidna.com/9e5f9ac2"
     },
     {
       "route": "/publications/editor",
@@ -5155,216 +5155,216 @@
       "kind": "publication",
       "identity": "families-a",
       "canonical": "https://uuidna.com/publications/families-a",
-      "address": "53ae4096-c454-8921-9327-6c9ab383a5e9",
-      "handle": "53ae4096",
-      "hexbitDoor": "https://uuidna.com/53ae4096"
+      "address": "b812670a-f8cd-865d-a659-df9f37a2ebf6",
+      "handle": "b812670a",
+      "hexbitDoor": "https://uuidna.com/b812670a"
     },
     {
       "route": "/publications/families-b",
       "kind": "publication",
       "identity": "families-b",
       "canonical": "https://uuidna.com/publications/families-b",
-      "address": "d8233df0-3187-8155-b6ed-560243d49e3a",
-      "handle": "d8233df0",
-      "hexbitDoor": "https://uuidna.com/d8233df0"
+      "address": "1375da15-3608-8294-bb6d-dd4128f38d74",
+      "handle": "1375da15",
+      "hexbitDoor": "https://uuidna.com/1375da15"
     },
     {
       "route": "/publications/families-c",
       "kind": "publication",
       "identity": "families-c",
       "canonical": "https://uuidna.com/publications/families-c",
-      "address": "dabc5ab8-03cc-81be-b579-74774fcf764b",
-      "handle": "dabc5ab8",
-      "hexbitDoor": "https://uuidna.com/dabc5ab8"
+      "address": "99599216-5150-8ed9-8323-52678a14b1dd",
+      "handle": "99599216",
+      "hexbitDoor": "https://uuidna.com/99599216"
     },
     {
       "route": "/publications/families-d",
       "kind": "publication",
       "identity": "families-d",
       "canonical": "https://uuidna.com/publications/families-d",
-      "address": "a2189c9b-af77-806a-9faa-53a3491cb0b2",
-      "handle": "a2189c9b",
-      "hexbitDoor": "https://uuidna.com/a2189c9b"
+      "address": "8a8854d3-d0cd-86c6-a169-2191388fd209",
+      "handle": "8a8854d3",
+      "hexbitDoor": "https://uuidna.com/8a8854d3"
     },
     {
       "route": "/publications/families-e",
       "kind": "publication",
       "identity": "families-e",
       "canonical": "https://uuidna.com/publications/families-e",
-      "address": "669f3e66-43ac-882d-94a9-34356b2d0584",
-      "handle": "669f3e66",
-      "hexbitDoor": "https://uuidna.com/669f3e66"
+      "address": "ef2f06a4-3c0a-826d-a42e-f076cec7afe8",
+      "handle": "ef2f06a4",
+      "hexbitDoor": "https://uuidna.com/ef2f06a4"
     },
     {
       "route": "/publications/families-f",
       "kind": "publication",
       "identity": "families-f",
       "canonical": "https://uuidna.com/publications/families-f",
-      "address": "b51ffef0-6e15-813c-a639-1ef91c8966e8",
-      "handle": "b51ffef0",
-      "hexbitDoor": "https://uuidna.com/b51ffef0"
+      "address": "c0b852a3-7a0d-85b4-984e-8d10a488ce24",
+      "handle": "c0b852a3",
+      "hexbitDoor": "https://uuidna.com/c0b852a3"
     },
     {
       "route": "/publications/families-g",
       "kind": "publication",
       "identity": "families-g",
       "canonical": "https://uuidna.com/publications/families-g",
-      "address": "a17f420f-f377-81e1-b664-c89d82de2fa6",
-      "handle": "a17f420f",
-      "hexbitDoor": "https://uuidna.com/a17f420f"
+      "address": "c1fa6ab4-f8cd-8d48-9c54-6b48bbcbbf15",
+      "handle": "c1fa6ab4",
+      "hexbitDoor": "https://uuidna.com/c1fa6ab4"
     },
     {
       "route": "/publications/families-h",
       "kind": "publication",
       "identity": "families-h",
       "canonical": "https://uuidna.com/publications/families-h",
-      "address": "60658e0c-42d4-84dd-aef3-6f9097ff4e45",
-      "handle": "60658e0c",
-      "hexbitDoor": "https://uuidna.com/60658e0c"
+      "address": "622c4335-aabf-87ee-8799-30bb18aa9dc7",
+      "handle": "622c4335",
+      "hexbitDoor": "https://uuidna.com/622c4335"
     },
     {
       "route": "/publications/families-i",
       "kind": "publication",
       "identity": "families-i",
       "canonical": "https://uuidna.com/publications/families-i",
-      "address": "63ee32a8-a70d-8e92-bcfd-5d7f582c335a",
-      "handle": "63ee32a8",
-      "hexbitDoor": "https://uuidna.com/63ee32a8"
+      "address": "22531ae7-5131-89b5-a85c-8562a1de7fe7",
+      "handle": "22531ae7",
+      "hexbitDoor": "https://uuidna.com/22531ae7"
     },
     {
       "route": "/publications/families-j",
       "kind": "publication",
       "identity": "families-j",
       "canonical": "https://uuidna.com/publications/families-j",
-      "address": "1e80edb6-794e-8497-8efc-9cdbf49543bf",
-      "handle": "1e80edb6",
-      "hexbitDoor": "https://uuidna.com/1e80edb6"
+      "address": "ba54f5d5-db14-8314-83a3-6532a11c47bd",
+      "handle": "ba54f5d5",
+      "hexbitDoor": "https://uuidna.com/ba54f5d5"
     },
     {
       "route": "/publications/families-k",
       "kind": "publication",
       "identity": "families-k",
       "canonical": "https://uuidna.com/publications/families-k",
-      "address": "9f5a07a2-d8be-8787-b70b-75d845e3918f",
-      "handle": "9f5a07a2",
-      "hexbitDoor": "https://uuidna.com/9f5a07a2"
+      "address": "1b605e4d-799e-8f31-829b-fd98cd012f91",
+      "handle": "1b605e4d",
+      "hexbitDoor": "https://uuidna.com/1b605e4d"
     },
     {
       "route": "/publications/families-l",
       "kind": "publication",
       "identity": "families-l",
       "canonical": "https://uuidna.com/publications/families-l",
-      "address": "c0263423-b3fe-8523-bb03-385fa3bce376",
-      "handle": "c0263423",
-      "hexbitDoor": "https://uuidna.com/c0263423"
+      "address": "920322fd-f57b-85c4-b750-37d4f7aac41a",
+      "handle": "920322fd",
+      "hexbitDoor": "https://uuidna.com/920322fd"
     },
     {
       "route": "/publications/families-m",
       "kind": "publication",
       "identity": "families-m",
       "canonical": "https://uuidna.com/publications/families-m",
-      "address": "a58c5142-a426-817d-aa6c-cd8fce25fb04",
-      "handle": "a58c5142",
-      "hexbitDoor": "https://uuidna.com/a58c5142"
+      "address": "a18ec303-e64c-8779-a30a-fb3a15f33ae4",
+      "handle": "a18ec303",
+      "hexbitDoor": "https://uuidna.com/a18ec303"
     },
     {
       "route": "/publications/families-n",
       "kind": "publication",
       "identity": "families-n",
       "canonical": "https://uuidna.com/publications/families-n",
-      "address": "26c88955-e7ce-813a-bc45-cbd82bce6e7d",
-      "handle": "26c88955",
-      "hexbitDoor": "https://uuidna.com/26c88955"
+      "address": "416b34d0-63eb-813b-8ce9-f494770a8735",
+      "handle": "416b34d0",
+      "hexbitDoor": "https://uuidna.com/416b34d0"
     },
     {
       "route": "/publications/families-o",
       "kind": "publication",
       "identity": "families-o",
       "canonical": "https://uuidna.com/publications/families-o",
-      "address": "2640d0c4-9046-8f73-9e6b-5e9c2fae90b5",
-      "handle": "2640d0c4",
-      "hexbitDoor": "https://uuidna.com/2640d0c4"
+      "address": "d4893e7f-382a-8a73-9c86-e12ccbca4bf5",
+      "handle": "d4893e7f",
+      "hexbitDoor": "https://uuidna.com/d4893e7f"
     },
     {
       "route": "/publications/families-p",
       "kind": "publication",
       "identity": "families-p",
       "canonical": "https://uuidna.com/publications/families-p",
-      "address": "b50a1344-bbec-8b95-abd5-09300a7a34bb",
-      "handle": "b50a1344",
-      "hexbitDoor": "https://uuidna.com/b50a1344"
+      "address": "8024200c-d587-8b14-9c79-acac59c1a82f",
+      "handle": "8024200c",
+      "hexbitDoor": "https://uuidna.com/8024200c"
     },
     {
       "route": "/publications/families-q",
       "kind": "publication",
       "identity": "families-q",
       "canonical": "https://uuidna.com/publications/families-q",
-      "address": "87de281e-1212-8de1-8cc5-2288454561d2",
-      "handle": "87de281e",
-      "hexbitDoor": "https://uuidna.com/87de281e"
+      "address": "2b202fc9-1e13-8027-ba6d-3e89d55af0fe",
+      "handle": "2b202fc9",
+      "hexbitDoor": "https://uuidna.com/2b202fc9"
     },
     {
       "route": "/publications/families-r",
       "kind": "publication",
       "identity": "families-r",
       "canonical": "https://uuidna.com/publications/families-r",
-      "address": "a58538d5-0be0-80ab-b0c2-f5501b683200",
-      "handle": "a58538d5",
-      "hexbitDoor": "https://uuidna.com/a58538d5"
+      "address": "015f54c0-3a46-82cb-9200-4161f44516db",
+      "handle": "015f54c0",
+      "hexbitDoor": "https://uuidna.com/015f54c0"
     },
     {
       "route": "/publications/families-s",
       "kind": "publication",
       "identity": "families-s",
       "canonical": "https://uuidna.com/publications/families-s",
-      "address": "3515d36e-6f85-85ed-9212-bace196cced7",
-      "handle": "3515d36e",
-      "hexbitDoor": "https://uuidna.com/3515d36e"
+      "address": "8bf53759-eb30-8b47-938f-5a345d772279",
+      "handle": "8bf53759",
+      "hexbitDoor": "https://uuidna.com/8bf53759"
     },
     {
       "route": "/publications/families-t",
       "kind": "publication",
       "identity": "families-t",
       "canonical": "https://uuidna.com/publications/families-t",
-      "address": "bd604974-5404-8f9d-8f0f-f80c2bec2d0a",
-      "handle": "bd604974",
-      "hexbitDoor": "https://uuidna.com/bd604974"
+      "address": "35ac1d22-f7c1-85c3-9429-e6ae85894b8b",
+      "handle": "35ac1d22",
+      "hexbitDoor": "https://uuidna.com/35ac1d22"
     },
     {
       "route": "/publications/families-u",
       "kind": "publication",
       "identity": "families-u",
       "canonical": "https://uuidna.com/publications/families-u",
-      "address": "a2bad124-6083-8b0c-a858-dd8578b3690a",
-      "handle": "a2bad124",
-      "hexbitDoor": "https://uuidna.com/a2bad124"
+      "address": "63227fc4-dbe5-88d7-b482-d9f79f0a6f13",
+      "handle": "63227fc4",
+      "hexbitDoor": "https://uuidna.com/63227fc4"
     },
     {
       "route": "/publications/families-v",
       "kind": "publication",
       "identity": "families-v",
       "canonical": "https://uuidna.com/publications/families-v",
-      "address": "7f9f6813-b4e7-859d-ad7a-7271df159dd9",
-      "handle": "7f9f6813",
-      "hexbitDoor": "https://uuidna.com/7f9f6813"
+      "address": "613c5c4b-7225-8cb7-87e5-ac539cc35aae",
+      "handle": "613c5c4b",
+      "hexbitDoor": "https://uuidna.com/613c5c4b"
     },
     {
       "route": "/publications/families-w",
       "kind": "publication",
       "identity": "families-w",
       "canonical": "https://uuidna.com/publications/families-w",
-      "address": "e150d6d5-b944-8145-99bc-706e4f65af6b",
-      "handle": "e150d6d5",
-      "hexbitDoor": "https://uuidna.com/e150d6d5"
+      "address": "f76d9bb9-e840-80ae-b9ba-be5224c72169",
+      "handle": "f76d9bb9",
+      "hexbitDoor": "https://uuidna.com/f76d9bb9"
     },
     {
       "route": "/publications/families-x",
       "kind": "publication",
       "identity": "families-x",
       "canonical": "https://uuidna.com/publications/families-x",
-      "address": "6d494edd-2f6a-8ca0-933c-cd06d4d2029b",
-      "handle": "6d494edd",
-      "hexbitDoor": "https://uuidna.com/6d494edd"
+      "address": "83bc02d0-accf-8058-965f-712b5512169f",
+      "handle": "83bc02d0",
+      "hexbitDoor": "https://uuidna.com/83bc02d0"
     },
     {
       "route": "/publications/families-y",
@@ -5380,9 +5380,9 @@
       "kind": "publication",
       "identity": "families-z",
       "canonical": "https://uuidna.com/publications/families-z",
-      "address": "4b0e07c4-654f-8fc6-b830-61e047ecf81c",
-      "handle": "4b0e07c4",
-      "hexbitDoor": "https://uuidna.com/4b0e07c4"
+      "address": "833f9966-217b-8a22-a396-d5a604bf12f4",
+      "handle": "833f9966",
+      "hexbitDoor": "https://uuidna.com/833f9966"
     },
     {
       "route": "/publications/fermat",
@@ -5614,27 +5614,27 @@
       "kind": "publication",
       "identity": "forensics",
       "canonical": "https://uuidna.com/publications/forensics",
-      "address": "b4d5f80a-459d-87af-b347-fcc48589a1bc",
-      "handle": "b4d5f80a",
-      "hexbitDoor": "https://uuidna.com/b4d5f80a"
+      "address": "4e93d245-ef60-8df9-8129-b12ed3030450",
+      "handle": "4e93d245",
+      "hexbitDoor": "https://uuidna.com/4e93d245"
     },
     {
       "route": "/publications/glagolitic",
       "kind": "publication",
       "identity": "glagolitic",
       "canonical": "https://uuidna.com/publications/glagolitic",
-      "address": "f7b15c40-388e-8662-818a-4a3b526f1cb7",
-      "handle": "f7b15c40",
-      "hexbitDoor": "https://uuidna.com/f7b15c40"
+      "address": "9c26a72c-0b19-8fa2-a080-fae8090d56e0",
+      "handle": "9c26a72c",
+      "hexbitDoor": "https://uuidna.com/9c26a72c"
     },
     {
       "route": "/publications/grid",
       "kind": "publication",
       "identity": "grid",
       "canonical": "https://uuidna.com/publications/grid",
-      "address": "47187a83-dcdd-8c96-a0fe-14b85184578a",
-      "handle": "47187a83",
-      "hexbitDoor": "https://uuidna.com/47187a83"
+      "address": "1e9081d8-817a-8868-96eb-d70ea1884f53",
+      "handle": "1e9081d8",
+      "hexbitDoor": "https://uuidna.com/1e9081d8"
     },
     {
       "route": "/publications/hamming",
@@ -5659,18 +5659,18 @@
       "kind": "publication",
       "identity": "handle-store",
       "canonical": "https://uuidna.com/publications/handle-store",
-      "address": "44e4ea4f-aa1a-8d93-9c03-0c6e55220a14",
-      "handle": "44e4ea4f",
-      "hexbitDoor": "https://uuidna.com/44e4ea4f"
+      "address": "58eadd50-0f04-8f5f-a975-d9deb92197ff",
+      "handle": "58eadd50",
+      "hexbitDoor": "https://uuidna.com/58eadd50"
     },
     {
       "route": "/publications/hardware",
       "kind": "publication",
       "identity": "hardware",
       "canonical": "https://uuidna.com/publications/hardware",
-      "address": "44c49b41-06fb-8d2d-b4b3-12dabe9cb0ab",
-      "handle": "44c49b41",
-      "hexbitDoor": "https://uuidna.com/44c49b41"
+      "address": "66f4cd55-25d3-88d9-8ff2-dc99cbd0fd71",
+      "handle": "66f4cd55",
+      "hexbitDoor": "https://uuidna.com/66f4cd55"
     },
     {
       "route": "/publications/harmony",
@@ -5830,36 +5830,36 @@
       "kind": "publication",
       "identity": "hexbit",
       "canonical": "https://uuidna.com/publications/hexbit",
-      "address": "dc02d15f-f1d0-87f1-bcef-2888f908fc17",
-      "handle": "dc02d15f",
-      "hexbitDoor": "https://uuidna.com/dc02d15f"
+      "address": "3c88df5d-04b8-8459-9183-e601bedfa5b5",
+      "handle": "3c88df5d",
+      "hexbitDoor": "https://uuidna.com/3c88df5d"
     },
     {
       "route": "/publications/identifiers",
       "kind": "publication",
       "identity": "identifiers",
       "canonical": "https://uuidna.com/publications/identifiers",
-      "address": "7bf63193-0734-8ca2-ac1d-12fd8cb432d6",
-      "handle": "7bf63193",
-      "hexbitDoor": "https://uuidna.com/7bf63193"
+      "address": "6ba31ede-cf33-8e9e-ab9b-6af396ac0f18",
+      "handle": "6ba31ede",
+      "hexbitDoor": "https://uuidna.com/6ba31ede"
     },
     {
       "route": "/publications/infinity",
       "kind": "publication",
       "identity": "infinity",
       "canonical": "https://uuidna.com/publications/infinity",
-      "address": "2bc80ca0-5ada-80d9-aa07-0a773baf42c1",
-      "handle": "2bc80ca0",
-      "hexbitDoor": "https://uuidna.com/2bc80ca0"
+      "address": "a5bd62af-93d6-8af2-bac9-5ac2e148319c",
+      "handle": "a5bd62af",
+      "hexbitDoor": "https://uuidna.com/a5bd62af"
     },
     {
       "route": "/publications/installs",
       "kind": "publication",
       "identity": "installs",
       "canonical": "https://uuidna.com/publications/installs",
-      "address": "a13019d4-0d0e-8ffe-8590-e98c78ff2b38",
-      "handle": "a13019d4",
-      "hexbitDoor": "https://uuidna.com/a13019d4"
+      "address": "c98d4021-a741-8f8c-99e0-0d15d6121eb9",
+      "handle": "c98d4021",
+      "hexbitDoor": "https://uuidna.com/c98d4021"
     },
     {
       "route": "/publications/invariance",
@@ -5902,9 +5902,9 @@
       "kind": "publication",
       "identity": "involutionb13fd37a",
       "canonical": "https://uuidna.com/publications/involutionb13fd37a",
-      "address": "67473bfa-82ce-8af2-b3dc-56de343e4fbe",
-      "handle": "67473bfa",
-      "hexbitDoor": "https://uuidna.com/67473bfa"
+      "address": "05c67925-e25a-8a32-9c98-5bd650835a0a",
+      "handle": "05c67925",
+      "hexbitDoor": "https://uuidna.com/05c67925"
     },
     {
       "route": "/publications/involutionc0727ef6",
@@ -5947,9 +5947,9 @@
       "kind": "publication",
       "identity": "land-rights",
       "canonical": "https://uuidna.com/publications/land-rights",
-      "address": "0bba9e98-467a-8fe9-9a56-c36046639ca3",
-      "handle": "0bba9e98",
-      "hexbitDoor": "https://uuidna.com/0bba9e98"
+      "address": "bf88600b-5410-8943-8dcb-68c10dac20a4",
+      "handle": "bf88600b",
+      "hexbitDoor": "https://uuidna.com/bf88600b"
     },
     {
       "route": "/publications/laws",
@@ -5974,18 +5974,18 @@
       "kind": "publication",
       "identity": "links",
       "canonical": "https://uuidna.com/publications/links",
-      "address": "257daca1-3b26-88c3-bdca-f1b478724617",
-      "handle": "257daca1",
-      "hexbitDoor": "https://uuidna.com/257daca1"
+      "address": "41c9876b-2155-8ed7-bf43-59923ad2768d",
+      "handle": "41c9876b",
+      "hexbitDoor": "https://uuidna.com/41c9876b"
     },
     {
       "route": "/publications/looms",
       "kind": "publication",
       "identity": "looms",
       "canonical": "https://uuidna.com/publications/looms",
-      "address": "49f83b9a-4446-885c-99a4-fd69237fac62",
-      "handle": "49f83b9a",
-      "hexbitDoor": "https://uuidna.com/49f83b9a"
+      "address": "a0c067c0-d8f2-82ca-b4b5-a4d584e3e0df",
+      "handle": "a0c067c0",
+      "hexbitDoor": "https://uuidna.com/a0c067c0"
     },
     {
       "route": "/publications/martial-arts",
@@ -6010,27 +6010,27 @@
       "kind": "publication",
       "identity": "mo-mbhstar1",
       "canonical": "https://uuidna.com/publications/mo-mbhstar1",
-      "address": "283698c0-f9f8-87e5-aeef-292a1a38f548",
-      "handle": "283698c0",
-      "hexbitDoor": "https://uuidna.com/283698c0"
+      "address": "71010018-8059-8e70-b7f7-66d4f4fc51e9",
+      "handle": "71010018",
+      "hexbitDoor": "https://uuidna.com/71010018"
     },
     {
       "route": "/publications/models",
       "kind": "publication",
       "identity": "models",
       "canonical": "https://uuidna.com/publications/models",
-      "address": "6fbccef2-6096-85f8-81f5-7b0269e452e6",
-      "handle": "6fbccef2",
-      "hexbitDoor": "https://uuidna.com/6fbccef2"
+      "address": "96ac83ad-cf33-89d0-bfc6-eff086191309",
+      "handle": "96ac83ad",
+      "hexbitDoor": "https://uuidna.com/96ac83ad"
     },
     {
       "route": "/publications/molecular",
       "kind": "publication",
       "identity": "molecular",
       "canonical": "https://uuidna.com/publications/molecular",
-      "address": "a328a770-f71a-8908-93d5-bd5f3ee229a5",
-      "handle": "a328a770",
-      "hexbitDoor": "https://uuidna.com/a328a770"
+      "address": "e0b55ecc-cfb9-8557-8994-9f273a8061a6",
+      "handle": "e0b55ecc",
+      "hexbitDoor": "https://uuidna.com/e0b55ecc"
     },
     {
       "route": "/publications/navigation",
@@ -6055,9 +6055,9 @@
       "kind": "publication",
       "identity": "neuro",
       "canonical": "https://uuidna.com/publications/neuro",
-      "address": "bbb5d8ef-b6c6-8788-9ea8-2070e4af4666",
-      "handle": "bbb5d8ef",
-      "hexbitDoor": "https://uuidna.com/bbb5d8ef"
+      "address": "674c081c-d2dc-8f76-9c58-eddf532ff545",
+      "handle": "674c081c",
+      "hexbitDoor": "https://uuidna.com/674c081c"
     },
     {
       "route": "/publications/nim",
@@ -6136,27 +6136,27 @@
       "kind": "publication",
       "identity": "pentagram",
       "canonical": "https://uuidna.com/publications/pentagram",
-      "address": "4a8d52aa-b2d4-8d6b-b8b5-5ca4fe538e94",
-      "handle": "4a8d52aa",
-      "hexbitDoor": "https://uuidna.com/4a8d52aa"
+      "address": "b05c5340-96f1-8ecd-b806-17b6bb8fd956",
+      "handle": "b05c5340",
+      "hexbitDoor": "https://uuidna.com/b05c5340"
     },
     {
       "route": "/publications/periodic",
       "kind": "publication",
       "identity": "periodic",
       "canonical": "https://uuidna.com/publications/periodic",
-      "address": "0ce254de-35e6-8829-b6ea-1701cac6c6e2",
-      "handle": "0ce254de",
-      "hexbitDoor": "https://uuidna.com/0ce254de"
+      "address": "330fa2e9-2630-83b8-b931-e00442e1c094",
+      "handle": "330fa2e9",
+      "hexbitDoor": "https://uuidna.com/330fa2e9"
     },
     {
       "route": "/publications/phase",
       "kind": "publication",
       "identity": "phase",
       "canonical": "https://uuidna.com/publications/phase",
-      "address": "58283fca-a62d-8b79-bc7b-d39e4ed63ef3",
-      "handle": "58283fca",
-      "hexbitDoor": "https://uuidna.com/58283fca"
+      "address": "93cc9be4-a438-84c4-b892-ac61fb56f59f",
+      "handle": "93cc9be4",
+      "hexbitDoor": "https://uuidna.com/93cc9be4"
     },
     {
       "route": "/publications/photography",
@@ -6199,18 +6199,18 @@
       "kind": "publication",
       "identity": "production",
       "canonical": "https://uuidna.com/publications/production",
-      "address": "41a6081c-8664-8f17-9b21-20d453398ce9",
-      "handle": "41a6081c",
-      "hexbitDoor": "https://uuidna.com/41a6081c"
+      "address": "6fc8632d-3105-8ed1-8793-6fa3640731c1",
+      "handle": "6fc8632d",
+      "hexbitDoor": "https://uuidna.com/6fc8632d"
     },
     {
       "route": "/publications/proofde5612a2",
       "kind": "publication",
       "identity": "proofde5612a2",
       "canonical": "https://uuidna.com/publications/proofde5612a2",
-      "address": "f99af344-b54f-82cf-b1fd-36d9d208225f",
-      "handle": "f99af344",
-      "hexbitDoor": "https://uuidna.com/f99af344"
+      "address": "54172402-57d0-83a5-b4a8-4e819d378329",
+      "handle": "54172402",
+      "hexbitDoor": "https://uuidna.com/54172402"
     },
     {
       "route": "/publications/prooff59dbc3d",
@@ -6226,18 +6226,18 @@
       "kind": "publication",
       "identity": "propulsion",
       "canonical": "https://uuidna.com/publications/propulsion",
-      "address": "5271d621-6c26-882f-8e7b-1bd11d9a956d",
-      "handle": "5271d621",
-      "hexbitDoor": "https://uuidna.com/5271d621"
+      "address": "2885f609-11c2-8eef-b2a4-a61dc226c601",
+      "handle": "2885f609",
+      "hexbitDoor": "https://uuidna.com/2885f609"
     },
     {
       "route": "/publications/prose-trial",
       "kind": "publication",
       "identity": "prose-trial",
       "canonical": "https://uuidna.com/publications/prose-trial",
-      "address": "4854a579-82e1-822f-ba8b-4a6ef37743e4",
-      "handle": "4854a579",
-      "hexbitDoor": "https://uuidna.com/4854a579"
+      "address": "c151b8c4-030a-800a-9ee7-ba4963f25c6c",
+      "handle": "c151b8c4",
+      "hexbitDoor": "https://uuidna.com/c151b8c4"
     },
     {
       "route": "/publications/psychology",
@@ -6253,9 +6253,9 @@
       "kind": "publication",
       "identity": "quantum",
       "canonical": "https://uuidna.com/publications/quantum",
-      "address": "d99f5ea4-80b3-8229-8901-ea33352f2491",
-      "handle": "d99f5ea4",
-      "hexbitDoor": "https://uuidna.com/d99f5ea4"
+      "address": "58464222-eb34-8764-afd0-58b54ba59c55",
+      "handle": "58464222",
+      "hexbitDoor": "https://uuidna.com/58464222"
     },
     {
       "route": "/publications/quantum-cube",
@@ -6316,9 +6316,9 @@
       "kind": "publication",
       "identity": "reflection",
       "canonical": "https://uuidna.com/publications/reflection",
-      "address": "d8e5143b-9acd-8218-ad10-a7a29df298d1",
-      "handle": "d8e5143b",
-      "hexbitDoor": "https://uuidna.com/d8e5143b"
+      "address": "882e89cd-866a-8c39-a32e-33babfa9eb75",
+      "handle": "882e89cd",
+      "hexbitDoor": "https://uuidna.com/882e89cd"
     },
     {
       "route": "/publications/refusion",
@@ -6334,9 +6334,9 @@
       "kind": "publication",
       "identity": "relativity",
       "canonical": "https://uuidna.com/publications/relativity",
-      "address": "9b648884-6446-8da6-88e1-962d494e4149",
-      "handle": "9b648884",
-      "hexbitDoor": "https://uuidna.com/9b648884"
+      "address": "c28fc174-028f-8805-a0c1-5aab7abb3f19",
+      "handle": "c28fc174",
+      "hexbitDoor": "https://uuidna.com/c28fc174"
     },
     {
       "route": "/publications/render-budget",
@@ -6361,9 +6361,9 @@
       "kind": "publication",
       "identity": "reversal",
       "canonical": "https://uuidna.com/publications/reversal",
-      "address": "e75b7542-dc86-8985-b2ac-ee2843a247df",
-      "handle": "e75b7542",
-      "hexbitDoor": "https://uuidna.com/e75b7542"
+      "address": "8ba55383-7ca0-88a0-ab14-be7731645c0b",
+      "handle": "8ba55383",
+      "hexbitDoor": "https://uuidna.com/8ba55383"
     },
     {
       "route": "/publications/ring",
@@ -6424,9 +6424,9 @@
       "kind": "publication",
       "identity": "security",
       "canonical": "https://uuidna.com/publications/security",
-      "address": "c56c5374-088d-803c-87f4-c947ceafb5d4",
-      "handle": "c56c5374",
-      "hexbitDoor": "https://uuidna.com/c56c5374"
+      "address": "26b05ff2-9869-850a-a3fa-2b0b971cb30f",
+      "handle": "26b05ff2",
+      "hexbitDoor": "https://uuidna.com/26b05ff2"
     },
     {
       "route": "/publications/self-model",
@@ -6469,18 +6469,18 @@
       "kind": "publication",
       "identity": "site-build",
       "canonical": "https://uuidna.com/publications/site-build",
-      "address": "4ff43729-2ec7-8e5a-8184-3cbf0b9e3bbd",
-      "handle": "4ff43729",
-      "hexbitDoor": "https://uuidna.com/4ff43729"
+      "address": "f8aee9c5-18f2-8b37-9245-f6fa6c9eec82",
+      "handle": "f8aee9c5",
+      "hexbitDoor": "https://uuidna.com/f8aee9c5"
     },
     {
       "route": "/publications/software",
       "kind": "publication",
       "identity": "software",
       "canonical": "https://uuidna.com/publications/software",
-      "address": "edd90483-f380-806f-abb3-a5b7ee62cffd",
-      "handle": "edd90483",
-      "hexbitDoor": "https://uuidna.com/edd90483"
+      "address": "0595ccc6-7fbe-85c9-acd5-b3a4b051c019",
+      "handle": "0595ccc6",
+      "hexbitDoor": "https://uuidna.com/0595ccc6"
     },
     {
       "route": "/publications/solids",
@@ -6496,9 +6496,9 @@
       "kind": "publication",
       "identity": "song",
       "canonical": "https://uuidna.com/publications/song",
-      "address": "e74b261f-7b48-856e-8b8e-f84a3ca71197",
-      "handle": "e74b261f",
-      "hexbitDoor": "https://uuidna.com/e74b261f"
+      "address": "99d29017-30b2-81b3-ae4f-4e9fa03300a0",
+      "handle": "99d29017",
+      "hexbitDoor": "https://uuidna.com/99d29017"
     },
     {
       "route": "/publications/spectrum",
@@ -6586,9 +6586,9 @@
       "kind": "publication",
       "identity": "thermodynamics",
       "canonical": "https://uuidna.com/publications/thermodynamics",
-      "address": "1a2543f9-f8a5-865d-ab3b-6511de755062",
-      "handle": "1a2543f9",
-      "hexbitDoor": "https://uuidna.com/1a2543f9"
+      "address": "34e6baa8-0e85-8321-aa5b-d28981542952",
+      "handle": "34e6baa8",
+      "hexbitDoor": "https://uuidna.com/34e6baa8"
     },
     {
       "route": "/publications/tides",
@@ -6604,18 +6604,18 @@
       "kind": "publication",
       "identity": "topography",
       "canonical": "https://uuidna.com/publications/topography",
-      "address": "581057c0-8063-8bf1-b394-3ac1477f2656",
-      "handle": "581057c0",
-      "hexbitDoor": "https://uuidna.com/581057c0"
+      "address": "8fc37a1d-da12-8e55-8d4f-a2cd8da5b04c",
+      "handle": "8fc37a1d",
+      "hexbitDoor": "https://uuidna.com/8fc37a1d"
     },
     {
       "route": "/publications/torus",
       "kind": "publication",
       "identity": "torus",
       "canonical": "https://uuidna.com/publications/torus",
-      "address": "877ec13e-63b9-8061-bbe9-43a8175bd611",
-      "handle": "877ec13e",
-      "hexbitDoor": "https://uuidna.com/877ec13e"
+      "address": "a3487cdd-7e97-8a1e-8a78-a0989d3036e5",
+      "handle": "a3487cdd",
+      "hexbitDoor": "https://uuidna.com/a3487cdd"
     },
     {
       "route": "/publications/trinities",
@@ -6640,9 +6640,9 @@
       "kind": "publication",
       "identity": "universe",
       "canonical": "https://uuidna.com/publications/universe",
-      "address": "17913af2-5f54-8e4c-996c-ee6ce3f5d242",
-      "handle": "17913af2",
-      "hexbitDoor": "https://uuidna.com/17913af2"
+      "address": "ac66bcf3-d821-893b-b09c-9aeceae327ec",
+      "handle": "ac66bcf3",
+      "hexbitDoor": "https://uuidna.com/ac66bcf3"
     },
     {
       "route": "/publications/uuid-laws",
@@ -6703,9 +6703,9 @@
       "kind": "publication",
       "identity": "wave",
       "canonical": "https://uuidna.com/publications/wave",
-      "address": "07bd828e-cbe4-8325-bd36-490a4503a756",
-      "handle": "07bd828e",
-      "hexbitDoor": "https://uuidna.com/07bd828e"
+      "address": "9d89d4f2-59e4-8e12-ab94-b6de599d21a2",
+      "handle": "9d89d4f2",
+      "hexbitDoor": "https://uuidna.com/9d89d4f2"
     },
     {
       "route": "/publications/waves",
@@ -7189,9 +7189,9 @@
       "kind": "theorem",
       "identity": "a_template_distinguishes_only_by_its_variable",
       "canonical": "https://uuidna.com/theorem/a_template_distinguishes_only_by_its_variable",
-      "address": "3e514c9a-9fc5-8dce-aa26-c1286b5561c6",
-      "handle": "3e514c9a",
-      "hexbitDoor": "https://uuidna.com/3e514c9a"
+      "address": "17f3f447-5de3-893e-93d2-0f5d0959afab",
+      "handle": "17f3f447",
+      "hexbitDoor": "https://uuidna.com/17f3f447"
     },
     {
       "route": "/theorem/a_token_approximates_eight_hexbits",
@@ -7621,9 +7621,9 @@
       "kind": "theorem",
       "identity": "air_ppO2_in_window_at_surface",
       "canonical": "https://uuidna.com/theorem/air_ppO2_in_window_at_surface",
-      "address": "ec6ddfc7-cc94-8139-97f7-ab79274bd671",
-      "handle": "ec6ddfc7",
-      "hexbitDoor": "https://uuidna.com/ec6ddfc7"
+      "address": "6a22b887-fe61-8484-a8d6-4f60cd758db2",
+      "handle": "6a22b887",
+      "hexbitDoor": "https://uuidna.com/6a22b887"
     },
     {
       "route": "/theorem/all_or_none_amplitude",
@@ -15271,9 +15271,9 @@
       "kind": "theorem",
       "identity": "context_windows_are_transient_hexbits",
       "canonical": "https://uuidna.com/theorem/context_windows_are_transient_hexbits",
-      "address": "e6c7df0a-d3dd-8685-9f41-5af17529b521",
-      "handle": "e6c7df0a",
-      "hexbitDoor": "https://uuidna.com/e6c7df0a"
+      "address": "b3840955-9546-8927-9db1-ae66ecf87934",
+      "handle": "b3840955",
+      "hexbitDoor": "https://uuidna.com/b3840955"
     },
     {
       "route": "/theorem/contour_index_every_fifth",
@@ -23461,9 +23461,9 @@
       "kind": "theorem",
       "identity": "cube_seals_at_completeness_only",
       "canonical": "https://uuidna.com/theorem/cube_seals_at_completeness_only",
-      "address": "0864ee57-70ca-86ad-8d98-68b043b74bef",
-      "handle": "0864ee57",
-      "hexbitDoor": "https://uuidna.com/0864ee57"
+      "address": "c8480cbd-5353-86e5-9007-ed9e04f29b69",
+      "handle": "c8480cbd",
+      "hexbitDoor": "https://uuidna.com/c8480cbd"
     },
     {
       "route": "/theorem/cube_window_never_lands_but_misses_by_one_twice",
@@ -23812,9 +23812,9 @@
       "kind": "theorem",
       "identity": "cubes_partition_ledger",
       "canonical": "https://uuidna.com/theorem/cubes_partition_ledger",
-      "address": "2c12a27d-b0e0-8e1f-ba54-9aec7bdb0709",
-      "handle": "2c12a27d",
-      "hexbitDoor": "https://uuidna.com/2c12a27d"
+      "address": "067adc1c-9001-8d74-9055-c7b9b5e337f9",
+      "handle": "067adc1c",
+      "hexbitDoor": "https://uuidna.com/067adc1c"
     },
     {
       "route": "/theorem/cubes_sum_to_square_of_triangle",
@@ -24064,9 +24064,9 @@
       "kind": "theorem",
       "identity": "default_install_is_dependency_closed",
       "canonical": "https://uuidna.com/theorem/default_install_is_dependency_closed",
-      "address": "096e89d6-1c63-828d-b7bb-e719ff1c6717",
-      "handle": "096e89d6",
-      "hexbitDoor": "https://uuidna.com/096e89d6"
+      "address": "4740fb45-5a21-818a-9e90-d19dbe42e47a",
+      "handle": "4740fb45",
+      "hexbitDoor": "https://uuidna.com/4740fb45"
     },
     {
       "route": "/theorem/defect_sums_to_the_characteristic",
@@ -26440,9 +26440,9 @@
       "kind": "theorem",
       "identity": "every_install_and_its_path_named_once",
       "canonical": "https://uuidna.com/theorem/every_install_and_its_path_named_once",
-      "address": "5554e227-1fda-8d22-9fa3-8ed2d64e4646",
-      "handle": "5554e227",
-      "hexbitDoor": "https://uuidna.com/5554e227"
+      "address": "450ea108-43fe-81f2-a24c-596bedcf9220",
+      "handle": "450ea108",
+      "hexbitDoor": "https://uuidna.com/450ea108"
     },
     {
       "route": "/theorem/every_level_branches_the_same_way",
@@ -26476,9 +26476,9 @@
       "kind": "theorem",
       "identity": "every_path_carries_its_published_meaning",
       "canonical": "https://uuidna.com/theorem/every_path_carries_its_published_meaning",
-      "address": "422aee1b-4890-84a7-b8a1-655de839b08b",
-      "handle": "422aee1b",
-      "hexbitDoor": "https://uuidna.com/422aee1b"
+      "address": "1b064a75-0059-865e-8fcc-8301d01fe1cf",
+      "handle": "1b064a75",
+      "hexbitDoor": "https://uuidna.com/1b064a75"
     },
     {
       "route": "/theorem/every_planck_ratio_cancels_the_quantum_of_action",
@@ -26962,9 +26962,9 @@
       "kind": "theorem",
       "identity": "fam_absorption",
       "canonical": "https://uuidna.com/theorem/fam_absorption",
-      "address": "102d2da4-8ac6-86cc-bced-130050ca398d",
-      "handle": "102d2da4",
-      "hexbitDoor": "https://uuidna.com/102d2da4"
+      "address": "4a466833-7ebf-8e1b-b632-a33f6c80a1f3",
+      "handle": "4a466833",
+      "hexbitDoor": "https://uuidna.com/4a466833"
     },
     {
       "route": "/theorem/fam_accelerometer",
@@ -27061,9 +27061,9 @@
       "kind": "theorem",
       "identity": "fam_adhesive",
       "canonical": "https://uuidna.com/theorem/fam_adhesive",
-      "address": "98543fb4-ef15-8c0a-97e9-5ca26af4b925",
-      "handle": "98543fb4",
-      "hexbitDoor": "https://uuidna.com/98543fb4"
+      "address": "98d934b9-c36c-8686-b4fe-9ede6b0ff6fb",
+      "handle": "98d934b9",
+      "hexbitDoor": "https://uuidna.com/98d934b9"
     },
     {
       "route": "/theorem/fam_admin",
@@ -27142,9 +27142,9 @@
       "kind": "theorem",
       "identity": "fam_airship",
       "canonical": "https://uuidna.com/theorem/fam_airship",
-      "address": "e4184cec-707f-8d9c-b611-9cde728c5420",
-      "handle": "e4184cec",
-      "hexbitDoor": "https://uuidna.com/e4184cec"
+      "address": "a56b7667-cacf-8a65-b57b-e1101936bc89",
+      "handle": "a56b7667",
+      "hexbitDoor": "https://uuidna.com/a56b7667"
     },
     {
       "route": "/theorem/fam_alerting",
@@ -27169,9 +27169,9 @@
       "kind": "theorem",
       "identity": "fam_alloy",
       "canonical": "https://uuidna.com/theorem/fam_alloy",
-      "address": "122bdee0-ae3f-8f3f-8233-2b3c113de606",
-      "handle": "122bdee0",
-      "hexbitDoor": "https://uuidna.com/122bdee0"
+      "address": "2e3f026d-bed2-8b41-b43a-3633bb9ebff4",
+      "handle": "2e3f026d",
+      "hexbitDoor": "https://uuidna.com/2e3f026d"
     },
     {
       "route": "/theorem/fam_alloys",
@@ -27250,9 +27250,9 @@
       "kind": "theorem",
       "identity": "fam_animism",
       "canonical": "https://uuidna.com/theorem/fam_animism",
-      "address": "81f4f6c9-6f58-80cc-8535-f13aae9a46c5",
-      "handle": "81f4f6c9",
-      "hexbitDoor": "https://uuidna.com/81f4f6c9"
+      "address": "36234a67-ba7f-8397-8e4c-6e44a7c0c65d",
+      "handle": "36234a67",
+      "hexbitDoor": "https://uuidna.com/36234a67"
     },
     {
       "route": "/theorem/fam_annuity",
@@ -27268,9 +27268,9 @@
       "kind": "theorem",
       "identity": "fam_antenna",
       "canonical": "https://uuidna.com/theorem/fam_antenna",
-      "address": "86e851c6-64ec-84c4-a5b7-d0d25d9c40ec",
-      "handle": "86e851c6",
-      "hexbitDoor": "https://uuidna.com/86e851c6"
+      "address": "e561d772-2006-89d2-9af7-44a0407c3cbd",
+      "handle": "e561d772",
+      "hexbitDoor": "https://uuidna.com/e561d772"
     },
     {
       "route": "/theorem/fam_anthropology",
@@ -27286,9 +27286,9 @@
       "kind": "theorem",
       "identity": "fam_antibody",
       "canonical": "https://uuidna.com/theorem/fam_antibody",
-      "address": "7f6dbbe3-2e99-8ca0-a7eb-eee03e72f957",
-      "handle": "7f6dbbe3",
-      "hexbitDoor": "https://uuidna.com/7f6dbbe3"
+      "address": "b9374908-83a2-8185-9b2a-b2394a6e47ff",
+      "handle": "b9374908",
+      "hexbitDoor": "https://uuidna.com/b9374908"
     },
     {
       "route": "/theorem/fam_antitrust",
@@ -27322,9 +27322,9 @@
       "kind": "theorem",
       "identity": "fam_apiology",
       "canonical": "https://uuidna.com/theorem/fam_apiology",
-      "address": "40c0fbe3-5137-8ce4-955a-d8309ab8d271",
-      "handle": "40c0fbe3",
-      "hexbitDoor": "https://uuidna.com/40c0fbe3"
+      "address": "18f96cf4-55af-8909-a078-205bcdeb60c4",
+      "handle": "18f96cf4",
+      "hexbitDoor": "https://uuidna.com/18f96cf4"
     },
     {
       "route": "/theorem/fam_apocrypha",
@@ -27367,9 +27367,9 @@
       "kind": "theorem",
       "identity": "fam_aquaponics",
       "canonical": "https://uuidna.com/theorem/fam_aquaponics",
-      "address": "24157a24-f464-845c-a74e-c8df64820c89",
-      "handle": "24157a24",
-      "hexbitDoor": "https://uuidna.com/24157a24"
+      "address": "f2e2e279-3dc1-86aa-bf85-dd58172041dc",
+      "handle": "f2e2e279",
+      "hexbitDoor": "https://uuidna.com/f2e2e279"
     },
     {
       "route": "/theorem/fam_aquifer",
@@ -27385,9 +27385,9 @@
       "kind": "theorem",
       "identity": "fam_arachnology",
       "canonical": "https://uuidna.com/theorem/fam_arachnology",
-      "address": "7b1d713c-9898-8111-9cf4-8347e95be1a9",
-      "handle": "7b1d713c",
-      "hexbitDoor": "https://uuidna.com/7b1d713c"
+      "address": "a71715b0-9e34-89bb-8fac-5ae61c972e8c",
+      "handle": "a71715b0",
+      "hexbitDoor": "https://uuidna.com/a71715b0"
     },
     {
       "route": "/theorem/fam_arbitrage",
@@ -27421,18 +27421,18 @@
       "kind": "theorem",
       "identity": "fam_assay",
       "canonical": "https://uuidna.com/theorem/fam_assay",
-      "address": "8874230d-de4f-86fd-b8ee-5fe053186f7c",
-      "handle": "8874230d",
-      "hexbitDoor": "https://uuidna.com/8874230d"
+      "address": "07c9e93f-6393-871b-b30f-6a736474ec06",
+      "handle": "07c9e93f",
+      "hexbitDoor": "https://uuidna.com/07c9e93f"
     },
     {
       "route": "/theorem/fam_assembly",
       "kind": "theorem",
       "identity": "fam_assembly",
       "canonical": "https://uuidna.com/theorem/fam_assembly",
-      "address": "955024dc-5658-81d0-86ee-b3c0a2eea666",
-      "handle": "955024dc",
-      "hexbitDoor": "https://uuidna.com/955024dc"
+      "address": "1c221f6f-1bb7-8968-b62e-e92a42a53b6e",
+      "handle": "1c221f6f",
+      "hexbitDoor": "https://uuidna.com/1c221f6f"
     },
     {
       "route": "/theorem/fam_assessment",
@@ -27448,9 +27448,9 @@
       "kind": "theorem",
       "identity": "fam_asteroid",
       "canonical": "https://uuidna.com/theorem/fam_asteroid",
-      "address": "a044bce5-d94b-8b27-b039-35a86eb60f8d",
-      "handle": "a044bce5",
-      "hexbitDoor": "https://uuidna.com/a044bce5"
+      "address": "239cfa21-75a3-8b90-ba9d-e41d1a03ddad",
+      "handle": "239cfa21",
+      "hexbitDoor": "https://uuidna.com/239cfa21"
     },
     {
       "route": "/theorem/fam_astrobiology",
@@ -27529,9 +27529,9 @@
       "kind": "theorem",
       "identity": "fam_audio",
       "canonical": "https://uuidna.com/theorem/fam_audio",
-      "address": "89e0d289-9a7f-888c-966e-a4163afcc77c",
-      "handle": "89e0d289",
-      "hexbitDoor": "https://uuidna.com/89e0d289"
+      "address": "b1961d78-8e6e-8209-870d-247fdec01d25",
+      "handle": "b1961d78",
+      "hexbitDoor": "https://uuidna.com/b1961d78"
     },
     {
       "route": "/theorem/fam_audiology",
@@ -27592,9 +27592,9 @@
       "kind": "theorem",
       "identity": "fam_automotive",
       "canonical": "https://uuidna.com/theorem/fam_automotive",
-      "address": "bf08f790-d216-846b-b921-8fe63083c90e",
-      "handle": "bf08f790",
-      "hexbitDoor": "https://uuidna.com/bf08f790"
+      "address": "ecad8c52-d15e-81db-ac3c-a2c120c8fb7d",
+      "handle": "ecad8c52",
+      "hexbitDoor": "https://uuidna.com/ecad8c52"
     },
     {
       "route": "/theorem/fam_autoscaling",
@@ -27655,9 +27655,9 @@
       "kind": "theorem",
       "identity": "fam_backgammon",
       "canonical": "https://uuidna.com/theorem/fam_backgammon",
-      "address": "9fa7cb29-d486-85fe-9602-5ad4d43860ea",
-      "handle": "9fa7cb29",
-      "hexbitDoor": "https://uuidna.com/9fa7cb29"
+      "address": "a75decb4-702d-8905-83b2-77e3c67e9499",
+      "handle": "a75decb4",
+      "hexbitDoor": "https://uuidna.com/a75decb4"
     },
     {
       "route": "/theorem/fam_backhaul",
@@ -27673,9 +27673,9 @@
       "kind": "theorem",
       "identity": "fam_backlash",
       "canonical": "https://uuidna.com/theorem/fam_backlash",
-      "address": "ba3aa669-c57a-8b5c-89a7-583675116c4b",
-      "handle": "ba3aa669",
-      "hexbitDoor": "https://uuidna.com/ba3aa669"
+      "address": "0eb054d7-dfd1-836c-b66b-b0db35f0f230",
+      "handle": "0eb054d7",
+      "hexbitDoor": "https://uuidna.com/0eb054d7"
     },
     {
       "route": "/theorem/fam_backlog",
@@ -27709,9 +27709,9 @@
       "kind": "theorem",
       "identity": "fam_ballet",
       "canonical": "https://uuidna.com/theorem/fam_ballet",
-      "address": "6405f669-c173-8be3-a926-57c162e4add9",
-      "handle": "6405f669",
-      "hexbitDoor": "https://uuidna.com/6405f669"
+      "address": "fc68e65e-f793-8e45-bc63-7a467e87c83d",
+      "handle": "fc68e65e",
+      "hexbitDoor": "https://uuidna.com/fc68e65e"
     },
     {
       "route": "/theorem/fam_ballistics",
@@ -27781,9 +27781,9 @@
       "kind": "theorem",
       "identity": "fam_battery",
       "canonical": "https://uuidna.com/theorem/fam_battery",
-      "address": "ba52a650-c435-8225-8088-64333a9d6a4f",
-      "handle": "ba52a650",
-      "hexbitDoor": "https://uuidna.com/ba52a650"
+      "address": "756ca0d7-f250-806f-aba5-6542ee790351",
+      "handle": "756ca0d7",
+      "hexbitDoor": "https://uuidna.com/756ca0d7"
     },
     {
       "route": "/theorem/fam_bayesian",
@@ -27799,9 +27799,9 @@
       "kind": "theorem",
       "identity": "fam_beam",
       "canonical": "https://uuidna.com/theorem/fam_beam",
-      "address": "3ecdee86-f706-8863-b979-e6f95e440aaa",
-      "handle": "3ecdee86",
-      "hexbitDoor": "https://uuidna.com/3ecdee86"
+      "address": "e56a1219-bf1b-8221-94de-789d4e2f136a",
+      "handle": "e56a1219",
+      "hexbitDoor": "https://uuidna.com/e56a1219"
     },
     {
       "route": "/theorem/fam_benchmark",
@@ -27862,9 +27862,9 @@
       "kind": "theorem",
       "identity": "fam_bioenergetics",
       "canonical": "https://uuidna.com/theorem/fam_bioenergetics",
-      "address": "dd3a57ad-1105-883b-91fe-2106fcd3d670",
-      "handle": "dd3a57ad",
-      "hexbitDoor": "https://uuidna.com/dd3a57ad"
+      "address": "b4276db4-1961-84ec-925e-95976e36ab3a",
+      "handle": "b4276db4",
+      "hexbitDoor": "https://uuidna.com/b4276db4"
     },
     {
       "route": "/theorem/fam_biogeography",
@@ -27934,9 +27934,9 @@
       "kind": "theorem",
       "identity": "fam_blackhole",
       "canonical": "https://uuidna.com/theorem/fam_blackhole",
-      "address": "086b3496-1cfd-86fd-958a-465cf8bfe055",
-      "handle": "086b3496",
-      "hexbitDoor": "https://uuidna.com/086b3496"
+      "address": "8a2de039-06b4-8a8d-9a58-bdf6258f6bc7",
+      "handle": "8a2de039",
+      "hexbitDoor": "https://uuidna.com/8a2de039"
     },
     {
       "route": "/theorem/fam_blockchain",
@@ -27961,9 +27961,9 @@
       "kind": "theorem",
       "identity": "fam_bond",
       "canonical": "https://uuidna.com/theorem/fam_bond",
-      "address": "2ca45d1d-3207-8154-af26-58226fb8f287",
-      "handle": "2ca45d1d",
-      "hexbitDoor": "https://uuidna.com/2ca45d1d"
+      "address": "deae1da0-7a25-8384-ad43-5f4e07345ddd",
+      "handle": "deae1da0",
+      "hexbitDoor": "https://uuidna.com/deae1da0"
     },
     {
       "route": "/theorem/fam_botany",
@@ -28024,18 +28024,18 @@
       "kind": "theorem",
       "identity": "fam_buddhism",
       "canonical": "https://uuidna.com/theorem/fam_buddhism",
-      "address": "c1c04503-636e-888f-91fa-8614c781e270",
-      "handle": "c1c04503",
-      "hexbitDoor": "https://uuidna.com/c1c04503"
+      "address": "5f286a39-285b-89f5-9a80-cbd20492b6fa",
+      "handle": "5f286a39",
+      "hexbitDoor": "https://uuidna.com/5f286a39"
     },
     {
       "route": "/theorem/fam_budget",
       "kind": "theorem",
       "identity": "fam_budget",
       "canonical": "https://uuidna.com/theorem/fam_budget",
-      "address": "8f92398a-5727-88e9-bdfe-112764501d59",
-      "handle": "8f92398a",
-      "hexbitDoor": "https://uuidna.com/8f92398a"
+      "address": "6d58ac34-1416-89a1-b67f-1c0838c82c53",
+      "handle": "6d58ac34",
+      "hexbitDoor": "https://uuidna.com/6d58ac34"
     },
     {
       "route": "/theorem/fam_budgeting",
@@ -28078,9 +28078,9 @@
       "kind": "theorem",
       "identity": "fam_buoyancy",
       "canonical": "https://uuidna.com/theorem/fam_buoyancy",
-      "address": "8b2733bf-7a13-8416-9d97-0d19b03ec2fe",
-      "handle": "8b2733bf",
-      "hexbitDoor": "https://uuidna.com/8b2733bf"
+      "address": "f9e441e2-5858-81b9-a85e-d775106721b2",
+      "handle": "f9e441e2",
+      "hexbitDoor": "https://uuidna.com/f9e441e2"
     },
     {
       "route": "/theorem/fam_burndown",
@@ -28096,18 +28096,18 @@
       "kind": "theorem",
       "identity": "fam_butchery",
       "canonical": "https://uuidna.com/theorem/fam_butchery",
-      "address": "ae35e26c-55ca-8648-9492-1ed5dea03ccb",
-      "handle": "ae35e26c",
-      "hexbitDoor": "https://uuidna.com/ae35e26c"
+      "address": "06ebd8d4-ba2d-8508-a3d1-1e0f6afc0b8a",
+      "handle": "06ebd8d4",
+      "hexbitDoor": "https://uuidna.com/06ebd8d4"
     },
     {
       "route": "/theorem/fam_cache",
       "kind": "theorem",
       "identity": "fam_cache",
       "canonical": "https://uuidna.com/theorem/fam_cache",
-      "address": "fb05d381-9103-899a-819e-b67018419608",
-      "handle": "fb05d381",
-      "hexbitDoor": "https://uuidna.com/fb05d381"
+      "address": "bc3985a1-5410-835b-8560-dcc232c23be1",
+      "handle": "bc3985a1",
+      "hexbitDoor": "https://uuidna.com/bc3985a1"
     },
     {
       "route": "/theorem/fam_caching",
@@ -28186,9 +28186,9 @@
       "kind": "theorem",
       "identity": "fam_capacitor",
       "canonical": "https://uuidna.com/theorem/fam_capacitor",
-      "address": "29b73ec0-d327-8cf7-bba2-f8425e0c0097",
-      "handle": "29b73ec0",
-      "hexbitDoor": "https://uuidna.com/29b73ec0"
+      "address": "1a100bef-367a-88c6-bbc2-274b4bc1c84b",
+      "handle": "1a100bef",
+      "hexbitDoor": "https://uuidna.com/1a100bef"
     },
     {
       "route": "/theorem/fam_caramelization",
@@ -28294,9 +28294,9 @@
       "kind": "theorem",
       "identity": "fam_ceramic",
       "canonical": "https://uuidna.com/theorem/fam_ceramic",
-      "address": "bf3fe077-bf31-88cc-aa58-e4784dde54ac",
-      "handle": "bf3fe077",
-      "hexbitDoor": "https://uuidna.com/bf3fe077"
+      "address": "9021de1b-ac3c-8002-86ea-fa701c7f5f76",
+      "handle": "9021de1b",
+      "hexbitDoor": "https://uuidna.com/9021de1b"
     },
     {
       "route": "/theorem/fam_ceramics",
@@ -28312,9 +28312,9 @@
       "kind": "theorem",
       "identity": "fam_cern",
       "canonical": "https://uuidna.com/theorem/fam_cern",
-      "address": "43167916-0448-800c-841a-47c035603c73",
-      "handle": "43167916",
-      "hexbitDoor": "https://uuidna.com/43167916"
+      "address": "30a7294a-a5d9-8897-9776-6c8a5c6ba2c2",
+      "handle": "30a7294a",
+      "hexbitDoor": "https://uuidna.com/30a7294a"
     },
     {
       "route": "/theorem/fam_chat",
@@ -28330,9 +28330,9 @@
       "kind": "theorem",
       "identity": "fam_checkers",
       "canonical": "https://uuidna.com/theorem/fam_checkers",
-      "address": "68772129-71c0-8456-82a7-0fd66cf5b09e",
-      "handle": "68772129",
-      "hexbitDoor": "https://uuidna.com/68772129"
+      "address": "570232b6-fd27-8784-8789-4aa5d2320515",
+      "handle": "570232b6",
+      "hexbitDoor": "https://uuidna.com/570232b6"
     },
     {
       "route": "/theorem/fam_checksum",
@@ -28357,9 +28357,9 @@
       "kind": "theorem",
       "identity": "fam_cheesemaking",
       "canonical": "https://uuidna.com/theorem/fam_cheesemaking",
-      "address": "ec36ada3-1d8f-8f04-8dd4-8f055ed3b830",
-      "handle": "ec36ada3",
-      "hexbitDoor": "https://uuidna.com/ec36ada3"
+      "address": "bec99a69-e610-886e-a51b-9197dc71b917",
+      "handle": "bec99a69",
+      "hexbitDoor": "https://uuidna.com/bec99a69"
     },
     {
       "route": "/theorem/fam_chem",
@@ -28474,9 +28474,9 @@
       "kind": "theorem",
       "identity": "fam_civil",
       "canonical": "https://uuidna.com/theorem/fam_civil",
-      "address": "12ce3055-8bbf-856d-ab8a-32193f6e6c80",
-      "handle": "12ce3055",
-      "hexbitDoor": "https://uuidna.com/12ce3055"
+      "address": "b9e81a19-dde8-86f3-947e-602b354c7a59",
+      "handle": "b9e81a19",
+      "hexbitDoor": "https://uuidna.com/b9e81a19"
     },
     {
       "route": "/theorem/fam_claims",
@@ -28546,9 +28546,9 @@
       "kind": "theorem",
       "identity": "fam_cloudphysics",
       "canonical": "https://uuidna.com/theorem/fam_cloudphysics",
-      "address": "02455719-5118-8024-8772-c19b08fe8d5e",
-      "handle": "02455719",
-      "hexbitDoor": "https://uuidna.com/02455719"
+      "address": "4cffbb23-c035-8081-ada0-d229e724a89d",
+      "handle": "4cffbb23",
+      "hexbitDoor": "https://uuidna.com/4cffbb23"
     },
     {
       "route": "/theorem/fam_clustering",
@@ -28591,9 +28591,9 @@
       "kind": "theorem",
       "identity": "fam_codec",
       "canonical": "https://uuidna.com/theorem/fam_codec",
-      "address": "bea99eb2-d080-8c6e-bc18-6d88e5f30e21",
-      "handle": "bea99eb2",
-      "hexbitDoor": "https://uuidna.com/bea99eb2"
+      "address": "db47ae59-0861-8b75-961f-0b44227596bf",
+      "handle": "db47ae59",
+      "hexbitDoor": "https://uuidna.com/db47ae59"
     },
     {
       "route": "/theorem/fam_codicology",
@@ -28627,9 +28627,9 @@
       "kind": "theorem",
       "identity": "fam_cogeneration",
       "canonical": "https://uuidna.com/theorem/fam_cogeneration",
-      "address": "e5f88de1-24f2-86a5-a561-1c5d591af7dc",
-      "handle": "e5f88de1",
-      "hexbitDoor": "https://uuidna.com/e5f88de1"
+      "address": "e4cba841-2b83-8ec7-a083-ca2c26c049fb",
+      "handle": "e4cba841",
+      "hexbitDoor": "https://uuidna.com/e4cba841"
     },
     {
       "route": "/theorem/fam_cognition",
@@ -28690,9 +28690,9 @@
       "kind": "theorem",
       "identity": "fam_color",
       "canonical": "https://uuidna.com/theorem/fam_color",
-      "address": "e39c1f84-a223-82fa-8f38-8fc622ce8eb6",
-      "handle": "e39c1f84",
-      "hexbitDoor": "https://uuidna.com/e39c1f84"
+      "address": "1ebf7118-26f0-83bc-9eb4-6e215b58acec",
+      "handle": "1ebf7118",
+      "hexbitDoor": "https://uuidna.com/1ebf7118"
     },
     {
       "route": "/theorem/fam_colorgrading",
@@ -28735,9 +28735,9 @@
       "kind": "theorem",
       "identity": "fam_comet",
       "canonical": "https://uuidna.com/theorem/fam_comet",
-      "address": "ea896c49-baf7-802e-b0e0-d1aff4f857d8",
-      "handle": "ea896c49",
-      "hexbitDoor": "https://uuidna.com/ea896c49"
+      "address": "39be9a24-f714-8a89-9ee2-b5a03dbd8196",
+      "handle": "39be9a24",
+      "hexbitDoor": "https://uuidna.com/39be9a24"
     },
     {
       "route": "/theorem/fam_comparison",
@@ -28753,9 +28753,9 @@
       "kind": "theorem",
       "identity": "fam_compensation",
       "canonical": "https://uuidna.com/theorem/fam_compensation",
-      "address": "4a860f84-1b30-878a-bbd8-2f285a7c6e72",
-      "handle": "4a860f84",
-      "hexbitDoor": "https://uuidna.com/4a860f84"
+      "address": "1da57dbd-e641-8fbc-bf5b-ce51bfb125b7",
+      "handle": "1da57dbd",
+      "hexbitDoor": "https://uuidna.com/1da57dbd"
     },
     {
       "route": "/theorem/fam_compliance",
@@ -28771,9 +28771,9 @@
       "kind": "theorem",
       "identity": "fam_composite",
       "canonical": "https://uuidna.com/theorem/fam_composite",
-      "address": "38560029-dc2c-8f1a-b32c-e15727835484",
-      "handle": "38560029",
-      "hexbitDoor": "https://uuidna.com/38560029"
+      "address": "0fcf59fc-5edf-86eb-9e21-77b62ba1b2f6",
+      "handle": "0fcf59fc",
+      "hexbitDoor": "https://uuidna.com/0fcf59fc"
     },
     {
       "route": "/theorem/fam_composites",
@@ -28816,9 +28816,9 @@
       "kind": "theorem",
       "identity": "fam_concrete",
       "canonical": "https://uuidna.com/theorem/fam_concrete",
-      "address": "a5af1e55-b1ee-8cda-b79f-8c51ea891a3f",
-      "handle": "a5af1e55",
-      "hexbitDoor": "https://uuidna.com/a5af1e55"
+      "address": "1c502fca-e706-8dff-abcc-225f6dfec6f3",
+      "handle": "1c502fca",
+      "hexbitDoor": "https://uuidna.com/1c502fca"
     },
     {
       "route": "/theorem/fam_concurrency",
@@ -28852,9 +28852,9 @@
       "kind": "theorem",
       "identity": "fam_confectionery",
       "canonical": "https://uuidna.com/theorem/fam_confectionery",
-      "address": "54464b93-158e-8b6d-95b1-f44fbc447c2e",
-      "handle": "54464b93",
-      "hexbitDoor": "https://uuidna.com/54464b93"
+      "address": "b4cdd50c-767c-824b-b9bb-5537f34c9fc4",
+      "handle": "b4cdd50c",
+      "hexbitDoor": "https://uuidna.com/b4cdd50c"
     },
     {
       "route": "/theorem/fam_conic",
@@ -28960,9 +28960,9 @@
       "kind": "theorem",
       "identity": "fam_cooling",
       "canonical": "https://uuidna.com/theorem/fam_cooling",
-      "address": "57b4bc05-8800-803d-8aed-c1a1e776bb3a",
-      "handle": "57b4bc05",
-      "hexbitDoor": "https://uuidna.com/57b4bc05"
+      "address": "977eaeaf-6e92-8cc2-8af3-5a548fd5c6de",
+      "handle": "977eaeaf",
+      "hexbitDoor": "https://uuidna.com/977eaeaf"
     },
     {
       "route": "/theorem/fam_corpus",
@@ -28978,9 +28978,9 @@
       "kind": "theorem",
       "identity": "fam_corrosion",
       "canonical": "https://uuidna.com/theorem/fam_corrosion",
-      "address": "75b37aa9-8cc5-81ee-8d09-a46cc310c6e0",
-      "handle": "75b37aa9",
-      "hexbitDoor": "https://uuidna.com/75b37aa9"
+      "address": "55a2805b-30c1-8d90-ab0c-4918c674384f",
+      "handle": "55a2805b",
+      "hexbitDoor": "https://uuidna.com/55a2805b"
     },
     {
       "route": "/theorem/fam_cosmogony",
@@ -29032,18 +29032,18 @@
       "kind": "theorem",
       "identity": "fam_covenant",
       "canonical": "https://uuidna.com/theorem/fam_covenant",
-      "address": "34e44e09-bcf5-833d-a216-60d3ef9e35eb",
-      "handle": "34e44e09",
-      "hexbitDoor": "https://uuidna.com/34e44e09"
+      "address": "6b38b568-cd48-8b14-9c09-eb2e37c12129",
+      "handle": "6b38b568",
+      "hexbitDoor": "https://uuidna.com/6b38b568"
     },
     {
       "route": "/theorem/fam_coverage",
       "kind": "theorem",
       "identity": "fam_coverage",
       "canonical": "https://uuidna.com/theorem/fam_coverage",
-      "address": "55c97e9d-c2a1-8774-b788-9a4aedc87db2",
-      "handle": "55c97e9d",
-      "hexbitDoor": "https://uuidna.com/55c97e9d"
+      "address": "c93131a6-ed2d-856a-bf44-80e8076e8f82",
+      "handle": "c93131a6",
+      "hexbitDoor": "https://uuidna.com/c93131a6"
     },
     {
       "route": "/theorem/fam_cpu",
@@ -29059,9 +29059,9 @@
       "kind": "theorem",
       "identity": "fam_creditscore",
       "canonical": "https://uuidna.com/theorem/fam_creditscore",
-      "address": "36a94c88-a365-82a5-b2c0-47c3f9d01f69",
-      "handle": "36a94c88",
-      "hexbitDoor": "https://uuidna.com/36a94c88"
+      "address": "fc41a855-9e9a-8cc3-acdb-065aba29e03e",
+      "handle": "fc41a855",
+      "hexbitDoor": "https://uuidna.com/fc41a855"
     },
     {
       "route": "/theorem/fam_creed",
@@ -29077,9 +29077,9 @@
       "kind": "theorem",
       "identity": "fam_cricket",
       "canonical": "https://uuidna.com/theorem/fam_cricket",
-      "address": "8fdaa8d2-e44e-81df-8961-9d8dc27a7a44",
-      "handle": "8fdaa8d2",
-      "hexbitDoor": "https://uuidna.com/8fdaa8d2"
+      "address": "21bbcc2e-77ad-81c8-a489-aa10c8d6471b",
+      "handle": "21bbcc2e",
+      "hexbitDoor": "https://uuidna.com/21bbcc2e"
     },
     {
       "route": "/theorem/fam_criminology",
@@ -29131,9 +29131,9 @@
       "kind": "theorem",
       "identity": "fam_crystal",
       "canonical": "https://uuidna.com/theorem/fam_crystal",
-      "address": "a1fe1f8d-2780-8afd-add8-b67b422a71f2",
-      "handle": "a1fe1f8d",
-      "hexbitDoor": "https://uuidna.com/a1fe1f8d"
+      "address": "9b80d7e6-8714-8f53-98b0-f88e2c0d5ba4",
+      "handle": "9b80d7e6",
+      "hexbitDoor": "https://uuidna.com/9b80d7e6"
     },
     {
       "route": "/theorem/fam_crystallography",
@@ -29167,18 +29167,18 @@
       "kind": "theorem",
       "identity": "fam_cuneiform",
       "canonical": "https://uuidna.com/theorem/fam_cuneiform",
-      "address": "96881274-ff65-8961-b35c-e4c11c9d4273",
-      "handle": "96881274",
-      "hexbitDoor": "https://uuidna.com/96881274"
+      "address": "3fb91293-ba61-82c6-af01-370347b90c92",
+      "handle": "3fb91293",
+      "hexbitDoor": "https://uuidna.com/3fb91293"
     },
     {
       "route": "/theorem/fam_curing",
       "kind": "theorem",
       "identity": "fam_curing",
       "canonical": "https://uuidna.com/theorem/fam_curing",
-      "address": "ee4f71cd-b1a8-8b1a-898e-ea155afa3408",
-      "handle": "ee4f71cd",
-      "hexbitDoor": "https://uuidna.com/ee4f71cd"
+      "address": "f15b9145-546d-8ae6-bbe6-8b3e49c79084",
+      "handle": "f15b9145",
+      "hexbitDoor": "https://uuidna.com/f15b9145"
     },
     {
       "route": "/theorem/fam_curriculum",
@@ -29230,18 +29230,18 @@
       "kind": "theorem",
       "identity": "fam_cyclone",
       "canonical": "https://uuidna.com/theorem/fam_cyclone",
-      "address": "01c6f3db-2bb9-8740-8b64-54340ae34a61",
-      "handle": "01c6f3db",
-      "hexbitDoor": "https://uuidna.com/01c6f3db"
+      "address": "baf41280-47f0-81c4-b33d-4282f01d5964",
+      "handle": "baf41280",
+      "hexbitDoor": "https://uuidna.com/baf41280"
     },
     {
       "route": "/theorem/fam_cytogenetics",
       "kind": "theorem",
       "identity": "fam_cytogenetics",
       "canonical": "https://uuidna.com/theorem/fam_cytogenetics",
-      "address": "a86d83d3-5f81-87a8-bb05-3908be7c6c88",
-      "handle": "a86d83d3",
-      "hexbitDoor": "https://uuidna.com/a86d83d3"
+      "address": "528c69b6-fb7e-8a0f-b9c3-3d5374c88143",
+      "handle": "528c69b6",
+      "hexbitDoor": "https://uuidna.com/528c69b6"
     },
     {
       "route": "/theorem/fam_cytology",
@@ -29293,18 +29293,18 @@
       "kind": "theorem",
       "identity": "fam_deadreckoning",
       "canonical": "https://uuidna.com/theorem/fam_deadreckoning",
-      "address": "34a8bf6d-8b9a-8a90-ae10-4a639b025735",
-      "handle": "34a8bf6d",
-      "hexbitDoor": "https://uuidna.com/34a8bf6d"
+      "address": "f0bcdcc0-43b0-8eba-bc1d-ffee5d37e1a6",
+      "handle": "f0bcdcc0",
+      "hexbitDoor": "https://uuidna.com/f0bcdcc0"
     },
     {
       "route": "/theorem/fam_dedup",
       "kind": "theorem",
       "identity": "fam_dedup",
       "canonical": "https://uuidna.com/theorem/fam_dedup",
-      "address": "3f6d8375-5b40-8e97-9bf2-69f26d9c5d87",
-      "handle": "3f6d8375",
-      "hexbitDoor": "https://uuidna.com/3f6d8375"
+      "address": "2d69c0a3-9c1e-83a8-b336-fdd220dac2ba",
+      "handle": "2d69c0a3",
+      "hexbitDoor": "https://uuidna.com/2d69c0a3"
     },
     {
       "route": "/theorem/fam_delivery",
@@ -29356,9 +29356,9 @@
       "kind": "theorem",
       "identity": "fam_deployment",
       "canonical": "https://uuidna.com/theorem/fam_deployment",
-      "address": "095e1d35-d103-877e-ad24-06eb119ffdbe",
-      "handle": "095e1d35",
-      "hexbitDoor": "https://uuidna.com/095e1d35"
+      "address": "7782db46-761a-80c5-a53e-88f7b7fa224e",
+      "handle": "7782db46",
+      "hexbitDoor": "https://uuidna.com/7782db46"
     },
     {
       "route": "/theorem/fam_depreciation",
@@ -29464,18 +29464,18 @@
       "kind": "theorem",
       "identity": "fam_dietetics",
       "canonical": "https://uuidna.com/theorem/fam_dietetics",
-      "address": "f0b182c9-1347-817b-9ebd-eab62f1cdc69",
-      "handle": "f0b182c9",
-      "hexbitDoor": "https://uuidna.com/f0b182c9"
+      "address": "48a97e9a-144f-8164-8f68-b99bd6830760",
+      "handle": "48a97e9a",
+      "hexbitDoor": "https://uuidna.com/48a97e9a"
     },
     {
       "route": "/theorem/fam_diffraction",
       "kind": "theorem",
       "identity": "fam_diffraction",
       "canonical": "https://uuidna.com/theorem/fam_diffraction",
-      "address": "c6634016-c1a5-881f-aa2b-cf2c0c1a133c",
-      "handle": "c6634016",
-      "hexbitDoor": "https://uuidna.com/c6634016"
+      "address": "21520e3c-d316-81f8-9f65-24ea4d71e504",
+      "handle": "21520e3c",
+      "hexbitDoor": "https://uuidna.com/21520e3c"
     },
     {
       "route": "/theorem/fam_diffusion",
@@ -29527,9 +29527,9 @@
       "kind": "theorem",
       "identity": "fam_distilling",
       "canonical": "https://uuidna.com/theorem/fam_distilling",
-      "address": "9835e466-25a2-8aaa-b2e0-da597578a931",
-      "handle": "9835e466",
-      "hexbitDoor": "https://uuidna.com/9835e466"
+      "address": "11f2218a-58c0-8d52-8f79-e5367815808a",
+      "handle": "11f2218a",
+      "hexbitDoor": "https://uuidna.com/11f2218a"
     },
     {
       "route": "/theorem/fam_distribution",
@@ -29545,27 +29545,27 @@
       "kind": "theorem",
       "identity": "fam_dividend",
       "canonical": "https://uuidna.com/theorem/fam_dividend",
-      "address": "3b42d54d-c179-8117-a824-e6d608d50262",
-      "handle": "3b42d54d",
-      "hexbitDoor": "https://uuidna.com/3b42d54d"
+      "address": "8a514d6d-a7ab-833c-a076-28b4f71d5e8a",
+      "handle": "8a514d6d",
+      "hexbitDoor": "https://uuidna.com/8a514d6d"
     },
     {
       "route": "/theorem/fam_dns",
       "kind": "theorem",
       "identity": "fam_dns",
       "canonical": "https://uuidna.com/theorem/fam_dns",
-      "address": "60efa4b1-26b2-84bb-81c7-af334688ea92",
-      "handle": "60efa4b1",
-      "hexbitDoor": "https://uuidna.com/60efa4b1"
+      "address": "8452114d-ab16-8b06-811c-931b177dc260",
+      "handle": "8452114d",
+      "hexbitDoor": "https://uuidna.com/8452114d"
     },
     {
       "route": "/theorem/fam_dominoes",
       "kind": "theorem",
       "identity": "fam_dominoes",
       "canonical": "https://uuidna.com/theorem/fam_dominoes",
-      "address": "5bac3b2c-d466-8907-b9cf-6cd2f6a4ce8b",
-      "handle": "5bac3b2c",
-      "hexbitDoor": "https://uuidna.com/5bac3b2c"
+      "address": "4580c371-1928-8ccc-9de3-1711e300fe03",
+      "handle": "4580c371",
+      "hexbitDoor": "https://uuidna.com/4580c371"
     },
     {
       "route": "/theorem/fam_dosage",
@@ -29626,18 +29626,18 @@
       "kind": "theorem",
       "identity": "fam_driver",
       "canonical": "https://uuidna.com/theorem/fam_driver",
-      "address": "d563534f-97d1-80f0-bc03-44414a668762",
-      "handle": "d563534f",
-      "hexbitDoor": "https://uuidna.com/d563534f"
+      "address": "480aabd2-cf6a-868e-8c94-379033160624",
+      "handle": "480aabd2",
+      "hexbitDoor": "https://uuidna.com/480aabd2"
     },
     {
       "route": "/theorem/fam_drone",
       "kind": "theorem",
       "identity": "fam_drone",
       "canonical": "https://uuidna.com/theorem/fam_drone",
-      "address": "302542d4-96ac-8d95-9e5a-25eecc230c28",
-      "handle": "302542d4",
-      "hexbitDoor": "https://uuidna.com/302542d4"
+      "address": "4232c3b7-fd81-8db5-9ac2-e1d27bf3bf7d",
+      "handle": "4232c3b7",
+      "hexbitDoor": "https://uuidna.com/4232c3b7"
     },
     {
       "route": "/theorem/fam_drought",
@@ -29662,9 +29662,9 @@
       "kind": "theorem",
       "identity": "fam_dynamics",
       "canonical": "https://uuidna.com/theorem/fam_dynamics",
-      "address": "38bf132a-fea6-8b01-b44e-423ec59082f8",
-      "handle": "38bf132a",
-      "hexbitDoor": "https://uuidna.com/38bf132a"
+      "address": "8c2bae20-4aab-8ce5-b311-ae4d888a49b0",
+      "handle": "8c2bae20",
+      "hexbitDoor": "https://uuidna.com/8c2bae20"
     },
     {
       "route": "/theorem/fam_earnedvalue",
@@ -29680,9 +29680,9 @@
       "kind": "theorem",
       "identity": "fam_eclipse",
       "canonical": "https://uuidna.com/theorem/fam_eclipse",
-      "address": "009319d8-dcdd-87f7-9e44-5c0d95fd1c5d",
-      "handle": "009319d8",
-      "hexbitDoor": "https://uuidna.com/009319d8"
+      "address": "26e5d28c-d498-8299-afbc-a367c7ce5060",
+      "handle": "26e5d28c",
+      "hexbitDoor": "https://uuidna.com/26e5d28c"
     },
     {
       "route": "/theorem/fam_ecology",
@@ -29770,9 +29770,9 @@
       "kind": "theorem",
       "identity": "fam_electrolyte",
       "canonical": "https://uuidna.com/theorem/fam_electrolyte",
-      "address": "87767f94-b73d-87ac-8c25-fee794c765cd",
-      "handle": "87767f94",
-      "hexbitDoor": "https://uuidna.com/87767f94"
+      "address": "7d0a1778-332f-81e8-baf7-13e0051522c1",
+      "handle": "7d0a1778",
+      "hexbitDoor": "https://uuidna.com/7d0a1778"
     },
     {
       "route": "/theorem/fam_electromagnetism",
@@ -29797,18 +29797,18 @@
       "kind": "theorem",
       "identity": "fam_electrostatics",
       "canonical": "https://uuidna.com/theorem/fam_electrostatics",
-      "address": "f04e32d1-daea-87bb-bb77-d50b9bcc4e75",
-      "handle": "f04e32d1",
-      "hexbitDoor": "https://uuidna.com/f04e32d1"
+      "address": "dee1ee70-2661-8c94-b739-987404f29105",
+      "handle": "dee1ee70",
+      "hexbitDoor": "https://uuidna.com/dee1ee70"
     },
     {
       "route": "/theorem/fam_elevator",
       "kind": "theorem",
       "identity": "fam_elevator",
       "canonical": "https://uuidna.com/theorem/fam_elevator",
-      "address": "d9f3e497-53a2-8651-81bd-31ee79e980f0",
-      "handle": "d9f3e497",
-      "hexbitDoor": "https://uuidna.com/d9f3e497"
+      "address": "5b894a7b-bd25-8e2c-b45c-2645f6ab32d9",
+      "handle": "5b894a7b",
+      "hexbitDoor": "https://uuidna.com/5b894a7b"
     },
     {
       "route": "/theorem/fam_elnino",
@@ -29851,9 +29851,9 @@
       "kind": "theorem",
       "identity": "fam_embroidery",
       "canonical": "https://uuidna.com/theorem/fam_embroidery",
-      "address": "e59c1466-959e-851a-a894-38400fa10396",
-      "handle": "e59c1466",
-      "hexbitDoor": "https://uuidna.com/e59c1466"
+      "address": "1f073bef-333e-8da4-9f2f-5036f866a764",
+      "handle": "1f073bef",
+      "hexbitDoor": "https://uuidna.com/1f073bef"
     },
     {
       "route": "/theorem/fam_embryology",
@@ -29950,9 +29950,9 @@
       "kind": "theorem",
       "identity": "fam_engine",
       "canonical": "https://uuidna.com/theorem/fam_engine",
-      "address": "343da3c0-5104-80a2-a030-151069707359",
-      "handle": "343da3c0",
-      "hexbitDoor": "https://uuidna.com/343da3c0"
+      "address": "1446f251-3d69-8197-8665-46dcd705599b",
+      "handle": "1446f251",
+      "hexbitDoor": "https://uuidna.com/1446f251"
     },
     {
       "route": "/theorem/fam_enrollment",
@@ -30013,9 +30013,9 @@
       "kind": "theorem",
       "identity": "fam_enzyme",
       "canonical": "https://uuidna.com/theorem/fam_enzyme",
-      "address": "d70855b4-7abc-87fb-a935-2179bda61cd6",
-      "handle": "d70855b4",
-      "hexbitDoor": "https://uuidna.com/d70855b4"
+      "address": "f0e56c51-9be7-8359-8e78-d4debe105be4",
+      "handle": "f0e56c51",
+      "hexbitDoor": "https://uuidna.com/f0e56c51"
     },
     {
       "route": "/theorem/fam_enzymology",
@@ -30076,9 +30076,9 @@
       "kind": "theorem",
       "identity": "fam_equity",
       "canonical": "https://uuidna.com/theorem/fam_equity",
-      "address": "9481927d-67d0-86d5-be53-54e009c65c34",
-      "handle": "9481927d",
-      "hexbitDoor": "https://uuidna.com/9481927d"
+      "address": "93112d72-9de7-8369-9715-362e9f0d0ee6",
+      "handle": "93112d72",
+      "hexbitDoor": "https://uuidna.com/93112d72"
     },
     {
       "route": "/theorem/fam_ergometry",
@@ -30211,9 +30211,9 @@
       "kind": "theorem",
       "identity": "fam_exoplanet",
       "canonical": "https://uuidna.com/theorem/fam_exoplanet",
-      "address": "2f4e6a23-a884-891d-a2a0-d6b52c33f9e3",
-      "handle": "2f4e6a23",
-      "hexbitDoor": "https://uuidna.com/2f4e6a23"
+      "address": "5f8814eb-7610-8b23-8e27-715efc4ff312",
+      "handle": "5f8814eb",
+      "hexbitDoor": "https://uuidna.com/5f8814eb"
     },
     {
       "route": "/theorem/fam_exoplanets",
@@ -30256,9 +30256,9 @@
       "kind": "theorem",
       "identity": "fam_federated",
       "canonical": "https://uuidna.com/theorem/fam_federated",
-      "address": "b3376de8-2f39-89c3-910e-9d054c57954f",
-      "handle": "b3376de8",
-      "hexbitDoor": "https://uuidna.com/b3376de8"
+      "address": "3763ae58-7615-820f-b3ec-1d363aebef82",
+      "handle": "3763ae58",
+      "hexbitDoor": "https://uuidna.com/3763ae58"
     },
     {
       "route": "/theorem/fam_feed",
@@ -30283,9 +30283,9 @@
       "kind": "theorem",
       "identity": "fam_feedlot",
       "canonical": "https://uuidna.com/theorem/fam_feedlot",
-      "address": "617abf73-67cc-83e0-a1f8-961bf53e3fe0",
-      "handle": "617abf73",
-      "hexbitDoor": "https://uuidna.com/617abf73"
+      "address": "1479ea9c-436e-8c05-a730-2ab0c2eb4728",
+      "handle": "1479ea9c",
+      "hexbitDoor": "https://uuidna.com/1479ea9c"
     },
     {
       "route": "/theorem/fam_fermentation",
@@ -30301,9 +30301,9 @@
       "kind": "theorem",
       "identity": "fam_ferry",
       "canonical": "https://uuidna.com/theorem/fam_ferry",
-      "address": "45632a13-6303-8a56-9fd7-d0c353ad3255",
-      "handle": "45632a13",
-      "hexbitDoor": "https://uuidna.com/45632a13"
+      "address": "c372063a-a3c1-8716-8024-40510c9e135b",
+      "handle": "c372063a",
+      "hexbitDoor": "https://uuidna.com/c372063a"
     },
     {
       "route": "/theorem/fam_fertilization",
@@ -30364,9 +30364,9 @@
       "kind": "theorem",
       "identity": "fam_firmware",
       "canonical": "https://uuidna.com/theorem/fam_firmware",
-      "address": "d4da0c45-5a27-8379-94a1-1b17342436e4",
-      "handle": "d4da0c45",
-      "hexbitDoor": "https://uuidna.com/d4da0c45"
+      "address": "beee33b2-8fb9-81f4-83df-074d4bb52017",
+      "handle": "beee33b2",
+      "hexbitDoor": "https://uuidna.com/beee33b2"
     },
     {
       "route": "/theorem/fam_fishery",
@@ -30400,9 +30400,9 @@
       "kind": "theorem",
       "identity": "fam_flightdynamics",
       "canonical": "https://uuidna.com/theorem/fam_flightdynamics",
-      "address": "0e95f887-9118-8e67-a374-861bdedfa939",
-      "handle": "0e95f887",
-      "hexbitDoor": "https://uuidna.com/0e95f887"
+      "address": "6fd40aee-8df7-85ea-9616-07ee59026a45",
+      "handle": "6fd40aee",
+      "hexbitDoor": "https://uuidna.com/6fd40aee"
     },
     {
       "route": "/theorem/fam_floriculture",
@@ -30418,9 +30418,9 @@
       "kind": "theorem",
       "identity": "fam_fluid",
       "canonical": "https://uuidna.com/theorem/fam_fluid",
-      "address": "a4b161e9-b890-8329-b479-cb49c29cb7c9",
-      "handle": "a4b161e9",
-      "hexbitDoor": "https://uuidna.com/a4b161e9"
+      "address": "11f882e9-0abf-8f86-bb93-72db9510f2b3",
+      "handle": "11f882e9",
+      "hexbitDoor": "https://uuidna.com/11f882e9"
     },
     {
       "route": "/theorem/fam_fluiddynamics",
@@ -30445,9 +30445,9 @@
       "kind": "theorem",
       "identity": "fam_foodsafety",
       "canonical": "https://uuidna.com/theorem/fam_foodsafety",
-      "address": "2dd066bb-a9c8-82f3-894c-f94fa0e83dc5",
-      "handle": "2dd066bb",
-      "hexbitDoor": "https://uuidna.com/2dd066bb"
+      "address": "f14af211-e947-8fa2-bd3d-8dcb83cf2b11",
+      "handle": "f14af211",
+      "hexbitDoor": "https://uuidna.com/f14af211"
     },
     {
       "route": "/theorem/fam_forensic",
@@ -30517,9 +30517,9 @@
       "kind": "theorem",
       "identity": "fam_fractal",
       "canonical": "https://uuidna.com/theorem/fam_fractal",
-      "address": "f5c4ac72-fa7a-8df5-af17-aa0f2590c778",
-      "handle": "f5c4ac72",
-      "hexbitDoor": "https://uuidna.com/f5c4ac72"
+      "address": "a7264feb-2658-8b6d-8736-3179e1c546bc",
+      "handle": "a7264feb",
+      "hexbitDoor": "https://uuidna.com/a7264feb"
     },
     {
       "route": "/theorem/fam_fracture",
@@ -30544,9 +30544,9 @@
       "kind": "theorem",
       "identity": "fam_friction",
       "canonical": "https://uuidna.com/theorem/fam_friction",
-      "address": "698f3913-cd3d-8973-b700-c0fbcd97578d",
-      "handle": "698f3913",
-      "hexbitDoor": "https://uuidna.com/698f3913"
+      "address": "16165154-d4b8-88c6-a134-0799ac4d1c79",
+      "handle": "16165154",
+      "hexbitDoor": "https://uuidna.com/16165154"
     },
     {
       "route": "/theorem/fam_frontend",
@@ -30562,18 +30562,18 @@
       "kind": "theorem",
       "identity": "fam_frontogenesis",
       "canonical": "https://uuidna.com/theorem/fam_frontogenesis",
-      "address": "aa838c13-cd93-8dd5-b03e-ebb8c0440518",
-      "handle": "aa838c13",
-      "hexbitDoor": "https://uuidna.com/aa838c13"
+      "address": "71c6601a-d280-8d6d-9f0a-edd7175b9d12",
+      "handle": "71c6601a",
+      "hexbitDoor": "https://uuidna.com/71c6601a"
     },
     {
       "route": "/theorem/fam_fuelcell",
       "kind": "theorem",
       "identity": "fam_fuelcell",
       "canonical": "https://uuidna.com/theorem/fam_fuelcell",
-      "address": "f4a500ff-b549-8fe2-99c4-1fb48fa858a8",
-      "handle": "f4a500ff",
-      "hexbitDoor": "https://uuidna.com/f4a500ff"
+      "address": "ad9e581d-adfb-8423-840e-db3dc83292ea",
+      "handle": "ad9e581d",
+      "hexbitDoor": "https://uuidna.com/ad9e581d"
     },
     {
       "route": "/theorem/fam_fulfillment",
@@ -30625,9 +30625,9 @@
       "kind": "theorem",
       "identity": "fam_galaxy",
       "canonical": "https://uuidna.com/theorem/fam_galaxy",
-      "address": "37066620-4c9f-8449-8d24-5ead06e436ae",
-      "handle": "37066620",
-      "hexbitDoor": "https://uuidna.com/37066620"
+      "address": "cc91ab1a-783e-8289-be41-5a3130c138c0",
+      "handle": "cc91ab1a",
+      "hexbitDoor": "https://uuidna.com/cc91ab1a"
     },
     {
       "route": "/theorem/fam_gaming",
@@ -30688,9 +30688,9 @@
       "kind": "theorem",
       "identity": "fam_gematria",
       "canonical": "https://uuidna.com/theorem/fam_gematria",
-      "address": "b8dce170-839d-89f5-b196-71ffbfd466b2",
-      "handle": "b8dce170",
-      "hexbitDoor": "https://uuidna.com/b8dce170"
+      "address": "3bed39c1-5e2c-8467-a135-85ddf0539ef9",
+      "handle": "3bed39c1",
+      "hexbitDoor": "https://uuidna.com/3bed39c1"
     },
     {
       "route": "/theorem/fam_genealogy",
@@ -30715,9 +30715,9 @@
       "kind": "theorem",
       "identity": "fam_genome",
       "canonical": "https://uuidna.com/theorem/fam_genome",
-      "address": "6452d920-d238-8a13-a8f7-a2e63c23dc69",
-      "handle": "6452d920",
-      "hexbitDoor": "https://uuidna.com/6452d920"
+      "address": "126ba4a6-2197-80e7-923e-71e6979cf526",
+      "handle": "126ba4a6",
+      "hexbitDoor": "https://uuidna.com/126ba4a6"
     },
     {
       "route": "/theorem/fam_genomics",
@@ -30769,18 +30769,18 @@
       "kind": "theorem",
       "identity": "fam_geology",
       "canonical": "https://uuidna.com/theorem/fam_geology",
-      "address": "f0257738-07f3-8e11-958b-a8f1a37b8579",
-      "handle": "f0257738",
-      "hexbitDoor": "https://uuidna.com/f0257738"
+      "address": "b322fb21-fb4e-8dda-987f-43ef7708d2f4",
+      "handle": "b322fb21",
+      "hexbitDoor": "https://uuidna.com/b322fb21"
     },
     {
       "route": "/theorem/fam_geometry",
       "kind": "theorem",
       "identity": "fam_geometry",
       "canonical": "https://uuidna.com/theorem/fam_geometry",
-      "address": "9a77585e-1a62-8111-837e-1768f53f10c7",
-      "handle": "9a77585e",
-      "hexbitDoor": "https://uuidna.com/9a77585e"
+      "address": "72a2d5c1-797b-8df6-a3d5-72a31b93b956",
+      "handle": "72a2d5c1",
+      "hexbitDoor": "https://uuidna.com/72a2d5c1"
     },
     {
       "route": "/theorem/fam_geomorphology",
@@ -30859,9 +30859,9 @@
       "kind": "theorem",
       "identity": "fam_glider",
       "canonical": "https://uuidna.com/theorem/fam_glider",
-      "address": "199b322c-9f3c-8e67-94c4-da279d016341",
-      "handle": "199b322c",
-      "hexbitDoor": "https://uuidna.com/199b322c"
+      "address": "89000f3a-6339-8e97-acda-254d82937b9c",
+      "handle": "89000f3a",
+      "hexbitDoor": "https://uuidna.com/89000f3a"
     },
     {
       "route": "/theorem/fam_global",
@@ -30895,9 +30895,9 @@
       "kind": "theorem",
       "identity": "fam_glyphs",
       "canonical": "https://uuidna.com/theorem/fam_glyphs",
-      "address": "981f497f-d19d-83b8-bd80-207614a44d47",
-      "handle": "981f497f",
-      "hexbitDoor": "https://uuidna.com/981f497f"
+      "address": "f1493262-102b-8714-b6c7-e5a6d11abcce",
+      "handle": "f1493262",
+      "hexbitDoor": "https://uuidna.com/f1493262"
     },
     {
       "route": "/theorem/fam_golf",
@@ -30949,18 +30949,18 @@
       "kind": "theorem",
       "identity": "fam_grammar",
       "canonical": "https://uuidna.com/theorem/fam_grammar",
-      "address": "a160e2a7-599f-867c-bd40-12dd223c0781",
-      "handle": "a160e2a7",
-      "hexbitDoor": "https://uuidna.com/a160e2a7"
+      "address": "96dc0430-60e4-82cd-b744-a378328c0532",
+      "handle": "96dc0430",
+      "hexbitDoor": "https://uuidna.com/96dc0430"
     },
     {
       "route": "/theorem/fam_graph",
       "kind": "theorem",
       "identity": "fam_graph",
       "canonical": "https://uuidna.com/theorem/fam_graph",
-      "address": "c39d711b-16c5-84e6-9e21-6affcb935d7d",
-      "handle": "c39d711b",
-      "hexbitDoor": "https://uuidna.com/c39d711b"
+      "address": "d5edc3c3-cd2c-887a-8a2f-3a1952f66c70",
+      "handle": "d5edc3c3",
+      "hexbitDoor": "https://uuidna.com/d5edc3c3"
     },
     {
       "route": "/theorem/fam_graphql",
@@ -30985,9 +30985,9 @@
       "kind": "theorem",
       "identity": "fam_gravimetry",
       "canonical": "https://uuidna.com/theorem/fam_gravimetry",
-      "address": "4e17c5ee-9f0c-814f-8080-fb951a437777",
-      "handle": "4e17c5ee",
-      "hexbitDoor": "https://uuidna.com/4e17c5ee"
+      "address": "49d31c27-178a-84d2-88de-1809a31bbc53",
+      "handle": "49d31c27",
+      "hexbitDoor": "https://uuidna.com/49d31c27"
     },
     {
       "route": "/theorem/fam_gravity",
@@ -31048,9 +31048,9 @@
       "kind": "theorem",
       "identity": "fam_hail",
       "canonical": "https://uuidna.com/theorem/fam_hail",
-      "address": "16084203-05a7-8999-9df2-d6aa4d479a9a",
-      "handle": "16084203",
-      "hexbitDoor": "https://uuidna.com/16084203"
+      "address": "4bd01b2d-93a6-8c9b-b3a2-e52063e1bfa7",
+      "handle": "4bd01b2d",
+      "hexbitDoor": "https://uuidna.com/4bd01b2d"
     },
     {
       "route": "/theorem/fam_halflife",
@@ -31075,9 +31075,9 @@
       "kind": "theorem",
       "identity": "fam_hanoi",
       "canonical": "https://uuidna.com/theorem/fam_hanoi",
-      "address": "19b711d4-8a27-8f4e-8571-a09fa139d0be",
-      "handle": "19b711d4",
-      "hexbitDoor": "https://uuidna.com/19b711d4"
+      "address": "a07e2bd5-48aa-84fd-9f2c-7bacc76c342b",
+      "handle": "a07e2bd5",
+      "hexbitDoor": "https://uuidna.com/a07e2bd5"
     },
     {
       "route": "/theorem/fam_hardness",
@@ -31093,9 +31093,9 @@
       "kind": "theorem",
       "identity": "fam_hardware",
       "canonical": "https://uuidna.com/theorem/fam_hardware",
-      "address": "a44abfbb-e647-8eeb-88b5-49ae1aac6a51",
-      "handle": "a44abfbb",
-      "hexbitDoor": "https://uuidna.com/a44abfbb"
+      "address": "fe37e68a-b3ff-8b9e-a05d-f50801154ae3",
+      "handle": "fe37e68a",
+      "hexbitDoor": "https://uuidna.com/fe37e68a"
     },
     {
       "route": "/theorem/fam_harmony",
@@ -31174,18 +31174,18 @@
       "kind": "theorem",
       "identity": "fam_helicopter",
       "canonical": "https://uuidna.com/theorem/fam_helicopter",
-      "address": "2335a300-43c0-875c-b2c2-383f32d94e85",
-      "handle": "2335a300",
-      "hexbitDoor": "https://uuidna.com/2335a300"
+      "address": "f5b1f15a-e5f6-8d6a-af7a-072854882bd5",
+      "handle": "f5b1f15a",
+      "hexbitDoor": "https://uuidna.com/f5b1f15a"
     },
     {
       "route": "/theorem/fam_heliophysics",
       "kind": "theorem",
       "identity": "fam_heliophysics",
       "canonical": "https://uuidna.com/theorem/fam_heliophysics",
-      "address": "8f2c9a10-f5a0-85fa-9b51-4af05301efcc",
-      "handle": "8f2c9a10",
-      "hexbitDoor": "https://uuidna.com/8f2c9a10"
+      "address": "5a00d0d3-0a71-8047-b504-bf2870b9691e",
+      "handle": "5a00d0d3",
+      "hexbitDoor": "https://uuidna.com/5a00d0d3"
     },
     {
       "route": "/theorem/fam_helminthology",
@@ -31228,9 +31228,9 @@
       "kind": "theorem",
       "identity": "fam_heraldry",
       "canonical": "https://uuidna.com/theorem/fam_heraldry",
-      "address": "0d71d96b-2b8f-82af-9c34-fabf9d40d501",
-      "handle": "0d71d96b",
-      "hexbitDoor": "https://uuidna.com/0d71d96b"
+      "address": "28ddce94-e827-8cde-977f-cef4523fa8b1",
+      "handle": "28ddce94",
+      "hexbitDoor": "https://uuidna.com/28ddce94"
     },
     {
       "route": "/theorem/fam_hermeneutics",
@@ -31255,9 +31255,9 @@
       "kind": "theorem",
       "identity": "fam_hieroglyphs",
       "canonical": "https://uuidna.com/theorem/fam_hieroglyphs",
-      "address": "3518de74-9ec6-8d9e-aad4-bd22dd41751e",
-      "handle": "3518de74",
-      "hexbitDoor": "https://uuidna.com/3518de74"
+      "address": "8ebc7fff-e62e-877b-ad11-4c5a0fecf9ca",
+      "handle": "8ebc7fff",
+      "hexbitDoor": "https://uuidna.com/8ebc7fff"
     },
     {
       "route": "/theorem/fam_highlights",
@@ -31273,9 +31273,9 @@
       "kind": "theorem",
       "identity": "fam_hinduism",
       "canonical": "https://uuidna.com/theorem/fam_hinduism",
-      "address": "ad989131-8074-8372-97f7-797c483988e2",
-      "handle": "ad989131",
-      "hexbitDoor": "https://uuidna.com/ad989131"
+      "address": "ebedf820-d170-8152-813d-ef8baa3ebdc0",
+      "handle": "ebedf820",
+      "hexbitDoor": "https://uuidna.com/ebedf820"
     },
     {
       "route": "/theorem/fam_histology",
@@ -31345,9 +31345,9 @@
       "kind": "theorem",
       "identity": "fam_hovercraft",
       "canonical": "https://uuidna.com/theorem/fam_hovercraft",
-      "address": "e592d33a-7555-873d-b317-3b8de91f6194",
-      "handle": "e592d33a",
-      "hexbitDoor": "https://uuidna.com/e592d33a"
+      "address": "71485c04-f055-8c16-b5be-8ef7cc37a580",
+      "handle": "71485c04",
+      "hexbitDoor": "https://uuidna.com/71485c04"
     },
     {
       "route": "/theorem/fam_huffman",
@@ -31417,9 +31417,9 @@
       "kind": "theorem",
       "identity": "fam_hydrography",
       "canonical": "https://uuidna.com/theorem/fam_hydrography",
-      "address": "07fc982f-4498-89b8-8839-cdabbb1e2a90",
-      "handle": "07fc982f",
-      "hexbitDoor": "https://uuidna.com/07fc982f"
+      "address": "63eef6e1-3eb1-88ac-b7a3-0e665adde1dc",
+      "handle": "63eef6e1",
+      "hexbitDoor": "https://uuidna.com/63eef6e1"
     },
     {
       "route": "/theorem/fam_hydrology",
@@ -31462,9 +31462,9 @@
       "kind": "theorem",
       "identity": "fam_idealism",
       "canonical": "https://uuidna.com/theorem/fam_idealism",
-      "address": "e3b821ed-887f-8aed-92e9-5c5de24b6187",
-      "handle": "e3b821ed",
-      "hexbitDoor": "https://uuidna.com/e3b821ed"
+      "address": "888004fe-44b8-8ab7-9de1-02b999423c63",
+      "handle": "888004fe",
+      "hexbitDoor": "https://uuidna.com/888004fe"
     },
     {
       "route": "/theorem/fam_identity",
@@ -31534,27 +31534,27 @@
       "kind": "theorem",
       "identity": "fam_inductor",
       "canonical": "https://uuidna.com/theorem/fam_inductor",
-      "address": "9902eb3d-b7b9-82d7-a8a0-6e9d94191c92",
-      "handle": "9902eb3d",
-      "hexbitDoor": "https://uuidna.com/9902eb3d"
+      "address": "9ea2f701-8a49-8879-8897-7e53d40c6da1",
+      "handle": "9ea2f701",
+      "hexbitDoor": "https://uuidna.com/9ea2f701"
     },
     {
       "route": "/theorem/fam_inequality",
       "kind": "theorem",
       "identity": "fam_inequality",
       "canonical": "https://uuidna.com/theorem/fam_inequality",
-      "address": "7832d9ea-ed0a-89d6-a4fe-4879af680f27",
-      "handle": "7832d9ea",
-      "hexbitDoor": "https://uuidna.com/7832d9ea"
+      "address": "9fb37e8e-6a49-83b8-b399-4d5c1bcad0c0",
+      "handle": "9fb37e8e",
+      "hexbitDoor": "https://uuidna.com/9fb37e8e"
     },
     {
       "route": "/theorem/fam_inflation",
       "kind": "theorem",
       "identity": "fam_inflation",
       "canonical": "https://uuidna.com/theorem/fam_inflation",
-      "address": "7a09f3f8-129d-863f-9e7d-44f881ae0128",
-      "handle": "7a09f3f8",
-      "hexbitDoor": "https://uuidna.com/7a09f3f8"
+      "address": "a0b0b53e-940b-8746-8103-9b84ebf615d6",
+      "handle": "a0b0b53e",
+      "hexbitDoor": "https://uuidna.com/a0b0b53e"
     },
     {
       "route": "/theorem/fam_informatics",
@@ -31606,18 +31606,18 @@
       "kind": "theorem",
       "identity": "fam_interconnect",
       "canonical": "https://uuidna.com/theorem/fam_interconnect",
-      "address": "f6036772-5c8b-8aea-9618-c9500be58e64",
-      "handle": "f6036772",
-      "hexbitDoor": "https://uuidna.com/f6036772"
+      "address": "57e277b1-b4ea-88ba-98f3-54ed8f3a1f0e",
+      "handle": "57e277b1",
+      "hexbitDoor": "https://uuidna.com/57e277b1"
     },
     {
       "route": "/theorem/fam_interestrate",
       "kind": "theorem",
       "identity": "fam_interestrate",
       "canonical": "https://uuidna.com/theorem/fam_interestrate",
-      "address": "9e62d6f5-877c-8a83-a38b-2286d3879127",
-      "handle": "9e62d6f5",
-      "hexbitDoor": "https://uuidna.com/9e62d6f5"
+      "address": "9f712106-da6e-8702-b97f-9da89ab134a0",
+      "handle": "9f712106",
+      "hexbitDoor": "https://uuidna.com/9f712106"
     },
     {
       "route": "/theorem/fam_interference",
@@ -31660,9 +31660,9 @@
       "kind": "theorem",
       "identity": "fam_invoice",
       "canonical": "https://uuidna.com/theorem/fam_invoice",
-      "address": "9789b08c-791a-8a3b-af33-cdd38914be69",
-      "handle": "9789b08c",
-      "hexbitDoor": "https://uuidna.com/9789b08c"
+      "address": "2dd81128-0d92-8dee-b35c-4eeca3735bf4",
+      "handle": "2dd81128",
+      "hexbitDoor": "https://uuidna.com/2dd81128"
     },
     {
       "route": "/theorem/fam_iot",
@@ -31687,9 +31687,9 @@
       "kind": "theorem",
       "identity": "fam_jainism",
       "canonical": "https://uuidna.com/theorem/fam_jainism",
-      "address": "c8e04efb-f5b2-8a37-9adb-2c944440dabb",
-      "handle": "c8e04efb",
-      "hexbitDoor": "https://uuidna.com/c8e04efb"
+      "address": "cdee2414-58fb-8a7c-9902-5f483030721d",
+      "handle": "cdee2414",
+      "hexbitDoor": "https://uuidna.com/cdee2414"
     },
     {
       "route": "/theorem/fam_jetstream",
@@ -31705,9 +31705,9 @@
       "kind": "theorem",
       "identity": "fam_jewelry",
       "canonical": "https://uuidna.com/theorem/fam_jewelry",
-      "address": "7a8537ce-aaf2-8481-8497-22260d3b2e3a",
-      "handle": "7a8537ce",
-      "hexbitDoor": "https://uuidna.com/7a8537ce"
+      "address": "45f1569f-682f-8b5a-ab57-25777e7fd55b",
+      "handle": "45f1569f",
+      "hexbitDoor": "https://uuidna.com/45f1569f"
     },
     {
       "route": "/theorem/fam_jitter",
@@ -31777,9 +31777,9 @@
       "kind": "theorem",
       "identity": "fam_kinematics",
       "canonical": "https://uuidna.com/theorem/fam_kinematics",
-      "address": "fc47b826-bfd0-8c21-a44b-17a45f3c0601",
-      "handle": "fc47b826",
-      "hexbitDoor": "https://uuidna.com/fc47b826"
+      "address": "59d44965-c895-8af1-9bbe-fead3485d1ef",
+      "handle": "59d44965",
+      "hexbitDoor": "https://uuidna.com/59d44965"
     },
     {
       "route": "/theorem/fam_kinesiology",
@@ -31885,9 +31885,9 @@
       "kind": "theorem",
       "identity": "fam_lattice",
       "canonical": "https://uuidna.com/theorem/fam_lattice",
-      "address": "a314b518-7544-832b-b925-378ce490c834",
-      "handle": "a314b518",
-      "hexbitDoor": "https://uuidna.com/a314b518"
+      "address": "67118acd-3f9f-8718-8042-3ae7d4373410",
+      "handle": "67118acd",
+      "hexbitDoor": "https://uuidna.com/67118acd"
     },
     {
       "route": "/theorem/fam_law",
@@ -31939,9 +31939,9 @@
       "kind": "theorem",
       "identity": "fam_ledger",
       "canonical": "https://uuidna.com/theorem/fam_ledger",
-      "address": "3fa3c6bb-f01d-8d52-bd4d-a39fcd85e653",
-      "handle": "3fa3c6bb",
-      "hexbitDoor": "https://uuidna.com/3fa3c6bb"
+      "address": "767132c8-c2e8-848a-97d6-985d4d967ff1",
+      "handle": "767132c8",
+      "hexbitDoor": "https://uuidna.com/767132c8"
     },
     {
       "route": "/theorem/fam_lemmatization",
@@ -31966,9 +31966,9 @@
       "kind": "theorem",
       "identity": "fam_lever",
       "canonical": "https://uuidna.com/theorem/fam_lever",
-      "address": "fa78d872-42bc-87a2-8721-7ed4c4a78c95",
-      "handle": "fa78d872",
-      "hexbitDoor": "https://uuidna.com/fa78d872"
+      "address": "ba233825-67a0-8f68-8f79-d2681c549556",
+      "handle": "ba233825",
+      "hexbitDoor": "https://uuidna.com/ba233825"
     },
     {
       "route": "/theorem/fam_leverage",
@@ -32092,9 +32092,9 @@
       "kind": "theorem",
       "identity": "fam_liturgy",
       "canonical": "https://uuidna.com/theorem/fam_liturgy",
-      "address": "9e3a697f-ac7d-87d9-952f-e84b08c74d06",
-      "handle": "9e3a697f",
-      "hexbitDoor": "https://uuidna.com/9e3a697f"
+      "address": "72b9be77-24e0-82c2-8c99-8fd199be845b",
+      "handle": "72b9be77",
+      "hexbitDoor": "https://uuidna.com/72b9be77"
     },
     {
       "route": "/theorem/fam_livestock",
@@ -32119,9 +32119,9 @@
       "kind": "theorem",
       "identity": "fam_loan",
       "canonical": "https://uuidna.com/theorem/fam_loan",
-      "address": "68b063a8-c8aa-8694-9c61-1e927793b41b",
-      "handle": "68b063a8",
-      "hexbitDoor": "https://uuidna.com/68b063a8"
+      "address": "49955342-f63b-8475-84c7-378da40c3322",
+      "handle": "49955342",
+      "hexbitDoor": "https://uuidna.com/49955342"
     },
     {
       "route": "/theorem/fam_locale",
@@ -32200,9 +32200,9 @@
       "kind": "theorem",
       "identity": "fam_logogram",
       "canonical": "https://uuidna.com/theorem/fam_logogram",
-      "address": "98dbce77-fb87-8991-ab71-f3a94ed40568",
-      "handle": "98dbce77",
-      "hexbitDoor": "https://uuidna.com/98dbce77"
+      "address": "dbbf38b4-a586-8f4d-9aca-c14a04a37e7a",
+      "handle": "dbbf38b4",
+      "hexbitDoor": "https://uuidna.com/dbbf38b4"
     },
     {
       "route": "/theorem/fam_lottery",
@@ -32236,9 +32236,9 @@
       "kind": "theorem",
       "identity": "fam_machining",
       "canonical": "https://uuidna.com/theorem/fam_machining",
-      "address": "88e28d0f-beb7-825d-abda-8f5261b5658f",
-      "handle": "88e28d0f",
-      "hexbitDoor": "https://uuidna.com/88e28d0f"
+      "address": "3cb2ac1f-1bc1-894a-afbe-1b1c14642e5d",
+      "handle": "3cb2ac1f",
+      "hexbitDoor": "https://uuidna.com/3cb2ac1f"
     },
     {
       "route": "/theorem/fam_macroeconomics",
@@ -32254,18 +32254,18 @@
       "kind": "theorem",
       "identity": "fam_magnetism",
       "canonical": "https://uuidna.com/theorem/fam_magnetism",
-      "address": "866fca8e-322f-8953-bd17-e4ae65b736e8",
-      "handle": "866fca8e",
-      "hexbitDoor": "https://uuidna.com/866fca8e"
+      "address": "ccb6c8be-2b8c-81ad-9796-9e3181b2f8b0",
+      "handle": "ccb6c8be",
+      "hexbitDoor": "https://uuidna.com/ccb6c8be"
     },
     {
       "route": "/theorem/fam_magnetometry",
       "kind": "theorem",
       "identity": "fam_magnetometry",
       "canonical": "https://uuidna.com/theorem/fam_magnetometry",
-      "address": "837f6e4d-f314-8902-bdb4-e432b0fe586f",
-      "handle": "837f6e4d",
-      "hexbitDoor": "https://uuidna.com/837f6e4d"
+      "address": "969a9aad-ff3e-8c5f-9a90-ce00d89f7db5",
+      "handle": "969a9aad",
+      "hexbitDoor": "https://uuidna.com/969a9aad"
     },
     {
       "route": "/theorem/fam_maillard",
@@ -32281,9 +32281,9 @@
       "kind": "theorem",
       "identity": "fam_malacology",
       "canonical": "https://uuidna.com/theorem/fam_malacology",
-      "address": "c431a875-6462-8e24-8cca-0b017a9fbf83",
-      "handle": "c431a875",
-      "hexbitDoor": "https://uuidna.com/c431a875"
+      "address": "5a031be2-e946-8694-a353-5abcedd60a52",
+      "handle": "5a031be2",
+      "hexbitDoor": "https://uuidna.com/5a031be2"
     },
     {
       "route": "/theorem/fam_malware",
@@ -32317,9 +32317,9 @@
       "kind": "theorem",
       "identity": "fam_manipulator",
       "canonical": "https://uuidna.com/theorem/fam_manipulator",
-      "address": "ef781878-a257-8f9b-892a-e63a96906992",
-      "handle": "ef781878",
-      "hexbitDoor": "https://uuidna.com/ef781878"
+      "address": "fb814f33-d166-8ea2-9ab1-5bfbee5a8251",
+      "handle": "fb814f33",
+      "hexbitDoor": "https://uuidna.com/fb814f33"
     },
     {
       "route": "/theorem/fam_manufacturing",
@@ -32389,9 +32389,9 @@
       "kind": "theorem",
       "identity": "fam_mealplanning",
       "canonical": "https://uuidna.com/theorem/fam_mealplanning",
-      "address": "49b727c8-1bb4-8130-b424-5d41907a12d7",
-      "handle": "49b727c8",
-      "hexbitDoor": "https://uuidna.com/49b727c8"
+      "address": "322c9761-ee35-8503-8ac6-a324e7563165",
+      "handle": "322c9761",
+      "hexbitDoor": "https://uuidna.com/322c9761"
     },
     {
       "route": "/theorem/fam_mechanical",
@@ -32434,9 +32434,9 @@
       "kind": "theorem",
       "identity": "fam_melody",
       "canonical": "https://uuidna.com/theorem/fam_melody",
-      "address": "57eb5439-77f1-8c62-841a-1b0e43cdc815",
-      "handle": "57eb5439",
-      "hexbitDoor": "https://uuidna.com/57eb5439"
+      "address": "9d69b3f2-4c89-8133-8e72-8f9799aeb082",
+      "handle": "9d69b3f2",
+      "hexbitDoor": "https://uuidna.com/9d69b3f2"
     },
     {
       "route": "/theorem/fam_membrane",
@@ -32470,9 +32470,9 @@
       "kind": "theorem",
       "identity": "fam_merkle",
       "canonical": "https://uuidna.com/theorem/fam_merkle",
-      "address": "9b84487f-588a-8eb4-9427-e9f2e0777be4",
-      "handle": "9b84487f",
-      "hexbitDoor": "https://uuidna.com/9b84487f"
+      "address": "e3314ee8-119d-8151-8bc2-20fe2ab9e751",
+      "handle": "e3314ee8",
+      "hexbitDoor": "https://uuidna.com/e3314ee8"
     },
     {
       "route": "/theorem/fam_messaging",
@@ -32488,9 +32488,9 @@
       "kind": "theorem",
       "identity": "fam_metabolism",
       "canonical": "https://uuidna.com/theorem/fam_metabolism",
-      "address": "95763795-4a08-8e51-9738-e159c69cb526",
-      "handle": "95763795",
-      "hexbitDoor": "https://uuidna.com/95763795"
+      "address": "a1adb35a-cd98-89a0-8382-ac1c303da8ee",
+      "handle": "a1adb35a",
+      "hexbitDoor": "https://uuidna.com/a1adb35a"
     },
     {
       "route": "/theorem/fam_metabolomics",
@@ -32551,9 +32551,9 @@
       "kind": "theorem",
       "identity": "fam_microscopy",
       "canonical": "https://uuidna.com/theorem/fam_microscopy",
-      "address": "d6ae91d8-d64e-8602-95a6-a7dbd9c23412",
-      "handle": "d6ae91d8",
-      "hexbitDoor": "https://uuidna.com/d6ae91d8"
+      "address": "d2d249a3-1e23-8e4b-b126-ed5633e1d860",
+      "handle": "d2d249a3",
+      "hexbitDoor": "https://uuidna.com/d2d249a3"
     },
     {
       "route": "/theorem/fam_migration",
@@ -32578,9 +32578,9 @@
       "kind": "theorem",
       "identity": "fam_mime",
       "canonical": "https://uuidna.com/theorem/fam_mime",
-      "address": "e102c2e2-3f4a-8e59-bae9-de0f5d578314",
-      "handle": "e102c2e2",
-      "hexbitDoor": "https://uuidna.com/e102c2e2"
+      "address": "cb49562f-7450-8730-8f4e-47707b5c660b",
+      "handle": "cb49562f",
+      "hexbitDoor": "https://uuidna.com/cb49562f"
     },
     {
       "route": "/theorem/fam_mineralogy",
@@ -32632,27 +32632,27 @@
       "kind": "theorem",
       "identity": "fam_ml",
       "canonical": "https://uuidna.com/theorem/fam_ml",
-      "address": "e6a8b123-2108-8b4c-aa8a-bc646b9287e2",
-      "handle": "e6a8b123",
-      "hexbitDoor": "https://uuidna.com/e6a8b123"
+      "address": "02a47d2f-e276-8f3d-9ff5-14e8f2454ddd",
+      "handle": "02a47d2f",
+      "hexbitDoor": "https://uuidna.com/02a47d2f"
     },
     {
       "route": "/theorem/fam_mobility",
       "kind": "theorem",
       "identity": "fam_mobility",
       "canonical": "https://uuidna.com/theorem/fam_mobility",
-      "address": "58133d74-a2f6-8cb0-9799-478d367c3607",
-      "handle": "58133d74",
-      "hexbitDoor": "https://uuidna.com/58133d74"
+      "address": "6d608b99-a190-82e0-8dbc-7af759753e3d",
+      "handle": "6d608b99",
+      "hexbitDoor": "https://uuidna.com/6d608b99"
     },
     {
       "route": "/theorem/fam_modular",
       "kind": "theorem",
       "identity": "fam_modular",
       "canonical": "https://uuidna.com/theorem/fam_modular",
-      "address": "71483196-18bb-834e-bddf-7a873608ad84",
-      "handle": "71483196",
-      "hexbitDoor": "https://uuidna.com/71483196"
+      "address": "0ee705c0-930c-8955-a62c-0872ea947b50",
+      "handle": "0ee705c0",
+      "hexbitDoor": "https://uuidna.com/0ee705c0"
     },
     {
       "route": "/theorem/fam_modulation",
@@ -32668,9 +32668,9 @@
       "kind": "theorem",
       "identity": "fam_monasticism",
       "canonical": "https://uuidna.com/theorem/fam_monasticism",
-      "address": "d7e21f92-c9e6-8f2d-8667-a7d7c2d61dfd",
-      "handle": "d7e21f92",
-      "hexbitDoor": "https://uuidna.com/d7e21f92"
+      "address": "f9ee8ee6-d868-8a4d-bf0f-ceabc72f8c7a",
+      "handle": "f9ee8ee6",
+      "hexbitDoor": "https://uuidna.com/f9ee8ee6"
     },
     {
       "route": "/theorem/fam_monitoring",
@@ -32704,18 +32704,18 @@
       "kind": "theorem",
       "identity": "fam_monsoon",
       "canonical": "https://uuidna.com/theorem/fam_monsoon",
-      "address": "bc3e34c2-9f76-8e4d-a19a-ad19d2a86f98",
-      "handle": "bc3e34c2",
-      "hexbitDoor": "https://uuidna.com/bc3e34c2"
+      "address": "2afe4089-260e-8098-8d9d-bba744a0a88a",
+      "handle": "2afe4089",
+      "hexbitDoor": "https://uuidna.com/2afe4089"
     },
     {
       "route": "/theorem/fam_moon",
       "kind": "theorem",
       "identity": "fam_moon",
       "canonical": "https://uuidna.com/theorem/fam_moon",
-      "address": "50c8bc95-b370-87f7-bc93-b5602736f3ed",
-      "handle": "50c8bc95",
-      "hexbitDoor": "https://uuidna.com/50c8bc95"
+      "address": "041298e7-d62f-8486-a1c1-8cf3fc0514a6",
+      "handle": "041298e7",
+      "hexbitDoor": "https://uuidna.com/041298e7"
     },
     {
       "route": "/theorem/fam_morphology",
@@ -32785,9 +32785,9 @@
       "kind": "theorem",
       "identity": "fam_mutation",
       "canonical": "https://uuidna.com/theorem/fam_mutation",
-      "address": "738ff368-e514-8f75-926c-88b992aa50b2",
-      "handle": "738ff368",
-      "hexbitDoor": "https://uuidna.com/738ff368"
+      "address": "fda71492-c21f-83a3-8dfa-56ec7e69dead",
+      "handle": "fda71492",
+      "hexbitDoor": "https://uuidna.com/fda71492"
     },
     {
       "route": "/theorem/fam_mycology",
@@ -32803,9 +32803,9 @@
       "kind": "theorem",
       "identity": "fam_myrmecology",
       "canonical": "https://uuidna.com/theorem/fam_myrmecology",
-      "address": "41c96500-2ddb-8c0c-af7e-40b343d34237",
-      "handle": "41c96500",
-      "hexbitDoor": "https://uuidna.com/41c96500"
+      "address": "c75ae85f-4b12-8f97-842d-3b63b4e934d7",
+      "handle": "c75ae85f",
+      "hexbitDoor": "https://uuidna.com/c75ae85f"
     },
     {
       "route": "/theorem/fam_mysticism",
@@ -32866,18 +32866,18 @@
       "kind": "theorem",
       "identity": "fam_nebula",
       "canonical": "https://uuidna.com/theorem/fam_nebula",
-      "address": "64a19d84-db28-8815-bf9d-dc8c262d476c",
-      "handle": "64a19d84",
-      "hexbitDoor": "https://uuidna.com/64a19d84"
+      "address": "bad64218-b986-86f8-b00d-c1b00d23472a",
+      "handle": "bad64218",
+      "hexbitDoor": "https://uuidna.com/bad64218"
     },
     {
       "route": "/theorem/fam_nephrology",
       "kind": "theorem",
       "identity": "fam_nephrology",
       "canonical": "https://uuidna.com/theorem/fam_nephrology",
-      "address": "1cf35086-81bb-8d2e-9c10-48e20b5c79c4",
-      "handle": "1cf35086",
-      "hexbitDoor": "https://uuidna.com/1cf35086"
+      "address": "e1e516a6-415b-84ef-8779-75aaeef0a728",
+      "handle": "e1e516a6",
+      "hexbitDoor": "https://uuidna.com/e1e516a6"
     },
     {
       "route": "/theorem/fam_networking",
@@ -32911,9 +32911,9 @@
       "kind": "theorem",
       "identity": "fam_neuron",
       "canonical": "https://uuidna.com/theorem/fam_neuron",
-      "address": "f7b274fc-58e4-8a9a-95ee-1823c403da05",
-      "handle": "f7b274fc",
-      "hexbitDoor": "https://uuidna.com/f7b274fc"
+      "address": "9d14b054-dcb8-883a-b5b7-0f18bc30f179",
+      "handle": "9d14b054",
+      "hexbitDoor": "https://uuidna.com/9d14b054"
     },
     {
       "route": "/theorem/fam_neuropsychology",
@@ -32956,9 +32956,9 @@
       "kind": "theorem",
       "identity": "fam_nim",
       "canonical": "https://uuidna.com/theorem/fam_nim",
-      "address": "907c7ce3-6b41-87c0-8765-7cee3588e127",
-      "handle": "907c7ce3",
-      "hexbitDoor": "https://uuidna.com/907c7ce3"
+      "address": "7aa43cd5-3fd0-8029-8cdc-d40ca24788b0",
+      "handle": "7aa43cd5",
+      "hexbitDoor": "https://uuidna.com/7aa43cd5"
     },
     {
       "route": "/theorem/fam_noise",
@@ -33010,9 +33010,9 @@
       "kind": "theorem",
       "identity": "fam_nuclearpower",
       "canonical": "https://uuidna.com/theorem/fam_nuclearpower",
-      "address": "4e925eb8-b0fa-8ed0-afeb-f937b30be392",
-      "handle": "4e925eb8",
-      "hexbitDoor": "https://uuidna.com/4e925eb8"
+      "address": "8827ab96-1ec7-8c3b-9391-8b1cbf0148ee",
+      "handle": "8827ab96",
+      "hexbitDoor": "https://uuidna.com/8827ab96"
     },
     {
       "route": "/theorem/fam_numbertheory",
@@ -33064,9 +33064,9 @@
       "kind": "theorem",
       "identity": "fam_nursing",
       "canonical": "https://uuidna.com/theorem/fam_nursing",
-      "address": "28b79374-65fa-8cdc-90d4-8ce15c88d24b",
-      "handle": "28b79374",
-      "hexbitDoor": "https://uuidna.com/28b79374"
+      "address": "5981cdd8-c2df-8cb3-8529-3038837bb6c3",
+      "handle": "5981cdd8",
+      "hexbitDoor": "https://uuidna.com/5981cdd8"
     },
     {
       "route": "/theorem/fam_nutrition",
@@ -33100,9 +33100,9 @@
       "kind": "theorem",
       "identity": "fam_oceanography",
       "canonical": "https://uuidna.com/theorem/fam_oceanography",
-      "address": "6e88f850-65ad-8f6c-842f-e1dad23def0d",
-      "handle": "6e88f850",
-      "hexbitDoor": "https://uuidna.com/6e88f850"
+      "address": "4fff25d9-d3a2-82a2-95ce-3b1735555d94",
+      "handle": "4fff25d9",
+      "hexbitDoor": "https://uuidna.com/4fff25d9"
     },
     {
       "route": "/theorem/fam_odometry",
@@ -33118,9 +33118,9 @@
       "kind": "theorem",
       "identity": "fam_oligopoly",
       "canonical": "https://uuidna.com/theorem/fam_oligopoly",
-      "address": "c77c5a95-6604-8f22-9a69-d41f6112e0f0",
-      "handle": "c77c5a95",
-      "hexbitDoor": "https://uuidna.com/c77c5a95"
+      "address": "658ead4e-477f-89fa-bf8e-7daccb3df094",
+      "handle": "658ead4e",
+      "hexbitDoor": "https://uuidna.com/658ead4e"
     },
     {
       "route": "/theorem/fam_onboarding",
@@ -33154,9 +33154,9 @@
       "kind": "theorem",
       "identity": "fam_ontology",
       "canonical": "https://uuidna.com/theorem/fam_ontology",
-      "address": "25b78b26-b174-853a-8d4d-e0382153e03c",
-      "handle": "25b78b26",
-      "hexbitDoor": "https://uuidna.com/25b78b26"
+      "address": "ec68d72e-14f8-8173-99a4-37404c03cde0",
+      "handle": "ec68d72e",
+      "hexbitDoor": "https://uuidna.com/ec68d72e"
     },
     {
       "route": "/theorem/fam_opendata",
@@ -33172,9 +33172,9 @@
       "kind": "theorem",
       "identity": "fam_opera",
       "canonical": "https://uuidna.com/theorem/fam_opera",
-      "address": "03f29727-e1c0-802f-8997-7069fcd20e44",
-      "handle": "03f29727",
-      "hexbitDoor": "https://uuidna.com/03f29727"
+      "address": "3ab1d943-a3d5-8785-b4ed-4d8580f03f2b",
+      "handle": "3ab1d943",
+      "hexbitDoor": "https://uuidna.com/3ab1d943"
     },
     {
       "route": "/theorem/fam_ophthalmology",
@@ -33199,18 +33199,18 @@
       "kind": "theorem",
       "identity": "fam_option",
       "canonical": "https://uuidna.com/theorem/fam_option",
-      "address": "40b00b5f-9b59-85dd-bd90-59f30f1624ef",
-      "handle": "40b00b5f",
-      "hexbitDoor": "https://uuidna.com/40b00b5f"
+      "address": "11e326f8-4fbd-8775-b807-4cbec0a1eb80",
+      "handle": "11e326f8",
+      "hexbitDoor": "https://uuidna.com/11e326f8"
     },
     {
       "route": "/theorem/fam_optometry",
       "kind": "theorem",
       "identity": "fam_optometry",
       "canonical": "https://uuidna.com/theorem/fam_optometry",
-      "address": "4094b866-b09b-86e8-91d5-12d6c7f3a407",
-      "handle": "4094b866",
-      "hexbitDoor": "https://uuidna.com/4094b866"
+      "address": "a8d7dd43-96a8-8e95-8e7c-7c1b0f3c0b4c",
+      "handle": "a8d7dd43",
+      "hexbitDoor": "https://uuidna.com/a8d7dd43"
     },
     {
       "route": "/theorem/fam_orbit",
@@ -33271,9 +33271,9 @@
       "kind": "theorem",
       "identity": "fam_oscillators",
       "canonical": "https://uuidna.com/theorem/fam_oscillators",
-      "address": "02bb7681-7aa7-8421-9c13-f1982cd03a73",
-      "handle": "02bb7681",
-      "hexbitDoor": "https://uuidna.com/02bb7681"
+      "address": "83bce6bd-d4b8-86e8-98c0-2fdcbfc70419",
+      "handle": "83bce6bd",
+      "hexbitDoor": "https://uuidna.com/83bce6bd"
     },
     {
       "route": "/theorem/fam_osmosis",
@@ -33325,9 +33325,9 @@
       "kind": "theorem",
       "identity": "fam_packet",
       "canonical": "https://uuidna.com/theorem/fam_packet",
-      "address": "846e41db-a5a4-865b-bfd4-973a3590a58d",
-      "handle": "846e41db",
-      "hexbitDoor": "https://uuidna.com/846e41db"
+      "address": "386f6792-2503-8964-b6f2-a1853251e794",
+      "handle": "386f6792",
+      "hexbitDoor": "https://uuidna.com/386f6792"
     },
     {
       "route": "/theorem/fam_pagination",
@@ -33343,18 +33343,18 @@
       "kind": "theorem",
       "identity": "fam_painting",
       "canonical": "https://uuidna.com/theorem/fam_painting",
-      "address": "ff1655de-1288-867f-8d20-c9bd081a7c7e",
-      "handle": "ff1655de",
-      "hexbitDoor": "https://uuidna.com/ff1655de"
+      "address": "e43153a1-0860-8352-ae70-c85f1e45ab22",
+      "handle": "e43153a1",
+      "hexbitDoor": "https://uuidna.com/e43153a1"
     },
     {
       "route": "/theorem/fam_paleoclimate",
       "kind": "theorem",
       "identity": "fam_paleoclimate",
       "canonical": "https://uuidna.com/theorem/fam_paleoclimate",
-      "address": "8ac2e0c7-574d-8b52-892f-559c8765c25a",
-      "handle": "8ac2e0c7",
-      "hexbitDoor": "https://uuidna.com/8ac2e0c7"
+      "address": "6c628c32-0bd6-849f-a5d4-817ce19c944c",
+      "handle": "6c628c32",
+      "hexbitDoor": "https://uuidna.com/6c628c32"
     },
     {
       "route": "/theorem/fam_paleography",
@@ -33388,18 +33388,18 @@
       "kind": "theorem",
       "identity": "fam_parable",
       "canonical": "https://uuidna.com/theorem/fam_parable",
-      "address": "8114000e-3511-8bdc-9475-0d5f38346468",
-      "handle": "8114000e",
-      "hexbitDoor": "https://uuidna.com/8114000e"
+      "address": "d3b7b074-c040-85ae-9ce9-ef8c533d9f17",
+      "handle": "d3b7b074",
+      "hexbitDoor": "https://uuidna.com/d3b7b074"
     },
     {
       "route": "/theorem/fam_parallax",
       "kind": "theorem",
       "identity": "fam_parallax",
       "canonical": "https://uuidna.com/theorem/fam_parallax",
-      "address": "df5e51d4-1b6a-8f8d-beff-3d3f4f83fffe",
-      "handle": "df5e51d4",
-      "hexbitDoor": "https://uuidna.com/df5e51d4"
+      "address": "bca5e4dc-d088-8367-9958-ed936cfa0efc",
+      "handle": "bca5e4dc",
+      "hexbitDoor": "https://uuidna.com/bca5e4dc"
     },
     {
       "route": "/theorem/fam_parasitology",
@@ -33478,9 +33478,9 @@
       "kind": "theorem",
       "identity": "fam_pathogen",
       "canonical": "https://uuidna.com/theorem/fam_pathogen",
-      "address": "c7300c1b-932a-89bd-a111-d13b3198d164",
-      "handle": "c7300c1b",
-      "hexbitDoor": "https://uuidna.com/c7300c1b"
+      "address": "78a8a73b-9c66-84dd-be1a-cd8c80a634ea",
+      "handle": "78a8a73b",
+      "hexbitDoor": "https://uuidna.com/78a8a73b"
     },
     {
       "route": "/theorem/fam_pathology",
@@ -33541,9 +33541,9 @@
       "kind": "theorem",
       "identity": "fam_payroll",
       "canonical": "https://uuidna.com/theorem/fam_payroll",
-      "address": "18002948-e805-8438-9fbf-57eda3fa280a",
-      "handle": "18002948",
-      "hexbitDoor": "https://uuidna.com/18002948"
+      "address": "c009c95f-f65e-81b1-bbc1-328a686709b9",
+      "handle": "c009c95f",
+      "hexbitDoor": "https://uuidna.com/c009c95f"
     },
     {
       "route": "/theorem/fam_pedagogy",
@@ -33577,18 +33577,18 @@
       "kind": "theorem",
       "identity": "fam_pendulum",
       "canonical": "https://uuidna.com/theorem/fam_pendulum",
-      "address": "a300eb07-30e7-8253-afeb-f7f1f743f4b3",
-      "handle": "a300eb07",
-      "hexbitDoor": "https://uuidna.com/a300eb07"
+      "address": "54ed492f-73dc-8043-987b-81be5aee3ecf",
+      "handle": "54ed492f",
+      "hexbitDoor": "https://uuidna.com/54ed492f"
     },
     {
       "route": "/theorem/fam_pentomino",
       "kind": "theorem",
       "identity": "fam_pentomino",
       "canonical": "https://uuidna.com/theorem/fam_pentomino",
-      "address": "1843b55b-7640-847b-8ba2-a13c3ffbb237",
-      "handle": "1843b55b",
-      "hexbitDoor": "https://uuidna.com/1843b55b"
+      "address": "2cc9d7f9-15d0-81f2-8f0c-5e84c54ac08b",
+      "handle": "2cc9d7f9",
+      "hexbitDoor": "https://uuidna.com/2cc9d7f9"
     },
     {
       "route": "/theorem/fam_perception",
@@ -33694,9 +33694,9 @@
       "kind": "theorem",
       "identity": "fam_phenomenology",
       "canonical": "https://uuidna.com/theorem/fam_phenomenology",
-      "address": "1186cb76-6533-87c5-bee7-b98c61b3ecac",
-      "handle": "1186cb76",
-      "hexbitDoor": "https://uuidna.com/1186cb76"
+      "address": "f21d9345-3cd8-88c2-a488-55968f273823",
+      "handle": "f21d9345",
+      "hexbitDoor": "https://uuidna.com/f21d9345"
     },
     {
       "route": "/theorem/fam_philosophy",
@@ -33847,9 +33847,9 @@
       "kind": "theorem",
       "identity": "fam_pilgrimage",
       "canonical": "https://uuidna.com/theorem/fam_pilgrimage",
-      "address": "43c92288-9962-80ac-8237-568b47118959",
-      "handle": "43c92288",
-      "hexbitDoor": "https://uuidna.com/43c92288"
+      "address": "5a3fa0e3-5b10-8351-b703-b2465f5bba4a",
+      "handle": "5a3fa0e3",
+      "hexbitDoor": "https://uuidna.com/5a3fa0e3"
     },
     {
       "route": "/theorem/fam_pipeline",
@@ -33865,18 +33865,18 @@
       "kind": "theorem",
       "identity": "fam_piston",
       "canonical": "https://uuidna.com/theorem/fam_piston",
-      "address": "4a6b658c-3f3e-890e-9a13-b2e61a1e6fcf",
-      "handle": "4a6b658c",
-      "hexbitDoor": "https://uuidna.com/4a6b658c"
+      "address": "6fde894f-d1bb-882f-b730-36714bb51464",
+      "handle": "6fde894f",
+      "hexbitDoor": "https://uuidna.com/6fde894f"
     },
     {
       "route": "/theorem/fam_planet",
       "kind": "theorem",
       "identity": "fam_planet",
       "canonical": "https://uuidna.com/theorem/fam_planet",
-      "address": "4a1355c2-30fc-8eb4-b000-72d3e05b77fc",
-      "handle": "4a1355c2",
-      "hexbitDoor": "https://uuidna.com/4a1355c2"
+      "address": "3d80e4d7-85fb-8143-976a-2533dcb1cc42",
+      "handle": "3d80e4d7",
+      "hexbitDoor": "https://uuidna.com/3d80e4d7"
     },
     {
       "route": "/theorem/fam_planetology",
@@ -33910,9 +33910,9 @@
       "kind": "theorem",
       "identity": "fam_podcasting",
       "canonical": "https://uuidna.com/theorem/fam_podcasting",
-      "address": "8c8dfa01-1e1a-8cd6-a55d-bd22ac8414b1",
-      "handle": "8c8dfa01",
-      "hexbitDoor": "https://uuidna.com/8c8dfa01"
+      "address": "27925dc9-29ed-8451-a899-c37fe3ca6908",
+      "handle": "27925dc9",
+      "hexbitDoor": "https://uuidna.com/27925dc9"
     },
     {
       "route": "/theorem/fam_podiatry",
@@ -33973,9 +33973,9 @@
       "kind": "theorem",
       "identity": "fam_polymer",
       "canonical": "https://uuidna.com/theorem/fam_polymer",
-      "address": "b9ee3303-5092-8aa4-b121-ba15a43957eb",
-      "handle": "b9ee3303",
-      "hexbitDoor": "https://uuidna.com/b9ee3303"
+      "address": "e4db0e44-c379-8638-9175-a51f724c21e5",
+      "handle": "e4db0e44",
+      "hexbitDoor": "https://uuidna.com/e4db0e44"
     },
     {
       "route": "/theorem/fam_polymers",
@@ -34108,18 +34108,18 @@
       "kind": "theorem",
       "identity": "fam_prime",
       "canonical": "https://uuidna.com/theorem/fam_prime",
-      "address": "3624bf9d-2192-8426-9a66-a8a3e04d2ed9",
-      "handle": "3624bf9d",
-      "hexbitDoor": "https://uuidna.com/3624bf9d"
+      "address": "2a6c15ea-4d7a-840a-8a1a-9968e81cbbdc",
+      "handle": "2a6c15ea",
+      "hexbitDoor": "https://uuidna.com/2a6c15ea"
     },
     {
       "route": "/theorem/fam_printmaking",
       "kind": "theorem",
       "identity": "fam_printmaking",
       "canonical": "https://uuidna.com/theorem/fam_printmaking",
-      "address": "50d373cb-08ee-8612-a719-1570de8eb4b2",
-      "handle": "50d373cb",
-      "hexbitDoor": "https://uuidna.com/50d373cb"
+      "address": "b8f2f5f9-1157-8b63-9a06-16a7373d813d",
+      "handle": "b8f2f5f9",
+      "hexbitDoor": "https://uuidna.com/b8f2f5f9"
     },
     {
       "route": "/theorem/fam_probability",
@@ -34234,9 +34234,9 @@
       "kind": "theorem",
       "identity": "fam_protein",
       "canonical": "https://uuidna.com/theorem/fam_protein",
-      "address": "61c53dd0-0bff-8b7e-a93c-4b10fbb4c593",
-      "handle": "61c53dd0",
-      "hexbitDoor": "https://uuidna.com/61c53dd0"
+      "address": "95c993ea-0ae8-8987-ae7e-5da9d3c6afbb",
+      "handle": "95c993ea",
+      "hexbitDoor": "https://uuidna.com/95c993ea"
     },
     {
       "route": "/theorem/fam_proteomics",
@@ -34252,9 +34252,9 @@
       "kind": "theorem",
       "identity": "fam_protocol",
       "canonical": "https://uuidna.com/theorem/fam_protocol",
-      "address": "8e49a808-7b1c-85a1-81eb-90832adaec31",
-      "handle": "8e49a808",
-      "hexbitDoor": "https://uuidna.com/8e49a808"
+      "address": "bcbd7367-e0a8-8d33-93ba-be7655d5772b",
+      "handle": "bcbd7367",
+      "hexbitDoor": "https://uuidna.com/bcbd7367"
     },
     {
       "route": "/theorem/fam_prototyping",
@@ -34279,9 +34279,9 @@
       "kind": "theorem",
       "identity": "fam_psalmody",
       "canonical": "https://uuidna.com/theorem/fam_psalmody",
-      "address": "6988d0ee-e52d-8076-b3e8-ed8ada450d70",
-      "handle": "6988d0ee",
-      "hexbitDoor": "https://uuidna.com/6988d0ee"
+      "address": "5caacd50-8147-8aec-ae44-d5f81bef0754",
+      "handle": "5caacd50",
+      "hexbitDoor": "https://uuidna.com/5caacd50"
     },
     {
       "route": "/theorem/fam_psu",
@@ -34351,9 +34351,9 @@
       "kind": "theorem",
       "identity": "fam_pulley",
       "canonical": "https://uuidna.com/theorem/fam_pulley",
-      "address": "be7066f9-3903-879e-a371-18d629f783af",
-      "handle": "be7066f9",
-      "hexbitDoor": "https://uuidna.com/be7066f9"
+      "address": "29edb8ff-bc88-8562-b43d-5c45fa7748dc",
+      "handle": "29edb8ff",
+      "hexbitDoor": "https://uuidna.com/29edb8ff"
     },
     {
       "route": "/theorem/fam_pulmonology",
@@ -34387,27 +34387,27 @@
       "kind": "theorem",
       "identity": "fam_puppetry",
       "canonical": "https://uuidna.com/theorem/fam_puppetry",
-      "address": "941e6a3f-681e-85ee-8558-5ef8e363d755",
-      "handle": "941e6a3f",
-      "hexbitDoor": "https://uuidna.com/941e6a3f"
+      "address": "beb45e08-dc46-8cd8-ad63-b13b22dc731f",
+      "handle": "beb45e08",
+      "hexbitDoor": "https://uuidna.com/beb45e08"
     },
     {
       "route": "/theorem/fam_pwm",
       "kind": "theorem",
       "identity": "fam_pwm",
       "canonical": "https://uuidna.com/theorem/fam_pwm",
-      "address": "551bb3da-47fb-8514-afde-ae75c8a6b155",
-      "handle": "551bb3da",
-      "hexbitDoor": "https://uuidna.com/551bb3da"
+      "address": "2a1b0632-0088-8d9f-b6fb-4df5ed4a0c63",
+      "handle": "2a1b0632",
+      "hexbitDoor": "https://uuidna.com/2a1b0632"
     },
     {
       "route": "/theorem/fam_qsec",
       "kind": "theorem",
       "identity": "fam_qsec",
       "canonical": "https://uuidna.com/theorem/fam_qsec",
-      "address": "661ec8ba-0451-8d74-bec3-95337d6cb6c9",
-      "handle": "661ec8ba",
-      "hexbitDoor": "https://uuidna.com/661ec8ba"
+      "address": "7ca4697d-ae0a-8e58-b218-a4751924718c",
+      "handle": "7ca4697d",
+      "hexbitDoor": "https://uuidna.com/7ca4697d"
     },
     {
       "route": "/theorem/fam_quality",
@@ -34423,18 +34423,18 @@
       "kind": "theorem",
       "identity": "fam_quantization",
       "canonical": "https://uuidna.com/theorem/fam_quantization",
-      "address": "32a7f770-e5ce-8ef6-baac-04a9937dd421",
-      "handle": "32a7f770",
-      "hexbitDoor": "https://uuidna.com/32a7f770"
+      "address": "4b4eccfe-2cf7-86ce-a59c-d5113194512c",
+      "handle": "4b4eccfe",
+      "hexbitDoor": "https://uuidna.com/4b4eccfe"
     },
     {
       "route": "/theorem/fam_quantum",
       "kind": "theorem",
       "identity": "fam_quantum",
       "canonical": "https://uuidna.com/theorem/fam_quantum",
-      "address": "997247cf-1280-84c5-8c10-bd762aa3db44",
-      "handle": "997247cf",
-      "hexbitDoor": "https://uuidna.com/997247cf"
+      "address": "112239ca-0592-816c-b6ba-960d1eb7cfcf",
+      "handle": "112239ca",
+      "hexbitDoor": "https://uuidna.com/112239ca"
     },
     {
       "route": "/theorem/fam_query",
@@ -34450,9 +34450,9 @@
       "kind": "theorem",
       "identity": "fam_queue",
       "canonical": "https://uuidna.com/theorem/fam_queue",
-      "address": "3bbbd451-372b-8134-952e-762e359d3424",
-      "handle": "3bbbd451",
-      "hexbitDoor": "https://uuidna.com/3bbbd451"
+      "address": "97dd613d-7cd4-80df-a317-065a852651ae",
+      "handle": "97dd613d",
+      "hexbitDoor": "https://uuidna.com/97dd613d"
     },
     {
       "route": "/theorem/fam_queueing",
@@ -34477,9 +34477,9 @@
       "kind": "theorem",
       "identity": "fam_radar",
       "canonical": "https://uuidna.com/theorem/fam_radar",
-      "address": "fd814e7e-e110-8ea6-9c5a-bc09447237a2",
-      "handle": "fd814e7e",
-      "hexbitDoor": "https://uuidna.com/fd814e7e"
+      "address": "8a0cded5-1929-8493-bcc8-6cd4df03901d",
+      "handle": "8a0cded5",
+      "hexbitDoor": "https://uuidna.com/8a0cded5"
     },
     {
       "route": "/theorem/fam_radiology",
@@ -34558,9 +34558,9 @@
       "kind": "theorem",
       "identity": "fam_rationalism",
       "canonical": "https://uuidna.com/theorem/fam_rationalism",
-      "address": "788c8223-0080-8308-9ee9-b322b518b563",
-      "handle": "788c8223",
-      "hexbitDoor": "https://uuidna.com/788c8223"
+      "address": "72deaa66-72e2-832c-b1e6-d0c190175153",
+      "handle": "72deaa66",
+      "hexbitDoor": "https://uuidna.com/72deaa66"
     },
     {
       "route": "/theorem/fam_ray",
@@ -34576,9 +34576,9 @@
       "kind": "theorem",
       "identity": "fam_readability",
       "canonical": "https://uuidna.com/theorem/fam_readability",
-      "address": "e241bf52-69bf-8941-b182-d172e6a435f5",
-      "handle": "e241bf52",
-      "hexbitDoor": "https://uuidna.com/e241bf52"
+      "address": "98b5aae9-c568-8515-a7c3-fc41e50aa4ff",
+      "handle": "98b5aae9",
+      "hexbitDoor": "https://uuidna.com/98b5aae9"
     },
     {
       "route": "/theorem/fam_realestate",
@@ -34603,9 +34603,9 @@
       "kind": "theorem",
       "identity": "fam_receipts",
       "canonical": "https://uuidna.com/theorem/fam_receipts",
-      "address": "8fe07ee9-5aa6-83bf-a0c1-0b389405be23",
-      "handle": "8fe07ee9",
-      "hexbitDoor": "https://uuidna.com/8fe07ee9"
+      "address": "4c255678-3a87-806b-8545-d775b22c8c0f",
+      "handle": "4c255678",
+      "hexbitDoor": "https://uuidna.com/4c255678"
     },
     {
       "route": "/theorem/fam_receivables",
@@ -34639,9 +34639,9 @@
       "kind": "theorem",
       "identity": "fam_rectifier",
       "canonical": "https://uuidna.com/theorem/fam_rectifier",
-      "address": "17a60f70-75c4-807d-ad49-532e07bb648c",
-      "handle": "17a60f70",
-      "hexbitDoor": "https://uuidna.com/17a60f70"
+      "address": "c3c6edf7-d72d-856e-831f-f42b5cf854d4",
+      "handle": "c3c6edf7",
+      "hexbitDoor": "https://uuidna.com/c3c6edf7"
     },
     {
       "route": "/theorem/fam_rectifiers",
@@ -34702,9 +34702,9 @@
       "kind": "theorem",
       "identity": "fam_refrigeration",
       "canonical": "https://uuidna.com/theorem/fam_refrigeration",
-      "address": "66cc46a9-8a5a-8c12-9d26-1d061f710ca7",
-      "handle": "66cc46a9",
-      "hexbitDoor": "https://uuidna.com/66cc46a9"
+      "address": "c5614656-23ed-830b-a3ed-58e2055e7eec",
+      "handle": "c5614656",
+      "hexbitDoor": "https://uuidna.com/c5614656"
     },
     {
       "route": "/theorem/fam_regression",
@@ -34738,9 +34738,9 @@
       "kind": "theorem",
       "identity": "fam_relativity",
       "canonical": "https://uuidna.com/theorem/fam_relativity",
-      "address": "0dd4cbb0-7b1b-899c-bde4-d5b76b90a82b",
-      "handle": "0dd4cbb0",
-      "hexbitDoor": "https://uuidna.com/0dd4cbb0"
+      "address": "7bbe634b-6b77-8e71-83a2-00b56e39fccd",
+      "handle": "7bbe634b",
+      "hexbitDoor": "https://uuidna.com/7bbe634b"
     },
     {
       "route": "/theorem/fam_reliability",
@@ -34810,9 +34810,9 @@
       "kind": "theorem",
       "identity": "fam_responsive",
       "canonical": "https://uuidna.com/theorem/fam_responsive",
-      "address": "936b1e3a-d9e0-8675-95d7-bcb0e70aabc5",
-      "handle": "936b1e3a",
-      "hexbitDoor": "https://uuidna.com/936b1e3a"
+      "address": "cf6dbf93-2641-89e9-b080-4fb2a9f3395f",
+      "handle": "cf6dbf93",
+      "hexbitDoor": "https://uuidna.com/cf6dbf93"
     },
     {
       "route": "/theorem/fam_rest",
@@ -34909,9 +34909,9 @@
       "kind": "theorem",
       "identity": "fam_roasting",
       "canonical": "https://uuidna.com/theorem/fam_roasting",
-      "address": "4ccab9c7-b2c9-89a1-9800-cee5290bae04",
-      "handle": "4ccab9c7",
-      "hexbitDoor": "https://uuidna.com/4ccab9c7"
+      "address": "73319187-2182-8229-98aa-89d56927ac60",
+      "handle": "73319187",
+      "hexbitDoor": "https://uuidna.com/73319187"
     },
     {
       "route": "/theorem/fam_robotics",
@@ -34936,9 +34936,9 @@
       "kind": "theorem",
       "identity": "fam_rotation",
       "canonical": "https://uuidna.com/theorem/fam_rotation",
-      "address": "6483ed51-8e06-8fb4-b45c-651ecc5f22c3",
-      "handle": "6483ed51",
-      "hexbitDoor": "https://uuidna.com/6483ed51"
+      "address": "9ede33c8-44bd-8647-b51a-4c47ea762014",
+      "handle": "9ede33c8",
+      "hexbitDoor": "https://uuidna.com/9ede33c8"
     },
     {
       "route": "/theorem/fam_route",
@@ -34954,9 +34954,9 @@
       "kind": "theorem",
       "identity": "fam_router",
       "canonical": "https://uuidna.com/theorem/fam_router",
-      "address": "457d163c-cfc0-87dd-aeef-1d9be6f177d6",
-      "handle": "457d163c",
-      "hexbitDoor": "https://uuidna.com/457d163c"
+      "address": "a10296eb-3ae6-8c4b-9674-15ac00cf878c",
+      "handle": "a10296eb",
+      "hexbitDoor": "https://uuidna.com/a10296eb"
     },
     {
       "route": "/theorem/fam_routing",
@@ -34972,9 +34972,9 @@
       "kind": "theorem",
       "identity": "fam_rubik",
       "canonical": "https://uuidna.com/theorem/fam_rubik",
-      "address": "bc1993ce-fb71-873b-a3f5-73397e302fac",
-      "handle": "bc1993ce",
-      "hexbitDoor": "https://uuidna.com/bc1993ce"
+      "address": "50c80754-a7a3-8e67-9476-8757936b0e8c",
+      "handle": "50c80754",
+      "hexbitDoor": "https://uuidna.com/50c80754"
     },
     {
       "route": "/theorem/fam_rule",
@@ -34990,9 +34990,9 @@
       "kind": "theorem",
       "identity": "fam_runes",
       "canonical": "https://uuidna.com/theorem/fam_runes",
-      "address": "a9bc5c6b-f575-8854-bdc3-c5b152a3500a",
-      "handle": "a9bc5c6b",
-      "hexbitDoor": "https://uuidna.com/a9bc5c6b"
+      "address": "2b3e0548-f615-82dc-a583-7c86834a843d",
+      "handle": "2b3e0548",
+      "hexbitDoor": "https://uuidna.com/2b3e0548"
     },
     {
       "route": "/theorem/fam_safety",
@@ -35035,9 +35035,9 @@
       "kind": "theorem",
       "identity": "fam_satellite",
       "canonical": "https://uuidna.com/theorem/fam_satellite",
-      "address": "88a40791-9a4c-8282-aa88-c46ab08b09b4",
-      "handle": "88a40791",
-      "hexbitDoor": "https://uuidna.com/88a40791"
+      "address": "6404eb24-1cf5-8118-aa51-e7a45b3b141b",
+      "handle": "6404eb24",
+      "hexbitDoor": "https://uuidna.com/6404eb24"
     },
     {
       "route": "/theorem/fam_savings",
@@ -35080,27 +35080,27 @@
       "kind": "theorem",
       "identity": "fam_scholasticism",
       "canonical": "https://uuidna.com/theorem/fam_scholasticism",
-      "address": "d52e2b6b-e12c-8b9f-a44e-01de7d03b5e2",
-      "handle": "d52e2b6b",
-      "hexbitDoor": "https://uuidna.com/d52e2b6b"
+      "address": "d95d5725-6a9c-8c32-81ea-2ef4787acec5",
+      "handle": "d95d5725",
+      "hexbitDoor": "https://uuidna.com/d95d5725"
     },
     {
       "route": "/theorem/fam_science",
       "kind": "theorem",
       "identity": "fam_science",
       "canonical": "https://uuidna.com/theorem/fam_science",
-      "address": "5be2538c-712e-87b1-8f0c-e348f458305f",
-      "handle": "5be2538c",
-      "hexbitDoor": "https://uuidna.com/5be2538c"
+      "address": "f595c0fe-6d30-8cb4-803e-6324cf09007a",
+      "handle": "f595c0fe",
+      "hexbitDoor": "https://uuidna.com/f595c0fe"
     },
     {
       "route": "/theorem/fam_scrabble",
       "kind": "theorem",
       "identity": "fam_scrabble",
       "canonical": "https://uuidna.com/theorem/fam_scrabble",
-      "address": "4d61858e-794f-8041-8acc-8fc434c95115",
-      "handle": "4d61858e",
-      "hexbitDoor": "https://uuidna.com/4d61858e"
+      "address": "36d32545-4273-8455-a2d9-940d1b4c2351",
+      "handle": "36d32545",
+      "hexbitDoor": "https://uuidna.com/36d32545"
     },
     {
       "route": "/theorem/fam_screening",
@@ -35116,9 +35116,9 @@
       "kind": "theorem",
       "identity": "fam_screenwriting",
       "canonical": "https://uuidna.com/theorem/fam_screenwriting",
-      "address": "c49b3033-7840-8f3d-be3e-c271fcff8f90",
-      "handle": "c49b3033",
-      "hexbitDoor": "https://uuidna.com/c49b3033"
+      "address": "2bb601da-41d5-85b1-bdbc-96968c128793",
+      "handle": "2bb601da",
+      "hexbitDoor": "https://uuidna.com/2bb601da"
     },
     {
       "route": "/theorem/fam_scripture",
@@ -35170,18 +35170,18 @@
       "kind": "theorem",
       "identity": "fam_sedimentology",
       "canonical": "https://uuidna.com/theorem/fam_sedimentology",
-      "address": "7ce4698c-a54e-89c0-b874-c15b31962544",
-      "handle": "7ce4698c",
-      "hexbitDoor": "https://uuidna.com/7ce4698c"
+      "address": "ca803a49-f91e-8bae-a475-623bceb0e47d",
+      "handle": "ca803a49",
+      "hexbitDoor": "https://uuidna.com/ca803a49"
     },
     {
       "route": "/theorem/fam_seismology",
       "kind": "theorem",
       "identity": "fam_seismology",
       "canonical": "https://uuidna.com/theorem/fam_seismology",
-      "address": "cf9ad773-cb59-88d4-b70f-ddd134a265b3",
-      "handle": "cf9ad773",
-      "hexbitDoor": "https://uuidna.com/cf9ad773"
+      "address": "2974400c-1b3f-8e1e-8f45-b14dca10a95b",
+      "handle": "2974400c",
+      "hexbitDoor": "https://uuidna.com/2974400c"
     },
     {
       "route": "/theorem/fam_semantics",
@@ -35197,9 +35197,9 @@
       "kind": "theorem",
       "identity": "fam_semiconductor",
       "canonical": "https://uuidna.com/theorem/fam_semiconductor",
-      "address": "b80e9052-6084-817e-8aa9-1aa6926e0ee0",
-      "handle": "b80e9052",
-      "hexbitDoor": "https://uuidna.com/b80e9052"
+      "address": "1d512edb-4d03-8012-af0e-cbc2a72cec7e",
+      "handle": "1d512edb",
+      "hexbitDoor": "https://uuidna.com/1d512edb"
     },
     {
       "route": "/theorem/fam_semiconductors",
@@ -35215,9 +35215,9 @@
       "kind": "theorem",
       "identity": "fam_semiotics",
       "canonical": "https://uuidna.com/theorem/fam_semiotics",
-      "address": "4a093c84-704c-8ae9-8157-40e104dbd6df",
-      "handle": "4a093c84",
-      "hexbitDoor": "https://uuidna.com/4a093c84"
+      "address": "09e5570e-f626-81dd-925d-9bbaf768daa3",
+      "handle": "09e5570e",
+      "hexbitDoor": "https://uuidna.com/09e5570e"
     },
     {
       "route": "/theorem/fam_sentence",
@@ -35278,9 +35278,9 @@
       "kind": "theorem",
       "identity": "fam_shamanism",
       "canonical": "https://uuidna.com/theorem/fam_shamanism",
-      "address": "8ef43b6c-b5cc-8219-8b4d-b1e4784b7985",
-      "handle": "8ef43b6c",
-      "hexbitDoor": "https://uuidna.com/8ef43b6c"
+      "address": "f6413ae4-8378-87c0-a5ee-21a526e60f5e",
+      "handle": "f6413ae4",
+      "hexbitDoor": "https://uuidna.com/f6413ae4"
     },
     {
       "route": "/theorem/fam_sharding",
@@ -35296,9 +35296,9 @@
       "kind": "theorem",
       "identity": "fam_shinto",
       "canonical": "https://uuidna.com/theorem/fam_shinto",
-      "address": "9f5c8190-83fa-88ec-9442-95eb939a97d6",
-      "handle": "9f5c8190",
-      "hexbitDoor": "https://uuidna.com/9f5c8190"
+      "address": "c9510dc4-60ad-840b-ae53-87d6afed44c6",
+      "handle": "c9510dc4",
+      "hexbitDoor": "https://uuidna.com/c9510dc4"
     },
     {
       "route": "/theorem/fam_shipping",
@@ -35314,18 +35314,18 @@
       "kind": "theorem",
       "identity": "fam_shogi",
       "canonical": "https://uuidna.com/theorem/fam_shogi",
-      "address": "6cee4d84-8c45-8801-af7f-5b41cae2f12e",
-      "handle": "6cee4d84",
-      "hexbitDoor": "https://uuidna.com/6cee4d84"
+      "address": "73c1967a-ffc7-8712-a163-3e58cd8fef95",
+      "handle": "73c1967a",
+      "hexbitDoor": "https://uuidna.com/73c1967a"
     },
     {
       "route": "/theorem/fam_shorthand",
       "kind": "theorem",
       "identity": "fam_shorthand",
       "canonical": "https://uuidna.com/theorem/fam_shorthand",
-      "address": "06d00c6d-bfa1-8ce9-b171-37cd6c2379a4",
-      "handle": "06d00c6d",
-      "hexbitDoor": "https://uuidna.com/06d00c6d"
+      "address": "f756cdff-1b17-8ea4-97e6-55d9042017bd",
+      "handle": "f756cdff",
+      "hexbitDoor": "https://uuidna.com/f756cdff"
     },
     {
       "route": "/theorem/fam_signaling",
@@ -35341,9 +35341,9 @@
       "kind": "theorem",
       "identity": "fam_sikhism",
       "canonical": "https://uuidna.com/theorem/fam_sikhism",
-      "address": "1e036bab-9376-845f-806e-fafa271a40d4",
-      "handle": "1e036bab",
-      "hexbitDoor": "https://uuidna.com/1e036bab"
+      "address": "804d76af-be08-88fb-9cbe-5067807d0c91",
+      "handle": "804d76af",
+      "hexbitDoor": "https://uuidna.com/804d76af"
     },
     {
       "route": "/theorem/fam_silage",
@@ -35467,9 +35467,9 @@
       "kind": "theorem",
       "identity": "fam_socket",
       "canonical": "https://uuidna.com/theorem/fam_socket",
-      "address": "5bb8c35e-7682-8dad-b60d-67c00b6fd99b",
-      "handle": "5bb8c35e",
-      "hexbitDoor": "https://uuidna.com/5bb8c35e"
+      "address": "1e1c79f8-cb76-8152-b731-56af2459cb98",
+      "handle": "1e1c79f8",
+      "hexbitDoor": "https://uuidna.com/1e1c79f8"
     },
     {
       "route": "/theorem/fam_software",
@@ -35494,18 +35494,18 @@
       "kind": "theorem",
       "identity": "fam_solar",
       "canonical": "https://uuidna.com/theorem/fam_solar",
-      "address": "731b79dd-1378-8cc4-9794-d5b974c511e7",
-      "handle": "731b79dd",
-      "hexbitDoor": "https://uuidna.com/731b79dd"
+      "address": "9b6ab6ef-15dd-8dd7-9312-4782d4137183",
+      "handle": "9b6ab6ef",
+      "hexbitDoor": "https://uuidna.com/9b6ab6ef"
     },
     {
       "route": "/theorem/fam_solarpower",
       "kind": "theorem",
       "identity": "fam_solarpower",
       "canonical": "https://uuidna.com/theorem/fam_solarpower",
-      "address": "98cd430d-b5ba-8bd9-9054-a7068f4f49d1",
-      "handle": "98cd430d",
-      "hexbitDoor": "https://uuidna.com/98cd430d"
+      "address": "a615ab39-1087-8c72-9da6-255731a90d87",
+      "handle": "a615ab39",
+      "hexbitDoor": "https://uuidna.com/a615ab39"
     },
     {
       "route": "/theorem/fam_solid",
@@ -35530,9 +35530,9 @@
       "kind": "theorem",
       "identity": "fam_solvent",
       "canonical": "https://uuidna.com/theorem/fam_solvent",
-      "address": "912da867-50d7-857c-951f-db6c8d7a0399",
-      "handle": "912da867",
-      "hexbitDoor": "https://uuidna.com/912da867"
+      "address": "71b21782-fe56-83e2-9176-cd8e57fbeaa2",
+      "handle": "71b21782",
+      "hexbitDoor": "https://uuidna.com/71b21782"
     },
     {
       "route": "/theorem/fam_sonography",
@@ -35548,18 +35548,18 @@
       "kind": "theorem",
       "identity": "fam_sort",
       "canonical": "https://uuidna.com/theorem/fam_sort",
-      "address": "bc22a9e8-b617-8402-843a-8bb9363011d0",
-      "handle": "bc22a9e8",
-      "hexbitDoor": "https://uuidna.com/bc22a9e8"
+      "address": "161bc024-49ff-8821-992a-c40bc94bff70",
+      "handle": "161bc024",
+      "hexbitDoor": "https://uuidna.com/161bc024"
     },
     {
       "route": "/theorem/fam_sounddesign",
       "kind": "theorem",
       "identity": "fam_sounddesign",
       "canonical": "https://uuidna.com/theorem/fam_sounddesign",
-      "address": "b5b96dea-43b3-898b-9e96-50099a638132",
-      "handle": "b5b96dea",
-      "hexbitDoor": "https://uuidna.com/b5b96dea"
+      "address": "2816e138-1452-8bae-9521-3e07fb66b15c",
+      "handle": "2816e138",
+      "hexbitDoor": "https://uuidna.com/2816e138"
     },
     {
       "route": "/theorem/fam_sourcing",
@@ -35575,9 +35575,9 @@
       "kind": "theorem",
       "identity": "fam_spaceflight",
       "canonical": "https://uuidna.com/theorem/fam_spaceflight",
-      "address": "823fa66a-64e9-8a10-8535-c301191afa50",
-      "handle": "823fa66a",
-      "hexbitDoor": "https://uuidna.com/823fa66a"
+      "address": "210f69b3-2760-88c7-ae28-5a52f2b90d24",
+      "handle": "210f69b3",
+      "hexbitDoor": "https://uuidna.com/210f69b3"
     },
     {
       "route": "/theorem/fam_spectroscopy",
@@ -35638,9 +35638,9 @@
       "kind": "theorem",
       "identity": "fam_spring",
       "canonical": "https://uuidna.com/theorem/fam_spring",
-      "address": "34cd256c-ee8f-8b95-9e9b-a26c3ad72bf2",
-      "handle": "34cd256c",
-      "hexbitDoor": "https://uuidna.com/34cd256c"
+      "address": "1bd5f4f8-79e0-89a4-97c7-e4815f1550e2",
+      "handle": "1bd5f4f8",
+      "hexbitDoor": "https://uuidna.com/1bd5f4f8"
     },
     {
       "route": "/theorem/fam_sprint",
@@ -35701,9 +35701,9 @@
       "kind": "theorem",
       "identity": "fam_star",
       "canonical": "https://uuidna.com/theorem/fam_star",
-      "address": "944d144b-8019-8670-b73c-baf355a54a43",
-      "handle": "944d144b",
-      "hexbitDoor": "https://uuidna.com/944d144b"
+      "address": "8e7b7d76-48f4-89d0-9d8d-fd0bf95655b7",
+      "handle": "8e7b7d76",
+      "hexbitDoor": "https://uuidna.com/8e7b7d76"
     },
     {
       "route": "/theorem/fam_state",
@@ -35782,18 +35782,18 @@
       "kind": "theorem",
       "identity": "fam_stoichiometry",
       "canonical": "https://uuidna.com/theorem/fam_stoichiometry",
-      "address": "c1ea1831-9050-8b0d-831a-c51771646ed9",
-      "handle": "c1ea1831",
-      "hexbitDoor": "https://uuidna.com/c1ea1831"
+      "address": "bb24e275-8434-8995-a32e-066efcf8dd18",
+      "handle": "bb24e275",
+      "hexbitDoor": "https://uuidna.com/bb24e275"
     },
     {
       "route": "/theorem/fam_stoicism",
       "kind": "theorem",
       "identity": "fam_stoicism",
       "canonical": "https://uuidna.com/theorem/fam_stoicism",
-      "address": "df7c593b-6435-8545-9413-a9696062e995",
-      "handle": "df7c593b",
-      "hexbitDoor": "https://uuidna.com/df7c593b"
+      "address": "917bc0a1-b3f8-81b4-8a0c-bf902cd51354",
+      "handle": "917bc0a1",
+      "hexbitDoor": "https://uuidna.com/917bc0a1"
     },
     {
       "route": "/theorem/fam_storage",
@@ -35818,9 +35818,9 @@
       "kind": "theorem",
       "identity": "fam_straingauge",
       "canonical": "https://uuidna.com/theorem/fam_straingauge",
-      "address": "ca767547-a3e2-8568-ac19-8d527c89b76f",
-      "handle": "ca767547",
-      "hexbitDoor": "https://uuidna.com/ca767547"
+      "address": "2b223d4b-54a1-8d6d-a853-e56cae3f6a80",
+      "handle": "2b223d4b",
+      "hexbitDoor": "https://uuidna.com/2b223d4b"
     },
     {
       "route": "/theorem/fam_stratigraphy",
@@ -35836,9 +35836,9 @@
       "kind": "theorem",
       "identity": "fam_stream",
       "canonical": "https://uuidna.com/theorem/fam_stream",
-      "address": "b51a02b1-b299-8078-bdfc-e9eeff06426a",
-      "handle": "b51a02b1",
-      "hexbitDoor": "https://uuidna.com/b51a02b1"
+      "address": "4357821f-dcee-8556-ad41-8ec48cf1fe2b",
+      "handle": "4357821f",
+      "hexbitDoor": "https://uuidna.com/4357821f"
     },
     {
       "route": "/theorem/fam_streaming",
@@ -35863,18 +35863,18 @@
       "kind": "theorem",
       "identity": "fam_structural",
       "canonical": "https://uuidna.com/theorem/fam_structural",
-      "address": "032ee085-7f7e-89fb-8fad-07fcab69635c",
-      "handle": "032ee085",
-      "hexbitDoor": "https://uuidna.com/032ee085"
+      "address": "e2bcdac8-3efa-82c0-a732-d5a2cc2f13c9",
+      "handle": "e2bcdac8",
+      "hexbitDoor": "https://uuidna.com/e2bcdac8"
     },
     {
       "route": "/theorem/fam_submarine",
       "kind": "theorem",
       "identity": "fam_submarine",
       "canonical": "https://uuidna.com/theorem/fam_submarine",
-      "address": "462bd7a7-1dcd-81b3-9e5c-3cf77a7f9de8",
-      "handle": "462bd7a7",
-      "hexbitDoor": "https://uuidna.com/462bd7a7"
+      "address": "d1037cdf-37c3-81c9-a926-70c5851bfb67",
+      "handle": "d1037cdf",
+      "hexbitDoor": "https://uuidna.com/d1037cdf"
     },
     {
       "route": "/theorem/fam_subsidence",
@@ -35899,9 +35899,9 @@
       "kind": "theorem",
       "identity": "fam_sudoku",
       "canonical": "https://uuidna.com/theorem/fam_sudoku",
-      "address": "492279f6-89f3-86a9-aa3a-bf53189b3063",
-      "handle": "492279f6",
-      "hexbitDoor": "https://uuidna.com/492279f6"
+      "address": "0a7ca160-d276-8dc9-9464-e182b8df32a6",
+      "handle": "0a7ca160",
+      "hexbitDoor": "https://uuidna.com/0a7ca160"
     },
     {
       "route": "/theorem/fam_supplychain",
@@ -35926,18 +35926,18 @@
       "kind": "theorem",
       "identity": "fam_survey",
       "canonical": "https://uuidna.com/theorem/fam_survey",
-      "address": "e8356d17-8f87-8be2-93bb-57a0f1c478b2",
-      "handle": "e8356d17",
-      "hexbitDoor": "https://uuidna.com/e8356d17"
+      "address": "c071547d-8bd8-8cd1-b77d-2a660529a23f",
+      "handle": "c071547d",
+      "hexbitDoor": "https://uuidna.com/c071547d"
     },
     {
       "route": "/theorem/fam_surveying",
       "kind": "theorem",
       "identity": "fam_surveying",
       "canonical": "https://uuidna.com/theorem/fam_surveying",
-      "address": "11e6cf56-eb0a-81d2-97f3-09a45d00fce1",
-      "handle": "11e6cf56",
-      "hexbitDoor": "https://uuidna.com/11e6cf56"
+      "address": "0afa9905-9ca3-8058-b336-01df954b79da",
+      "handle": "0afa9905",
+      "hexbitDoor": "https://uuidna.com/0afa9905"
     },
     {
       "route": "/theorem/fam_suspension",
@@ -35980,27 +35980,27 @@
       "kind": "theorem",
       "identity": "fam_syllabary",
       "canonical": "https://uuidna.com/theorem/fam_syllabary",
-      "address": "46b8396c-197c-8047-855f-169c8ea33228",
-      "handle": "46b8396c",
-      "hexbitDoor": "https://uuidna.com/46b8396c"
+      "address": "5617d0b3-af3d-8299-9eb1-ded88cf39e91",
+      "handle": "5617d0b3",
+      "hexbitDoor": "https://uuidna.com/5617d0b3"
     },
     {
       "route": "/theorem/fam_syllogism",
       "kind": "theorem",
       "identity": "fam_syllogism",
       "canonical": "https://uuidna.com/theorem/fam_syllogism",
-      "address": "fea76b1d-292f-8d7e-9ed3-cd0464d12827",
-      "handle": "fea76b1d",
-      "hexbitDoor": "https://uuidna.com/fea76b1d"
+      "address": "6c290f65-007a-8b39-82e4-01ec22c59b03",
+      "handle": "6c290f65",
+      "hexbitDoor": "https://uuidna.com/6c290f65"
     },
     {
       "route": "/theorem/fam_synapse",
       "kind": "theorem",
       "identity": "fam_synapse",
       "canonical": "https://uuidna.com/theorem/fam_synapse",
-      "address": "b784b66c-133c-8c9b-aa8e-a5da9b97ac72",
-      "handle": "b784b66c",
-      "hexbitDoor": "https://uuidna.com/b784b66c"
+      "address": "98a76811-90ef-8851-bb63-9c36f4beeae0",
+      "handle": "98a76811",
+      "hexbitDoor": "https://uuidna.com/98a76811"
     },
     {
       "route": "/theorem/fam_syntax",
@@ -36034,9 +36034,9 @@
       "kind": "theorem",
       "identity": "fam_taoism",
       "canonical": "https://uuidna.com/theorem/fam_taoism",
-      "address": "b09e75ee-c66f-8a60-ab22-aec9474c2f13",
-      "handle": "b09e75ee",
-      "hexbitDoor": "https://uuidna.com/b09e75ee"
+      "address": "00441449-40ef-8c8d-aae2-c69d3cb31699",
+      "handle": "00441449",
+      "hexbitDoor": "https://uuidna.com/00441449"
     },
     {
       "route": "/theorem/fam_tariff",
@@ -36052,9 +36052,9 @@
       "kind": "theorem",
       "identity": "fam_tax",
       "canonical": "https://uuidna.com/theorem/fam_tax",
-      "address": "66da9ec0-36f7-8957-8d48-b81a5d551655",
-      "handle": "66da9ec0",
-      "hexbitDoor": "https://uuidna.com/66da9ec0"
+      "address": "048ae11f-2608-81c8-81c2-447166159d1b",
+      "handle": "048ae11f",
+      "hexbitDoor": "https://uuidna.com/048ae11f"
     },
     {
       "route": "/theorem/fam_taxation",
@@ -36088,27 +36088,27 @@
       "kind": "theorem",
       "identity": "fam_telemetry",
       "canonical": "https://uuidna.com/theorem/fam_telemetry",
-      "address": "be376878-9436-8648-bc24-cb27fba3a025",
-      "handle": "be376878",
-      "hexbitDoor": "https://uuidna.com/be376878"
+      "address": "8288c20b-6c88-872c-b0a2-acf4a0ba143f",
+      "handle": "8288c20b",
+      "hexbitDoor": "https://uuidna.com/8288c20b"
     },
     {
       "route": "/theorem/fam_teleology",
       "kind": "theorem",
       "identity": "fam_teleology",
       "canonical": "https://uuidna.com/theorem/fam_teleology",
-      "address": "d1e1b343-7291-8de6-8687-977845736917",
-      "handle": "d1e1b343",
-      "hexbitDoor": "https://uuidna.com/d1e1b343"
+      "address": "ee0459c4-1bdb-87a8-9a17-0fbbfd19006a",
+      "handle": "ee0459c4",
+      "hexbitDoor": "https://uuidna.com/ee0459c4"
     },
     {
       "route": "/theorem/fam_telescope",
       "kind": "theorem",
       "identity": "fam_telescope",
       "canonical": "https://uuidna.com/theorem/fam_telescope",
-      "address": "a6ef437a-240c-89a1-baa4-49d581788457",
-      "handle": "a6ef437a",
-      "hexbitDoor": "https://uuidna.com/a6ef437a"
+      "address": "65924ddf-d87e-800e-8228-eef8fd52678a",
+      "handle": "65924ddf",
+      "hexbitDoor": "https://uuidna.com/65924ddf"
     },
     {
       "route": "/theorem/fam_tennis",
@@ -36160,9 +36160,9 @@
       "kind": "theorem",
       "identity": "fam_theatre",
       "canonical": "https://uuidna.com/theorem/fam_theatre",
-      "address": "531b914a-37bb-8988-96bc-c48b00067c6c",
-      "handle": "531b914a",
-      "hexbitDoor": "https://uuidna.com/531b914a"
+      "address": "18da3c74-7fa4-8221-bcc0-cf04c58971cf",
+      "handle": "18da3c74",
+      "hexbitDoor": "https://uuidna.com/18da3c74"
     },
     {
       "route": "/theorem/fam_thermochemistry",
@@ -36178,9 +36178,9 @@
       "kind": "theorem",
       "identity": "fam_thermocouple",
       "canonical": "https://uuidna.com/theorem/fam_thermocouple",
-      "address": "2d02636e-0b13-815d-b9b0-9b7ca8e0be9a",
-      "handle": "2d02636e",
-      "hexbitDoor": "https://uuidna.com/2d02636e"
+      "address": "0606060f-e6e6-84ea-95af-029b4b2e56a5",
+      "handle": "0606060f",
+      "hexbitDoor": "https://uuidna.com/0606060f"
     },
     {
       "route": "/theorem/fam_thermodynamics",
@@ -36268,27 +36268,27 @@
       "kind": "theorem",
       "identity": "fam_tls",
       "canonical": "https://uuidna.com/theorem/fam_tls",
-      "address": "29a31df2-279a-8315-b2c9-2dd9248ff760",
-      "handle": "29a31df2",
-      "hexbitDoor": "https://uuidna.com/29a31df2"
+      "address": "728c9af9-69f1-8bdd-885d-8600f6ddd544",
+      "handle": "728c9af9",
+      "hexbitDoor": "https://uuidna.com/728c9af9"
     },
     {
       "route": "/theorem/fam_tokenization",
       "kind": "theorem",
       "identity": "fam_tokenization",
       "canonical": "https://uuidna.com/theorem/fam_tokenization",
-      "address": "3783c1ea-2148-881d-af18-bdabfa31e2fe",
-      "handle": "3783c1ea",
-      "hexbitDoor": "https://uuidna.com/3783c1ea"
+      "address": "2a260ca1-ab60-8406-b783-b3fee19c20fe",
+      "handle": "2a260ca1",
+      "hexbitDoor": "https://uuidna.com/2a260ca1"
     },
     {
       "route": "/theorem/fam_tomography",
       "kind": "theorem",
       "identity": "fam_tomography",
       "canonical": "https://uuidna.com/theorem/fam_tomography",
-      "address": "75aa68fd-8136-8973-82dd-d66aad3f7e63",
-      "handle": "75aa68fd",
-      "hexbitDoor": "https://uuidna.com/75aa68fd"
+      "address": "4081f876-4654-8abb-8c46-37ffde0cd238",
+      "handle": "4081f876",
+      "hexbitDoor": "https://uuidna.com/4081f876"
     },
     {
       "route": "/theorem/fam_tooling",
@@ -36322,18 +36322,18 @@
       "kind": "theorem",
       "identity": "fam_tornado",
       "canonical": "https://uuidna.com/theorem/fam_tornado",
-      "address": "b6be1bfa-8fde-8c15-8f11-6f23d196094f",
-      "handle": "b6be1bfa",
-      "hexbitDoor": "https://uuidna.com/b6be1bfa"
+      "address": "0439fce8-2ef4-8ce2-9e3b-7c699a2249cb",
+      "handle": "0439fce8",
+      "hexbitDoor": "https://uuidna.com/0439fce8"
     },
     {
       "route": "/theorem/fam_torsion",
       "kind": "theorem",
       "identity": "fam_torsion",
       "canonical": "https://uuidna.com/theorem/fam_torsion",
-      "address": "6d92fd20-58b3-8a58-8fcd-4c9ca1052d28",
-      "handle": "6d92fd20",
-      "hexbitDoor": "https://uuidna.com/6d92fd20"
+      "address": "70605b5c-5442-8d93-8aca-a129836cbacd",
+      "handle": "70605b5c",
+      "hexbitDoor": "https://uuidna.com/70605b5c"
     },
     {
       "route": "/theorem/fam_totemism",
@@ -36367,9 +36367,9 @@
       "kind": "theorem",
       "identity": "fam_toxicology",
       "canonical": "https://uuidna.com/theorem/fam_toxicology",
-      "address": "3cbea3de-fa94-8488-8ea2-5279bccacbb5",
-      "handle": "3cbea3de",
-      "hexbitDoor": "https://uuidna.com/3cbea3de"
+      "address": "22802143-fa9a-8421-9841-abc0f6d7e66c",
+      "handle": "22802143",
+      "hexbitDoor": "https://uuidna.com/22802143"
     },
     {
       "route": "/theorem/fam_tpu",
@@ -36475,9 +36475,9 @@
       "kind": "theorem",
       "identity": "fam_tree",
       "canonical": "https://uuidna.com/theorem/fam_tree",
-      "address": "48564056-7a9b-8fcd-a637-a5ba6af8913c",
-      "handle": "48564056",
-      "hexbitDoor": "https://uuidna.com/48564056"
+      "address": "6ec4cebc-fa9b-809b-9569-b70eb89146f2",
+      "handle": "6ec4cebc",
+      "hexbitDoor": "https://uuidna.com/6ec4cebc"
     },
     {
       "route": "/theorem/fam_triangulation",
@@ -36502,9 +36502,9 @@
       "kind": "theorem",
       "identity": "fam_trigonometry",
       "canonical": "https://uuidna.com/theorem/fam_trigonometry",
-      "address": "9b4f3404-74a5-8358-8961-cae805368aaa",
-      "handle": "9b4f3404",
-      "hexbitDoor": "https://uuidna.com/9b4f3404"
+      "address": "3a73918a-fd5a-8e38-afc7-4114e79f0f33",
+      "handle": "3a73918a",
+      "hexbitDoor": "https://uuidna.com/3a73918a"
     },
     {
       "route": "/theorem/fam_trucking",
@@ -36520,18 +36520,18 @@
       "kind": "theorem",
       "identity": "fam_tsunami",
       "canonical": "https://uuidna.com/theorem/fam_tsunami",
-      "address": "0cfcaf1f-c7f3-835b-a571-c5462244c1c2",
-      "handle": "0cfcaf1f",
-      "hexbitDoor": "https://uuidna.com/0cfcaf1f"
+      "address": "8686e759-976f-8560-a9ff-cb3c7637b2f0",
+      "handle": "8686e759",
+      "hexbitDoor": "https://uuidna.com/8686e759"
     },
     {
       "route": "/theorem/fam_tune",
       "kind": "theorem",
       "identity": "fam_tune",
       "canonical": "https://uuidna.com/theorem/fam_tune",
-      "address": "cbc6564b-902a-8019-89e9-e24905ed7ce1",
-      "handle": "cbc6564b",
-      "hexbitDoor": "https://uuidna.com/cbc6564b"
+      "address": "c33780a8-bc9b-873e-aade-37fa7952f3e7",
+      "handle": "c33780a8",
+      "hexbitDoor": "https://uuidna.com/c33780a8"
     },
     {
       "route": "/theorem/fam_tuning",
@@ -36610,9 +36610,9 @@
       "kind": "theorem",
       "identity": "fam_unemployment",
       "canonical": "https://uuidna.com/theorem/fam_unemployment",
-      "address": "7fafd317-ad4d-86f9-a5c7-e0c8108afe8f",
-      "handle": "7fafd317",
-      "hexbitDoor": "https://uuidna.com/7fafd317"
+      "address": "c45b9f71-b882-80e5-8738-1c1be9e6160a",
+      "handle": "c45b9f71",
+      "hexbitDoor": "https://uuidna.com/c45b9f71"
     },
     {
       "route": "/theorem/fam_upload",
@@ -36664,9 +36664,9 @@
       "kind": "theorem",
       "identity": "fam_vaccine",
       "canonical": "https://uuidna.com/theorem/fam_vaccine",
-      "address": "13499453-0e2c-89cf-ae2c-02f516e57a4d",
-      "handle": "13499453",
-      "hexbitDoor": "https://uuidna.com/13499453"
+      "address": "cca0f6b5-d7db-87b5-a0fe-e8df091d0724",
+      "handle": "cca0f6b5",
+      "hexbitDoor": "https://uuidna.com/cca0f6b5"
     },
     {
       "route": "/theorem/fam_valuation",
@@ -36682,9 +36682,9 @@
       "kind": "theorem",
       "identity": "fam_vector",
       "canonical": "https://uuidna.com/theorem/fam_vector",
-      "address": "5fdd0d64-53f1-8f62-a435-33488efadb0b",
-      "handle": "5fdd0d64",
-      "hexbitDoor": "https://uuidna.com/5fdd0d64"
+      "address": "b0c29f00-25a8-80e6-8989-8e3587a99c65",
+      "handle": "b0c29f00",
+      "hexbitDoor": "https://uuidna.com/b0c29f00"
     },
     {
       "route": "/theorem/fam_ventilation",
@@ -36943,9 +36943,9 @@
       "kind": "theorem",
       "identity": "fam_wind",
       "canonical": "https://uuidna.com/theorem/fam_wind",
-      "address": "0853e029-fcab-842b-8208-365ccab43c82",
-      "handle": "0853e029",
-      "hexbitDoor": "https://uuidna.com/0853e029"
+      "address": "52956655-3807-843f-af81-7b50cea70a36",
+      "handle": "52956655",
+      "hexbitDoor": "https://uuidna.com/52956655"
     },
     {
       "route": "/theorem/fam_windchill",
@@ -36961,9 +36961,9 @@
       "kind": "theorem",
       "identity": "fam_windpower",
       "canonical": "https://uuidna.com/theorem/fam_windpower",
-      "address": "0ab4626d-11fe-8bc3-99cf-60c16cfbe862",
-      "handle": "0ab4626d",
-      "hexbitDoor": "https://uuidna.com/0ab4626d"
+      "address": "24f5a68b-58c7-81af-91f9-64744bd07cd6",
+      "handle": "24f5a68b",
+      "hexbitDoor": "https://uuidna.com/24f5a68b"
     },
     {
       "route": "/theorem/fam_winemaking",
@@ -37006,9 +37006,9 @@
       "kind": "theorem",
       "identity": "fam_xai",
       "canonical": "https://uuidna.com/theorem/fam_xai",
-      "address": "595b7776-5b9e-8be0-ac62-6815cc0d7ad2",
-      "handle": "595b7776",
-      "hexbitDoor": "https://uuidna.com/595b7776"
+      "address": "3c47be4d-8afb-834d-998a-835867944e3a",
+      "handle": "3c47be4d",
+      "hexbitDoor": "https://uuidna.com/3c47be4d"
     },
     {
       "route": "/theorem/fam_yield",
@@ -37024,9 +37024,9 @@
       "kind": "theorem",
       "identity": "fam_zeroshot",
       "canonical": "https://uuidna.com/theorem/fam_zeroshot",
-      "address": "81c9cb1d-49ca-8b09-b8cb-2ff81c02b71a",
-      "handle": "81c9cb1d",
-      "hexbitDoor": "https://uuidna.com/81c9cb1d"
+      "address": "5ae8c747-49b7-8792-a4a5-2061cee33c61",
+      "handle": "5ae8c747",
+      "hexbitDoor": "https://uuidna.com/5ae8c747"
     },
     {
       "route": "/theorem/fam_zerotrust",
@@ -37060,9 +37060,9 @@
       "kind": "theorem",
       "identity": "fam_zoroastrianism",
       "canonical": "https://uuidna.com/theorem/fam_zoroastrianism",
-      "address": "15b7387f-a681-8c85-9868-ba9cb96efe9d",
-      "handle": "15b7387f",
-      "hexbitDoor": "https://uuidna.com/15b7387f"
+      "address": "24793279-c9c7-809f-9e96-0ce00b0d335a",
+      "handle": "24793279",
+      "hexbitDoor": "https://uuidna.com/24793279"
     },
     {
       "route": "/theorem/faraday_needs_changing_flux",
@@ -42595,18 +42595,18 @@
       "kind": "theorem",
       "identity": "forged_address_odds_are_negligible",
       "canonical": "https://uuidna.com/theorem/forged_address_odds_are_negligible",
-      "address": "f400dc63-7912-80b2-b4a2-0d37609370e1",
-      "handle": "f400dc63",
-      "hexbitDoor": "https://uuidna.com/f400dc63"
+      "address": "5fef285b-8b75-854d-9340-db4c1931c66e",
+      "handle": "5fef285b",
+      "hexbitDoor": "https://uuidna.com/5fef285b"
     },
     {
       "route": "/theorem/forged_handle_odds_are_small",
       "kind": "theorem",
       "identity": "forged_handle_odds_are_small",
       "canonical": "https://uuidna.com/theorem/forged_handle_odds_are_small",
-      "address": "0c40b08d-3018-8d39-85da-824031770ccc",
-      "handle": "0c40b08d",
-      "hexbitDoor": "https://uuidna.com/0c40b08d"
+      "address": "218f1d06-6861-8306-afe3-ae69b8b70fa0",
+      "handle": "218f1d06",
+      "hexbitDoor": "https://uuidna.com/218f1d06"
     },
     {
       "route": "/theorem/forged_order_refused",
@@ -43846,9 +43846,9 @@
       "kind": "theorem",
       "identity": "home_reaches_every_install",
       "canonical": "https://uuidna.com/theorem/home_reaches_every_install",
-      "address": "f54b5f97-a732-8201-b4c3-1f0f163d4a57",
-      "handle": "f54b5f97",
-      "hexbitDoor": "https://uuidna.com/f54b5f97"
+      "address": "a9b9a12a-9e5f-8242-ae38-086a2487d143",
+      "handle": "a9b9a12a",
+      "hexbitDoor": "https://uuidna.com/a9b9a12a"
     },
     {
       "route": "/theorem/homeostasis_returns_to_setpoint",
@@ -46789,9 +46789,9 @@
       "kind": "theorem",
       "identity": "mombh_fiducial_gas_dense_and_compton_thick",
       "canonical": "https://uuidna.com/theorem/mombh_fiducial_gas_dense_and_compton_thick",
-      "address": "453c3e41-527d-8f61-bec0-98a8df2f0fa5",
-      "handle": "453c3e41",
-      "hexbitDoor": "https://uuidna.com/453c3e41"
+      "address": "3ac6b815-4079-856d-a95a-d2677437d222",
+      "handle": "3ac6b815",
+      "hexbitDoor": "https://uuidna.com/3ac6b815"
     },
     {
       "route": "/theorem/mombh_hbeta_oiii_ratio_central_over_ten_lower_under",
@@ -46843,9 +46843,9 @@
       "kind": "theorem",
       "identity": "mombh_quantum_n2_population_needs_density",
       "canonical": "https://uuidna.com/theorem/mombh_quantum_n2_population_needs_density",
-      "address": "e31eca84-9177-84cd-bc9b-6a39738a9084",
-      "handle": "e31eca84",
-      "hexbitDoor": "https://uuidna.com/e31eca84"
+      "address": "9eaef1f0-1562-89eb-ae1f-429dab245392",
+      "handle": "9eaef1f0",
+      "hexbitDoor": "https://uuidna.com/9eaef1f0"
     },
     {
       "route": "/theorem/mombh_variability_is_four_sigma",
@@ -46855,15 +46855,6 @@
       "address": "15441eaa-2039-8fe6-9687-ca98c63fb7b3",
       "handle": "15441eaa",
       "hexbitDoor": "https://uuidna.com/15441eaa"
-    },
-    {
-      "route": "/theorem/mombh_verified_ne_solved",
-      "kind": "theorem",
-      "identity": "mombh_verified_ne_solved",
-      "canonical": "https://uuidna.com/theorem/mombh_verified_ne_solved",
-      "address": "51fd525f-cda7-8b34-930a-9498dc4c0cf3",
-      "handle": "51fd525f",
-      "hexbitDoor": "https://uuidna.com/51fd525f"
     },
     {
       "route": "/theorem/moment_balance",
@@ -46951,9 +46942,9 @@
       "kind": "theorem",
       "identity": "most_of_the_unstated_remainder_stays_inside_one_wing",
       "canonical": "https://uuidna.com/theorem/most_of_the_unstated_remainder_stays_inside_one_wing",
-      "address": "a437051a-7adb-8a40-81f5-5b5fefc95623",
-      "handle": "a437051a",
-      "hexbitDoor": "https://uuidna.com/a437051a"
+      "address": "59c34d5e-2dcf-87fc-bdbf-3aef37256371",
+      "handle": "59c34d5e",
+      "hexbitDoor": "https://uuidna.com/59c34d5e"
     },
     {
       "route": "/theorem/most_subsets_are_not_subgroups",
@@ -56059,36 +56050,36 @@
       "kind": "theorem",
       "identity": "prose_audit_total",
       "canonical": "https://uuidna.com/theorem/prose_audit_total",
-      "address": "dd8cf4ba-0d00-81cc-a659-cccaf755e7ac",
-      "handle": "dd8cf4ba",
-      "hexbitDoor": "https://uuidna.com/dd8cf4ba"
+      "address": "296b962f-9243-825a-bbcf-1e841f0e9f45",
+      "handle": "296b962f",
+      "hexbitDoor": "https://uuidna.com/296b962f"
     },
     {
       "route": "/theorem/prose_beats_restatement",
       "kind": "theorem",
       "identity": "prose_beats_restatement",
       "canonical": "https://uuidna.com/theorem/prose_beats_restatement",
-      "address": "f0077a6e-f6db-83f7-879e-10f67491b308",
-      "handle": "f0077a6e",
-      "hexbitDoor": "https://uuidna.com/f0077a6e"
+      "address": "bcbef658-7795-8bd1-a043-23633de9f18e",
+      "handle": "bcbef658",
+      "hexbitDoor": "https://uuidna.com/bcbef658"
     },
     {
       "route": "/theorem/prose_coverage_total",
       "kind": "theorem",
       "identity": "prose_coverage_total",
       "canonical": "https://uuidna.com/theorem/prose_coverage_total",
-      "address": "c563c823-88f2-8559-a9e5-cdae6c00f452",
-      "handle": "c563c823",
-      "hexbitDoor": "https://uuidna.com/c563c823"
+      "address": "9bf5a659-15ce-8dd9-850a-87469d3762d1",
+      "handle": "9bf5a659",
+      "hexbitDoor": "https://uuidna.com/9bf5a659"
     },
     {
       "route": "/theorem/prose_folds_receipt",
       "kind": "theorem",
       "identity": "prose_folds_receipt",
       "canonical": "https://uuidna.com/theorem/prose_folds_receipt",
-      "address": "2aa9d07a-e559-87c3-ae0e-fb28dd0ecbc3",
-      "handle": "2aa9d07a",
-      "hexbitDoor": "https://uuidna.com/2aa9d07a"
+      "address": "1266508d-c798-875d-92b1-b66a62e5e79a",
+      "handle": "1266508d",
+      "hexbitDoor": "https://uuidna.com/1266508d"
     },
     {
       "route": "/theorem/prose_round_trips",
@@ -56356,18 +56347,18 @@
       "kind": "theorem",
       "identity": "reach_tactics_census",
       "canonical": "https://uuidna.com/theorem/reach_tactics_census",
-      "address": "33b62dc5-3b99-85ee-bb1b-361396f8d5ef",
-      "handle": "33b62dc5",
-      "hexbitDoor": "https://uuidna.com/33b62dc5"
+      "address": "ffc8e164-586d-8b5e-bc09-be3bb2243b7c",
+      "handle": "ffc8e164",
+      "hexbitDoor": "https://uuidna.com/ffc8e164"
     },
     {
       "route": "/theorem/reach_window_finite",
       "kind": "theorem",
       "identity": "reach_window_finite",
       "canonical": "https://uuidna.com/theorem/reach_window_finite",
-      "address": "f09c8798-d087-8271-846c-e895b91e682f",
-      "handle": "f09c8798",
-      "hexbitDoor": "https://uuidna.com/f09c8798"
+      "address": "f0c5f445-c28e-8564-add7-ceeea2ad64ca",
+      "handle": "f0c5f445",
+      "hexbitDoor": "https://uuidna.com/f0c5f445"
     },
     {
       "route": "/theorem/readings_bg_names_sixteen",
@@ -58246,9 +58237,9 @@
       "kind": "theorem",
       "identity": "sixteen_bit_handles_would_collide",
       "canonical": "https://uuidna.com/theorem/sixteen_bit_handles_would_collide",
-      "address": "e4fbe86c-ad11-80c4-9538-93fb7a9d48f6",
-      "handle": "e4fbe86c",
-      "hexbitDoor": "https://uuidna.com/e4fbe86c"
+      "address": "afd07bad-dd55-8bc5-8a11-5523a6aced76",
+      "handle": "afd07bad",
+      "hexbitDoor": "https://uuidna.com/afd07bad"
     },
     {
       "route": "/theorem/sixteen_connectives",
@@ -59560,9 +59551,9 @@
       "kind": "theorem",
       "identity": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
       "canonical": "https://uuidna.com/theorem/the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "address": "d90f53f6-fc4d-8484-9191-278e66b1109f",
-      "handle": "d90f53f6",
-      "hexbitDoor": "https://uuidna.com/d90f53f6"
+      "address": "f33bd65a-fef1-87c9-abef-ee291eb0467a",
+      "handle": "f33bd65a",
+      "hexbitDoor": "https://uuidna.com/f33bd65a"
     },
     {
       "route": "/theorem/the_cross_tells_a_ratio_from_a_convention",
@@ -59749,9 +59740,9 @@
       "kind": "theorem",
       "identity": "the_foundation_depends_on_nothing",
       "canonical": "https://uuidna.com/theorem/the_foundation_depends_on_nothing",
-      "address": "ffd4ae6d-6a88-8163-a456-492a5412086b",
-      "handle": "ffd4ae6d",
-      "hexbitDoor": "https://uuidna.com/ffd4ae6d"
+      "address": "df15c103-ec6a-82b8-884c-f76df75fad56",
+      "handle": "df15c103",
+      "hexbitDoor": "https://uuidna.com/df15c103"
     },
     {
       "route": "/theorem/the_four_cern_records_close_their_own_totals",
@@ -59776,9 +59767,9 @@
       "kind": "theorem",
       "identity": "the_generated_closure_partitions_into_three_kinds",
       "canonical": "https://uuidna.com/theorem/the_generated_closure_partitions_into_three_kinds",
-      "address": "b731966e-2332-84e1-935f-24497e6f953d",
-      "handle": "b731966e",
-      "hexbitDoor": "https://uuidna.com/b731966e"
+      "address": "16f840b1-2387-86f2-8028-24b04eef521d",
+      "handle": "16f840b1",
+      "hexbitDoor": "https://uuidna.com/16f840b1"
     },
     {
       "route": "/theorem/the_gregorian_cycle_counted_in_weeks",
@@ -59866,18 +59857,18 @@
       "kind": "theorem",
       "identity": "the_key_index_fits_where_the_rows_do_not",
       "canonical": "https://uuidna.com/theorem/the_key_index_fits_where_the_rows_do_not",
-      "address": "f0387bf2-9a67-875c-88c2-9a7fcb9624b6",
-      "handle": "f0387bf2",
-      "hexbitDoor": "https://uuidna.com/f0387bf2"
+      "address": "0328bff6-1a28-867e-b69d-57566ffaceb1",
+      "handle": "0328bff6",
+      "hexbitDoor": "https://uuidna.com/0328bff6"
     },
     {
       "route": "/theorem/the_keys_are_a_small_fraction_of_the_rows",
       "kind": "theorem",
       "identity": "the_keys_are_a_small_fraction_of_the_rows",
       "canonical": "https://uuidna.com/theorem/the_keys_are_a_small_fraction_of_the_rows",
-      "address": "2ba3976d-565b-8b49-91c8-382fd0688c14",
-      "handle": "2ba3976d",
-      "hexbitDoor": "https://uuidna.com/2ba3976d"
+      "address": "1013a638-f346-8802-b76e-26d701be7218",
+      "handle": "1013a638",
+      "hexbitDoor": "https://uuidna.com/1013a638"
     },
     {
       "route": "/theorem/the_keys_walk_home",
@@ -59920,18 +59911,18 @@
       "kind": "theorem",
       "identity": "the_leaf_is_not_one_uuid_but_a_folder",
       "canonical": "https://uuidna.com/theorem/the_leaf_is_not_one_uuid_but_a_folder",
-      "address": "2d638f68-b906-8231-8e5f-113a89f52ad2",
-      "handle": "2d638f68",
-      "hexbitDoor": "https://uuidna.com/2d638f68"
+      "address": "879865e1-5a22-89cc-a920-329d7db37fd4",
+      "handle": "879865e1",
+      "hexbitDoor": "https://uuidna.com/879865e1"
     },
     {
       "route": "/theorem/the_measured_store_uses_a_vanishing_share",
       "kind": "theorem",
       "identity": "the_measured_store_uses_a_vanishing_share",
       "canonical": "https://uuidna.com/theorem/the_measured_store_uses_a_vanishing_share",
-      "address": "58b19725-88db-877b-a9cc-ff8e40f50bd5",
-      "handle": "58b19725",
-      "hexbitDoor": "https://uuidna.com/58b19725"
+      "address": "8ad3c21d-2465-8bfa-a02c-fa41eddb06a7",
+      "handle": "8ad3c21d",
+      "hexbitDoor": "https://uuidna.com/8ad3c21d"
     },
     {
       "route": "/theorem/the_metre_is_defined_by_the_second",
@@ -60037,9 +60028,9 @@
       "kind": "theorem",
       "identity": "the_os_is_bootable_quantum",
       "canonical": "https://uuidna.com/theorem/the_os_is_bootable_quantum",
-      "address": "8b5f439d-0e9f-82ab-ac73-3fd15eef7e49",
-      "handle": "8b5f439d",
-      "hexbitDoor": "https://uuidna.com/8b5f439d"
+      "address": "8dd3ffa0-ae52-8ce5-80de-28b572a9f385",
+      "handle": "8dd3ffa0",
+      "hexbitDoor": "https://uuidna.com/8dd3ffa0"
     },
     {
       "route": "/theorem/the_page_admits_sixteen",
@@ -60118,9 +60109,9 @@
       "kind": "theorem",
       "identity": "the_port_rises_from_the_floor",
       "canonical": "https://uuidna.com/theorem/the_port_rises_from_the_floor",
-      "address": "16a2abc2-872f-82c8-9c23-59ac46f235da",
-      "handle": "16a2abc2",
-      "hexbitDoor": "https://uuidna.com/16a2abc2"
+      "address": "136d2e42-4fd9-8296-8b26-30cb40ca280e",
+      "handle": "136d2e42",
+      "hexbitDoor": "https://uuidna.com/136d2e42"
     },
     {
       "route": "/theorem/the_process_holds_more_than_the_container_allows",
@@ -60271,9 +60262,9 @@
       "kind": "theorem",
       "identity": "the_same_arithmetic_answers_more_than_one_domain",
       "canonical": "https://uuidna.com/theorem/the_same_arithmetic_answers_more_than_one_domain",
-      "address": "5424be06-3533-8746-9487-3db410323cfe",
-      "handle": "5424be06",
-      "hexbitDoor": "https://uuidna.com/5424be06"
+      "address": "27c90454-09bd-8202-b294-1bd1d677bec7",
+      "handle": "27c90454",
+      "hexbitDoor": "https://uuidna.com/27c90454"
     },
     {
       "route": "/theorem/the_screen_carries_the_rings",
@@ -60298,9 +60289,9 @@
       "kind": "theorem",
       "identity": "the_services_hold_each_other_up",
       "canonical": "https://uuidna.com/theorem/the_services_hold_each_other_up",
-      "address": "38e45836-65d9-81d7-bbd4-67f25c07d04b",
-      "handle": "38e45836",
-      "hexbitDoor": "https://uuidna.com/38e45836"
+      "address": "33cadd1f-05ff-8a0d-a706-24eb73a93b9f",
+      "handle": "33cadd1f",
+      "hexbitDoor": "https://uuidna.com/33cadd1f"
     },
     {
       "route": "/theorem/the_seven_periods_close_at_one_hundred_eighteen",
@@ -60415,18 +60406,18 @@
       "kind": "theorem",
       "identity": "the_store_footprint_is_its_folders",
       "canonical": "https://uuidna.com/theorem/the_store_footprint_is_its_folders",
-      "address": "0cbd4215-5b58-8b44-a1d0-594fe70d0eb3",
-      "handle": "0cbd4215",
-      "hexbitDoor": "https://uuidna.com/0cbd4215"
+      "address": "7144d067-1171-8403-9e08-68c8469e6d27",
+      "handle": "7144d067",
+      "hexbitDoor": "https://uuidna.com/7144d067"
     },
     {
       "route": "/theorem/the_store_holds_far_less_than_it_admits",
       "kind": "theorem",
       "identity": "the_store_holds_far_less_than_it_admits",
       "canonical": "https://uuidna.com/theorem/the_store_holds_far_less_than_it_admits",
-      "address": "947d4d9f-7052-8cc5-a3b3-c94afd7a859c",
-      "handle": "947d4d9f",
-      "hexbitDoor": "https://uuidna.com/947d4d9f"
+      "address": "05698ac4-6283-83eb-a73b-f1fd4181e01a",
+      "handle": "05698ac4",
+      "hexbitDoor": "https://uuidna.com/05698ac4"
     },
     {
       "route": "/theorem/the_suanpan_rod_is_the_hexbit_ceiling",
@@ -60478,18 +60469,18 @@
       "kind": "theorem",
       "identity": "the_terminal_is_the_toolbox",
       "canonical": "https://uuidna.com/theorem/the_terminal_is_the_toolbox",
-      "address": "4e5020c6-ed12-847c-a432-9fd48a7a7148",
-      "handle": "4e5020c6",
-      "hexbitDoor": "https://uuidna.com/4e5020c6"
+      "address": "75e59d90-be67-8338-8251-737286687f90",
+      "handle": "75e59d90",
+      "hexbitDoor": "https://uuidna.com/75e59d90"
     },
     {
       "route": "/theorem/the_third_level_already_shares",
       "kind": "theorem",
       "identity": "the_third_level_already_shares",
       "canonical": "https://uuidna.com/theorem/the_third_level_already_shares",
-      "address": "bc04ff12-f252-8508-aca3-22f6c37f8541",
-      "handle": "bc04ff12",
-      "hexbitDoor": "https://uuidna.com/bc04ff12"
+      "address": "cd0b4311-69b6-8b3a-a26a-ea4ce7323331",
+      "handle": "cd0b4311",
+      "hexbitDoor": "https://uuidna.com/cd0b4311"
     },
     {
       "route": "/theorem/the_twelve_neighbours_are_an_independent_set_0",
@@ -60784,9 +60775,9 @@
       "kind": "theorem",
       "identity": "three_kinds_partition_the_store",
       "canonical": "https://uuidna.com/theorem/three_kinds_partition_the_store",
-      "address": "d439979d-6b36-8972-acfa-b797c0f63e4b",
-      "handle": "d439979d",
-      "hexbitDoor": "https://uuidna.com/d439979d"
+      "address": "f67ae1c4-438d-85ca-835c-850344093b03",
+      "handle": "f67ae1c4",
+      "hexbitDoor": "https://uuidna.com/f67ae1c4"
     },
     {
       "route": "/theorem/three_no_inverse",
@@ -68844,6 +68835,6 @@
       "hexbitDoor": "https://uuidna.com/9ae4d228"
     }
   ],
-  "receipt": "ca8af76c-9ae2-8c03-a409-bad956a4aeb0",
+  "receipt": "d8815c88-778b-86e3-bb15-f6d01c9012d5",
   "honest": "FINAL SEO FREEZE: editorial routes are sealed in lean/seo-url-map.json. Link permanence after freeze is solved ONLY via quantum hexbit doors (https://uuidna.com/<handle> = handleOf(content-address)). A route rename or identity move fails the audit; regenerate the map deliberately only when adding a NEW sealed subject, never to chase a slug edit."
 }

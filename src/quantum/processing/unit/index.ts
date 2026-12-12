@@ -7,42 +7,42 @@
  * test that computed quantum state carries a receipt and a test that computed none carries none. FNV-1a 64 over the
  * decimal amplitudes; BigInt only. Never Math. The reporter reads this ledger per test (isolation none). */
 import { floorOf, maxOf, minOf, roundOf, truncOf } from '../../../exact.js'
-import { leanSource, leanToolchain } from './lean.js'
-import { packageVersion } from './version.js'
-import { sealedStandards } from './standards.js'
-import { leanModelOf, leanRecomputeOf, leanTheoremBlocksOf, leanCallOf, leanArityOf, leanLinksOf } from './lean-eval.js'
-import { docDbOf, type DocStore } from './docdb.js'
-import { sha256Hex } from '../../../core/crypt.js'
-export * from './docdb.js'
+import { leanSource, leanToolchain } from './lean/index.js'
+import { packageVersion } from './version/index.js'
+import { sealedStandards } from './standards/index.js'
+import { leanModelOf, leanRecomputeOf, leanTheoremBlocksOf, leanCallOf, leanArityOf, leanLinksOf } from './leaneval/index.js'
+import { docDbOf, type DocStore } from './docdb/index.js'
+import { sha256Hex } from '../../../core/crypt/index.js'
+export * from './docdb/index.js'
 // the front door lives in router.ts (cooled by the heat family); it stays this module's default export
-export { worker as default } from './router.js'
-import { circuitOf, circuitHolds, circuitLiveOf } from './circuit.js'
-export { circuitOf, circuitHolds, circuitLiveOf } from './circuit.js'
-import { apiDoorsOf, qpuDocsOf, docsHolds } from './readme.js'
-export { qpuDocsOf, docsHolds, readmeOf, readmeHolds } from './readme.js'
-import { improveOf, improveHolds, trainOf, trainHolds, proveOf, proveHolds } from './doors.js'
-export { improveOf, improveHolds, trainOf, trainHolds, proveOf, proveHolds } from './doors.js'
-import { leanOf, leanHolds } from './proof.js'
-export { leanOf, leanHolds } from './proof.js'
-import { embeddedConstants } from './embedded.js'
-import { quantumOf, qpuQuantumHolds, quantumLiveOf } from './quantum.js'
-export { quantumOf, qpuQuantumHolds, quantumLiveOf } from './quantum.js'
-import { toolsOf, mcpOf, throughSchemaOf } from './mcp.js'
-export { toolsOf, mcpOf, mcpCallOf, mcpHolds, mcpFailuresOf, mcpChecksOf, throughSchemaOf, mcpDoorsOf, mcpErrorsOf, failureOf } from './mcp.js'
+export { worker as default } from './router/index.js'
+import { circuitOf, circuitHolds, circuitLiveOf } from './circuit/index.js'
+export { circuitOf, circuitHolds, circuitLiveOf } from './circuit/index.js'
+import { apiDoorsOf, qpuDocsOf, docsHolds } from './readme/index.js'
+export { qpuDocsOf, docsHolds, readmeOf, readmeHolds } from './readme/index.js'
+import { improveOf, improveHolds, trainOf, trainHolds, proveOf, proveHolds } from './doors/index.js'
+export { improveOf, improveHolds, trainOf, trainHolds, proveOf, proveHolds } from './doors/index.js'
+import { leanOf, leanHolds } from './proof/index.js'
+export { leanOf, leanHolds } from './proof/index.js'
+import { embeddedConstants } from './embedded/index.js'
+import { quantumOf, qpuQuantumHolds, quantumLiveOf } from './quantum/index.js'
+export { quantumOf, qpuQuantumHolds, quantumLiveOf } from './quantum/index.js'
+import { toolsOf, mcpOf, throughSchemaOf } from './mcp/index.js'
+export { toolsOf, mcpOf, mcpCallOf, mcpHolds, mcpFailuresOf, mcpChecksOf, throughSchemaOf, mcpDoorsOf, mcpErrorsOf, failureOf } from './mcp/index.js'
 import { shorTryOf, shorOf, shorHolds } from '../../../families/crypt/shor.js'
 export { shorTryOf, shorTryHolds, shorOf, shorReceiptsOf, shorReceiptsHolds, shorHolds } from '../../../families/crypt/shor.js'
-import { sandboxOf, sandboxRunOf } from './sandbox.js'
-export { sandboxEpochOf, sandboxEpochHolds, sandboxOf, sandboxRunOf, sandboxRunHolds } from './sandbox.js'
+import { sandboxOf, sandboxRunOf } from './sandbox/index.js'
+export { sandboxEpochOf, sandboxEpochHolds, sandboxOf, sandboxRunOf, sandboxRunHolds } from './sandbox/index.js'
 import { chooseOf, tenOf, cubeOf, qpuHandleOf, facesOf, electronicsOf, balanceOf, capacityOf, speedOf } from '../../../families/lattice/lattice.js'
 export { chooseOf, tenOf, cubeOf, qpuHandleOf, facesOf, electronicsOf, balanceOf, capacityOf, speedOf, latticeNamesOf } from '../../../families/lattice/lattice.js'
-import { genesisOf, pentagramOf, accessOf, qpuHologramOf, qpuZoneOf, zoneHostOf, tenantZoneOf, schemasOf, qpuCiteOf, presenceOf, cssOf, reflectOf, robotsOf } from './presentation.js'
-export { genesisOf, pentagramOf, accessOf, qpuHologramOf, qpuZoneOf, zoneHostOf, tenantZoneOf, schemasOf, qpuCiteOf, presenceOf, cssOf, reflectOf, robotsOf, seoZoneOf, combinatoricsWindowOf, qpuPageOf } from './presentation.js'
-import { encryptOf, cybersecurityOf, cybersecurityToolsOf } from './crypto.js'
-export { encryptOf, cybersecurityOf, cybersecurityToolsOf } from './crypto.js'
-import { graphStateOf, qpuComposeOf, composeLiveOf, probeableOf, probeLiveOf, apisLiveOf, crossOf } from './fuse.js'
-export { schemaMethodsOf, fuseOf, graphStateOf, qpuComposeOf, composeLiveOf, probeableOf, probeLiveOf, apisLiveOf, crossOf } from './fuse.js'
-import { payloadMcpOf, payloadFindOf, fusionOf, intelligenceOf } from './cms.js'
-export { payloadMcpOf, payloadFindOf, fusionOf, intelligenceOf } from './cms.js'
+import { genesisOf, pentagramOf, accessOf, qpuHologramOf, qpuZoneOf, zoneHostOf, tenantZoneOf, schemasOf, qpuCiteOf, presenceOf, cssOf, reflectOf, robotsOf } from './presentation/index.js'
+export { genesisOf, pentagramOf, accessOf, qpuHologramOf, qpuZoneOf, zoneHostOf, tenantZoneOf, schemasOf, qpuCiteOf, presenceOf, cssOf, reflectOf, robotsOf, seoZoneOf, combinatoricsWindowOf, qpuPageOf } from './presentation/index.js'
+import { encryptOf, cybersecurityOf, cybersecurityToolsOf } from './crypto/index.js'
+export { encryptOf, cybersecurityOf, cybersecurityToolsOf } from './crypto/index.js'
+import { graphStateOf, qpuComposeOf, composeLiveOf, probeableOf, probeLiveOf, apisLiveOf, crossOf } from './fuse/index.js'
+export { schemaMethodsOf, fuseOf, graphStateOf, qpuComposeOf, composeLiveOf, probeableOf, probeLiveOf, apisLiveOf, crossOf } from './fuse/index.js'
+import { payloadMcpOf, payloadFindOf, fusionOf, intelligenceOf } from './cms/index.js'
+export { payloadMcpOf, payloadFindOf, fusionOf, intelligenceOf } from './cms/index.js'
 // a function declaration, so it is ready before any module body runs: the modules cooled out of this file call it as
 // they load, while this file is still loading them
 function onceOf<T>(build: () => T): () => T {
@@ -10790,7 +10790,7 @@ const familyAskedOf = (relative: string): string => {
 export const familyRootOf = (): string => new URL(['..', '..', '..'].join('/'), import.meta.url).pathname
 
 /** The one registry: `mcp/families` beside this module. The other tree is not opened. */
-export const familyRegistryUrlOf = (): string => familyAskedOf('../../../mcp/families.js')
+export const familyRegistryUrlOf = (): string => familyAskedOf('../../../mcp/families/index.js')
 
 /** One family module under that same root. A name with no module there is one miss. */
 export const familyModuleUrlOf = (family: string): string => {
@@ -10804,7 +10804,7 @@ let hexRegistry: Promise<void> | undefined
 export const hexRegistryOf = (): Promise<void> => {
   // perma has a module and calls hexRegisterOf. The generated registry does not name it.
   // These specifiers are familyRegistryUrlOf and familyModuleUrlOf('perma'): this module's tree only.
-  if (!hexRegistry) hexRegistry = import('../../../mcp/families.js').then(() => import('../../../families/perma/index.js')).then(() => undefined)
+  if (!hexRegistry) hexRegistry = import('../../../mcp/families/index.js').then(() => import('../../../families/perma/index.js')).then(() => undefined)
   return hexRegistry
 }
 

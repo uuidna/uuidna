@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HydrationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('hydration: dailyneed, sweatloss, replacementrate, deficit, electrolyteneed, urineoutput, fluidbalance, concentration — crossing to physiology', async (t) => {
   assert.equal(HydrationFormulas.dailyneed(70, 35).value, 2450)

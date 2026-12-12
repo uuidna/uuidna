@@ -1,0 +1,12 @@
+{
+  "handle": "d9772dfe",
+  "address": "d9772dfe-a2ee-8835-b709-f022ec276975",
+  "statement": "((Int.ofNat (fchoose (Int.toNat (33 : Int)) (Int.toNat (2 : Int)))) = (528 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_hinduism"
+  ],
+  "files": [
+    "FamiliesH.lean"
+  ]
+}

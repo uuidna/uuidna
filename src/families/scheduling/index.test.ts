@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SchedulingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('scheduling: criticalpath, duration, float, lateness, leadlag, makespan, slack, utilization — crossing to logistics', async (t) => {
   assert.equal(SchedulingFormulas.criticalpath(10, 25, 15).value, 25, 'the longest parallel leg')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { StoichiometryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('stoichiometry: moles, molarmass, limiting, yield, molarity, dilution, percentmass, empirical — crossing to chemistry', async (t) => {
   assert.equal(StoichiometryFormulas.moles(180, 18).value, 10, 'ten moles of water')

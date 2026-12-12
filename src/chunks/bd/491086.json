@@ -1,0 +1,12 @@
+{
+  "handle": "bd491086",
+  "address": "bd491086-ac45-8afc-ae63-a4972733f808",
+  "statement": "(((5000 : Int) * (12 : Int)) = (60000 : Int)) ∧ ((fmax (0 : Int) ((5000 : Int) - (1500 : Int))) = (3500 : Int)) ∧ ((((25 : Int) * (100 : Int)) / (100 : Int)) = (25 : Int)) ∧ (((10 : Int) * (45 : Int)) = (450 : Int)) ∧ (((500 : Int) + (200 : Int)) = (700 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_payroll"
+  ],
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

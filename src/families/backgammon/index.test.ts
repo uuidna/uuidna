@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BackgammonFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('backgammon: points, dicecombos, pipcount, doublescube, checkers, rolloutcomes, bearoffperms, winprob — crossing to probability', async (t) => {
   assert.equal(BackgammonFormulas.points(24, 0).value, 24)

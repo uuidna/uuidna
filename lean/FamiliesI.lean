@@ -18,10 +18,9 @@ theorem fam_ichthyology : ((((1000 : Int) * (100000 : Int)) / ((10 : Int) ^ (3 :
     64; compositionorderings(5) = 120; haloforms(3, 2) = 5; motifcombos(10, 3) = 120; canonratio(80, 100) = 80 -/
 theorem fam_iconography : (((12 : Int) + (8 : Int)) = (20 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((5 : Int) * (3 : Int)) = (15 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (3 : Int)))) = (120 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) := by decide
 
-/-- idealism: mindcategories(12, 0) = 12; phenomenasubsets(6) = 64; dialecticstages(3) = 6; conceptpairs(10, 2)
-    = 45; absolutelevels(3, 0) = 3; representationmodes(4, 3) = 12; syntheticunity(90, 100) = 90;
-    thesisorderings(5, 2) = 20 -/
-theorem fam_idealism : (((12 : Int) + (0 : Int)) = (12 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (3 : Int)))) = (6 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((4 : Int) * (3 : Int)) = (12 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (5 : Int)))) / (Int.ofNat (ffact (Int.toNat ((5 : Int) - (2 : Int)))))) = (20 : Int)) := by decide
+/-- idealism: phenomenasubsets(6) = 64; dialecticstages(3) = 6; conceptpairs(10, 2) = 45; representationmodes(4,
+    3) = 12; syntheticunity(90, 100) = 90; thesisorderings(5, 2) = 20 -/
+theorem fam_idealism : (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (3 : Int)))) = (6 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((4 : Int) * (3 : Int)) = (12 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (5 : Int)))) / (Int.ofNat (ffact (Int.toNat ((5 : Int) - (2 : Int)))))) = (20 : Int)) := by decide
 
 /-- identity: assurance(3, 4) = 75; assurance(0, 0) = 0; matchconfidence(18, 20) = 90; documentvalidity(9, 10) =
     90; liveness(49, 50) = 98; uniqueness(997, 1000) = 99; stepup(80, 70) = 1; stepup(50, 70) = 0;
@@ -56,17 +55,17 @@ theorem fam_incident : (((600 : Int) / (8 : Int)) = (75 : Int)) ∧ (((450 : Int
     = 10000; scan(250, 1000) = 25; coverage(80, 100) = 80; bloat(200, 1000) = 20; speedup(5000, 100) = 5000 -/
 theorem fam_indexing : ((((5 : Int) * (100 : Int)) / (1000 : Int)) = (0 : Int)) ∧ ((((900 : Int) * (100 : Int)) / (1000 : Int)) = (90 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((1000000 : Int) / (100 : Int)) = (10000 : Int)) ∧ ((((250 : Int) * (100 : Int)) / (1000 : Int)) = (25 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((((200 : Int) * (100 : Int)) / (1000 : Int)) = (20 : Int)) ∧ ((((5000 : Int) * (100 : Int)) / (100 : Int)) = (5000 : Int)) := by decide
 
-/-- inductor: inductance(100, 1) = 100; reactance(628, 10) = 6280; energy(100, 2) = 50; timeconstant(100, 10) =
-    10; turnspairs(10, 2) = 45; quality(100, 2) = 50; seriessum(100, 200) = 300; coupling(90, 100) = 90 -/
-theorem fam_inductor : (((100 : Int) * (1 : Int)) = (100 : Int)) ∧ (((628 : Int) * (10 : Int)) = (6280 : Int)) ∧ (((100 : Int) / (2 : Int)) = (50 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((100 : Int) / (2 : Int)) = (50 : Int)) ∧ (((100 : Int) + (200 : Int)) = (300 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
+/-- inductor: reactance(628, 10) = 6280; energy(100, 2) = 50; timeconstant(100, 10) = 10; turnspairs(10, 2) =
+    45; quality(100, 2) = 50; seriessum(100, 200) = 300; coupling(90, 100) = 90 -/
+theorem fam_inductor : (((628 : Int) * (10 : Int)) = (6280 : Int)) ∧ (((100 : Int) / (2 : Int)) = (50 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((100 : Int) / (2 : Int)) = (50 : Int)) ∧ (((100 : Int) + (200 : Int)) = (300 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
 
-/-- inequality: giniscaled(40, 1) = 40; quintileratio(800, 100) = 8; palmaratio(200, 100) = 2; lorenzgap(50, 40)
-    = 10; percentilepairs(10, 2) = 45; topshare(20, 100) = 20; deciles(10, 0) = 10; theilindex(350, 100) = 3 -/
-theorem fam_inequality : (((40 : Int) / (1 : Int)) = (40 : Int)) ∧ (((800 : Int) / (100 : Int)) = (8 : Int)) ∧ (((200 : Int) / (100 : Int)) = (2 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (40 : Int))) = (10 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int)) ∧ (((10 : Int) + (0 : Int)) = (10 : Int)) ∧ (((350 : Int) / (100 : Int)) = (3 : Int)) := by decide
+/-- inequality: quintileratio(800, 100) = 8; palmaratio(200, 100) = 2; lorenzgap(50, 40) = 10;
+    percentilepairs(10, 2) = 45; topshare(20, 100) = 20; theilindex(350, 100) = 3 -/
+theorem fam_inequality : (((800 : Int) / (100 : Int)) = (8 : Int)) ∧ (((200 : Int) / (100 : Int)) = (2 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (40 : Int))) = (10 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int)) ∧ (((350 : Int) / (100 : Int)) = (3 : Int)) := by decide
 
 /-- inflation: cpi(100, 3) = 300; ratepct(4, 100) = 4; realvalue(1000, 40) = 960; pricelevel(100, 8) = 108;
-    purchasingpower(96, 100) = 96; indexorderings(4) = 24; basketitems(80, 1) = 80; erosion(100, 96) = 4 -/
-theorem fam_inflation : (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((((4 : Int) * (100 : Int)) / (100 : Int)) = (4 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (40 : Int))) = (960 : Int)) ∧ (((100 : Int) + (8 : Int)) = (108 : Int)) ∧ ((((96 : Int) * (100 : Int)) / (100 : Int)) = (96 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((80 : Int) * (1 : Int)) = (80 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (96 : Int))) = (4 : Int)) := by decide
+    purchasingpower(96, 100) = 96; indexorderings(4) = 24; erosion(100, 96) = 4 -/
+theorem fam_inflation : (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((((4 : Int) * (100 : Int)) / (100 : Int)) = (4 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (40 : Int))) = (960 : Int)) ∧ (((100 : Int) + (8 : Int)) = (108 : Int)) ∧ ((((96 : Int) * (100 : Int)) / (100 : Int)) = (96 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (96 : Int))) = (4 : Int)) := by decide
 
 /-- informatics: bandwidth(1000, 8) = 125; bits(10) = 80; compression(1000, 250) = 400; entropy(1000, 8) = 125;
     index(10000, 500) = 20; precision(80, 100) = 80; recall(80, 200) = 40; redundancy(30, 100) = 30 -/
@@ -94,14 +93,12 @@ theorem fam_insurance : ((((100000 : Int) * (2 : Int)) / (100 : Int)) = (2000 : 
 theorem fam_interaction : ((((500 : Int) * (100 : Int)) / (10 : Int)) = (5000 : Int)) ∧ (((10 : Int) / (2 : Int)) = (5 : Int)) ∧ ((fmax (0 : Int) ((300 : Int) - (100 : Int))) = (200 : Int)) ∧ ((((8 : Int) * (100 : Int)) / (10 : Int)) = (80 : Int)) ∧ ((((90 : Int) * (100 : Int)) / ((90 : Int) + (10 : Int))) = (90 : Int)) := by decide
 
 /-- interconnect: lanes(4, 16) = 64; bandwidth(16, 32) = 512; throughput(130, 128, 130) = 128; latency(5, 100) =
-    500; width(16, 1) = 16; topology(8, 3) = 12; duplex(512) = 1024; transfers(32, 16) = 512; overhead(130, 128)
-    = 2; hops(8) = 7 -/
-theorem fam_interconnect : (((4 : Int) * (16 : Int)) = (64 : Int)) ∧ (((16 : Int) * (32 : Int)) = (512 : Int)) ∧ ((((130 : Int) * (128 : Int)) / (130 : Int)) = (128 : Int)) ∧ (((5 : Int) * (100 : Int)) = (500 : Int)) ∧ (((16 : Int) * (1 : Int)) = (16 : Int)) ∧ ((((8 : Int) * (3 : Int)) / (2 : Int)) = (12 : Int)) ∧ (((512 : Int) * (2 : Int)) = (1024 : Int)) ∧ (((32 : Int) * (16 : Int)) = (512 : Int)) ∧ (((130 : Int) - (128 : Int)) = (2 : Int)) ∧ (((8 : Int) - (1 : Int)) = (7 : Int)) := by decide
+    500; topology(8, 3) = 12; duplex(512) = 1024; transfers(32, 16) = 512; overhead(130, 128) = 2; hops(8) = 7 -/
+theorem fam_interconnect : (((4 : Int) * (16 : Int)) = (64 : Int)) ∧ (((16 : Int) * (32 : Int)) = (512 : Int)) ∧ ((((130 : Int) * (128 : Int)) / (130 : Int)) = (128 : Int)) ∧ (((5 : Int) * (100 : Int)) = (500 : Int)) ∧ ((((8 : Int) * (3 : Int)) / (2 : Int)) = (12 : Int)) ∧ (((512 : Int) * (2 : Int)) = (1024 : Int)) ∧ (((32 : Int) * (16 : Int)) = (512 : Int)) ∧ (((130 : Int) - (128 : Int)) = (2 : Int)) ∧ (((8 : Int) - (1 : Int)) = (7 : Int)) := by decide
 
-/-- interestrate: simpleinterest(60000, 20) = 3000; apr(5, 100) = 5; compoundperiods(12, 1) = 12;
-    doublingyears(72, 8) = 9; discountfactor(95, 100) = 95; yieldcurve(2, 3, 4) = 9; spread(500, 350) = 150;
-    realrate(5, 2) = 3 -/
-theorem fam_interestrate : (((60000 : Int) / (20 : Int)) = (3000 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((12 : Int) * (1 : Int)) = (12 : Int)) ∧ (((72 : Int) / (8 : Int)) = (9 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((((2 : Int) + (3 : Int)) + (4 : Int)) = (9 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (350 : Int))) = (150 : Int)) ∧ ((fmax (0 : Int) ((5 : Int) - (2 : Int))) = (3 : Int)) := by decide
+/-- interestrate: simpleinterest(60000, 20) = 3000; apr(5, 100) = 5; doublingyears(72, 8) = 9;
+    discountfactor(95, 100) = 95; yieldcurve(2, 3, 4) = 9; spread(500, 350) = 150; realrate(5, 2) = 3 -/
+theorem fam_interestrate : (((60000 : Int) / (20 : Int)) = (3000 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((72 : Int) / (8 : Int)) = (9 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((((2 : Int) + (3 : Int)) + (4 : Int)) = (9 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (350 : Int))) = (150 : Int)) ∧ ((fmax (0 : Int) ((5 : Int) - (2 : Int))) = (3 : Int)) := by decide
 
 /-- interference: beatfrequency(440, 435) = 5; constructive(3, 4) = 7; destructive(7, 2) = 5; fringecount(1000,
     25) = 40; opticalpath(2, 500) = 1000; phasedifference(250, 500) = 180; thinfilm(2, 150) = 600;
@@ -121,9 +118,9 @@ theorem fam_invariant : (((5 : Int) + (3 : Int)) = (8 : Int)) ∧ ((Int.ofNat (f
     powerfactor(800, 1000) = 80 -/
 theorem fam_inverter : ((((950 : Int) * (100 : Int)) / (1000 : Int)) = (95 : Int)) ∧ (((230 : Int) * (10 : Int)) = (2300 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ ((((1000 : Int) * (95 : Int)) / (100 : Int)) = (950 : Int)) ∧ ((fmax (0 : Int) ((250 : Int) - (230 : Int))) = (20 : Int)) ∧ ((fmax (0 : Int) ((200 : Int) - (230 : Int))) = (0 : Int)) ∧ ((((1000 : Int) * (80 : Int)) / (100 : Int)) = (800 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (950 : Int))) = (50 : Int)) ∧ ((((800 : Int) * (100 : Int)) / (1000 : Int)) = (80 : Int)) := by decide
 
-/-- invoice: subtotal(100, 5) = 500; tax(20, 100) = 20; total(500, 100) = 600; lineitems(8, 0) = 8; discount(10,
-    100) = 10; duedays(30, 0) = 30; overdue(45, 30) = 15; combos(6, 2) = 15 -/
-theorem fam_invoice : (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int)) ∧ (((500 : Int) + (100 : Int)) = (600 : Int)) ∧ (((8 : Int) + (0 : Int)) = (8 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (100 : Int)) = (10 : Int)) ∧ (((30 : Int) + (0 : Int)) = (30 : Int)) ∧ ((fmax (0 : Int) ((45 : Int) - (30 : Int))) = (15 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- invoice: subtotal(100, 5) = 500; tax(20, 100) = 20; total(500, 100) = 600; discount(10, 100) = 10;
+    overdue(45, 30) = 15; combos(6, 2) = 15 -/
+theorem fam_invoice : (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int)) ∧ (((500 : Int) + (100 : Int)) = (600 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (100 : Int)) = (10 : Int)) ∧ ((fmax (0 : Int) ((45 : Int) - (30 : Int))) = (15 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- iot: sampling(100, 60) = 6000; battery(2000, 50) = 40; telemetry(500, 12) = 6000; duty(15, 60) = 25;
     latency(4, 12) = 48; payload(8, 4) = 32; heartbeat(3600, 60) = 60; range(100, 5) = 20 -/

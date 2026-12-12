@@ -38,6 +38,7 @@ import { livingFieldReport, computeVortexInvariantsHold } from '../../../sequenc
 import { runSequence } from '../../../sequence-run.js'
 import { parseCourtPlan, runCourtCli, runCourtSync } from '../court/index.js'
 import { testQuantumAlpineCoverage, renderQuantumAlpineCoverage } from '../alpine/index.js'
+import { readinessArg } from '../../../hook-chain.js'
 import { planLetsEncryptIssuance, renderAcmeIssuance, testAcmePort, renderAcmePort } from '../acme/index.js'
 
 export { resetExecSession, execSessionStamp }
@@ -788,6 +789,7 @@ export function uuidnaExec(line: string): ExecResult {
     case 'fmt':
     case 'base32':
     case 'od':
+    case 'xxd':
     case 'sum':
     case 'tsort':
     case 'numfmt':
@@ -910,6 +912,14 @@ export function uuidnaExec(line: string): ExecResult {
         case 'fmt': r = CU.fmt(textOf(), flagNum('-w', CU.FMT_WIDTH)); break
         case 'base32': r = CU.base32(fromFile ? fromFile.content : operands.join(' '), has('-d')); break
         case 'od': r = CU.od(textOf(), has('-c') ? 'c' : 'x1'); break
+        // xxd ports its two plain layouts; any other flag (-r, -c, -g, -i …) changes the answer, so it is refused
+        case 'xxd': {
+          const other = flags.filter((f) => f !== '-p')
+          r = other.length
+            ? { lines: [`xxd: ${other.join(' ')}: not ported — only the default dump and -p are`], data: { error: 'unported-flag' } }
+            : CU.xxd(textOf(), has('-p') ? 'plain' : 'grouped')
+          break
+        }
         case 'sum': r = CU.sum(textOf()); break
         case 'tsort': r = CU.tsort(textOf()); break
         case 'numfmt': r = CU.numfmt(Number(operands[0] ?? NaN), has('--iec-i') ? 'iec-i' : has('--iec') ? 'iec' : has('--none') ? 'none' : 'si'); break
@@ -1129,8 +1139,10 @@ async function hostApplet(line: string, applet: HostApplet, args: string[]): Pro
     'derive-all': `node dist/scripts/run.js derive-all --run ${args.join(' ')}`,
     'gate-all': 'node dist/scripts/gate-all.js',
     'gate-receipt': `node dist/scripts/gate-receipt.js ${args.join(' ')}`,
-    // the branch is the host's own, read by git; the readiness receipt rides to the pre-push gate as before
-    push: `git push origin "$(git rev-parse --abbrev-ref HEAD)"`,
+    // THE PUSH IS THE CHAIN'S (the captain, 2026-12-08: "push comes after deploy via hook and not manually"; issue #22):
+    // the applet hands HEAD to the same chain post-commit starts (deploy → land → pull request, or the ship on main),
+    // and pre-push refuses any push from outside it. The readiness receipt rides in the environment to that pre-push.
+    push: 'node dist/scripts/chain.js start' + readinessArg(args),
   }
   const r = await api.streamStep(`quantum os · ${applet}`, command[applet as Exclude<HostApplet, 'state'>])
   return result(r.ok, r.tail.split('\n'), { kind: applet, out: r.out })

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GearingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('gearing: ratio, torqueout, speedout, efficiency, mechanicaladvantage, backlashangle, toothcount, reductionstages — crossing to robotics', async (t) => {
   assert.equal(GearingFormulas.ratio(60, 20).value, 3)

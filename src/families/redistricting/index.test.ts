@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RedistrictingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('redistricting: compactness, competitiveness, deviation, districts, efficiencygap, malapportionment, population, quota — crossing to governance', async (t) => {
   assert.equal(RedistrictingFormulas.compactness(75, 100).value, 75, 'three-quarters of the bounding box filled')

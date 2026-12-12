@@ -2,36 +2,36 @@
  "definition": "mcp·uuidna_exec·man→app→hexbit",
  "tool": "uuidna_exec",
  "wireDoors": 1,
- "naiveWireIfPerApp": 4762,
- "total": 4762,
- "witnessed": 4762,
- "exposed": 4762,
+ "naiveWireIfPerApp": 4822,
+ "total": 4822,
+ "witnessed": 4822,
+ "exposed": 4822,
  "missing": [],
  "gaps": [],
  "byVia": {
   "corpus": 2,
-  "origin": 4751,
+  "origin": 4811,
   "gtk-doc": 5,
   "libs": 0,
   "dev": 1,
   "provides": 1,
   "self": 2
  },
- "receipt": "2966f132-7c81-88e2-8f22-a05b3ef1594b",
+ "receipt": "a6949185-98af-8e2b-af30-11f9068f615e",
  "honest": "Every honest Alpine app (man-covered corpus) is reachable through ONE MCP tool — uuidna_exec — not one wire descriptor per package. man <doc> exercises man→app→hexbit; apk info <app> reaches the catalogued app. Orphans are named, never padded. Protects the MCP wire ceiling.",
  "pct": 100,
  "before": {
   "exposed": "sample-only",
-  "wireDoorsIfNaive": 4762
+  "wireDoorsIfNaive": 4822
  },
  "after": {
-  "exposed": 4762,
+  "exposed": 4822,
   "wireDoors": 1,
-  "catalogManDriven": "4762/4762"
+  "catalogManDriven": "4822/4822"
  },
  "crossed": {
-  "sorted": "2966f132-7c81-88e2-8f22-a05b3ef1594b",
-  "reversed": "2966f132-7c81-88e2-8f22-a05b3ef1594b",
+  "sorted": "a6949185-98af-8e2b-af30-11f9068f615e",
+  "reversed": "a6949185-98af-8e2b-af30-11f9068f615e",
   "agrees": true
  }
 }

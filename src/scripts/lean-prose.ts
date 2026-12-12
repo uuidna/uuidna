@@ -125,7 +125,12 @@ const perWing = files.map((f) => {
   return { file: f, thms: c.length, docs: c.filter((t) => t.doc.length > 0).length, chars: c.reduce((a, t) => a + t.doc.length, 0),
     // PER WING, so the statement can compare two INDEPENDENT measurements rather than a total to itself.
     trips: c.filter((t) => t.doc.length > 0 && reparse(t.doc) === t.doc).length,
-    clean: c.filter((t) => t.doc.length > 0 && !/(?<!\\)-\//.test(t.doc)).length }
+    clean: c.filter((t) => t.doc.length > 0 && !/(?<!\\)-\//.test(t.doc)).length,
+    // EACH KIND COUNTED BY ITS OWN PREDICATE, never by subtraction from another count: a figure derived as
+    // `docs - bare` agrees with `docs` and `bare` by construction, and the kernel adding it back proves nothing.
+    bare: c.filter((t) => t.doc.length > 0 && t.doc === t.statement).length,
+    informative: c.filter((t) => t.doc.length > 0 && t.doc !== t.statement).length,
+    undocs: c.filter((t) => t.doc.length === 0).length }
 })
 // CHUNKED, LIKE THE SUM BESIDE IT. This was a FLAT list, so comparing two per-wing censuses recursed once per
 // wing — and the wing that carries this statement died at 174 entries having been fine at 150, the same failure
@@ -142,6 +147,21 @@ const thmsPer = perWing.map((w) => w.thms)
 const charsPer = perWing.map((w) => w.chars)
 const tripsPer = perWing.map((w) => w.trips)
 const cleanPer = perWing.map((w) => w.clean)
+const barePer = perWing.map((w) => w.bare)
+const informativePer = perWing.map((w) => w.informative)
+const undocPer = perWing.map((w) => w.undocs)
+const sumOf = (ns: number[]): number => ns.reduce((a, b) => a + b, 0)
+
+// A COUNT THAT REACHES NOTHING TURNS ITS STATEMENT INTO FURNITURE (2026-12-07). Three statements below compared
+// totals this script had already reduced to literals. They were claims while every count was above one. Then the
+// last bare doc and the last undocumented theorem were cleared, and the same templates printed
+//   prose_beats_restatement : (0 < 72336) ∧ (0 + 72336 = 72336)
+//   prose_audit_total       : (0 < 288) ∧ (0 < 4) ∧ (72336 = 72336 + 0)
+// which hold for every number in place of 72336, 288 and 4. The padding census named all five, and a sixth beside
+// them: `(2 < 9)` in prose_folds_receipt, a residue mod 9 stated to be below nine. The cure is the one this file
+// already wrote for prose_coverage_total: the per-wing counts go into Lean as data and the kernel adds them, so a
+// zero is a column of zeros the kernel summed and the totals are two routes to one figure. What only a reader of
+// files can check (that a class is not empty, that this wing is outside its own census) stays in the js witness.
 
 export const proseFacts = (): Fact[] => [
   { key: 'prose_coverage_total',
@@ -198,18 +218,20 @@ export const proseFacts = (): Fact[] => [
     stmt: '(List.range 2).all (fun i => !((1 + 2 * i == 1) && (3 - i == 2)))' },
 
   { key: 'prose_beats_restatement',
-    name: `prose that says more than the statement OUTNUMBERS prose that repeats it — ${informative} informative against ${bare} bare, of ${documented}; a doc comment identical to its own Lean statement carries nothing the proof did not already say, and this is the remaining work counted rather than a target claimed`,
-    js: () => informative > bare && informative + bare === documented,
-    stmt: `(${bare} < ${informative}) ∧ (${bare} + ${informative} = ${documented})` },
+    name: `prose that says more than the statement OUTNUMBERS prose that repeats it — ${informative} informative against ${bare} bare, of ${documented}; a doc comment identical to its own Lean statement carries nothing the proof did not already say, and this is the remaining work counted rather than a target claimed; the kernel sums the per-wing count of each kind itself, so it compares and adds two sums it computed rather than two numerals handed to it`,
+    js: () => informative > bare && informative + bare === documented && sumOf(barePer) === bare && sumOf(informativePer) === informative,
+    stmt: `(${SUM(barePer)} < ${SUM(informativePer)}) ∧ (${SUM(barePer)} + ${SUM(informativePer)} = ${documented})` },
 
   { key: 'prose_folds_receipt',
     name: `the whole prose corpus folds to ONE ℤ/9 receipt — ${chars} characters across ${documented} doc comments in ${files.length} wings fold to ${fold}; the kernel sums the per-wing character counts itself and takes the residue, the ledger's own vortex arithmetic over its own sentences, so a single changed character in any wing moves the digit`,
     js: () => fold === m9(chars) && fold < 9 && charsPer.reduce((a, b) => a + b, 0) === chars,
-    stmt: `(${SUM(charsPer)} = ${chars}) ∧ (${chars} % 9 = ${fold}) ∧ (${fold} < 9)` },
+    // the residue is below nine because it is a residue: `% 9` already says so, and the js witness still checks it
+    stmt: `(${SUM(charsPer)} = ${chars}) ∧ (${chars} % 9 = ${fold})` },
 
   { key: 'prose_audit_total',
-    name: `the audit is TOTAL over what a generator writes — ${files.length} generated wings censused against ${authored.length} authored ones (${authored.map((f) => f.replace('.lean', '')).join(', ')}), each classified by the GENERATED stamp emit puts in its own header rather than by a typed list; the authored wings are out of scope because no generator will ever write them a doc comment, and this wing excludes itself because it is written after the census it states`,
-    js: () => files.length > 0 && authored.length > 0 && !files.includes(SELF) && total === documented + undocumented,
-    stmt: `(0 < ${files.length}) ∧ (0 < ${authored.length}) ∧ (${total} = ${documented} + ${undocumented})` },
+    name: `the audit is TOTAL over what a generator writes — ${files.length} generated wings censused against ${authored.length} authored ones (${authored.map((f) => f.replace('.lean', '')).join(', ')}), each classified by the GENERATED stamp emit puts in its own header rather than by a typed list; the authored wings are out of scope because no generator will ever write them a doc comment, and this wing excludes itself because it is written after the census it states; the kernel adds the two classes to the ${candidates.length} wings the folder holds beside this one, and sums the per-wing theorem counts, documented and not, to the ${total} the census read`,
+    js: () => files.length > 0 && authored.length > 0 && !files.includes(SELF) && total === documented + undocumented
+      && files.length + authored.length === candidates.length && sumOf(thmsPer) === total && sumOf(undocPer) === undocumented,
+    stmt: `(${files.length} + ${authored.length} = ${candidates.length}) ∧ (${SUM(thmsPer)} = ${total}) ∧ (${SUM(docsPer)} + ${SUM(undocPer)} = ${total})` },
 ]
 

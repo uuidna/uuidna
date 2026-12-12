@@ -1,0 +1,12 @@
+{
+  "handle": "3c3595a6",
+  "address": "3c3595a6-9e1f-838c-8e40-61531bc22e44",
+  "statement": "72321 + 484 + 293 = 73098",
+  "tactic": "decide",
+  "keys": [
+    "three_kinds_partition_the_store"
+  ],
+  "files": [
+    "Crosslink.lean"
+  ]
+}

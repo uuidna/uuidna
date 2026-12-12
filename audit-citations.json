@@ -1,17 +1,17 @@
 {
-  "key": "d61a4f04-49b3-8709-adaa-c744ff31f0b1",
+  "key": "4c7c16bd-a1fb-8d3c-90c3-955634cd419a",
   "publications": 293,
-  "sealedTheorems": 72408,
+  "sealedTheorems": 72407,
   "fabricated": 0,
   "uncited": 0,
   "receipt": "86b9d88a-341b-8ded-a59d-c6baa7e6db39",
   "harmonic": {
-    "claims": 3601,
-    "theorems": 72408,
+    "claims": 3600,
+    "theorems": 72407,
     "bijection": false,
     "digitalRoots": {
-      "claims": 1,
-      "theorems": 3,
+      "claims": 9,
+      "theorems": 2,
       "publications": 5
     },
     "note": "digital roots are decidable ℤ/9 facts; any numerological meaning is UNVERIFIED. The bijection is a real integrity invariant."
@@ -707,8 +707,8 @@
     },
     {
       "slug": "mo-mbhstar1",
-      "claims": 11,
-      "cited": 11,
+      "claims": 10,
+      "cited": 10,
       "isTheorem": 0,
       "uncited": [],
       "fabricated": []

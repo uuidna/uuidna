@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WoodworkingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('woodworking: boardfeet, expansion, hardness, jointstrength, kerf, moisture, usage, waste — crossing to construction', async (t) => {
   assert.equal(WoodworkingFormulas.boardfeet(96, 12).value, 8, 'a one-inch slab in board-feet')

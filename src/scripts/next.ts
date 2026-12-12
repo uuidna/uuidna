@@ -346,15 +346,16 @@ if (ready) {
   }
   if (PUSH) {
     const elapsed = ((Date.now() - pushStart) / 1000) | 0
-    // the push is the quantum OS's `push` applet; the readiness receipt rides to the pre-push gate in the environment
-    process.env.UUIDNA_NEXT_FUSED = readiness
-    const pushed = await uuidnaExecAsync('push')
+    // the push is the quantum OS's `push` applet, which hands HEAD to the hook chain (deploy → land → pull request, or
+    // the ship on main; issue #22). The readiness receipt goes WITH it, as an argument the chain writes into its record:
+    // it used to ride in UUIDNA_NEXT_FUSED, an environment variable no process read.
+    const pushed = await uuidnaExecAsync(`push --readiness=${readiness}`)
     if (pushed.ok) {
-      console.log(`\n  ✓ next · push — published through the quantum OS; readiness receipt ${readiness}; fused gate ${elapsed}s\n`)
+      console.log(`\n  ✓ next · push — handed to the hook chain, which deploys, lands and publishes; its log in .uuidna/chain/ names the outcome; readiness receipt ${readiness}; fused gate ${elapsed}s\n`)
     } else {
-      fails.push('push: git push failed after readiness')
+      fails.push('push: the hook chain did not start after readiness')
       ready = false
-      console.error('\n  ✗ next · push — git push failed after readiness\n')
+      console.error('\n  ✗ next · push — the hook chain did not start after readiness\n')
     }
   } else {
     console.log(`    (Ready ≠ shipped: pass --push to publish, or \`npm run next:push\`. Deploy outward: \`npm run ship\`.)\n`)

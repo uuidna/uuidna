@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { IdentityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 // the identity domain as NIST SP 800-63-3 writes it: assurance is IAL/AAL as a ratio of factors satisfied over
 // required, match/liveness are what a verifier measures, uniqueness is dedup across the enrolled pool, step-up fires

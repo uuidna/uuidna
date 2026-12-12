@@ -7,7 +7,8 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from '../boundary.js'
-import { theorems } from '../theorems/index.js'
+import { theorems, theoremByKey } from '../theorems/index.js'
+import { statementCensus } from '../editorial.js'
 import { mirrorRows, type Leg } from '../rosetta-legs.js'
 import { exerciseOf, checkAnswer } from '../school/lesson/index.js'
 import { LEARNING_AREAS } from '../school-areas.js'
@@ -19,6 +20,31 @@ const legShare = (leg: Leg): { n: number; pct: string } => {
   const n = rows.filter((r) => r.legs.includes(leg)).length
   return { n, pct: `${((n / rows.length) * 100).toFixed(2)}%` }
 }
+
+// THE PAGE WALKS TO WHAT IT COUNTS. A share of 0.07% is a figure until a reader can open one of the theorems behind
+// it, and the editorial desk refuses a page with no link to a sealed theorem (one-receipt.ts, proseGaps: "no sealed
+// anchor" failed every research run once this page was committed, 2026-11-24). The first key in order is derived, so
+// the link cannot name a theorem the count does not include.
+const witnessed = rows.filter((r) => r.legs.includes('witness')).map((r) => r.key).sort()
+
+// BOTH LEDGER SIZES, FROM THE ONE CENSUS. The shares below are counted per key, and the ledger seals some statements
+// under two keys on purpose, so the key count alone is the larger of two true numbers (one-receipt.ts, countsGaps,
+// reported this page on 2026-12-07). The census is read here, and the page states the distinct count beside the keys.
+// The mirror and the census are two readings of one ledger: if they ever disagree, no share below is a share of the
+// ledger, so the page is not written.
+const census = statementCensus()
+if (census.entries !== rows.length)
+  throw new Error(`school-assessment: the mirror holds ${rows.length} rows and the census ${census.entries} keys, so the shares would not be shares of the ledger`)
+
+// THE BOUNDARY NAMES ITS PROOF. "never an average" says what assessment is not, and a negation stated bare hands the
+// reader no sealed thing that fixes it (one-receipt.ts, negationGaps, reported this heading on 2026-12-07). The rule
+// the heading states is a conjunction: any one part failing blocks the whole. The ledger seals exactly that for its own
+// publishing gate, so the page links that theorem and prints the theorem's own first sentence, read from the ledger.
+// The key is declared as a theoremKey, the form the citations finder checks, so it cannot outlive the theorem unseen.
+const VECTOR_RULE = { theoremKey: 'publish_gate_is_conjunction' } as const
+const vectorRule = theoremByKey().get(VECTOR_RULE.theoremKey)
+if (!vectorRule) throw new Error(`school-assessment: theorem ${VECTOR_RULE.theoremKey} is not in the ledger, so the vector rule has no sealed form to link`)
+const firstSentenceOf = (text: string): string => text.split(/(?<=\.)\s/)[0]!
 
 // ── the school's exercises, as the learner meets them
 const criteria: Criterion[] = []
@@ -83,7 +109,7 @@ const doc = [
   '',
   '## The ledger\'s own distribution predicts the difficulty',
   '',
-  `Measured across ${rows.length} sealed theorems:`,
+  `Measured per key: ${census.distinct} distinct propositions under ${rows.length} keys (${census.renamings} deliberate re-namings).`,
   '',
   '| leg | carried by | share |',
   '| --- | --- | --- |',
@@ -92,11 +118,14 @@ const doc = [
     return `| \`${l}\` | ${s.n} | ${s.pct} |`
   }),
   '',
+  ...(witnessed.length ? [`The first of the ${witnessed.length} that carry a witness, in key order: [\`${witnessed[0]}\`](/theorem/${witnessed[0]}).`, ''] : []),
   'So Making and Understanding are cheap to evidence, Reflecting harder, and **Encountering by far the scarcest** —',
   'an anchor outside the institution is the expensive kind. A curriculum claiming rich Encountering across twelve areas',
   'is claiming what the analogous system achieves in a fraction of one percent of cases.',
   '',
   '## Assessment is a vector, never an average',
+  '',
+  `The rule is sealed as [\`${vectorRule.key}\`](/theorem/${vectorRule.key}): ${firstSentenceOf(vectorRule.name)}`,
   '',
   'The seal this repository mints is refused unless every component of its equilibrium holds. An average is what lets a',
   'strong Making conceal an absent Reflecting, so a project\'s assessment is the set of cells it CLAIMS, each holding or',
@@ -131,6 +160,8 @@ const doc = [
   `Measured now: **${multi.length} of ${criteria.length} offered exercises have more than one right answer**` +
     ` (${((multi.length / offered) * 100).toFixed(1)}%), sweeping values below ${SWEEP}.` +
     ' A wider sweep would find more: the bound is carried in every finding, so "none found" is never "none exists".',
+  ...(multi.length ? ['', 'The first three, each a sealed theorem a reader can open and sweep again: ' +
+    multi.slice(0, 3).map((m) => `[\`${m.theorem}\`](/theorem/${m.theorem}) holds ${m.sealed} and also accepts ${m.also.slice(0, 3).join(', ')}`).join('; ') + '.'] : []),
   '',
   '**Nobody ever fails it.** A criterion at zero failures may be teaching that worked, or an instrument that is not',
   'measuring, and the two are indistinguishable without failures — so this half needs a cohort.',

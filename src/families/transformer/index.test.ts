@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TransformerFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('transformer: ratio, secondary, primary, power, efficiency, impedance, regulation, turns — crossing to electrical', async (t) => {
   assert.equal(TransformerFormulas.ratio(240, 24).value, 10, 'ten-to-one step-down')

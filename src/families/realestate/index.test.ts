@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RealestateFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('realestate: appreciation, caprate, equity, ltv, mortgage, occupancy, pricesqft, rentyield — crossing to accounting', async (t) => {
   assert.equal(RealestateFormulas.appreciation(150, 100).value, 50, 'half again over purchase')

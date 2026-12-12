@@ -1,0 +1,12 @@
+{
+  "handle": "842ec30a",
+  "address": "842ec30a-556e-8804-895f-1afd2fc14f28",
+  "kind": "chunk",
+  "keys": [
+    "forged_address_odds_are_negligible"
+  ],
+  "statement": "72407 * 2 ^ 105 < 2 ^ 122",
+  "files": [
+    "Forensics.lean"
+  ]
+}

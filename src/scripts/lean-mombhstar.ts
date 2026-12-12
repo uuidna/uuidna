@@ -29,9 +29,9 @@ const FACTS = [
 
 
   { key: 'mombh_fiducial_gas_dense_and_compton_thick', skill: 'paper-trial',
-    name: 'log nH 11 ≥ 9; log NH ×10 258 > 241 (Compton-thick). SCOPE: one model of ~1e6, filtered not sampled.',
-    js: () => (11 >= 9) && (258 > 241),
-    lean: 'theorem mombh_fiducial_gas_dense_and_compton_thick : (11 >= 9) ∧ (258 > 241) := by decide' },
+    name: 'log nH 11 clears the dense floor 9 by 2 (11 − 9 = 2); log NH ×10 258 clears the Compton-thick floor 241 by 17 (258 − 241 = 17). SCOPE: one model of ~1e6, filtered not sampled; the floors are model inputs.',
+    js: () => (11 - 9 === 2) && (258 - 241 === 17),
+    lean: 'theorem mombh_fiducial_gas_dense_and_compton_thick : (11 - 9 = 2) ∧ (258 - 241 = 17) := by decide' },
 
 
 
@@ -46,10 +46,10 @@ const FACTS = [
     lean: 'theorem mombh_black_hole_mass_spans_over_two_dex : (83 - 60 = 23) ∧ (23 > 20) ∧ (60 > 50) := by decide' },
 
 
-  { key: 'mombh_verified_ne_solved', skill: 'paper-trial',
-    name: '3 measured, 1 simplistic model, 0 solved — and 3 sits below the stellar ceiling 30.',
-    js: () => (3 >= 1) && (0 < 1) && (30 > 3),
-    lean: 'theorem mombh_verified_ne_solved : (3 >= 1) ∧ (0 < 1) ∧ (30 > 3) := by decide' },
+  // PURGED 2026-12-08: mombh_verified_ne_solved stated only (3 >= 1) ∧ (0 < 1) ∧ (30 > 3) — three bare literal
+  // comparisons stapling a measurement count, a model count, a solved count and a stellar ceiling together, so the
+  // whole claim lived in a self-negating key the kernel never checked. It is unverifiable against the paper, NIST or
+  // CERN, and the wing HEADER already carries its one honest content, "0 solved". literalGaps refuses the shape.
 
   { key: 'mombh_quantum_balmer_edge_is_rydberg_quarter', skill: 'paper-trial',
     name: 'QUANTUM: E(n=2→∞) = 13.6/4 = 3.4 eV (×10: 136/4 = 34); λ = 12398/3.4 = 3646 Å (12398/34 = 364, ×10). The break sits at the n=2 ionisation edge.',
@@ -67,9 +67,9 @@ const FACTS = [
     lean: 'theorem mombh_quantum_hbeta_hgamma_are_balmer_lines : (12398 * 160 - 4860 * 408 = 800) ∧ (800 < 1000) ∧ (12398 * 1000 - 4339 * 136 * 21 = 5816) ∧ (5816 < 12398) := by decide' },
 
   { key: 'mombh_quantum_n2_population_needs_density', skill: 'paper-trial',
-    name: 'QUANTUM: at 1e4 K, n2/n1 = 4·exp(−10.2/0.86) ≈ 3e−5 (×1e6: 29 < 100). Thermal population of n=2 is negligible; only collisions at nH ≥ 1e9 fill it. Density is forced by a level population.',
-    js: () => (29 < 100) && (9 <= 11),
-    lean: 'theorem mombh_quantum_n2_population_needs_density : (29 < 100) ∧ (9 <= 11) := by decide' },
+    name: 'QUANTUM: at 1e4 K, n2/n1 = 4·exp(−10.2/0.86) ≈ 3e−5 (×1e6: 29); it sits 71 below the 100 negligibility ceiling (100 − 29 = 71, i.e. ≪ 1e-4), and the fiducial density 11 clears the n=2-filling floor 9 by 2 (11 − 9 = 2). Thermal population of n=2 is negligible; only collisions at nH ≥ 1e9 fill it. Density is forced by a level population.',
+    js: () => (100 - 29 === 71) && (11 - 9 === 2),
+    lean: 'theorem mombh_quantum_n2_population_needs_density : (100 - 29 = 71) ∧ (11 - 9 = 2) := by decide' },
 ]
 
 console.log('computing ' + FACTS.length + ' PAPER-TRIAL facts (a Nature letter\'s claims as decidable arithmetic — MoM-BH* 1) …')

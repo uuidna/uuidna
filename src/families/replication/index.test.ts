@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ReplicationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('replication: consistency, divergence, factor, failover, lag, quorum, sync, throughput — crossing to networking', async (t) => {
   assert.equal(ReplicationFormulas.consistency(2, 3).value, 66, 'two of three replicas acknowledged')

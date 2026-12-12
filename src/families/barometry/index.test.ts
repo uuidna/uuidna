@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BarometryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('barometry: sealevel, tendency, altitudepressure, millibars, pressuregradient, stationpressure, trend, inchesmercury — crossing to weather', async (t) => {
   assert.equal(BarometryFormulas.sealevel(1000, 80).value, 1010, 'station lifted to sea level')

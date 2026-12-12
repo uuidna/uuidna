@@ -1,0 +1,12 @@
+{
+  "handle": "4052bee8",
+  "address": "4052bee8-3032-8675-aa0f-45e99dafe2dc",
+  "kind": "chunk",
+  "keys": [
+    "fam_absorption"
+  ],
+  "statement": "((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((((60 : Int) + (80 : Int)) / (2 : Int)) = (70 : Int)) ∧ (((200 : Int) * (75 : Int)) = (15000 : Int)) ∧ ((((fmax (0 : Int) ((1000 : Int) - (100 : Int))) * (100 : Int)) / (1000 : Int)) = (90 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int)) ∧ ((fmax (0 : Int) ((95 : Int) - (50 : Int))) = (45 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (95 : Int))) = (0 : Int)) ∧ (((6000 : Int) / (40 : Int)) = (150 : Int))",
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

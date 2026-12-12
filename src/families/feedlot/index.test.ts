@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FeedlotFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('feedlot: rationcost, dailygain, daysonfeed, dryintake, feedefficiency, energydensity, proteinratio, breakeven — crossing to nutrition', async (t) => {
   assert.equal(FeedlotFormulas.rationcost(500, 8).value, 4000, 'pounds of feed at a per-pound rate')

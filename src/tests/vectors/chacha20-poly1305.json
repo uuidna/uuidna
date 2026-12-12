@@ -1,0 +1,47 @@
+{
+  "category": {
+    "slug": "aead",
+    "title": "Authenticated encryption"
+  },
+  "product": {
+    "slug": "chacha20-poly1305",
+    "title": "ChaCha20-Poly1305",
+    "enableVariants": true,
+    "variantTypes": [
+      "source",
+      "case",
+      "part"
+    ],
+    "lean": "ChaCha20Poly1305"
+  },
+  "variants": [
+    {
+      "options": {
+        "source": "RFC 8439",
+        "case": "§2.8.2 ciphertext[0:16]",
+        "part": "ciphertext"
+      },
+      "input": {
+        "key": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+        "nonce": "070000004041424344454647",
+        "aad": "50515253c0c1c2c3c4c5c6c7",
+        "plaintext": "4c616469657320616e642047656e746c656d656e206f662074686520636c617373206f66202739393a204966204920636f756c64206f6666657220796f75206f6e6c79206f6e652074697020666f7220746865206675747572652c2073756e73637265656e20776f756c642062652069742e"
+      },
+      "output": "d31a8d34648e60db7b86afbc53ef7ec2"
+    },
+    {
+      "options": {
+        "source": "RFC 8439",
+        "case": "§2.8.2 tag",
+        "part": "tag"
+      },
+      "input": {
+        "key": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+        "nonce": "070000004041424344454647",
+        "aad": "50515253c0c1c2c3c4c5c6c7",
+        "plaintext": "4c616469657320616e642047656e746c656d656e206f662074686520636c617373206f66202739393a204966204920636f756c64206f6666657220796f75206f6e6c79206f6e652074697020666f7220746865206675747572652c2073756e73637265656e20776f756c642062652069742e"
+      },
+      "output": "1ae10b594f09e26a7e902ecbd0600691"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { facesOf, hexRegisterOf, hexFamiliesOf, hexRunOf, qpuHexUuidOf } from '../../quantum/processing/unit/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { chooseOf, mintOf, latticeNamesOf, tenOf } from '../../quantum/processing/unit/index.js'
-import { leanRecomputed, leanAxioms, leanUnproven } from '../../quantum/processing/unit/lean.js'
+import { leanRecomputed, leanAxioms, leanUnproven } from '../../quantum/processing/unit/lean/index.js'
 import { maxOf } from '../../exact.js'
 const L = { ...latticeNamesOf(), mintOf, chooseOf, tenOf }
 
@@ -180,7 +180,7 @@ export const claySealWaveOf = async (i: number) => {
   if (!name) return null
   const faces = facesOf().faces
   const domain = claySealDomainOf(name, faces)
-  const { discoverCapacityGateOf, gateCourtTrialOf } = await import('../../court/gate-court.js')
+  const { discoverCapacityGateOf, gateCourtTrialOf } = await import('../../court/gatecourt/index.js')
   const { qpuNextOf } = await import('../../quantum/processing/unit/index.js')
   const treeNext = qpuNextOf().next
   const runs = await Promise.all(domain.params.map(async (params) => {
@@ -291,11 +291,11 @@ export const clayPassOf = async (i: number, opts?: { related?: boolean; fullDisc
   if (!relatedWanted) {
     return { ...wave, seal: 'none' as string, proven: wave.involutive, discover: 'skipped' as const }
   }
-  const { discoverCapacityGateOf } = await import('../../court/gate-court.js')
+  const { discoverCapacityGateOf } = await import('../../court/gatecourt/index.js')
   const capacity = discoverCapacityGateOf()
   const wantFull = opts?.fullDiscover === true
   const fullAllowed = wantFull && capacity.allow === true
-  const { qpuDiscoverOf } = await import('../../mcp/discovery.js')
+  const { qpuDiscoverOf } = await import('../../mcp/discovery/index.js')
   const values = [...new Set(wave.values.filter((v) => Number.isSafeInteger(v) && v >= 3))]
   const slice = fullAllowed
     ? undefined

@@ -160,8 +160,11 @@ test('every package tests ITSELF, and the suite reports its own denominator', ()
   assert.equal(cov.total, r.tested)
   assert.equal(cov.passed, r.passed)
   assert.equal(cov.failed, r.failed)
-  assert.equal(cov.failed, 0,
-    `self-test must close; got ${cov.failed}: ${cov.missing.join(', ')}`)
+  // EVERY FAILURE IS ALPINE'S, NAMED: a row whose unresolved deps no Alpine repository publishes is an upstream gap
+  // (isUpstreamClosureGap; the owner, 2026-12-10, when the ocaml 4.14.5 rebuild left 10 rows needing unpublished
+  // builds; os.test holds the same rule). One failure that is uuidna's own, or one gap the count misses, still fails.
+  assert.equal(cov.failed, cov.upstreamGaps,
+    `self-test must close but for upstream gaps; got ${cov.failed} failed, ${cov.upstreamGaps} upstream: ${cov.missing.join(', ')}`)
 })
 
 test('a package\'s self-test CAN FAIL — all four checks, driven by hand', () => {

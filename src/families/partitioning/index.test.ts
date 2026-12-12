@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PartitioningFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('partitioning: partitions, keyspacesplit, skew, rebalance, hotpartition, rangewidth, coalesce, fanout — crossing to sharding', async (t) => {
   assert.equal(PartitioningFormulas.partitions(1000, 30).value, 34, 'thirty-four partitions for the keyset')

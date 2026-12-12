@@ -1,0 +1,12 @@
+{
+  "handle": "77b20b97",
+  "address": "77b20b97-9fde-8862-a486-fa4aa9393ac5",
+  "statement": "(((9 : Int) * (9 : Int)) = (81 : Int)) ∧ (((20 : Int) * (2 : Int)) = (40 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (7 : Int)) (Int.toNat (2 : Int)))) = (21 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (8 : Int)))) / (Int.ofNat (ffact (Int.toNat ((8 : Int) - (3 : Int)))))) = (336 : Int)) ∧ (((2 : Int) ^ (7 : Nat)) = (128 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_shogi"
+  ],
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

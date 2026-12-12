@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhysiotherapyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('physiotherapy: rom, strength, recovery, endurance, adherence, pain, gait, balance — crossing to med', async (t) => {
   assert.equal(PhysiotherapyFormulas.rom(90, 120).value, 75, 'range of motion regained')
