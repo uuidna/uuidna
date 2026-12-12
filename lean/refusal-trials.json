@@ -9,7 +9,7 @@
  "purged": 0,
  "collisionPairs": 3034,
  "rounds": 0,
- "receipt": "f3eddb16-cb81-86ca-aa57-44ec4ddd823a",
+ "receipt": "7a26c734-aa20-8360-b335-d96016a5e181",
  "trials": [
   {
    "lead": "KEY_BITS names occupancy × fold (UUID_BITS × COINS) and occupancyTapeOf packs yang‖yin from the two boards, but encrypt still samples the 256-bit tape from PBKDF2 beside that occupancy.",
@@ -97086,8 +97086,8 @@
   "toolchain": "leanprover/lean4:v4.33.0",
   "lean/leads.json": "8b9948f6-b92a-8d1e-9bf5-af246e9e9b9c",
   "lean/wave-queue.json": "ac1e94a7-a8fc-8d72-80cc-10aa748de4c6",
-  "src/theorems/generated.ts": "77575023-9037-8b2a-9f33-5f38d45fbe6a",
-  "lean/axioms.json": "8f1f051c-0833-8691-abde-a7b57264b77e",
+  "src/theorems/generated.ts": "cc21df6e-33c0-8a16-84c9-c0da7ab14b05",
+  "lean/axioms.json": "0d5d6f8e-b1c5-8953-b995-405d2e75bb79",
   "lean-toolchain": "8de5f85e-020b-868f-9a1d-a0dc0bf7066e"
  },
  "kernel": {
@@ -97369,10 +97369,10 @@
   }
  },
  "unreceipted": [],
- "seal": "a4d24d91-cbed-8c98-a7a8-39981aaa014e",
+ "seal": "1680fa12-da84-8345-84ec-48fa45629748",
  "crossed": {
-  "sorted": "f3eddb16-cb81-86ca-aa57-44ec4ddd823a",
-  "reversed": "f3eddb16-cb81-86ca-aa57-44ec4ddd823a",
+  "sorted": "7a26c734-aa20-8360-b335-d96016a5e181",
+  "reversed": "7a26c734-aa20-8360-b335-d96016a5e181",
   "agrees": true
  }
 }

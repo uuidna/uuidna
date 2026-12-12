@@ -7,7 +7,7 @@ description: All public live model data compared on the lattice's own instrument
 
 > A model's token is a **bet**: sampled, transient, billed per emission, gone when its window closes. The
 > uuidna unit is a **receipt**: minted, permanent, verified free. This page compares **every model in the
-> public feed** — 475 of them, read live from [openrouter.ai/api/v1/models (public, keyless)](https://openrouter.ai/api/v1/models) at the `src/os`
+> public feed** — 466 of them, read live from [openrouter.ai/api/v1/models (public, keyless)](https://openrouter.ai/api/v1/models) at the `src/os`
 > boundary and mirrored for anyone to recompute — and keeps each figure's honesty class visible:
 > **computed** (arithmetic, sealed in [lean/Models.lean](/theorem/llm_folds_to_hexbit_pairs)),
 > **reported** (the feed's published figures, never benchmarked here), or **UNVERIFIED** (no measurement
@@ -23,7 +23,7 @@ hexbits** ([`a_token_approximates_eight_hexbits`](/theorem/a_token_approximates_
   window, the 2,000,000-token widest included, is finite against the 2¹²⁸-state lattice the
   folds land in ([`every_context_is_finite_against_the_lattice`](/theorem/every_context_is_finite_against_the_lattice)). uuidna's side: 2^128 addressable states (32 hexbits per address), PERMANENT — the ledger outlives every context window.
 - **Speed**: the public feed publishes no throughput, so this page carries **no speed numbers at all** —
-  a column of guesses would be 475 fabricated citations. uuidna's own speed is of a different kind
+  a column of guesses would be 466 fabricated citations. uuidna's own speed is of a different kind
   and recomputable: mint/verify O(1) per receipt after a one-time kernel proof; no sampling loop (uuidna_gate_status recomputes live).
 - **Messaging** ([`speaking_an_address_costs_the_text`](/theorem/speaking_an_address_costs_the_text)): speaking a 128-bit address in text costs 288
   bits — 44% efficiency, identical for every model, because it is the text's cost. The table counts each
@@ -56,7 +56,7 @@ Fold your own — any text, any model's output — with `foldLlm()` in
 [`src/quantum/models`](https://github.com/uuidna/uuidna/tree/main/src/quantum/models), or mint the address
 live in the [terminal](/terminal).
 
-## The census — all 475 public models
+## The census — all 466 public models
 
 Windows and prices are the feed's **reported** figures (prices verbatim, per token, as published — labels,
 not numbers this page computes on); hexbit capacity and uuids/window are **computed** and sealed. Widest
@@ -119,6 +119,8 @@ window first.
 | `openai/gpt-6.2-sol-pro` | 1,050,000 | 8,400,000 | 116,666 | 0.000002 / 0.00001 |
 | `openai/gpt-6.2-sol-pro:batch` | 1,050,000 | 8,400,000 | 116,666 | 0.000001 / 0.000005 |
 | `openai/gpt-6.2-sol:batch` | 1,050,000 | 8,400,000 | 116,666 | 0.000001 / 0.000005 |
+| `openai/gpt-6.3-astra` | 1,050,000 | 8,400,000 | 116,666 | 0.000008 / 0.00004 |
+| `openai/gpt-6.3-astra:batch` | 1,050,000 | 8,400,000 | 116,666 | 0.000004 / 0.00002 |
 | `~openai/gpt-astra-latest` | 1,050,000 | 8,400,000 | 116,666 | 0.000008 / 0.00004 |
 | `~openai/gpt-luna-latest` | 1,050,000 | 8,400,000 | 116,666 | 0.0000001 / 0.0000005 |
 | `~openai/gpt-sol-latest` | 1,050,000 | 8,400,000 | 116,666 | 0.000002 / 0.00001 |
@@ -129,9 +131,9 @@ window first.
 | `deepseek/deepseek-v4-flash-0731` | 1,048,576 | 8,388,608 | 116,508 | 0.00000006 / 0.00000018 |
 | `deepseek/deepseek-v4-flash-0731:batch` | 1,048,576 | 8,388,608 | 116,508 | 0.000000048 / 0.000000144 |
 | `deepseek/deepseek-v4-flash-vision-exp` | 1,048,576 | 8,388,608 | 116,508 | 0.0000002156 / 0.0000006468 |
-| `deepseek/deepseek-v4-pro` | 1,048,576 | 8,388,608 | 116,508 | 0.00000062544 / 0.0000015075 |
-| `deepseek/deepseek-v4-pro-0813` | 1,048,576 | 8,388,608 | 116,508 | 0.0000001294 / 0.0000044 |
-| `deepseek/deepseek-v4.1-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.00000012 / 0.00000048 |
+| `deepseek/deepseek-v4-pro` | 1,048,576 | 8,388,608 | 116,508 | 0.00000040067 / 0.000001558 |
+| `deepseek/deepseek-v4-pro-0813` | 1,048,576 | 8,388,608 | 116,508 | 0.00000055 / 0.000002 |
+| `deepseek/deepseek-v4.1-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.00000005 / 0.00000048 |
 | `deepseek/deepseek-v4.1-flash-1017` | 1,048,576 | 8,388,608 | 116,508 | 0.000000045 / 0.00000025 |
 | `deepseek/deepseek-v4.1-flash-1017:batch` | 1,048,576 | 8,388,608 | 116,508 | 0.000000035 / 0.000000149 |
 | `deepseek/deepseek-v4.1-flash-1017:tee` | 1,048,576 | 8,388,608 | 116,508 | 0.0000003 / 0.0000012 |
@@ -168,7 +170,6 @@ window first.
 | `google/lyria-3-clip-preview` | 1,048,576 | 8,388,608 | 116,508 | 0 / 0 |
 | `google/lyria-3-pro-preview` | 1,048,576 | 8,388,608 | 116,508 | 0 / 0 |
 | `inclusionai/ling-3.1-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.0000003 / 0.0000009 |
-| `inclusionai/ling-3.2-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.0000003 / 0.0000009 |
 | `meta/muse-ember` | 1,048,576 | 8,388,608 | 116,508 | 0.0000001 / 0.0000005 |
 | `meta/muse-ember-1.1:free` | 1,048,576 | 8,388,608 | 116,508 | 0 / 0 |
 | `meta/muse-spark-1.1` | 1,048,576 | 8,388,608 | 116,508 | 0.00000125 / 0.00000425 |
@@ -179,48 +180,47 @@ window first.
 | `meta/muse-spark-open` | 1,048,576 | 8,388,608 | 116,508 | 0.00000125 / 0.00000425 |
 | `meta/muse-wonder` | 1,048,576 | 8,388,608 | 116,508 | 0.000004 / 0.00002 |
 | `minimax/minimax-m3` | 1,048,576 | 8,388,608 | 116,508 | 0.0000003 / 0.0000012 |
-| `minimax/minimax-m3.1-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.000000075 / 0.0000003 |
+| `minimax/minimax-m3.1-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.00000015 / 0.0000006 |
 | `mistralai/mistral-large-4-0` | 1,048,576 | 8,388,608 | 116,508 | 0.0000007 / 0.0000021 |
 | `moonshotai/kimi-k3` | 1,048,576 | 8,388,608 | 116,508 | 0.000000192 / 0.0000159 |
 | `moonshotai/kimi-k3.1-pro` | 1,048,576 | 8,388,608 | 116,508 | 0.000000253 / 0.0000081 |
 | `moonshotai/kimi-k3.1-pro:batch` | 1,048,576 | 8,388,608 | 116,508 | 0.000000372 / 0.000005583 |
 | `moonshotai/kimi-k3:batch` | 1,048,576 | 8,388,608 | 116,508 | 0.00000228 / 0.0000114 |
-| `nvidia/nemotron-3.5-lightning` | 1,048,576 | 8,388,608 | 116,508 | 0.00000006 / 0.00000016 |
+| `nvidia/nemotron-3.5-lightning` | 1,048,576 | 8,388,608 | 116,508 | 0.00000005 / 0.00000016 |
 | `nvidia/nemotron-3.5-super-vl` | 1,048,576 | 8,388,608 | 116,508 | 0.00000015 / 0.00000047 |
 | `particle-ai/particle-1` | 1,048,576 | 8,388,608 | 116,508 | 0.00000007 / 0.0000005 |
-| `particle-ai/particle-1:free` | 1,048,576 | 8,388,608 | 116,508 | 0 / 0 |
 | `qwen/qwen4-35b-a3b` | 1,048,576 | 8,388,608 | 116,508 | 0.000000024 / 0.000000144 |
 | `qwen/qwen4-35b-a3b:tee` | 1,048,576 | 8,388,608 | 116,508 | 0.000000039 / 0.00000029 |
 | `reflection/beam-1.0-501b-a23b` | 1,048,576 | 8,388,608 | 116,508 | 0.0000003 / 0.000001 |
 | `stepfun/step-5` | 1,048,576 | 8,388,608 | 116,508 | 0.000001 / 0.0000027 |
-| `tencent/hy4` | 1,048,576 | 8,388,608 | 116,508 | 0.000000834 / 0.000002501 |
+| `tencent/hy4` | 1,048,576 | 8,388,608 | 116,508 | 0.000000417 / 0.0000012505 |
 | `tencent/hy4-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.00000007 / 0.000000281 |
-| `thinkingmachines/inkling` | 1,048,576 | 8,388,608 | 116,508 | 0.00000125 / 0.0000050625 |
+| `thinkingmachines/inkling` | 1,048,576 | 8,388,608 | 116,508 | 0.0000012 / 0.000005 |
 | `thinkingmachines/inkling-2-mini` | 1,048,576 | 8,388,608 | 116,508 | 0.00000006 / 0.00000024 |
-| `thinkingmachines/inkling-2-small` | 1,048,576 | 8,388,608 | 116,508 | 0.00000015 / 0.0000005 |
+| `thinkingmachines/inkling-2-small` | 1,048,576 | 8,388,608 | 116,508 | 0.0000003 / 0.000001 |
 | `xiaomi/mimo-v2.6-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.00000014 / 0.00000028 |
 | `xiaomi/mimo-v2.6-flash-mopd` | 1,048,576 | 8,388,608 | 116,508 | 0.0000005 / 0.000001 |
 | `xiaomi/mimo-v2.6-pro` | 1,048,576 | 8,388,608 | 116,508 | 0.000000435 / 0.00000087 |
 | `xiaomi/mimo-v2.6-pro-ultraspeed` | 1,048,576 | 8,388,608 | 116,508 | 0.00000435 / 0.0000087 |
 | `z-ai/glm-5.2` | 1,048,576 | 8,388,608 | 116,508 | 0.000000007 / 0.0000058 |
 | `z-ai/glm-5.3` | 1,048,576 | 8,388,608 | 116,508 | 0.0000000697 / 0.0000014 |
-| `z-ai/glm-5.3-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.000000105 / 0.00000034 |
+| `z-ai/glm-5.3-flash` | 1,048,576 | 8,388,608 | 116,508 | 0.000000074 / 0.00000024 |
 | `z-ai/glm-5.3-flash:batch` | 1,048,576 | 8,388,608 | 116,508 | 0.000000023 / 0.000000068 |
 | `z-ai/glm-5.3-flash:tee` | 1,048,576 | 8,388,608 | 116,508 | 0.00000008 / 0.0000005 |
 | `z-ai/glm-5.3-flashx` | 1,048,576 | 8,388,608 | 116,508 | 0.00000037 / 0.00000125 |
 | `z-ai/glm-5.3-flashx-legal` | 1,048,576 | 8,388,608 | 116,508 | 0.00000037 / 0.00000125 |
 | `z-ai/glm-5.3:batch` | 1,048,576 | 8,388,608 | 116,508 | 0.00000028 / 0.000001249 |
 | `z-ai/glm-5.4` | 1,048,576 | 8,388,608 | 116,508 | 0.0000014 / 0.0000044 |
-| `~deepseek/deepseek-flash-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.00000002 / 0.0000002 |
+| `~deepseek/deepseek-flash-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.000000026 / 0.00000026 |
 | `~deepseek/deepseek-flash-latest:tee` | 1,048,576 | 8,388,608 | 116,508 | 0.0000003 / 0.0000012 |
-| `~deepseek/deepseek-pro-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.0000001294 / 0.0000044 |
+| `~deepseek/deepseek-pro-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.00000054912 / 0.00000164736 |
 | `~deepseek/deepseek-v4-flash-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.0000000458 / 0.00000027 |
 | `~google/gemini-carbon-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.000004 / 0.00002 |
 | `~google/gemini-flash-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.0000015 / 0.0000075 |
 | `~google/gemini-hydrogen-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.0000015 / 0.0000075 |
 | `~google/gemini-neon-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.000003 / 0.000015 |
 | `~google/gemini-pro-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.000004 / 0.00002 |
-| `~moonshotai/kimi-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.0000001453 / 0.0000122894 |
+| `~moonshotai/kimi-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.000000192 / 0.0000159 |
 | `~moonshotai/kimi-pro-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.0000002403 / 0.0000081523 |
 | `~z-ai/glm-flash-latest` | 1,048,576 | 8,388,608 | 116,508 | 0.0000000356 / 0.0000000784 |
 | `~z-ai/glm-flash-latest:tee` | 1,048,576 | 8,388,608 | 116,508 | 0.00000008 / 0.0000005 |
@@ -233,7 +233,7 @@ window first.
 | `writer/palmyra-x5` | 1,040,000 | 8,320,000 | 115,555 | 0.0000006 / 0.000006 |
 | `baidu/ernie-5.5-flash-preview` | 1,024,000 | 8,192,000 | 113,777 | 0.00000028 / 0.00000113 |
 | `baidu/ernie-light-dt-1.0-intl` | 1,024,000 | 8,192,000 | 113,777 | 0.00000113 / 0.00000394 |
-| `qwen/qwen3.8-27b` | 1,024,000 | 8,192,000 | 113,777 | 0.00000006 / 0.00000196 |
+| `qwen/qwen3.8-27b` | 1,024,000 | 8,192,000 | 113,777 | 0.00000004 / 0.00000135 |
 | `thedrummer/unslopnemo-12b` | 1,024,000 | 8,192,000 | 113,777 | 0.0000004 / 0.0000004 |
 | `amazon/nova-2-lite-v1` | 1,000,000 | 8,000,000 | 111,111 | 0.00000033 / 0.00000275 |
 | `anthropic/claude-fable-5` | 1,000,000 | 8,000,000 | 111,111 | 0.00001 / 0.00005 |
@@ -281,7 +281,7 @@ window first.
 | `qwen/qwen3.7-max` | 1,000,000 | 8,000,000 | 111,111 | 0.000001475 / 0.000004425 |
 | `qwen/qwen3.7-plus` | 1,000,000 | 8,000,000 | 111,111 | 0.0000002208 / 0.0000008808 |
 | `qwen/qwen3.8-2.4t-a95b` | 1,000,000 | 8,000,000 | 111,111 | 0.000002 / 0.000006 |
-| `qwen/qwen3.8-flash` | 1,000,000 | 8,000,000 | 111,111 | 0.000000113 / 0.000000382 |
+| `qwen/qwen3.8-flash` | 1,000,000 | 8,000,000 | 111,111 | 0.00000015 / 0.00000047 |
 | `qwen/qwen3.8-max-0902` | 1,000,000 | 8,000,000 | 111,111 | 0.000002 / 0.000006 |
 | `qwen/qwen3.8-max-prime` | 1,000,000 | 8,000,000 | 111,111 | 0.000004 / 0.000012 |
 | `qwen/qwen3.8-omni-flash` | 1,000,000 | 8,000,000 | 111,111 | 0.00000015 / 0.00000047 |
@@ -314,13 +314,8 @@ window first.
 | `x-ai/grok-4.7:batch` | 500,000 | 4,000,000 | 55,555 | 0.0000016 / 0.0000048 |
 | `~x-ai/grok-latest` | 500,000 | 4,000,000 | 55,555 | 0.000002 / 0.000006 |
 | `openai/gpt-5` | 400,000 | 3,200,000 | 44,444 | 0.00000125 / 0.00001 |
-| `openai/gpt-5-image` | 400,000 | 3,200,000 | 44,444 | 0.00001 / 0.00001 |
 | `openai/gpt-5-mini` | 400,000 | 3,200,000 | 44,444 | 0.00000025 / 0.000002 |
-| `openai/gpt-5-mini:batch` | 400,000 | 3,200,000 | 44,444 | 0.000000125 / 0.000001 |
 | `openai/gpt-5-nano` | 400,000 | 3,200,000 | 44,444 | 0.00000005 / 0.0000004 |
-| `openai/gpt-5-nano:batch` | 400,000 | 3,200,000 | 44,444 | 0.000000025 / 0.0000002 |
-| `openai/gpt-5-pro` | 400,000 | 3,200,000 | 44,444 | 0.000015 / 0.00012 |
-| `openai/gpt-5-pro:batch` | 400,000 | 3,200,000 | 44,444 | 0.0000075 / 0.00006 |
 | `openai/gpt-5.1` | 400,000 | 3,200,000 | 44,444 | 0.00000125 / 0.00001 |
 | `openai/gpt-5.1-codex` | 400,000 | 3,200,000 | 44,444 | 0.00000125 / 0.00001 |
 | `openai/gpt-5.1-codex-max` | 400,000 | 3,200,000 | 44,444 | 0.00000125 / 0.00001 |
@@ -337,7 +332,6 @@ window first.
 | `openai/gpt-5.4-nano` | 400,000 | 3,200,000 | 44,444 | 0.0000002 / 0.00000125 |
 | `openai/gpt-5.4-nano:batch` | 400,000 | 3,200,000 | 44,444 | 0.0000001 / 0.000000625 |
 | `openai/gpt-5.6-cyber` | 400,000 | 3,200,000 | 44,444 | 0.0000125 / 0.000075 |
-| `openai/gpt-5:batch` | 400,000 | 3,200,000 | 44,444 | 0.000000625 / 0.000005 |
 | `openai/gpt-chat-latest` | 400,000 | 3,200,000 | 44,444 | 0.000005 / 0.00003 |
 | `~openai/gpt-mini-latest` | 400,000 | 3,200,000 | 44,444 | 0.00000075 / 0.0000045 |
 | `amazon/nova-lite-v1` | 300,000 | 2,400,000 | 33,333 | 0.00000006 / 0.00000024 |
@@ -349,13 +343,14 @@ window first.
 | `bytedance-seed/seed-2.0-lite` | 262,144 | 2,097,152 | 29,127 | 0.00000025 / 0.000002 |
 | `bytedance-seed/seed-2.0-mini` | 262,144 | 2,097,152 | 29,127 | 0.0000001 / 0.0000004 |
 | `elorian/glimpse` | 262,144 | 2,097,152 | 29,127 | 0.0000006 / 0.000003 |
-| `google/gemma-4-26b-a4b-it` | 262,144 | 2,097,152 | 29,127 | 0.00000004455 / 0.00000016335 |
+| `google/gemma-4-26b-a4b-it` | 262,144 | 2,097,152 | 29,127 | 0.0000000675 / 0.0000002025 |
 | `google/gemma-4-26b-a4b-it:free` | 262,144 | 2,097,152 | 29,127 | 0 / 0 |
-| `google/gemma-4-26b-a4b-it:tee` | 262,144 | 2,097,152 | 29,127 | 0.0000000498 / 0.000000159 |
-| `google/gemma-4-31b-it` | 262,144 | 2,097,152 | 29,127 | 0.0000001 / 0.00000034 |
+| `google/gemma-4-26b-a4b-it:tee` | 262,144 | 2,097,152 | 29,127 | 0.000000032 / 0.000000117 |
+| `google/gemma-4-31b-it` | 262,144 | 2,097,152 | 29,127 | 0.0000002 / 0.0000004 |
 | `google/gemma-4-31b-it:free` | 262,144 | 2,097,152 | 29,127 | 0 / 0 |
 | `inclusionai/ling-3.0-flash` | 262,144 | 2,097,152 | 29,127 | 0.000000021 / 0.000000063 |
 | `inclusionai/ling-3.2-air` | 262,144 | 2,097,152 | 29,127 | 0.0000005 / 0.000001 |
+| `inclusionai/ling-3.2-flash` | 262,144 | 2,097,152 | 29,127 | 0.0000003 / 0.0000009 |
 | `liquid/lfm-3-1.7b` | 262,144 | 2,097,152 | 29,127 | 0.00000008 / 0.0000002 |
 | `liquid/lfm-3-1.7b:free` | 262,144 | 2,097,152 | 29,127 | 0 / 0 |
 | `mistralai/ministral-14b-2512` | 262,144 | 2,097,152 | 29,127 | 0.0000002 / 0.0000002 |
@@ -368,7 +363,7 @@ window first.
 | `mistralai/mistral-small-2603` | 262,144 | 2,097,152 | 29,127 | 0.00000015 / 0.0000006 |
 | `mistralai/mistral-small-2603:batch` | 262,144 | 2,097,152 | 29,127 | 0.000000075 / 0.0000003 |
 | `moonshotai/kimi-k2.5` | 262,144 | 2,097,152 | 29,127 | 0.0000005 / 0.0000025 |
-| `moonshotai/kimi-k2.6` | 262,144 | 2,097,152 | 29,127 | 0.00000095 / 0.000004 |
+| `moonshotai/kimi-k2.6` | 262,144 | 2,097,152 | 29,127 | 0.00000065 / 0.00000341 |
 | `moonshotai/kimi-k2.7-code` | 262,144 | 2,097,152 | 29,127 | 0.00000063 / 0.0000035 |
 | `morph/morph-v3-fast` | 262,144 | 2,097,152 | 29,127 | 0.0000008 / 0.0000012 |
 | `morph/morph-v3-large` | 262,144 | 2,097,152 | 29,127 | 0.0000009 / 0.0000019 |
@@ -384,27 +379,26 @@ window first.
 | `qwen/qwen3-coder` | 262,144 | 2,097,152 | 29,127 | 0.0000003 / 0.000001 |
 | `qwen/qwen3-coder-30b-a3b-instruct` | 262,144 | 2,097,152 | 29,127 | 0.00000015 / 0.0000006 |
 | `qwen/qwen3-coder-next` | 262,144 | 2,097,152 | 29,127 | 0.00000012 / 0.0000008 |
-| `qwen/qwen3-next-80b-a3b-instruct` | 262,144 | 2,097,152 | 29,127 | 0.0000001 / 0.0000011 |
+| `qwen/qwen3-next-80b-a3b-instruct` | 262,144 | 2,097,152 | 29,127 | 0.00000009 / 0.0000011 |
 | `qwen/qwen3-vl-235b-a22b-instruct` | 262,144 | 2,097,152 | 29,127 | 0.00000021 / 0.0000019 |
 | `qwen/qwen3-vl-30b-a3b-instruct` | 262,144 | 2,097,152 | 29,127 | 0.00000015 / 0.0000006 |
 | `qwen/qwen3-vl-8b-instruct` | 262,144 | 2,097,152 | 29,127 | 0.00000025 / 0.00000075 |
 | `qwen/qwen3.5-122b-a10b` | 262,144 | 2,097,152 | 29,127 | 0.00000026 / 0.00000208 |
 | `qwen/qwen3.5-27b` | 262,144 | 2,097,152 | 29,127 | 0.00000026 / 0.0000026 |
-| `qwen/qwen3.5-27b:tee` | 262,144 | 2,097,152 | 29,127 | 0.00000018 / 0.000001725 |
+| `qwen/qwen3.5-27b:tee` | 262,144 | 2,097,152 | 29,127 | 0.00000018 / 0.0000015 |
 | `qwen/qwen3.5-35b-a3b` | 262,144 | 2,097,152 | 29,127 | 0.00000014 / 0.000001 |
-| `qwen/qwen3.5-397b-a17b` | 262,144 | 2,097,152 | 29,127 | 0.0000005 / 0.0000036 |
+| `qwen/qwen3.5-397b-a17b` | 262,144 | 2,097,152 | 29,127 | 0.00000045 / 0.000003 |
 | `qwen/qwen3.5-9b` | 262,144 | 2,097,152 | 29,127 | 0.000000085 / 0.000000125 |
 | `qwen/qwen3.6-27b` | 262,144 | 2,097,152 | 29,127 | 0.000000249 / 0.00000243 |
 | `qwen/qwen3.6-27b:tee` | 262,144 | 2,097,152 | 29,127 | 0.000000249 / 0.00000243 |
-| `qwen/qwen3.6-35b-a3b` | 262,144 | 2,097,152 | 29,127 | 0.00000012 / 0.0000009 |
+| `qwen/qwen3.6-35b-a3b` | 262,144 | 2,097,152 | 29,127 | 0.000000116 / 0.000000872 |
 | `qwen/qwen3.7-plus:batch` | 262,144 | 2,097,152 | 29,127 | 0.00000023 / 0.00000092 |
 | `qwen/qwen3.8-27b:batch` | 262,144 | 2,097,152 | 29,127 | 0.00000016 / 0.000002 |
-| `qwen/qwen3.8-27b:tee` | 262,144 | 2,097,152 | 29,127 | 0.000000034 / 0.00000144 |
+| `qwen/qwen3.8-27b:tee` | 262,144 | 2,097,152 | 29,127 | 0.00000006 / 0.00000125 |
 | `qwen/qwen3.8-max-0902:batch` | 262,144 | 2,097,152 | 29,127 | 0.00000115 / 0.00000345 |
 | `radixark/daisyrose-27b` | 262,144 | 2,097,152 | 29,127 | 0.00000015 / 0.000001875 |
 | `recursive/flint-v1.1:free` | 262,144 | 2,097,152 | 29,127 | 0 / 0 |
 | `sakana/sakana-namazu` | 262,144 | 2,097,152 | 29,127 | 0.0000019 / 0.000006 |
-| `tencent/hy3` | 262,144 | 2,097,152 | 29,127 | 0.0000000825 / 0.00000033 |
 | `thinkingmachines/inkling-2-mini:tee` | 262,144 | 2,097,152 | 29,127 | 0.0000000241 / 0.0000000965 |
 | `~recursive/flint-latest:free` | 262,144 | 2,097,152 | 29,127 | 0 / 0 |
 | `~unbiased/pareto-latest` | 262,144 | 2,097,152 | 29,127 | -1 / -1 |
@@ -429,9 +423,6 @@ window first.
 | `anthropic/claude-opus-4.1:batch` | 200,000 | 1,600,000 | 22,222 | 0.0000075 / 0.0000375 |
 | `anthropic/claude-opus-4.5` | 200,000 | 1,600,000 | 22,222 | 0.000005 / 0.000025 |
 | `anthropic/claude-opus-4.5:batch` | 200,000 | 1,600,000 | 22,222 | 0.0000025 / 0.0000125 |
-| `openai/o3` | 200,000 | 1,600,000 | 22,222 | 0.000002 / 0.000008 |
-| `openai/o3-pro` | 200,000 | 1,600,000 | 22,222 | 0.00002 / 0.00008 |
-| `openai/o3:batch` | 200,000 | 1,600,000 | 22,222 | 0.000001 / 0.000004 |
 | `openrouter/free` | 200,000 | 1,600,000 | 22,222 | 0 / 0 |
 | `perplexity/sonar-pro` | 200,000 | 1,600,000 | 22,222 | 0.000003 / 0.000015 |
 | `perplexity/sonar-pro-search` | 200,000 | 1,600,000 | 22,222 | 0.000003 / 0.000015 |
@@ -456,7 +447,7 @@ window first.
 | `google/gemma-3-12b-it` | 131,072 | 1,048,576 | 14,563 | 0.00000005 / 0.00000015 |
 | `google/gemma-3-27b-it` | 131,072 | 1,048,576 | 14,563 | 0.00000008 / 0.00000016 |
 | `google/gemma-3-4b-it` | 131,072 | 1,048,576 | 14,563 | 0.00000005 / 0.0000001 |
-| `google/gemma-4-31b-it:tee` | 131,072 | 1,048,576 | 14,563 | 0.0000001104 / 0.000000296 |
+| `google/gemma-4-31b-it:tee` | 131,072 | 1,048,576 | 14,563 | 0.000000096 / 0.000000296 |
 | `ibm-granite/granite-4.2-8b` | 131,072 | 1,048,576 | 14,563 | 0.00000006 / 0.00000015 |
 | `inclusionai/ling-3.0-flash-vl` | 131,072 | 1,048,576 | 14,563 | 0.00000006 / 0.00000018 |
 | `inclusionai/lingsante-3.1-air-vl` | 131,072 | 1,048,576 | 14,563 | 0.00000012 / 0.00000036 |
@@ -540,6 +531,6 @@ window first.
 | `tencent/hy-mt2-7b` | 8,192 | 65,536 | 910 | 0.000000074 / 0.000000295 |
 | `gryphe/mythomax-l2-13b` | 4,096 | 32,768 | 455 | 0.00000008 / 0.00000011 |
 
-**Census receipt** `83a2df79-c29a-8af8-b190-59afa321b001` — as hexbits `[8, 3, 10, 2, 13, 15, 7, 9, 12, 2, 9, 10, 8, 10, 15, 8, 11, 1, 9, 0, 5, 9, 10, 15, 10, 3, 2, 1, 11, 0, 0, 1]` — recompute it from the same
+**Census receipt** `a6fecc16-db11-812b-9c73-c568d9528816` — as hexbits `[10, 6, 15, 14, 12, 12, 1, 6, 13, 11, 1, 1, 8, 1, 2, 11, 9, 12, 7, 3, 12, 5, 6, 8, 13, 9, 5, 2, 8, 8, 1, 6]` — recompute it from the same
 mirror and it returns, byte for byte. The mirror refreshes from the live feed on every lean run; a model that
 enters or leaves the feed enters or leaves this page, re-sealed.

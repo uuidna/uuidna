@@ -10,7 +10,7 @@ export interface ModelsMirror { source: string; endpoint: string; count: number;
 export const MODELS_MIRROR: ModelsMirror = {
  "source": "openrouter.ai/api/v1/models (public, keyless)",
  "endpoint": "https://openrouter.ai/api/v1/models",
- "count": 475,
+ "count": 466,
  "models": [
   {
    "id": "aion-labs/aion-2.0",
@@ -499,21 +499,21 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000062544",
-   "completionPrice": "0.0000015075"
+   "promptPrice": "0.00000040067",
+   "completionPrice": "0.000001558"
   },
   {
    "id": "deepseek/deepseek-v4-pro-0813",
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
    "contextTokens": 1048576,
-   "promptPrice": "0.0000001294",
-   "completionPrice": "0.0000044"
+   "promptPrice": "0.00000055",
+   "completionPrice": "0.000002"
   },
   {
    "id": "deepseek/deepseek-v4.1-flash",
    "name": "DeepSeek: DeepSeek V4.1 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000012",
+   "promptPrice": "0.00000005",
    "completionPrice": "0.00000048"
   },
   {
@@ -870,8 +870,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Google: Gemma 4 26B A4B ",
    "contextTokens": 262144,
-   "promptPrice": "0.00000004455",
-   "completionPrice": "0.00000016335"
+   "promptPrice": "0.0000000675",
+   "completionPrice": "0.0000002025"
   },
   {
    "id": "google/gemma-4-26b-a4b-it:free",
@@ -884,15 +884,15 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "google/gemma-4-26b-a4b-it:tee",
    "name": "Google: Gemma 4 26B A4B  (TEE)",
    "contextTokens": 262144,
-   "promptPrice": "0.0000000498",
-   "completionPrice": "0.000000159"
+   "promptPrice": "0.000000032",
+   "completionPrice": "0.000000117"
   },
   {
    "id": "google/gemma-4-31b-it",
    "name": "Google: Gemma 4 31B",
    "contextTokens": 262144,
-   "promptPrice": "0.0000001",
-   "completionPrice": "0.00000034"
+   "promptPrice": "0.0000002",
+   "completionPrice": "0.0000004"
   },
   {
    "id": "google/gemma-4-31b-it:free",
@@ -905,7 +905,7 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "google/gemma-4-31b-it:tee",
    "name": "Google: Gemma 4 31B (TEE)",
    "contextTokens": 131072,
-   "promptPrice": "0.0000001104",
+   "promptPrice": "0.000000096",
    "completionPrice": "0.000000296"
   },
   {
@@ -967,7 +967,7 @@ export const MODELS_MIRROR: ModelsMirror = {
   {
    "id": "inclusionai/ling-3.2-flash",
    "name": "inclusionAI: Ling 3.2 Flash",
-   "contextTokens": 1048576,
+   "contextTokens": 262144,
    "promptPrice": "0.0000003",
    "completionPrice": "0.0000009"
   },
@@ -1178,8 +1178,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "minimax/minimax-m3.1-flash",
    "name": "MiniMax: MiniMax M3.1 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000075",
-   "completionPrice": "0.0000003"
+   "promptPrice": "0.00000015",
+   "completionPrice": "0.0000006"
   },
   {
    "id": "minimax/minimax-m3:batch",
@@ -1339,8 +1339,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "moonshotai/kimi-k2.6",
    "name": "MoonshotAI: Kimi K2.6",
    "contextTokens": 262144,
-   "promptPrice": "0.00000095",
-   "completionPrice": "0.000004"
+   "promptPrice": "0.00000065",
+   "completionPrice": "0.00000341"
   },
   {
    "id": "moonshotai/kimi-k2.7-code",
@@ -1458,7 +1458,7 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "nvidia/nemotron-3.5-lightning",
    "name": "NVIDIA: Nemotron 3.5 Lightning",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000006",
+   "promptPrice": "0.00000005",
    "completionPrice": "0.00000016"
   },
   {
@@ -1588,13 +1588,6 @@ export const MODELS_MIRROR: ModelsMirror = {
    "completionPrice": "0.00001"
   },
   {
-   "id": "openai/gpt-5-image",
-   "name": "OpenAI: GPT-5 Image",
-   "contextTokens": 400000,
-   "promptPrice": "0.00001",
-   "completionPrice": "0.00001"
-  },
-  {
    "id": "openai/gpt-5-mini",
    "name": "OpenAI: GPT-5 Mini",
    "contextTokens": 400000,
@@ -1602,39 +1595,11 @@ export const MODELS_MIRROR: ModelsMirror = {
    "completionPrice": "0.000002"
   },
   {
-   "id": "openai/gpt-5-mini:batch",
-   "name": "OpenAI: GPT-5 Mini (batch)",
-   "contextTokens": 400000,
-   "promptPrice": "0.000000125",
-   "completionPrice": "0.000001"
-  },
-  {
    "id": "openai/gpt-5-nano",
    "name": "OpenAI: GPT-5 Nano",
    "contextTokens": 400000,
    "promptPrice": "0.00000005",
    "completionPrice": "0.0000004"
-  },
-  {
-   "id": "openai/gpt-5-nano:batch",
-   "name": "OpenAI: GPT-5 Nano (batch)",
-   "contextTokens": 400000,
-   "promptPrice": "0.000000025",
-   "completionPrice": "0.0000002"
-  },
-  {
-   "id": "openai/gpt-5-pro",
-   "name": "OpenAI: GPT-5 Pro",
-   "contextTokens": 400000,
-   "promptPrice": "0.000015",
-   "completionPrice": "0.00012"
-  },
-  {
-   "id": "openai/gpt-5-pro:batch",
-   "name": "OpenAI: GPT-5 Pro (batch)",
-   "contextTokens": 400000,
-   "promptPrice": "0.0000075",
-   "completionPrice": "0.00006"
   },
   {
    "id": "openai/gpt-5.1",
@@ -1903,13 +1868,6 @@ export const MODELS_MIRROR: ModelsMirror = {
    "completionPrice": "0.000006"
   },
   {
-   "id": "openai/gpt-5:batch",
-   "name": "OpenAI: GPT-5 (batch)",
-   "contextTokens": 400000,
-   "promptPrice": "0.000000625",
-   "completionPrice": "0.000005"
-  },
-  {
    "id": "openai/gpt-6-astra",
    "name": "OpenAI: GPT-6 Astra",
    "contextTokens": 1050000,
@@ -2106,6 +2064,20 @@ export const MODELS_MIRROR: ModelsMirror = {
    "completionPrice": "0.000005"
   },
   {
+   "id": "openai/gpt-6.3-astra",
+   "name": "OpenAI: GPT-6.3 Astra",
+   "contextTokens": 1050000,
+   "promptPrice": "0.000008",
+   "completionPrice": "0.00004"
+  },
+  {
+   "id": "openai/gpt-6.3-astra:batch",
+   "name": "OpenAI: GPT-6.3 Astra (batch)",
+   "contextTokens": 1050000,
+   "promptPrice": "0.000004",
+   "completionPrice": "0.00002"
+  },
+  {
    "id": "openai/gpt-audio",
    "name": "OpenAI: GPT Audio",
    "contextTokens": 128000,
@@ -2162,27 +2134,6 @@ export const MODELS_MIRROR: ModelsMirror = {
    "completionPrice": "0.00000036"
   },
   {
-   "id": "openai/o3",
-   "name": "OpenAI: o3",
-   "contextTokens": 200000,
-   "promptPrice": "0.000002",
-   "completionPrice": "0.000008"
-  },
-  {
-   "id": "openai/o3-pro",
-   "name": "OpenAI: o3 Pro",
-   "contextTokens": 200000,
-   "promptPrice": "0.00002",
-   "completionPrice": "0.00008"
-  },
-  {
-   "id": "openai/o3:batch",
-   "name": "OpenAI: o3 (batch)",
-   "contextTokens": 200000,
-   "promptPrice": "0.000001",
-   "completionPrice": "0.000004"
-  },
-  {
    "id": "openrouter/auto",
    "name": "Auto Router",
    "contextTokens": 2000000,
@@ -2237,13 +2188,6 @@ export const MODELS_MIRROR: ModelsMirror = {
    "contextTokens": 1048576,
    "promptPrice": "0.00000007",
    "completionPrice": "0.0000005"
-  },
-  {
-   "id": "particle-ai/particle-1:free",
-   "name": "Particle AI: Particle-1 (free)",
-   "contextTokens": 1048576,
-   "promptPrice": "0",
-   "completionPrice": "0"
   },
   {
    "id": "perceptron/perceptron-mk1",
@@ -2403,7 +2347,7 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3-next-80b-a3b-instruct",
    "name": "Qwen: Qwen3 Next 80B A3B Instruct",
    "contextTokens": 262144,
-   "promptPrice": "0.0000001",
+   "promptPrice": "0.00000009",
    "completionPrice": "0.0000011"
   },
   {
@@ -2446,7 +2390,7 @@ export const MODELS_MIRROR: ModelsMirror = {
    "name": "Qwen: Qwen3.5-27B (TEE)",
    "contextTokens": 262144,
    "promptPrice": "0.00000018",
-   "completionPrice": "0.000001725"
+   "completionPrice": "0.0000015"
   },
   {
    "id": "qwen/qwen3.5-35b-a3b",
@@ -2459,8 +2403,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.5-397b-a17b",
    "name": "Qwen: Qwen3.5 397B A17B",
    "contextTokens": 262144,
-   "promptPrice": "0.0000005",
-   "completionPrice": "0.0000036"
+   "promptPrice": "0.00000045",
+   "completionPrice": "0.000003"
   },
   {
    "id": "qwen/qwen3.5-9b",
@@ -2508,8 +2452,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.6-35b-a3b",
    "name": "Qwen: Qwen3.6 35B A3B",
    "contextTokens": 262144,
-   "promptPrice": "0.00000012",
-   "completionPrice": "0.0000009"
+   "promptPrice": "0.000000116",
+   "completionPrice": "0.000000872"
   },
   {
    "id": "qwen/qwen3.6-flash",
@@ -2564,8 +2508,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.8-27b",
    "name": "Qwen: Qwen3.8 27B",
    "contextTokens": 1024000,
-   "promptPrice": "0.00000006",
-   "completionPrice": "0.00000196"
+   "promptPrice": "0.00000004",
+   "completionPrice": "0.00000135"
   },
   {
    "id": "qwen/qwen3.8-27b:batch",
@@ -2578,15 +2522,15 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.8-27b:tee",
    "name": "Qwen: Qwen3.8 27B (TEE)",
    "contextTokens": 262144,
-   "promptPrice": "0.000000034",
-   "completionPrice": "0.00000144"
+   "promptPrice": "0.00000006",
+   "completionPrice": "0.00000125"
   },
   {
    "id": "qwen/qwen3.8-flash",
    "name": "Qwen: Qwen3.8 Flash",
    "contextTokens": 1000000,
-   "promptPrice": "0.000000113",
-   "completionPrice": "0.000000382"
+   "promptPrice": "0.00000015",
+   "completionPrice": "0.00000047"
   },
   {
    "id": "qwen/qwen3.8-max-0902",
@@ -2785,18 +2729,11 @@ export const MODELS_MIRROR: ModelsMirror = {
    "completionPrice": "0.000000295"
   },
   {
-   "id": "tencent/hy3",
-   "name": "Tencent: Hy3",
-   "contextTokens": 262144,
-   "promptPrice": "0.0000000825",
-   "completionPrice": "0.00000033"
-  },
-  {
    "id": "tencent/hy4",
    "name": "Tencent: Hy4",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000834",
-   "completionPrice": "0.000002501"
+   "promptPrice": "0.000000417",
+   "completionPrice": "0.0000012505"
   },
   {
    "id": "tencent/hy4-flash",
@@ -2830,8 +2767,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "thinkingmachines/inkling",
    "name": "Thinking Machines: Inkling",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000125",
-   "completionPrice": "0.0000050625"
+   "promptPrice": "0.0000012",
+   "completionPrice": "0.000005"
   },
   {
    "id": "thinkingmachines/inkling-2-mini",
@@ -2851,8 +2788,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "thinkingmachines/inkling-2-small",
    "name": "Thinking Machines: Inkling 2 Small",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000015",
-   "completionPrice": "0.0000005"
+   "promptPrice": "0.0000003",
+   "completionPrice": "0.000001"
   },
   {
    "id": "thinkingmachines/inkling-small",
@@ -3096,8 +3033,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "z-ai/glm-5.3-flash",
    "name": "Z.ai: GLM 5.3 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000105",
-   "completionPrice": "0.00000034"
+   "promptPrice": "0.000000074",
+   "completionPrice": "0.00000024"
   },
   {
    "id": "z-ai/glm-5.3-flash:batch",
@@ -3187,8 +3124,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "~deepseek/deepseek-flash-latest",
    "name": "DeepSeek: DeepSeek Flash Latest",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000002",
-   "completionPrice": "0.0000002"
+   "promptPrice": "0.000000026",
+   "completionPrice": "0.00000026"
   },
   {
    "id": "~deepseek/deepseek-flash-latest:tee",
@@ -3201,8 +3138,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "~deepseek/deepseek-pro-latest",
    "name": "DeepSeek: DeepSeek Pro Latest",
    "contextTokens": 1048576,
-   "promptPrice": "0.0000001294",
-   "completionPrice": "0.0000044"
+   "promptPrice": "0.00000054912",
+   "completionPrice": "0.00000164736"
   },
   {
    "id": "~deepseek/deepseek-v4-flash-latest",
@@ -3250,8 +3187,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "~moonshotai/kimi-latest",
    "name": "MoonshotAI: Kimi Latest",
    "contextTokens": 1048576,
-   "promptPrice": "0.0000001453",
-   "completionPrice": "0.0000122894"
+   "promptPrice": "0.000000192",
+   "completionPrice": "0.0000159"
   },
   {
    "id": "~moonshotai/kimi-pro-latest",

@@ -13618,7 +13618,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"stations\":65536,\"occupied\":7123,\"vacant\":58413,\"theoremsSeated\":6871,\"axiomsSeated\":680,\"problemsSeated\":18,\"collisions\":[{\"station\":\"000e\",\"keys\":[\"euler_ph…"
+   "excerpt": "{\"stations\":65536,\"occupied\":7121,\"vacant\":58415,\"theoremsSeated\":6871,\"axiomsSeated\":680,\"problemsSeated\":18,\"collisions\":[{\"station\":\"000e\",\"keys\":[\"euler_ph…"
   }
  },
  "uuidna_skills": {
@@ -15002,7 +15002,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"polarities\":{\"minus\":29049,\"neutral\":14415,\"plus\":28943,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4188,\"neutral\":2037,\"plus\":4138…"
+   "excerpt": "{\"polarities\":{\"minus\":29051,\"neutral\":14413,\"plus\":28943,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4189,\"neutral\":2036,\"plus\":4139…"
   }
  },
  "uuidna_treason": {
@@ -15488,7 +15488,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"total\":true,\"failures\":[],\"receipt\":\"df47a76f-6f06-82c9-9f92-728281026b5b\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
+   "excerpt": "{\"count\":72407,\"total\":true,\"failures\":[],\"receipt\":\"64e8340c-1a30-8bcb-a4e1-8d866bc55014\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
   }
  },
  "uuidna_dictionary": {
@@ -15530,7 +15530,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"terms\":72407,\"skills\":133,\"principles\":293,\"receipt\":\"396e515d-3e28-8b1e-9c16-450c28b336de\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
+   "excerpt": "{\"terms\":72407,\"skills\":133,\"principles\":293,\"receipt\":\"36f78e15-b7ba-8d93-a5f3-494740801413\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
   }
  },
  "uuidna_quantum_voting": {
@@ -18370,7 +18370,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"verifiedAll\":{\"theorems\":72407,\"verified\":72407,\"unverified\":0,\"receipt\":\"396e515d-3e28-8b1e-9c16-450c28b336de\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
+   "excerpt": "{\"verifiedAll\":{\"theorems\":72407,\"verified\":72407,\"unverified\":0,\"receipt\":\"36f78e15-b7ba-8d93-a5f3-494740801413\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
   }
  },
  "uuidna_cloudflare_audit": {
@@ -18691,7 +18691,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"fnvReceipt\":\"396e515d-3e28-8b1e-9c16-450c28b336de\",\"sha256\":\"a4590ef5f9f08024e3b9d474a688546ea313d1d6e11f7773720051534c263a50\",\"tamperCost\":\"A …"
+   "excerpt": "{\"count\":72407,\"fnvReceipt\":\"36f78e15-b7ba-8d93-a5f3-494740801413\",\"sha256\":\"bce82d1f325cd7f90ad33754b19033985091d21cc3f1c359ffb8e5a37abe0f02\",\"tamperCost\":\"A …"
   }
  },
  "uuidna_forensics": {
@@ -19107,7 +19107,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"verified\":72407,\"unverified\":0,\"leanBacked\":72407,\"receipt\":\"396e515d-3e28-8b1e-9c16-450c28b336de\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
+   "excerpt": "{\"count\":72407,\"verified\":72407,\"unverified\":0,\"leanBacked\":72407,\"receipt\":\"36f78e15-b7ba-8d93-a5f3-494740801413\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
   }
  },
  "uuidna_css": {
@@ -20254,7 +20254,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"7687e132\",\"theorems\":{\"count\":72407,\"verified\":72407,\"receipt\":\"396e515d-3e28-8b1e-9c16-450c28b336de\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
+   "excerpt": "{\"handle\":\"d0692658\",\"theorems\":{\"count\":72407,\"verified\":72407,\"receipt\":\"36f78e15-b7ba-8d93-a5f3-494740801413\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
   }
  },
  "uuidna_quantum_profile": {
@@ -20369,7 +20369,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"5a28ade0\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
+   "excerpt": "{\"handle\":\"8f88d2cd\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
   }
  },
  "uuidna_social_profile": {
@@ -21623,7 +21623,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"fingerprint\":{\"count\":72407,\"fnvReceipt\":\"396e515d-3e28-8b1e-9c16-450c28b336de\",\"sha256\":\"a4590ef5f9f08024e3b9d474a688546ea313d1d6e11f7773720051534c263a50\",\"…"
+   "excerpt": "{\"fingerprint\":{\"count\":72407,\"fnvReceipt\":\"36f78e15-b7ba-8d93-a5f3-494740801413\",\"sha256\":\"bce82d1f325cd7f90ad33754b19033985091d21cc3f1c359ffb8e5a37abe0f02\",\"…"
   }
  },
  "uuidna_audit_agent_statement": {

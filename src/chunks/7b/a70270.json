@@ -1,0 +1,12 @@
+{
+  "handle": "7ba70270",
+  "address": "7ba70270-15f7-8660-8853-77a4867fd6e1",
+  "statement": "(73095 + 256 + 44019 + 72935 + 73095 + 1 = 263401) ∧ (263401 > 3 * 73095)",
+  "tactic": "decide",
+  "keys": [
+    "the_store_footprint_is_its_folders"
+  ],
+  "files": [
+    "Cyber.lean"
+  ]
+}

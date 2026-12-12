@@ -92,8 +92,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "apk-tools",
-   "version": "3.0.11-r0",
-   "checksum": "Q1SexGfGWniQn3gt/MCvHXXZ7+kho=",
+   "version": "3.0.12-r0",
+   "checksum": "Q1QrYzUfRUItYqThejjfw5MsQtCQM=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "ca-certificates-bundle",
@@ -175,8 +175,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "libapk",
-   "version": "3.0.11-r0",
-   "checksum": "Q190/lbE6atqc+D2Tup7YmguExWxI=",
+   "version": "3.0.12-r0",
+   "checksum": "Q14avpeMmbyIL81qSeZsyv22/4W4g=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "libcrypto3",
@@ -215,8 +215,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "mdev-conf",
-   "version": "4.11-r0",
-   "checksum": "Q13/l1ZM1HAj3k39YAnNHlIspRFLA=",
+   "version": "4.11.1-r0",
+   "checksum": "Q1Ic8efG9kAhq6UpIpGdWzFQh7q08=",
    "desc": "Configuration files for mdev and mdevd",
    "deps": []
   },

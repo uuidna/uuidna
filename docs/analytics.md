@@ -1,7 +1,7 @@
 
 # uuidna — Advantage Metrics
 
-**Generated:** 2026-12-09
+**Generated:** 2026-12-12
 **Data source:** Live ledger (72407 sealed theorems)
 
 ---
@@ -15,7 +15,7 @@
 | **Axiom-free** | 72407/72407 (100%) | Kernel-only proofs, recomputable offline |
 | **Principles** | 293 | Mathematical domains (ring, rosette, quantum, etc.) |
 | **Skills** | 133 | Capability axes across the ledger |
-| **Proof cost** | 269219281 decide-steps | MEASURED per theorem in lean/heartbeats.json |
+| **Proof cost** | 269219245 decide-steps | MEASURED per theorem in lean/heartbeats.json |
 | **Verification work** | 72407 addresses | one recomputed per theorem |
 | **Steps per address** | 3718 | proving costs this much more than checking; no timings are asserted, only counts | <!-- every push |
 
@@ -57,7 +57,7 @@ Every theorem was proven by decidable computation. Run `npm run lean` yourself �
 **Competitive advantage:** Supply-chain attacks (log4shell, npm ecosystem infections, malicious dependencies) cannot reach uuidna. The whole system is auditable; the source is open; the proofs are sealed.
 
 ### 4. **Verification 80,000x Faster Than Proof**
-- First push (prove): 269219281 kernel decide-steps, measured
+- First push (prove): 269219245 kernel decide-steps, measured
 - Every later push (verify): 72407 address recomputations
 
 New theorems require proof-time; updates verify at speed-of-light (Merkle fold, order-invariant). Deploy without the CI latency tax.
@@ -106,7 +106,7 @@ table or it is not a measurement):
 | census | measured | where it is sealed / served |
 |---|---|---|
 | Default Alpine installs ported | 26 packages · 864 boot states (27 pages × 32) | [/os](/os) · `Installs.lean` |
-| Public model feed | 475 models · widest window 2,000,000 tokens · 2,422,108,120 transient hexbits across all windows | [/models](/models) · `Models.lean` |
+| Public model feed | 466 models · widest window 2,000,000 tokens · 2,398,130,904 transient hexbits across all windows | [/models](/models) · `Models.lean` |
 | Terminal singularity | 3 builtin words · 0 hardcoded tool names (the toolbox is learned live) | [/terminal](/terminal) · tested |
 | Ledger | 72407 theorems · 293 principles · 133 skills | [/theorems](/theorems) · every wing |
 

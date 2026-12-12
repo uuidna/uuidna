@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-12",
   "captain_authority": "a93c01a5-64e8-8356-ab64-1b73550ce39e",
   "coins_held": 2,
   "total_claimed": 72407,
@@ -10436,8 +10436,8 @@
     },
     {
       "key": "the_store_footprint_is_its_folders",
-      "lineAddress": "38118a84-c365-8e31-99b5-d854227c745c",
-      "address": "c93ba922-420b-889e-8bc1-e5f94239a6c8",
+      "lineAddress": "e29d3d5d-8642-82d5-825c-9ad0bf1f5000",
+      "address": "7144d067-1171-8403-9e08-68c8469e6d27",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
@@ -481569,8 +481569,8 @@
     },
     {
       "key": "context_windows_are_transient_hexbits",
-      "lineAddress": "3a4b327f-be8d-8b66-a451-02e85234397a",
-      "address": "20828bdb-5fd2-84da-bfb9-9bff9c4e3d7e",
+      "lineAddress": "c037f388-eecd-8a56-a263-017365688608",
+      "address": "b3840955-9546-8927-9db1-ae66ecf87934",
       "principle": "The models",
       "held": "discovery+formalisation"
     },
@@ -501682,8 +501682,8 @@
     },
     {
       "key": "the_generated_closure_partitions_into_three_kinds",
-      "lineAddress": "50685259-d88f-8b88-97e0-6ddaa77dbe1c",
-      "address": "668bb729-ed60-81c8-a230-c243ae956a8c",
+      "lineAddress": "9038f680-8bc9-8024-85a7-2642f6db6289",
+      "address": "16f840b1-2387-86f2-8028-24b04eef521d",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501696,15 +501696,15 @@
     },
     {
       "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-      "lineAddress": "4652fd73-e266-8080-ba4d-dc0cb3e35224",
-      "address": "bc2fac77-2423-8603-8770-de7ac4dc450e",
+      "lineAddress": "fbee5615-3584-8f1f-85be-1efc33cb0ee7",
+      "address": "59c34d5e-2dcf-87fc-bdbf-3aef37256371",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "lineAddress": "a45218fc-a041-805d-be91-9eb8e615fa24",
-      "address": "6985f98e-6924-837f-9acb-f8f14a8fa603",
+      "lineAddress": "2ab3d292-cfcb-8ecf-a838-4e68073c5b2c",
+      "address": "f33bd65a-fef1-87c9-abef-ee291eb0467a",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -509846,7 +509846,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "64f80595-0245-82b6-9b82-3548dcf196cc",
+  "claim_receipt": "229d3dcb-8b20-8da8-b9c2-36e3ceb2cc29",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",

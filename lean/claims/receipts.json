@@ -915,8 +915,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "71109918-024d-2e7b-a111-d0f15649188e",
-   "sha256": "0f619074014b0ae0922ede802f2fc856daefd6f4a1ecea1f5e406048d3c9e685"
+   "receipt": "182b8975-4c77-2376-a13f-581b8057f420",
+   "sha256": "d927ff693ffc47280f83d30fe9eb3a1dcd0a2edfe694b7ebf4f90c0a3a922b5b"
   },
   {
    "wing": "CrossProof",
@@ -1006,8 +1006,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "28557077-6590-7788-bf44-1a48a57e104d",
-   "sha256": "a339c73cc591436ed64fb3066d915c52ab51169ba18b09283d0ef289c54c0623"
+   "receipt": "a1a35715-ce09-37cc-9560-8bd02a6d685e",
+   "sha256": "693d118117e80ca9d8884f517dee3e1cb800a35651b3d803523f7f145fce4a8a"
   },
   {
    "wing": "Decipher",
@@ -74692,8 +74692,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "65f16993-f379-77ea-84e6-cee9a6f08d2d",
-   "sha256": "f104c3c144af2a331da9f0100bc8137107f94ed6ea4361826b0231b048b76c9d"
+   "receipt": "56517351-52a1-83a4-8499-f4b6e5b3622a",
+   "sha256": "25fc67ccb3adc5fb097bf6b09b94ecd8546fd69f5fcaab4dda249096d36256f0"
   },
   {
    "wing": "Invariance",
@@ -75397,8 +75397,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "5d4693e2-b234-5207-9887-a277880fd9ce",
-   "sha256": "74640b8a6e84dac8b8813340ee0bdd5d50180af9631340699ce53d8dff52f952"
+   "receipt": "67b6a0bb-5c7b-679c-b028-64991fb32242",
+   "sha256": "0439dc4ec8ab45306bf30bf35a811d43cbe8a2b6917a0774b82215fa45eeb035"
   },
   {
    "wing": "Molecular",

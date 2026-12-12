@@ -17,7 +17,7 @@ closes it. Figures record what the tree holds, not that it is true
 | Name | `@uuidna/uuidna` |
 | Version | 0.3.1 |
 | Variant | npm package, ESM, 0 runtime dependencies, 16 export paths |
-| Date | 2026-12-02 |
+| Date | 2026-12-12 |
 | Licence | CC-BY-NC-ND-4.0 |
 
 ## Work task (5.1.3.4)

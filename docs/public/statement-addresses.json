@@ -11733,14 +11733,14 @@
   },
   {
    "key": "the_store_footprint_is_its_folders",
-   "statement": "(73095 + 256 + 44021 + 72935 + 73095 + 1 = 263403) ∧ (263403 > 3 * 73095)",
-   "normalised": "(73095+256+44021+72935+73095+1=263403)∧(263403>3*73095)",
+   "statement": "(73095 + 256 + 44019 + 72935 + 73095 + 1 = 263401) ∧ (263401 > 3 * 73095)",
+   "normalised": "(73095+256+44019+72935+73095+1=263401)∧(263401>3*73095)",
    "rawLength": 73,
    "normalisedLength": 55,
    "rawBytes": 75,
    "normalisedBytes": 57,
-   "address": "f327299a-dc2b-81ea-888a-47105798a1ed",
-   "sha256": "b61875af3bbb0952128ffe9342cf82193c3036ac2991df3cd7747962f2905663"
+   "address": "c732628f-8f08-8590-ba2a-9ba01a69c56e",
+   "sha256": "2a8e68e0ca6d1a8675b6a0421d73aa4654443e6551ea8d86632959245db50842"
   },
   {
    "key": "the_third_level_already_shares",
@@ -31181,14 +31181,14 @@
   },
   {
    "key": "context_windows_are_transient_hexbits",
-   "statement": "(((modelContextRows.map (fun r => r.length)).sum) = 475) ∧ ((modelContextRows.map (fun r => r.map (fun c => c * 8))) = modelTransientRows)",
-   "normalised": "(((modelContextRows.map(fun r=>r.length)).sum)=475)∧((modelContextRows.map(fun r=>r.map(fun c=>c*8)))=modelTransientRows)",
+   "statement": "(((modelContextRows.map (fun r => r.length)).sum) = 466) ∧ ((modelContextRows.map (fun r => r.map (fun c => c * 8))) = modelTransientRows)",
+   "normalised": "(((modelContextRows.map(fun r=>r.length)).sum)=466)∧((modelContextRows.map(fun r=>r.map(fun c=>c*8)))=modelTransientRows)",
    "rawLength": 138,
    "normalisedLength": 121,
    "rawBytes": 140,
    "normalisedBytes": 123,
-   "address": "c8000a09-8cc7-8f5e-aa65-d7015ce8b072",
-   "sha256": "3c7c6842ea27e812c6609713da910f92403f19183192dba2a275922470c3761b"
+   "address": "b1e74b27-09d5-8289-ab2d-ea986b2238e9",
+   "sha256": "0244256815ce82908b434ee2b50648e2f71c0b1a20887757c600f259e76324b6"
   },
   {
    "key": "speaking_an_address_costs_the_text",
@@ -62773,14 +62773,14 @@
   },
   {
    "key": "the_generated_closure_partitions_into_three_kinds",
-   "statement": "(2766718 + 501 + 764854 = 3532073) ∧ ((2766718 > 3 * 764854) ∧ (2766718 < 4 * 764854))",
-   "normalised": "(2766718+501+764854=3532073)∧((2766718>3*764854)∧(2766718<4*764854))",
+   "statement": "(2766657 + 501 + 764836 = 3531994) ∧ ((2766657 > 3 * 764836) ∧ (2766657 < 4 * 764836))",
+   "normalised": "(2766657+501+764836=3531994)∧((2766657>3*764836)∧(2766657<4*764836))",
    "rawLength": 86,
    "normalisedLength": 68,
    "rawBytes": 90,
    "normalisedBytes": 72,
-   "address": "03a8a7fe-b244-83aa-a00a-43585e8940fb",
-   "sha256": "3ee28f34c3a4df57cabb290816b0d82a591303f7d49752c4d9080d94c4bc5aa8"
+   "address": "e8210988-0d19-8820-a04d-a7237eace1f8",
+   "sha256": "202b8740fe4d14ff089cae34fb20e69ced05dcaa0c69c30497e19337181a37e5"
   },
   {
    "key": "the_arithmetic_alphabet_partitions_by_its_own_algebra",
@@ -62795,25 +62795,25 @@
   },
   {
    "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-   "statement": "((144416 * 5 < 764854) ∧ (144416 * 6 > 764854)) ∧ (144416 < 764854)",
-   "normalised": "((144416*5<764854)∧(144416*6>764854))∧(144416<764854)",
+   "statement": "((144383 * 5 < 764836) ∧ (144383 * 6 > 764836)) ∧ (144383 < 764836)",
+   "normalised": "((144383*5<764836)∧(144383*6>764836))∧(144383<764836)",
    "rawLength": 67,
    "normalisedLength": 53,
    "rawBytes": 71,
    "normalisedBytes": 57,
-   "address": "101256b0-36a3-845c-8fca-d91c3ddbe911",
-   "sha256": "2051885f996e0e0c9653e13a33ea2856c79a518a09de0e6e5a03ea426d8d6908"
+   "address": "88fdc51b-a51a-8643-ac23-7bbec7e18bc6",
+   "sha256": "c5507ee974ab8c39c2541b16ca92dfaf11b9c5e183aaa8e3a0091c5f5df56765"
   },
   {
    "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-   "statement": "((501 * 100 < 764854) ∧ (1726 > 114)) ∧ ((114 * 14 ≤ 1671) ∧ (114 * 15 > 1671))",
-   "normalised": "((501*100<764854)∧(1726>114))∧((114*14≤1671)∧(114*15>1671))",
+   "statement": "((501 * 100 < 764836) ∧ (1726 > 114)) ∧ ((114 * 14 ≤ 1671) ∧ (114 * 15 > 1671))",
+   "normalised": "((501*100<764836)∧(1726>114))∧((114*14≤1671)∧(114*15>1671))",
    "rawLength": 79,
    "normalisedLength": 59,
    "rawBytes": 87,
    "normalisedBytes": 67,
-   "address": "4b2f76dc-de52-8cff-ac09-fe9967500245",
-   "sha256": "74464943a3573f30842e22c8882cd70079367e8f62ef24df6037609944f938f4"
+   "address": "c1f928c6-7c81-84c9-9ced-2f4a66218353",
+   "sha256": "6b0d9da6f02cec2dd609025194359c5d7df045d2315d6a39e88a88b9485f3770"
   },
   {
    "key": "the_same_arithmetic_answers_more_than_one_domain",

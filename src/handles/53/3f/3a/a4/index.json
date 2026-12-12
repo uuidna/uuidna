@@ -1,0 +1,12 @@
+{
+  "handle": "533f3aa4",
+  "address": "533f3aa4-0a0c-8ec3-9943-37ed6eb82c80",
+  "kind": "chunk",
+  "keys": [
+    "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure"
+  ],
+  "statement": "((501 * 100 < 764836) ∧ (1726 > 114)) ∧ ((114 * 14 ≤ 1671) ∧ (114 * 15 > 1671))",
+  "files": [
+    "CrossFormulas.lean"
+  ]
+}
