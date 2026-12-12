@@ -1,0 +1,12 @@
+{
+  "handle": "5efb7bec",
+  "address": "5efb7bec-b8cd-843d-b77f-237c900cb58d",
+  "statement": "(((7 : Int) + (1 : Int)) = (8 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (7 : Int)))) = (5040 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (3 : Int)) (Int.toNat (2 : Int)))) = (3 : Int)) ∧ (((12 : Int) * (2 : Int)) = (24 : Int)) ∧ (((1440 : Int) / (8 : Int)) = (180 : Int)) ∧ ((((16 : Int) * (100 : Int)) / (24 : Int)) = (66 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_monasticism"
+  ],
+  "files": [
+    "FamiliesM.lean"
+  ]
+}

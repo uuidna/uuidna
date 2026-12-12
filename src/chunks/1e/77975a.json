@@ -1,0 +1,12 @@
+{
+  "handle": "1e77975a",
+  "address": "1e77975a-3709-8bb4-a2c0-df67aacf636a",
+  "statement": "(((7000 : Int) * (2 : Int)) = (14000 : Int)) ∧ (((40 : Int) * (1000 : Int)) = (40000 : Int)) ∧ (((60000 : Int) / (100 : Int)) = (600 : Int)) ∧ (((4 : Int) + (3 : Int)) = (7 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((100 : Int) * (10 : Int)) = (1000 : Int)) ∧ (((40000 : Int) / (40 : Int)) = (1000 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_cern"
+  ],
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

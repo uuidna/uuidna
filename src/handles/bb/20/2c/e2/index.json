@@ -1,0 +1,12 @@
+{
+  "handle": "bb202ce2",
+  "address": "bb202ce2-3c4b-83ee-8cb3-730c1cd46d8b",
+  "kind": "chunk",
+  "keys": [
+    "fam_cheesemaking"
+  ],
+  "statement": "((((10 : Int) * (100 : Int)) / (100 : Int)) = (10 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ (((52 : Int) / (10 : Int)) = (5 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))",
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

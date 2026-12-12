@@ -1,0 +1,12 @@
+{
+  "handle": "f4ca618d",
+  "address": "f4ca618d-cd8d-8a82-bfca-1ec44bb1f59c",
+  "statement": "(((12 : Int) * (1000 : Int)) = (12000 : Int)) ∧ (((fmax (0 : Int) ((2025 : Int) - (2008 : Int))) % (11 : Int)) = (6 : Int)) ∧ (((5000 : Int) / (1000 : Int)) = (5 : Int)) ∧ (((6000 : Int) / (60 : Int)) = (100 : Int)) ∧ (((56 : Int) / (8 : Int)) = (7 : Int)) ∧ (((2000 : Int) / (400 : Int)) = (5 : Int)) ∧ ((((10 : Int) * (5 : Int)) + (32 : Int)) = (82 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_heliophysics"
+  ],
+  "files": [
+    "FamiliesH.lean"
+  ]
+}

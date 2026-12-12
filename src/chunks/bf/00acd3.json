@@ -1,0 +1,12 @@
+{
+  "handle": "bf00acd3",
+  "address": "bf00acd3-b3c1-814b-8f6a-4b03f812e252",
+  "statement": "(((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((600 : Int) / (10 : Int)) = (60 : Int)) ∧ (((5 : Int) * (3 : Int)) = (15 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ ((fmax (0 : Int) ((1013 : Int) - (990 : Int))) = (23 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (4 : Int))) = (6 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_frontogenesis"
+  ],
+  "files": [
+    "FamiliesF.lean"
+  ]
+}

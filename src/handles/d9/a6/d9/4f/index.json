@@ -1,0 +1,12 @@
+{
+  "handle": "d9a6d94f",
+  "address": "d9a6d94f-5b59-8498-a04f-a3c0914285e1",
+  "kind": "chunk",
+  "keys": [
+    "fam_science"
+  ],
+  "statement": "(((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((3 : Int) * (10 : Int)) = (30 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((80 : Int) / (10 : Int)) = (8 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int))",
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

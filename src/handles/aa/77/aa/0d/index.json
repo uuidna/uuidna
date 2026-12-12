@@ -1,0 +1,12 @@
+{
+  "handle": "aa77aa0d",
+  "address": "aa77aa0d-d735-8eec-b555-b8c9f8a37ada",
+  "kind": "chunk",
+  "keys": [
+    "fam_automotive"
+  ],
+  "statement": "((((300 : Int) * (5252 : Int)) / (5252 : Int)) = (300 : Int)) ∧ (((400 : Int) / (10 : Int)) = (40 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ ((((20 : Int) ^ (2 : Nat)) / ((2 : Int) * (5 : Int))) = (40 : Int)) ∧ ((((20 : Int) ^ (2 : Nat)) / ((2 : Int) * (0 : Int))) = (0 : Int)) ∧ (((8 : Int) * (9 : Int)) = (72 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ ((((39 : Int) * (100 : Int)) / (10 : Int)) = (390 : Int)) ∧ ((((39 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((600 : Int) / (20 : Int)) = (30 : Int))",
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

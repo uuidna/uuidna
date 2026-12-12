@@ -6,7 +6,7 @@
  "dependencySets": {
   "(none)": 72407
  },
- "asked": "e7b59ac3-8893-8be3-811b-db9c1410843e",
+ "asked": "5d296b8c-cb89-8169-b39a-2902aebb911a",
  "toolchain": "leanprover/lean4:v4.33.0",
  "wings": {
   "45bcb8b0.lean": {
@@ -180,7 +180,7 @@
    }
   },
   "Audit.lean": {
-   "asked": "ffa1e551-1696-80b6-8302-1f0795eeeca7",
+   "asked": "6c2b9ed2-8df4-89fc-adbc-430f320ad675",
    "verdict": {
     "wall_steady_state": [],
     "flag_truth_table": [],
@@ -666,7 +666,7 @@
    }
   },
   "CrossFormulas.lean": {
-   "asked": "e9d2d056-8bf6-896e-8f26-d6263cae720c",
+   "asked": "804c6d49-4724-8179-900b-ffac64b88583",
    "verdict": {
     "the_generated_closure_partitions_into_three_kinds": [],
     "the_arithmetic_alphabet_partitions_by_its_own_algebra": [],
@@ -684,7 +684,7 @@
    }
   },
   "Crosslink.lean": {
-   "asked": "d2c074f9-0513-8bd0-8ffc-dfa7b69b0d84",
+   "asked": "8b93aeb9-7a57-8620-a254-e5f47420afa3",
    "verdict": {
     "a_tree_uses_one_link_per_leaf_and_no_more": [],
     "the_measured_store_uses_a_vanishing_share": [],
@@ -725,7 +725,7 @@
    }
   },
   "Cyber.lean": {
-   "asked": "03998773-09b5-880b-9fac-2762f0129945",
+   "asked": "c27edd98-ec98-88c5-b0d4-b4c30a331b05",
    "verdict": {
     "the_store_footprint_is_its_folders": [],
     "the_third_level_already_shares": []
@@ -821,7 +821,7 @@
    }
   },
   "DoorSurface.lean": {
-   "asked": "bfab3f22-0b07-85b5-adfe-5bc81188cab6",
+   "asked": "e665c0d0-9870-8a52-9012-44d9d8cf7cee",
    "verdict": {
     "the_key_index_fits_where_the_rows_do_not": [],
     "the_keys_are_a_small_fraction_of_the_rows": [],
@@ -4869,7 +4869,7 @@
    }
   },
   "Forensics.lean": {
-   "asked": "85559bc2-44e4-83a1-8a5b-f04a19942d14",
+   "asked": "935383c9-b1cd-8fa8-98e1-74abc0a4d69d",
    "verdict": {
     "forged_address_odds_are_negligible": [],
     "forged_handle_odds_are_small": [],
@@ -4930,7 +4930,7 @@
    }
   },
   "HandleStore.lean": {
-   "asked": "39d6ed24-fdbb-87a6-a12e-92aef2f6f818",
+   "asked": "b4d5b2c9-b9b0-84a2-935f-897b7da73c9c",
    "verdict": {
     "the_path_spells_the_handle": [],
     "every_level_branches_the_same_way": [],
@@ -70644,7 +70644,7 @@
    }
   },
   "Infinity.lean": {
-   "asked": "71ea8b61-6971-8531-95d3-040a585e1581",
+   "asked": "0608379c-7745-8b8f-8565-d74988ddb626",
    "verdict": {
     "zeno_finite_sum": [],
     "uv_partition_closed": [],
@@ -70662,7 +70662,7 @@
    }
   },
   "Installs.lean": {
-   "asked": "492c1727-47d9-83e7-97f8-4d5ae1030828",
+   "asked": "36ad79f1-9f35-8c67-ac60-5da6f79d2f33",
    "verdict": {
     "default_install_is_dependency_closed": [],
     "every_install_and_its_path_named_once": [],
@@ -70706,7 +70706,7 @@
    }
   },
   "Involutionb13fd37a.lean": {
-   "asked": "53ab4627-ed3b-82ff-83ce-0a1b79a9e607",
+   "asked": "3466585b-169f-8249-86d5-f0a34c8861e7",
    "verdict": {
     "reconciled_b13fd37a": [],
     "involution_b13fd37a": []
@@ -71132,7 +71132,7 @@
    }
   },
   "Links.lean": {
-   "asked": "382a271a-2f07-8c02-b411-144350577d90",
+   "asked": "b6474290-dc86-80b5-9abb-dfb080d6b2e8",
    "verdict": {
     "not_dvd_of_bound": [],
     "the_untested_hundred_pay_a_third_of_the_wire": [],
@@ -71198,7 +71198,7 @@
    }
   },
   "Models.lean": {
-   "asked": "0dcb83b7-7b78-8771-9729-af6985b32100",
+   "asked": "61981ae7-c60a-877e-9231-cf7f0293eaf6",
    "verdict": {
     "a_token_approximates_eight_hexbits": [],
     "context_windows_are_transient_hexbits": [],
@@ -72377,7 +72377,7 @@
    }
   },
   "SiteBuild.lean": {
-   "asked": "117cc50f-ca7c-8fd5-963e-d31b2159e8f1",
+   "asked": "316b9004-cee2-8116-9f8c-4f77d6e9a778",
    "verdict": {
     "render_retention_exceeds_the_container": [],
     "counting_beats_composing_by_six_magnitudes": [],
@@ -72397,7 +72397,7 @@
    }
   },
   "Software.lean": {
-   "asked": "2701d50f-25ce-8b00-afcf-05b35af8fcf5",
+   "asked": "cccfdda2-e7f6-8738-8042-dcd1a7f623b0",
    "verdict": {
     "codec_split_recompose_lossless": [],
     "map_preserves_length": [],
@@ -73882,10 +73882,10 @@
    }
   }
  },
- "receipt": "e01d695e-f240-8e53-bafc-e65e872ab313",
+ "receipt": "49879b21-9849-81cd-891d-89b4016d7a87",
  "crossed": {
-  "sorted": "e01d695e-f240-8e53-bafc-e65e872ab313",
-  "reversed": "e01d695e-f240-8e53-bafc-e65e872ab313",
+  "sorted": "49879b21-9849-81cd-891d-89b4016d7a87",
+  "reversed": "49879b21-9849-81cd-891d-89b4016d7a87",
   "agrees": true
  }
 }

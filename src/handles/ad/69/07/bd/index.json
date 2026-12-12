@@ -1,0 +1,12 @@
+{
+  "handle": "ad6907bd",
+  "address": "ad6907bd-7d9c-8e53-8c58-ac336213fc71",
+  "kind": "chunk",
+  "keys": [
+    "fam_embroidery"
+  ],
+  "statement": "(((1000 : Int) * (5 : Int)) = (5000 : Int)) ∧ (((12 : Int) + (6 : Int)) = (18 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((5000 : Int) / (100 : Int)) = (50 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ ((((85 : Int) * (100 : Int)) / (100 : Int)) = (85 : Int))",
+  "files": [
+    "FamiliesE.lean"
+  ]
+}

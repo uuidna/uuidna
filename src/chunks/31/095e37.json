@@ -1,0 +1,12 @@
+{
+  "handle": "31095e37",
+  "address": "31095e37-323b-8304-b56f-11fcdd6ce9ba",
+  "statement": "(((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((3000 : Int) / (3 : Int)) = (1000 : Int)) ∧ ((((33 : Int) * (100 : Int)) / (100 : Int)) = (33 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ ((((7 : Int) * (100 : Int)) / (100 : Int)) = (7 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_nuclearpower"
+  ],
+  "files": [
+    "FamiliesN.lean"
+  ]
+}

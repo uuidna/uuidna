@@ -1,0 +1,12 @@
+{
+  "handle": "aff1534b",
+  "address": "aff1534b-f4fc-89f5-96b9-532011083f6e",
+  "statement": "(((10 : Int) * (1000 : Int)) = (10000 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_nebula"
+  ],
+  "files": [
+    "FamiliesN.lean"
+  ]
+}

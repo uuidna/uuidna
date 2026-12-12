@@ -79,8 +79,8 @@ But the deepest entanglement is a boundary, stated by the ledger itself, twice:
   ([`manipulation_never_faster`](/theorem/manipulation_never_faster),
   [`minting_is_free_and_forging_is_not`](/theorem/minting_is_free_and_forging_is_not)).
 - **VERIFIED is not SOLVED.** Verification is the kernel's judgment on the stated proposition; solved is
-  the world's judgment on the named problem — and the seal confers the first, never the second
-  ([`mombh_verified_ne_solved`](/theorem/mombh_verified_ne_solved)). The kernel verifies; the human solves.
+  the world's judgment on the named problem — and the seal confers the first, never the second.
+  The kernel verifies; the human solves.
 
 So the division of labour is itself sealed: **the machine keeps verification, the human keeps meaning.**
 The neuron's algebra shows the human is *built* of the same gates the ledger runs — coincidence, threshold,

@@ -48,7 +48,7 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
   {
     kind: 'subject',
     cause: 'acts on block devices or a mounted filesystem; the session models a flat path-to-content map, not storage',
-    members: ['mount', 'dd', 'df', 'sync', 'mkfifo', 'mknod', 'chmod', 'chown', 'chgrp', 'install', 'shred', 'truncate', 'locate', 'updatedb', 'logtail', 'logtail2'],
+    members: ['mount', 'dd', 'df', 'sync', 'mkfifo', 'mknod', 'chmod', 'chown', 'chgrp', 'install', 'shred', 'truncate', 'locate', 'updatedb', 'logtail', 'logtail2', 'xfs_property'],
   },
   {
     kind: 'subject',
@@ -65,15 +65,19 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
     cause: 'is an INTERPRETER for its own language, so porting it means porting a language rather than a transform',
     members: ['awk', 'gawk', 'gawkbug', 'sed', 'sh', 'bash', 'bashbug', 'zsh', 'fish',
       'fish_indent', 'fish_key_reader', 'cicada', 'shfmt', 'shellharden', 'vint', 'bats', 'shellspec',
-      'logcheck', 'logcheck-test', 'nickel', 'xargs'],
+      'logcheck', 'logcheck-test', 'nickel', 'xargs',
+      // ruby-mustache (Alpine 3.25): renders the Mustache template language
+      'mustache'],
   },
   {
     kind: 'scope',
     cause: 'is an INTERACTIVE program — an editor, a pager, a file browser — and there is no terminal here to be interactive with; its output is a screen, not a value',
     members: ['vim', 'nvim', 'view', 'rview', 'rvim', 'vimb', 'vimiv', 'vimtutor', 'runVimTests', 'ex', 'vis',
+      // gvim-classic (Alpine 3.25): the GTK vim fork's spellings, filed with vim by the package that provides them
+      'vimdiff', 'gvim', 'gview', 'gvimdiff', 'gvimtutor', 'evim', 'eview', 'rgvim', 'rgview',
       'vis-clipboard', 'vis-complete', 'vis-digraph', 'vis-menu', 'vis-open', 'nano', 'rnano', 'joe', 'jmacs',
       'jpico', 'jstar', 'rjoe', 'kak', 'sciteco', 'gsciteco', 'tedoc.tes', 'gtedoc.tes', 'grosciteco.tes',
-      'ggrosciteco.tes', 'less', 'lesskey', 'more', 'ranger', 'lf', 'rifle', 'hh', 'hstr', 'iamb', 'peep', 'mcsn'],
+      'ggrosciteco.tes', 'less', 'more', 'ranger', 'lf', 'rifle', 'hh', 'hstr', 'iamb', 'peep', 'mcsn'],
   },
   {
     kind: 'scope',
@@ -88,7 +92,10 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
       // byobu's own helper scripts, filed here by the package that PROVIDES them rather than by their names —
       // each of these four was misfiled on 2026-09-05 from the name alone (col1 read as a text tool, manifest
       // as a config language, ctail as a clock, vigpg as network), and the catalogue settled all four
-      'col1', 'manifest', 'ctail', 'vigpg'],
+      'col1', 'manifest', 'ctail', 'vigpg',
+      // byobu's helpers new in Alpine 3.25, filed by the providing package on the same rule
+      'byobu-disable-shell-integration', 'byobu-enable-shell-integration', 'byobu-status-tmux',
+      'trustmux', 'trustmuxd', 'whats-my-public-ip'],
   },
   {
     kind: 'scope',
@@ -97,7 +104,7 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
       'bzip2', 'bunzip2', 'bzcat', 'bzip2recover', 'bzip3', 'bunzip3', 'bz3cat',
       'lzma', 'unlzma', 'lzcat', 'lzmadec', 'lzmainfo', 'xz', 'unxz', 'xzcat', 'xzdec', 'pixz',
       'zstd', 'unzstd', 'zstdcat', 'zstdmt', 'zstd-frugal', 'pzstd', 'lrztar', 'lrzuntar',
-      'cpio', 'ofarc'],
+      'cpio', 'ofarc', 't2sz'],
   },
   {
     kind: 'scope',
@@ -123,7 +130,7 @@ export const REFUSAL_FAMILIES: readonly RefusalFamily[] = [
       'mate-screensaver-command', 'mate-screensaver-preferences', 'simplescreenrecorder', 'shutterbug',
       'coreshot', 'cosmic-osd', 'hdrcalibrator', 'kscreen-console', 'kscreen-doctor', 'qutebrowser',
       'wvkbd-deskintl', 'wvkbd-mobintl', 'run_scaled', 'ssr-glinject', 'suggpicker', 'sm', 'peanutbutter',
-      'chayang', 'dumper'],
+      'chayang', 'dumper', 'aura-browser', 'cosmic-osk', 'kscreenctl'],
   },
   {
     kind: 'subject',

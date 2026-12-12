@@ -1,0 +1,12 @@
+{
+  "handle": "64c4e067",
+  "address": "64c4e067-40d1-8a04-b6ae-19e175686c1e",
+  "kind": "chunk",
+  "keys": [
+    "fam_electrolyte"
+  ],
+  "statement": "(((100 : Int) * (5 : Int)) = (500 : Int)) ∧ (((2000 : Int) / (2 : Int)) = (1000 : Int)) ∧ (((2 : Int) * (6 : Int)) = (12 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((800 : Int) / (10 : Int)) = (80 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesE.lean"
+  ]
+}

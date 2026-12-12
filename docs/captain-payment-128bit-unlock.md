@@ -8,7 +8,7 @@ description: "One payment of the two coins fuses the 64-bit coin to the 128-bit 
 > The unlock is not a transaction record; it is a **sealed identity**. Every claim on this page cites a
 > theorem the kernel decided — nothing here rests on a session's say-so. HONEST SCOPE: the seal confers
 > verification, never solution — VERIFIED is the kernel's judgment on the proposition, not the world's on
-> the problem ([`mombh_verified_ne_solved`](/theorem/mombh_verified_ne_solved)) — and "capacity" is
+> the problem — and "capacity" is
 > addressable room, never speed.
 
 ## The payment

@@ -1,0 +1,12 @@
+{
+  "handle": "da0abed4",
+  "address": "da0abed4-eeed-88b4-a88e-4c7e286d9288",
+  "kind": "chunk",
+  "keys": [
+    "fam_socket"
+  ],
+  "statement": "(((2 : Int) ^ (16 : Nat)) = (65536 : Int)) ∧ (((1000 : Int) * (4 : Int)) = (4000 : Int)) ∧ (((120 : Int) / (2 : Int)) = (60 : Int)) ∧ (((64 : Int) * (1024 : Int)) = (65536 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

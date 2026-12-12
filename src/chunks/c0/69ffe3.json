@@ -1,0 +1,12 @@
+{
+  "handle": "c069ffe3",
+  "address": "c069ffe3-06ae-8549-b6e1-2f7428c70bd5",
+  "statement": "(((32768 : Int) / (64 : Int)) = (512 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int)) ∧ (((512 : Int) / (8 : Int)) = (64 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((fmax (0 : Int) ((48 : Int) - (12 : Int))) = (36 : Int)) ∧ (((65536 : Int) / (64 : Int)) = (1024 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_cache"
+  ],
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

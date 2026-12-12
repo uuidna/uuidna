@@ -1,0 +1,12 @@
+{
+  "handle": "6a2eb3ea",
+  "address": "6a2eb3ea-ff4b-8b8f-8848-737e9fd396e9",
+  "statement": "(((8 : Int) * (4 : Int)) = (32 : Int)) ∧ (((1440 : Int) / (360 : Int)) = (4 : Int)) ∧ (((100 : Int) / (2 : Int)) = (50 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_ballet"
+  ],
+  "files": [
+    "FamiliesB.lean"
+  ]
+}

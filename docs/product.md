@@ -26,7 +26,7 @@ Content-addressed identity, honest by construction — mint + mind, holographic 
 
 ## Functions and their evidence (5.1.2.4, 5.1.5.1)
 
-Measured beside them: 257 MCP tools; 72408 sealed theorems, 72408 of 72408 audited axiom-free; exact
+Measured beside them: 257 MCP tools; 72407 sealed theorems, 72407 of 72407 audited axiom-free; exact
 simulation served locally up to 16 qubits.
 
 ### UUID quantum programs

@@ -13,7 +13,7 @@ yet seal, is a **lead** the desk proposes. Only the kernel seals; only the capta
 ([`legal_only_the_proven_is_admitted`](/theorem/legal_only_the_proven_is_admitted),
 [`two_coins`](/theorem/two_coins)). Meaning is null.
 
-Fold receipt `9a8597e0-74db-8556-9d8b-4a63053baa16` · hexbit door [`9a8597e0`](https://uuidna.com/9a8597e0) ·
+Fold receipt `51139468-b676-8151-b173-e84d7324847a` · hexbit door [`51139468`](https://uuidna.com/51139468) ·
 38 door(s) · 6 lead(s) · 5 silent
 .
 
@@ -21,44 +21,44 @@ Fold receipt `9a8597e0-74db-8556-9d8b-4a63053baa16` · hexbit door [`9a8597e0`](
 
 | query | theorem | wing | resonance |
 |-------|---------|------|-----------|
-| fifa world cup | [`arity_admits_exactly_one_dependent_trinity`](/theorem/arity_admits_exactly_one_dependent_trinity) | wave | 144771 |
-| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`captain_coins_respected_at_scale`](/theorem/captain_coins_respected_at_scale) | coins | 144656 |
-| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`clifford_group_order_24`](/theorem/clifford_group_order_24) | quantum | 144656 |
-| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`cross_cipher_wave_difference_524288`](/theorem/cross_cipher_wave_difference_524288) | wave | 144656 |
-| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`cross_cipher_wave_sum_1048576`](/theorem/cross_cipher_wave_sum_1048576) | wave | 144656 |
-| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`dj_balanced_cancels`](/theorem/dj_balanced_cancels) | quantum | 144656 |
-| cricket | [`fam_cricket`](/theorem/fam_cricket) | families | 72407 |
-| education | [`fam_education`](/theorem/fam_education) | families | 72407 |
-| CMS Higgs | [`cms_events_close_over_their_files`](/theorem/cms_events_close_over_their_files) | cern-open-data | 72406 |
-| CMS Higgs | [`the_cern_division_survives_casting_out_nines`](/theorem/the_cern_division_survives_casting_out_nines) | links | 72406 |
-| weather | [`fam_geochemistry`](/theorem/fam_geochemistry) | families | 72404 |
-| weather | [`fam_geomorphology`](/theorem/fam_geomorphology) | families | 72404 |
-| weather | [`fam_weather`](/theorem/fam_weather) | families | 72404 |
-| weather | [`naismith_rule_estimate`](/theorem/naismith_rule_estimate) | topography | 72404 |
-| fifa world cup | [`a440_not_on_the_vortex`](/theorem/a440_not_on_the_vortex) | wave | 72387 |
-| fifa world cup | [`alternation_needs_a_second_phase`](/theorem/alternation_needs_a_second_phase) | tesla | 72387 |
-| fifa world cup | [`amplitude_inside_int16`](/theorem/amplitude_inside_int16) | readings | 72387 |
-| fifa world cup | [`anomaly_cancels_at_twenty_six`](/theorem/anomaly_cancels_at_twenty_six) | wave | 72387 |
-| maps | [`agl9_exponent_is_eighteen_with_no_element_of_that_order`](/theorem/agl9_exponent_is_eighteen_with_no_element_of_that_order) | wave | 72372 |
-| maps | [`agl9_fixed_point_census_gives_a_single_orbit`](/theorem/agl9_fixed_point_census_gives_a_single_orbit) | wave | 72372 |
-| maps | [`agl9_pair_action_is_sharp_on_unit_differences`](/theorem/agl9_pair_action_is_sharp_on_unit_differences) | wave | 72372 |
-| maps | [`censuses_differ`](/theorem/censuses_differ) | reversal | 72372 |
-| maps | [`codons_four_cubed`](/theorem/codons_four_cubed) | cipher | 72372 |
-| chemistry | [`alpine_chemistry_tiers_partition_54`](/theorem/alpine_chemistry_tiers_partition_54) | wave | 72355 |
-| chemistry | [`alpine_dom_ar_ch_ie_56`](/theorem/alpine_dom_ar_ch_ie_56) | wave | 72355 |
-| chemistry | [`alpine_dom_bi_ch_ie_5`](/theorem/alpine_dom_bi_ch_ie_5) | wave | 72355 |
-| chemistry | [`alpine_dom_bl_ch_ie_32`](/theorem/alpine_dom_bl_ch_ie_32) | wave | 72355 |
-| chemistry | [`alpine_dom_ch_as_ie_20`](/theorem/alpine_dom_ch_as_ie_20) | wave | 72355 |
-| uuid | [`a_claim_is_verified_or_unverified`](/theorem/a_claim_is_verified_or_unverified) | reporting | 72290 |
-| uuid | [`a_sha256_digest_is_two_uuids_and_four_boards_at_once`](/theorem/a_sha256_digest_is_two_uuids_and_four_boards_at_once) | crypto | 72290 |
-| uuid | [`address_and_payload_exchange_at_one_twenty_eight`](/theorem/address_and_payload_exchange_at_one_twenty_eight) | hexbit | 72290 |
-| uuid | [`address_never_determines_payload`](/theorem/address_never_determines_payload) | identifiers | 72290 |
-| uuid | [`all_signaling_duality`](/theorem/all_signaling_duality) | quantum | 72290 |
-| quantum | [`a_defence_already_standing_precedes_any_pending_attack`](/theorem/a_defence_already_standing_precedes_any_pending_attack) | wave | 72268 |
-| quantum | [`a_gapless_index_admits_nothing_between`](/theorem/a_gapless_index_admits_nothing_between) | calendar | 72268 |
-| quantum | [`a_handle_is_eight_pairs_paid_it_is_sixteen`](/theorem/a_handle_is_eight_pairs_paid_it_is_sixteen) | models | 72268 |
-| quantum | [`address_and_payload_exchange_at_one_twenty_eight`](/theorem/address_and_payload_exchange_at_one_twenty_eight) | hexbit | 72268 |
-| quantum | [`all_signaling_duality`](/theorem/all_signaling_duality) | quantum | 72268 |
+| fifa world cup | [`arity_admits_exactly_one_dependent_trinity`](/theorem/arity_admits_exactly_one_dependent_trinity) | wave | 144769 |
+| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`captain_coins_respected_at_scale`](/theorem/captain_coins_respected_at_scale) | coins | 144654 |
+| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`clifford_group_order_24`](/theorem/clifford_group_order_24) | quantum | 144654 |
+| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`cross_cipher_wave_difference_524288`](/theorem/cross_cipher_wave_difference_524288) | wave | 144654 |
+| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`cross_cipher_wave_sum_1048576`](/theorem/cross_cipher_wave_sum_1048576) | wave | 144654 |
+| quantum advantage ([`n_qubit_dimension`](/theorem/n_qubit_dimension) bounds the classical state-vector cost) | [`dj_balanced_cancels`](/theorem/dj_balanced_cancels) | quantum | 144654 |
+| cricket | [`fam_cricket`](/theorem/fam_cricket) | families | 72406 |
+| education | [`fam_education`](/theorem/fam_education) | families | 72406 |
+| CMS Higgs | [`cms_events_close_over_their_files`](/theorem/cms_events_close_over_their_files) | cern-open-data | 72405 |
+| CMS Higgs | [`the_cern_division_survives_casting_out_nines`](/theorem/the_cern_division_survives_casting_out_nines) | links | 72405 |
+| weather | [`fam_geochemistry`](/theorem/fam_geochemistry) | families | 72403 |
+| weather | [`fam_geomorphology`](/theorem/fam_geomorphology) | families | 72403 |
+| weather | [`fam_weather`](/theorem/fam_weather) | families | 72403 |
+| weather | [`naismith_rule_estimate`](/theorem/naismith_rule_estimate) | topography | 72403 |
+| fifa world cup | [`a440_not_on_the_vortex`](/theorem/a440_not_on_the_vortex) | wave | 72386 |
+| fifa world cup | [`alternation_needs_a_second_phase`](/theorem/alternation_needs_a_second_phase) | tesla | 72386 |
+| fifa world cup | [`amplitude_inside_int16`](/theorem/amplitude_inside_int16) | readings | 72386 |
+| fifa world cup | [`anomaly_cancels_at_twenty_six`](/theorem/anomaly_cancels_at_twenty_six) | wave | 72386 |
+| maps | [`agl9_exponent_is_eighteen_with_no_element_of_that_order`](/theorem/agl9_exponent_is_eighteen_with_no_element_of_that_order) | wave | 72371 |
+| maps | [`agl9_fixed_point_census_gives_a_single_orbit`](/theorem/agl9_fixed_point_census_gives_a_single_orbit) | wave | 72371 |
+| maps | [`agl9_pair_action_is_sharp_on_unit_differences`](/theorem/agl9_pair_action_is_sharp_on_unit_differences) | wave | 72371 |
+| maps | [`censuses_differ`](/theorem/censuses_differ) | reversal | 72371 |
+| maps | [`codons_four_cubed`](/theorem/codons_four_cubed) | cipher | 72371 |
+| chemistry | [`alpine_chemistry_tiers_partition_54`](/theorem/alpine_chemistry_tiers_partition_54) | wave | 72354 |
+| chemistry | [`alpine_dom_ar_ch_ie_56`](/theorem/alpine_dom_ar_ch_ie_56) | wave | 72354 |
+| chemistry | [`alpine_dom_bi_ch_ie_5`](/theorem/alpine_dom_bi_ch_ie_5) | wave | 72354 |
+| chemistry | [`alpine_dom_bl_ch_ie_32`](/theorem/alpine_dom_bl_ch_ie_32) | wave | 72354 |
+| chemistry | [`alpine_dom_ch_as_ie_20`](/theorem/alpine_dom_ch_as_ie_20) | wave | 72354 |
+| uuid | [`a_claim_is_verified_or_unverified`](/theorem/a_claim_is_verified_or_unverified) | reporting | 72289 |
+| uuid | [`a_sha256_digest_is_two_uuids_and_four_boards_at_once`](/theorem/a_sha256_digest_is_two_uuids_and_four_boards_at_once) | crypto | 72289 |
+| uuid | [`address_and_payload_exchange_at_one_twenty_eight`](/theorem/address_and_payload_exchange_at_one_twenty_eight) | hexbit | 72289 |
+| uuid | [`address_never_determines_payload`](/theorem/address_never_determines_payload) | identifiers | 72289 |
+| uuid | [`all_signaling_duality`](/theorem/all_signaling_duality) | quantum | 72289 |
+| quantum | [`a_defence_already_standing_precedes_any_pending_attack`](/theorem/a_defence_already_standing_precedes_any_pending_attack) | wave | 72267 |
+| quantum | [`a_gapless_index_admits_nothing_between`](/theorem/a_gapless_index_admits_nothing_between) | calendar | 72267 |
+| quantum | [`a_handle_is_eight_pairs_paid_it_is_sixteen`](/theorem/a_handle_is_eight_pairs_paid_it_is_sixteen) | models | 72267 |
+| quantum | [`address_and_payload_exchange_at_one_twenty_eight`](/theorem/address_and_payload_exchange_at_one_twenty_eight) | hexbit | 72267 |
+| quantum | [`all_signaling_duality`](/theorem/all_signaling_duality) | quantum | 72267 |
 
 ## Leads — silence and unsealed harvest (desk proposes)
 

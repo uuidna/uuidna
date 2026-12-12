@@ -1,0 +1,12 @@
+{
+  "handle": "dc6ce84d",
+  "address": "dc6ce84d-e9e7-86e2-97aa-bb7550115462",
+  "statement": "(777 + 72240 + 76 + 5 = 73098) ∧ (81 > 0)",
+  "tactic": "decide",
+  "keys": [
+    "the_leaf_is_not_one_uuid_but_a_folder"
+  ],
+  "files": [
+    "Crosslink.lean"
+  ]
+}

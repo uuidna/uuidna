@@ -1,0 +1,12 @@
+{
+  "handle": "179b5149",
+  "address": "179b5149-7604-8bad-b4a3-7bb9b3d0adc9",
+  "statement": "(((5 : Int) + (2 : Int)) = (7 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((3 : Int) * (3 : Int)) = (9 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_heraldry"
+  ],
+  "files": [
+    "FamiliesH.lean"
+  ]
+}

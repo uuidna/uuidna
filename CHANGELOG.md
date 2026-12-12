@@ -384,7 +384,7 @@ pipeline's own gates version what they archive — the Zenodo deposit job names 
 ## [0.1.1] — unreleased
 
 **Pending first publish.** npm currently has only `0.1.0`; this is the next release, not yet pushed.
-<!-- LEDGER:CURRENT -->Ledger: **72321 distinct propositions** under **72407 keys** (86 re-namings — a statement sealed in two wings is one theorem with two names) across **293 principles**, folded to receipt `0350a846-ce7d-86c4-9974-cafdd2ae1f23`<!-- /LEDGER:CURRENT -->
+<!-- LEDGER:CURRENT -->Ledger: **72321 distinct propositions** under **72407 keys** (86 re-namings — a statement sealed in two wings is one theorem with two names) across **293 principles**, folded to receipt `396e515d-3e28-8b1e-9c16-450c28b336de`<!-- /LEDGER:CURRENT -->
 (recompute with `npm run lean`). Every proof `by decide`, sorry-free, no Mathlib; 100% decide-step heartbeat coverage.
 
 ### Added

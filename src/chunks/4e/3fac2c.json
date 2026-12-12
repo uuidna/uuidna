@@ -1,0 +1,12 @@
+{
+  "handle": "4e3fac2c",
+  "address": "4e3fac2c-618f-8997-9c42-d11ffdd24f16",
+  "statement": "(((300 : Int) * (20 : Int)) = (6000 : Int)) ∧ ((((22 : Int) * (100 : Int)) / (100 : Int)) = (22 : Int)) ∧ (((300 : Int) * (5 : Int)) = (1500 : Int)) ∧ (((20 : Int) * (2 : Int)) = (40 : Int)) ∧ (((18 : Int) + (2 : Int)) = (20 : Int)) ∧ (((4 : Int) * (5 : Int)) = (20 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_solar"
+  ],
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

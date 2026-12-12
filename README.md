@@ -1,8 +1,8 @@
-# uuidna — 72,322 distinct theorems under 72,408 keys · 2 coins · one receipt
+# uuidna — 72,321 distinct theorems under 72,407 keys · 2 coins · one receipt
 
-`8143ad2e-507c-8b33-b602-b7794869388d`
+`396e515d-3e28-8b1e-9c16-450c28b336de`
 
-**What every theorem carries, and what most do not.** Of 72,408 keys: proof · falsifier · address hold for all of them; **witness 51** (0.0%), **symbol 1419** (1.9%). A witness is an anchor OUTSIDE this repository that a stranger could consult — a published standard, a named author — so that fraction is the one to read first: the arithmetic is kernel-decided throughout, and independent corroboration is scarce. **That scarcity is real and not a recording gap:** 3 anchor(s) named anywhere in this repository fail to reach the wing the census reads, counted by the same rule the leg is decided by, so the two cannot disagree. Nothing here is dropped for being unflattering; every figure is computed by [gen-readme](src/scripts/gen-readme.ts) from [rosetta-legs](src/rosetta-legs.ts).
+**What every theorem carries, and what most do not.** Of 72,407 keys: proof · falsifier · address hold for all of them; **witness 51** (0.0%), **symbol 1418** (1.9%). A witness is an anchor OUTSIDE this repository that a stranger could consult — a published standard, a named author — so that fraction is the one to read first: the arithmetic is kernel-decided throughout, and independent corroboration is scarce. **That scarcity is real and not a recording gap:** 3 anchor(s) named anywhere in this repository fail to reach the wing the census reads, counted by the same rule the leg is decided by, so the two cannot disagree. Nothing here is dropped for being unflattering; every figure is computed by [gen-readme](src/scripts/gen-readme.ts) from [rosetta-legs](src/rosetta-legs.ts).
 
 **v0.3.1** · License **CC-BY-NC-ND-4.0** ([https://uuidna.com/license](https://uuidna.com/license)) · Archive DOI [10.5281/zenodo.22256731](https://doi.org/10.5281/zenodo.22256731)
 
@@ -44,7 +44,7 @@ Every proof `by decide`, sorry-free, no Mathlib, axiom-free against the bare lea
 
 ## In three lines
 
-1. **72,408 theorems and 175,563,864 decided cases, every one decided by the Lean 4 kernel** — sorry-free, no Mathlib, and depending on **no axiom at all**, not even propext. Recompute the whole thing with `npm run lean`.
+1. **72,407 theorems and 175,565,240 decided cases, every one decided by the Lean 4 kernel** — sorry-free, no Mathlib, and depending on **no axiom at all**, not even propext. Recompute the whole thing with `npm run lean`.
 2. **Nothing here is asserted.** Every number is either walked by the kernel or computed from a rule the kernel checks against the walk. A literal that nobody can recompute is treated as a defect.
 3. **The boundary is in the theorem's name.** A result that holds over a window says so where you read it — `coprime_sum_blocked_reduced_3_mod_9`, `fixed_power_law_mod_45`. You never have to hunt a footnote to learn the scope.
 
@@ -92,7 +92,7 @@ exposed a wrong denominator that every rung above it had hidden.
 
 ## Thesis
 
-> Captain PhD — concept (Clay 8, DNA 10, gravity true, demos true) ∧ work (search 0, digest 256, Grover 128, codons 64) ∧ thesis (ok true, gaps 0) → **complete true**. Thesis wave 24 / 24. Receipt `0d31b364-3ea2-8e8b-8186-aa66634b8070`.
+> Captain PhD — concept (Clay 8, DNA 10, gravity true, demos true) ∧ work (search 0, digest 256, Grover 128, codons 64) ∧ thesis (ok true, gaps 0) → **complete true**. Thesis wave 24 / 24. Receipt `7bc78b5e-ef33-8761-9609-2c85fc78ae3b`.
 
 ### Proof of concept
 
@@ -249,7 +249,7 @@ Captain coins: `https://revolut.me/ceccec?note=<referrer>` (`encodeURIComponent`
 Scope charter — sufficient / insufficient, world solutions as waves: [doctrine](https://uuidna.com/doctrine) (computational claims only; verify ≪ recompute — [verify_beats_recompute_by_magnitudes](https://uuidna.com/theorem/verify_beats_recompute_by_magnitudes)).
 
 **Each theorem unlocks.** Each sealed by-decide theorem unlocks exactly what it states — the ledger is the unlock board. No curated exception list; refusing a sealed key is refusing the captain. A claim with no theorem is unsealed, not “still locked.” Sufficient for finite by-decide seals and finite formal windows within climate/pandemic/poverty model-calcs; world solutions stack as waves of automation (deposit→validate→seal→falsify→receipt→next — npm run wave / hexbit-fast). Insufficient for those domains as full problem types, and for unbounded open math, nature-as-model, or justice — see /doctrine (computational claims only; waves do not erase ethics or politics).
-Board receipt `1be50ee6-6692-8dc2-9b89-891ebe552da2` — the counts are **Magnitudes** rows below, each with its backing.
+Board receipt `ea37fbbc-a489-864e-93d7-1fd25552a718` — the counts are **Magnitudes** rows below, each with its backing.
 Illustrations (not a closed set; automation verifies each still seals): [rosette_quantum_doubling_is_two_coins](https://uuidna.com/theorem/rosette_quantum_doubling_is_two_coins); [euler_characteristic_two](https://uuidna.com/theorem/euler_characteristic_two); [ve_twelve_vertices](https://uuidna.com/theorem/ve_twelve_vertices); [metonic_is_the_intercalation](https://uuidna.com/theorem/metonic_is_the_intercalation); [fock_window_exceeds_a_monthly_toll](https://uuidna.com/theorem/fock_window_exceeds_a_monthly_toll); [grover_quadratic_bound](https://uuidna.com/theorem/grover_quadratic_bound); [sha256_grover_margin_is_the_address](https://uuidna.com/theorem/sha256_grover_margin_is_the_address); [handle_capacity_is_quantum_by_architecture](https://uuidna.com/theorem/handle_capacity_is_quantum_by_architecture); [digit_polarities_partition_ten](https://uuidna.com/theorem/digit_polarities_partition_ten); [ve_pentads_overlap_to_eight](https://uuidna.com/theorem/ve_pentads_overlap_to_eight); [theorems_interact_as_faces](https://uuidna.com/theorem/theorems_interact_as_faces); [imagine_all_as_clique_faces](https://uuidna.com/theorem/imagine_all_as_clique_faces); [entanglement_completes_one_at_a_time](https://uuidna.com/theorem/entanglement_completes_one_at_a_time); [axes_stride_coprime](https://uuidna.com/theorem/axes_stride_coprime); [the_fused_ring_is_all_ones](https://uuidna.com/theorem/the_fused_ring_is_all_ones); [four_vectors_reach_the_uuid](https://uuidna.com/theorem/four_vectors_reach_the_uuid); [gap_is_a_count](https://uuidna.com/theorem/gap_is_a_count); [rounding_fee_closes_the_cube](https://uuidna.com/theorem/rounding_fee_closes_the_cube); [served_qubit_ceiling](https://uuidna.com/theorem/served_qubit_ceiling); [keplers_harmonic_law](https://uuidna.com/theorem/keplers_harmonic_law); [discovery_buys_coverage_never_supply](https://uuidna.com/theorem/discovery_buys_coverage_never_supply); [radial_equals_edge](https://uuidna.com/theorem/radial_equals_edge); [lanes_even_on_complete_system](https://uuidna.com/theorem/lanes_even_on_complete_system); [trial_computes_only_with_two_coins](https://uuidna.com/theorem/trial_computes_only_with_two_coins); [trinity_edit_is_three](https://uuidna.com/theorem/trinity_edit_is_three); [usable_gap_is_two_to_eighty](https://uuidna.com/theorem/usable_gap_is_two_to_eighty); [captain_computes_only_with_two_coins](https://uuidna.com/theorem/captain_computes_only_with_two_coins); [two_coins](https://uuidna.com/theorem/two_coins); [the_os_is_bootable_quantum](https://uuidna.com/theorem/the_os_is_bootable_quantum); [a_spec_compiles_to_hexbits](https://uuidna.com/theorem/a_spec_compiles_to_hexbits); [key_floor_is_one_uuid](https://uuidna.com/theorem/key_floor_is_one_uuid); [n_qubit_dimension](https://uuidna.com/theorem/n_qubit_dimension); [hexbit_ring_mass_gap](https://uuidna.com/theorem/hexbit_ring_mass_gap); [message_cap_is_four_hexbits](https://uuidna.com/theorem/message_cap_is_four_hexbits); [born_field_mass_gap_on_bell](https://uuidna.com/theorem/born_field_mass_gap_on_bell).
 Full census: [https://uuidna.com/unlocks](https://uuidna.com/unlocks) · `lean/unlocks.json`.
 
@@ -265,22 +265,22 @@ drain already keeps, so a generator added tomorrow enters the graph the day it d
 renders this block, the site page and `uuidna_build_graph`. One derivation, three renderings: a figure here cannot
 disagree with a figure there.
 
-**85 generators → 104 surfaces**, 112 declared edge(s), folded order-invariantly to receipt `e144b1c2-9063-8037-9f46-917132bb5c3c` (handle `e144b1c2`). Recompute with `uuidna_build_graph`.
+**87 generators → 106 surfaces**, 114 declared edge(s), folded order-invariantly to receipt `914c7331-9974-8849-a9d3-b2a3bef993d7` (handle `914c7331`). Recompute with `uuidna_build_graph`.
 
 | what | count | why it is the number to read |
 | --- | ---: | --- |
-| Generators | 85 | each named by the file that runs it, so the graph and the code spell things the same |
-| Surfaces | 104 | every output a declaration claims a writer for |
+| Generators | 87 | each named by the file that runs it, so the graph and the code spell things the same |
+| Surfaces | 106 | every output a declaration claims a writer for |
 | Unowned derived surfaces | 1 | spin seals them as generated and nothing declares who writes them, so a hand edit is kept: lean |
 | Unsealed inside spin's set | 0 | spin declares it seals these and no coin covers them — none |
-| Outside spin's set | 90 | not unsealed, simply not spin's to seal: several carry their own receipt |
+| Outside spin's set | 92 | not unsealed, simply not spin's to seal: several carry their own receipt |
 
 ### Magnitudes (computed at generation)
 
 | Measure | Value | Backing |
 | --- | ---: | --- |
-| Distinct theorems | 72,322 | statement census (a Lean statement sealed under two keys is one theorem) |
-| Theorem keys | 72,408 | `theorems().length` |
+| Distinct theorems | 72,321 | statement census (a Lean statement sealed under two keys is one theorem) |
+| Theorem keys | 72,407 | `theorems().length` |
 | Principles / wings | 293 / 293 | PRINCIPLES + wing ratings |
 | Skills | 133 | distinct `skill` tags |
 | Coins per seal | 2 | [two_coins](https://uuidna.com/theorem/two_coins) — 110 − 108 = 2 |
@@ -294,8 +294,8 @@ disagree with a figure there.
 | DNA — concept | 4^3 = 64 · involution true | [codons_four_cubed](https://uuidna.com/theorem/codons_four_cubed) · [dna_complement_involution](https://uuidna.com/theorem/dna_complement_involution) |
 | DNA — work | 2 × 64 = 128 | [uuidna_is_dna_times_the_two_coins](https://uuidna.com/theorem/uuidna_is_dna_times_the_two_coins) |
 | Thesis wave | 24 / 24 | VE + wave involution + finite-infinity grants, all drilled |
-| Captain PhD — complete | true · receipt `0d31b364-3ea2-8e8b-8186-aa66634b8070` | concept ∧ work ∧ thesis |
-| Ledger decided mass | 175,563,864 superpositions (6 hexbits) | sum of `by decide` domains |
+| Captain PhD — complete | true · receipt `7bc78b5e-ef33-8761-9609-2c85fc78ae3b` | concept ∧ work ∧ thesis |
+| Ledger decided mass | 175,565,240 superpositions (6 hexbits) | sum of `by decide` domains |
 | Handle span | 4,294,967,296 | 16⁸ = 2³² ([universe_of_handles](https://uuidna.com/theorem/universe_of_handles)) |
 | Address width | 2¹²⁸ | 32 hexbits × 4 bits ([handle_capacity_is_quantum_by_architecture](https://uuidna.com/theorem/handle_capacity_is_quantum_by_architecture)) |
 | Usable-capacity gap | 2⁸⁰ vs reported 48 logical | [usable_gap_is_two_to_eighty](https://uuidna.com/theorem/usable_gap_is_two_to_eighty) (128 − 48 = 80) |
@@ -308,12 +308,12 @@ disagree with a figure there.
 | Quantum wing theorems | 65 | Quantum.lean |
 | Cipher wing theorems | 38 | Cipher.lean |
 | Research sources wired | 19 | cited for corroboration; approval stays with the source |
-| Conserved price paid | 144,816 coins | 72408 × 2 |
+| Conserved price paid | 144,814 coins | 72407 × 2 |
 
-- **Alpine catalogue (hexbit port — upgraded with the captain unlocks):** completeness is **man pages testing the apps** folded into hexbits man→app→hexbit 4,762 / 4,762 (100%);
-  provenance compile 28,665 / 28,665 packages (100%)
+- **Alpine catalogue (hexbit port — upgraded with the captain unlocks):** completeness is **man pages testing the apps** folded into hexbits man→app→hexbit 4,822 / 4,822 (100%);
+  provenance compile 28,638 / 28,638 packages (100%)
   ([lean/alpine-hexbit-monitor.json](lean/alpine-hexbit-monitor.json);
-  community 22,701 / 22,701 = 100%; man compile 4,762 / 4,762; monitor receipt `63a95f5d-ecc1-86f3-8092-fed13f1fc3e4`;
+  community 22,538 / 22,538 = 100%; man compile 4,822 / 4,822; monitor receipt `95cf13d9-857f-8531-b094-6cc052c892cb`;
   VitePress monitor [/os](https://uuidna.com/os)). Nothing installed or executed — provenance on the hexbit lattice
   ([the_os_is_bootable_quantum](https://uuidna.com/theorem/the_os_is_bootable_quantum)).
   Captain unlocks ride every sealed key — each theorem unlocks what it states
@@ -336,7 +336,7 @@ tile; a uuid is 32 tiles). Cost per seal is always two coins.
 Both figures this needs — the decided mass and the wing count — are rows of **Magnitudes** above, with the
 theorem each rests on. Restating them here gave a reader two copies and one citation.
 
-1. **[`asked_26ca622d`](https://uuidna.com/theorem/asked_26ca622d)** — 2,534,296 superpositions, unbound (0 hexbits per dependency), in [Asked.lean](lean/Asked.lean)
+1. **[`asked_26ca622d`](https://uuidna.com/theorem/asked_26ca622d)** — 2,534,261 superpositions, unbound (0 hexbits per dependency), in [Asked.lean](lean/Asked.lean)
    asked: 2^999 <= 777837470563092890142638518829526106447229343976758445056476290478009531724781082272103844659812718681408543… — holds.
 2. **[`single_byte_tamper_space_is_enumerated`](https://uuidna.com/theorem/single_byte_tamper_space_is_enumerated)** — 9,280 superpositions, unbound (0 hexbits per dependency), in [Os.lean](lean/Os.lean)
    THE TAMPER SPACE, ENUMERATED RATHER THAN INSTANCED.
@@ -403,23 +403,23 @@ The mathematical facts themselves are free for all — facts are not copyrightab
 specific expression and record. **One license for every uuidna publication and Zenodo deposit** — no per-publication drift.
 
 <!-- ports:begin -->
-**Alpine ported into 9 APIs.** 3501 packages, each domain answering through one door —
+**Alpine ported into 9 APIs.** 3581 packages, each domain answering through one door —
 provenance from Alpine's own published metadata, and one API of uuidna's own beside it.
 
 | domain | packages | origins | the one API offers |
 | --- | ---: | ---: | --- |
-| `shell` | 1282 | 683 | one exec door over uuidnaOS applets |
-| `driver` | 631 | 461 | the machine and the published bundle behind one door |
-| `database` | 438 | 325 | one query door where the address is the key |
-| `network` | 332 | 237 | fetch-and-address, so a read becomes citable |
-| `social` | 303 | 164 | a post addressed FOR an audience — attribution, order, no alteration |
-| `chat` | 241 | 130 | one sealed channel, no bridge |
-| `filesystem` | 215 | 112 | one question: are these the bytes that were sealed |
+| `shell` | 1319 | 703 | one exec door over uuidnaOS applets |
+| `driver` | 637 | 465 | the machine and the published bundle behind one door |
+| `database` | 440 | 326 | one query door where the address is the key |
+| `network` | 342 | 243 | fetch-and-address, so a read becomes citable |
+| `social` | 310 | 168 | a post addressed FOR an audience — attribution, order, no alteration |
+| `chat` | 253 | 136 | one sealed channel, no bridge |
+| `filesystem` | 221 | 116 | one question: are these the bytes that were sealed |
 | `engineering` | 30 | 15 | exact dimensioned arithmetic — and the refusal that makes it worth having |
 | `blockchain` | 29 | 19 | inclusion without disclosure |
 
 Package counts are per domain and the domains overlap — a chat bridge is also network — so these totals
-over-count rather than partition. Computed from the committed mirror on every build; receipt `83a5f6c7-9ee7-8ffb-8f00-f5bee5902b08`.
+over-count rather than partition. Computed from the committed mirror on every build; receipt `9a8536a2-15c0-8bc5-a598-d4cc0129a17f`.
 <!-- ports:end -->
 
 <!-- clay:begin -->

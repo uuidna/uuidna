@@ -1,0 +1,12 @@
+{
+  "handle": "29fa5177",
+  "address": "29fa5177-17fc-80aa-9cdc-bc34dd077076",
+  "kind": "chunk",
+  "keys": [
+    "fam_pulley"
+  ],
+  "statement": "(((400 : Int) / (100 : Int)) = (4 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ (((250 : Int) * (4 : Int)) = (1000 : Int)) ∧ (((400 : Int) / (100 : Int)) = (4 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "handle": "ff79a9e1",
+  "address": "ff79a9e1-441a-8c6f-b4e7-1c465c5bdebb",
+  "statement": "(((4 : Int) * (3 : Int)) = (12 : Int)) ∧ (((20 : Int) * (8 : Int)) = (160 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (7 : Int)) (Int.toNat (2 : Int)))) = (21 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_protocol"
+  ],
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

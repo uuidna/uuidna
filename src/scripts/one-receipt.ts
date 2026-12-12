@@ -1988,9 +1988,11 @@ export function seal(): void {
       if (st.leftForHumans.length) console.log('· seal — left for a human (not staged' + st.leftForHumans.join(', '))
       step('commit', 'git commit -m "Seal: the landing folds and passes on — gate-clean, unattended. Backed by theorem two_coins"')
     }
-    const push = step('push', 'git push origin main')
-    if (push.ok) { console.log(`✓ one-receipt seal — pushed (round ${round})`); continue }
-    lastFailure = `push:\n${push.tail}`
+    // THE PUSH IS THE HOOK CHAIN'S (issue #22): the seal commit started it through post-commit, and asking again covers a
+    // commit made with the hooks off. The chain lands asynchronously, so the seal ends here instead of polling origin.
+    const chain = step('chain', 'node dist/scripts/chain.js start')
+    if (chain.ok) { console.log(`✓ one-receipt seal — committed and handed to the hook chain (round ${round}); its record under .uuidna/chain/ names the outcome`); return }
+    lastFailure = `chain:\n${chain.tail}`
     const rec = step('reconcile', 'npm run reconcile')
     if (rec.ok) { console.log(`✓ one-receipt seal — reconciled (round ${round})`); continue }
     lastFailure = `reconcile:\n${rec.tail}`
@@ -2483,7 +2485,7 @@ export function literalGaps(): Gap[] {
 }
 
 /** HEAT IS GATED (the captain, 2026-12-01: "gate any heat"). The heat family measures a file as Qpu.Physics measures a
- *  qubit: its temperature is commits per thousand days of its active span, its signal is photon / thermal T from the Lean
+ *  qubit: its temperature is changes per thousand days of its life to HEAD, its signal is photon / thermal T from the Lean
  *  source's constants, and a file whose signal has fallen to 0 is HOT — it keeps changing faster than the cold threshold.
  *  heatReadingsOf reads every src file's history in one git pass, timed against HEAD's own commit (no wall clock); heatGaps
  *  names every hot file with the family's own cure, heat.ways — split it k ways so each part carries T / k. `readings`
@@ -2491,6 +2493,14 @@ export function literalGaps(): Gap[] {
 export function heatReadingsOf(): HeatReading[] {
   let log = ''
   try { log = execSync('git log --format=@%ct%x09%s --name-only -- src', { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }) } catch { return [] }
+  return heatReadingsFromLog(log, (file) => { try { return fileText(join(ROOT, file)).split('\n').length } catch { return null } })
+}
+/** heatReadingsFromLog(log, linesOf) — the readings from `git log --format=@%ct%x09%s --name-only` text, newest first.
+ *  A FILE'S DAYS ARE ITS LIFE TO HEAD, first commit to HEAD's own commit, not its active span: a span that stops at the
+ *  file's last commit stops growing the moment the file holds still, so the cure the gate prints ("let it hold still")
+ *  could never cool it (2,183 of the 2,202 files it named on 2026-12-09 had not changed in a week). `linesOf` returns
+ *  null for a file since removed, which carries no heat. */
+export function heatReadingsFromLog(log: string, linesOf: (file: string) => number | null): HeatReading[] {
   const head = Number((/^@(\d+)/m.exec(log) ?? [])[1] ?? 0)
   const by = new Map<string, { commits: number; first: number; last: number; fixes: number }>()
   let at = 0, fix = false
@@ -2504,9 +2514,9 @@ export function heatReadingsOf(): HeatReading[] {
   }
   const day = 86400
   return [...by].flatMap(([file, r]) => {
-    let lines = 0
-    try { lines = fileText(join(ROOT, file)).split('\n').length } catch { return [] }   // a file since removed carries no heat
-    return [{ file, commits: r.commits, days: quot(r.last - r.first, day) + 1, fixes: r.fixes, lines, age: quot(head - r.first, day), since: quot(head - r.last, day) }]
+    const lines = linesOf(file)
+    if (lines === null) return []   // a file since removed carries no heat
+    return [{ file, commits: r.commits, days: quot(head - r.first, day) + 1, fixes: r.fixes, lines, age: quot(head - r.first, day), since: quot(head - r.last, day) }]
   })
 }
 export function heatGaps(readings: readonly HeatReading[] = heatReadingsOf()): Gap[] {

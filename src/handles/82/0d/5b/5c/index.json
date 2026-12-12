@@ -1,0 +1,12 @@
+{
+  "handle": "820d5b5c",
+  "address": "820d5b5c-fcf3-8d99-9fb1-82cfd5fe8f9c",
+  "kind": "chunk",
+  "keys": [
+    "fam_protein"
+  ],
+  "statement": "(((300 : Int) * (110 : Int)) = (33000 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((8 : Int) + (4 : Int)) = (12 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

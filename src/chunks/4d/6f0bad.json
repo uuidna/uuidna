@@ -1,0 +1,12 @@
+{
+  "handle": "4d6f0bad",
+  "address": "4d6f0bad-62f0-8cc5-a730-b0de429b4081",
+  "statement": "(((1000 : Int) * (7 : Int)) = (7000 : Int)) ∧ ((fmax (0 : Int) ((70 : Int) - (55 : Int))) = (15 : Int)) ∧ (((100 : Int) * (10 : Int)) = (1000 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (2 : Int))) = (18 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_neuron"
+  ],
+  "files": [
+    "FamiliesN.lean"
+  ]
+}

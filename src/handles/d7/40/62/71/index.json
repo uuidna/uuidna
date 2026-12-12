@@ -1,0 +1,12 @@
+{
+  "handle": "d7406271",
+  "address": "d7406271-ee60-8b5f-9b49-f6544e905919",
+  "kind": "chunk",
+  "keys": [
+    "fam_fuelcell"
+  ],
+  "statement": "(((100 : Int) * (700 : Int)) = (70000 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ (((1000 : Int) / (2 : Int)) = (500 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int))",
+  "files": [
+    "FamiliesF.lean"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "handle": "0c79876f",
+  "address": "0c79876f-a723-8c10-8d94-e95cafd38d3f",
+  "kind": "chunk",
+  "keys": [
+    "fam_pathogen"
+  ],
+  "statement": "(((25 : Int) / (10 : Int)) = (2 : Int)) ∧ (((5 : Int) + (2 : Int)) = (7 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ (((10 : Int) * (2 : Int)) = (20 : Int)) ∧ (((4 : Int) + (1 : Int)) = (5 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

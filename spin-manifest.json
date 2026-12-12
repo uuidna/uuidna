@@ -1,20 +1,20 @@
 {
   "coins": {
-    "src/theorems/generated.ts": "f21d4c581925819d",
-    "lean/PRINCIPLE.md": "ab9ab57bc5a38940",
-    "CHANGELOG.md": "b7bdad19660b84e7",
-    "lean/axioms.json": "506e48b8e83b8b27",
-    "docs/mcp.md": "fc376208eb6c8c61",
-    "audit-citations.json": "e969bde853438f00",
-    "support-audit.json": "2d586510ab088295",
-    "research-leads.json": "a1733028d7468ca4",
-    ".zenodo.json": "ac1d29dbb87b8d5f",
-    "reports.json": "1255f58e335581b5",
-    "lean/statement-index.json": "d70efea2cc668769",
-    "README.md": "80bb97ea62f680db",
-    "llm.txt": "356b564873058421",
-    "src/chunks": "3d81f78f8f4a8cf1",
-    "lean": "a08fdd0f87828b53"
+    "src/theorems/generated.ts": "7757502390378b2a",
+    "lean/PRINCIPLE.md": "8a4bac2428158623",
+    "CHANGELOG.md": "5d5d8f84d5cc8d1a",
+    "lean/axioms.json": "8f1f051c08338691",
+    "docs/mcp.md": "6375bef887d68f84",
+    "audit-citations.json": "4b77e9caca8e8f98",
+    "support-audit.json": "e889a7caabb48f19",
+    "research-leads.json": "772ee9195c368294",
+    ".zenodo.json": "3828214037f0859c",
+    "reports.json": "58540464d5dd8822",
+    "lean/statement-index.json": "c3ee584d4f8d8a21",
+    "README.md": "c40977c1d14e8d83",
+    "llm.txt": "1ca00d0277bc8a97",
+    "src/chunks": "fec889c3d4e4818a",
+    "lean": "dde909de7d5684c2"
   },
-  "receipt": "81dcc486-2b86-8d14-8130-71cbe8351af8"
+  "receipt": "c7fbd17a-d661-8c11-8543-871c36978bbc"
 }

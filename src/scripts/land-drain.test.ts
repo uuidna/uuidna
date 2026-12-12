@@ -40,9 +40,12 @@ test('the mint pins the commit it proves, and opens its worktree at that name ra
 })
 
 test('the push names the commit the receipt covers, and never the bare ref', () => {
-  assert.match(land, /git push origin \$\{before\}:main/, 'the landing sends a SHA, so what is pushed is what was proven')
+  // since 2026-12-08 the hook chain lands the branch the commit was made on (issue #22): the destination is that
+  // branch's full ref, and the source is still the proven SHA
+  assert.match(land, /git push origin \$\{before\}:refs\/heads\/\$\{BRANCH\}/, 'the landing sends a SHA, so what is pushed is what was proven')
   // USE, not mention: the comment beside it names the old form to say it is gone (scanner_cannot_tell_use_from_mention)
   assert.doesNotMatch(land, /run\((['"`])git push origin main\1\)/, 'no arm of land pushes a ref whose tip it has not certified')
+  assert.doesNotMatch(land, /run\(`git push origin \$\{BRANCH\}`\)/, 'nor the branch by name: a name is whatever it points at when git reads it')
 })
 
 test('nothing rides along: a neighbour inside the mint window re-mints instead of shipping uncovered bytes', () => {

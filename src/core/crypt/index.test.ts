@@ -1,18 +1,28 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as node from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { ROOT } from '../../boundary.js'
+import { catalogFileOf } from '../../vector-catalog.js'
 import { aeadOpen, aeadSeal, chacha20, ed25519PublicKey, ed25519Sign, ed25519Verify, fromHex, hexOf, hkdf, hmac, md5, pbkdf2Sha256, randomBytes, sha256, sha512, x25519, x25519PublicKey } from './index.js'
 
 const b64 = (b: Uint8Array) => Buffer.from(b).toString('base64url')
 const sizes = [0, 1, 55, 56, 63, 64, 111, 112, 127, 128, 1000]
 
+// THE KNOWN ANSWERS ARE THE CATALOG'S (src/tests/vectors/<product>.json; uuidna/uuidna#26), proved by the Lean products
+// generated from the same files
+const product = (slug: string) => catalogFileOf(`src/tests/vectors/${slug}.json`, readFileSync(join(ROOT, `src/tests/vectors/${slug}.json`), 'utf8'))
+
 test('known answers (FIPS 180-4, RFC 7748, RFC 8032)', () => {
-  assert.equal(hexOf(sha256('abc')), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')
-  assert.equal(hexOf(sha512('abc')), 'ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f')
-  assert.equal(hexOf(x25519(fromHex('a546e36bf0527c9d3b16154b82465edd62144c0ac1fc5a18506a2244ba449ac4'), fromHex('e6db6867583030db3594c1a424b15f7c726624ec26b3353b10a903a6d0ab1c4c'))), 'c3da55379de9c6908e94ea4df28d084f32eccf03491c71f754b4075577a28552')
-  const seed = fromHex('9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60')
-  assert.equal(hexOf(ed25519PublicKey(seed)), 'd75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a')
-  assert.equal(hexOf(ed25519Sign(seed, new Uint8Array())), 'e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b')
+  const abc = (slug: string) => product(slug).variants.find((v) => v.options.case === '"abc"')!
+  assert.equal(hexOf(sha256('abc')), abc('sha-256').output)
+  assert.equal(hexOf(sha512('abc')), abc('sha-512').output)
+  for (const v of product('x25519').variants) assert.equal(hexOf(x25519(fromHex(v.input.scalar!), fromHex(v.input.u!))), v.output, v.options.case)
+  for (const v of product('ed25519').variants) {
+    const seed = fromHex(v.input.seed!)
+    assert.equal(hexOf(v.options.part === 'signature' ? ed25519Sign(seed, fromHex(v.input.message!)) : ed25519PublicKey(seed)), v.output, v.options.case)
+  }
 })
 
 test('sha256, sha512, hmac, hkdf match node:crypto', () => {

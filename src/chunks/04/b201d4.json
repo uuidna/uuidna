@@ -1,0 +1,12 @@
+{
+  "handle": "04b201d4",
+  "address": "04b201d4-7a4f-805a-a805-1f1851690421",
+  "statement": "((((3 : Int) * (100 : Int)) / (100 : Int)) = (3 : Int)) ∧ ((((85 : Int) * (100 : Int)) / (100 : Int)) = (85 : Int)) ∧ (((7 : Int) * (24 : Int)) = (168 : Int)) ∧ (((52 : Int) / (10 : Int)) = (5 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (100 : Int)) = (30 : Int)) ∧ ((((99 : Int) * (100 : Int)) / (100 : Int)) = (99 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_curing"
+  ],
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

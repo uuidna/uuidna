@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 import * as CU from '../coreutils/index.js'
 import { uuidnaExec, uuidnaExecAsync, APPLETS, CODEC_APPLETS } from '../exec/index.js'
 import { sessionWrite } from '../session/index.js'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { ROOT } from '../../../boundary.js'
+import { catalogFileOf } from '../../../vector-catalog.js'
 
 // ── THE PORTED BUSYBOX FAMILY. These applets EXECUTE — an argument changes the answer — which is the line drawn
 // earlier: uuidnaOS attests the Alpine catalogue and executes what it has ported, and the surface says which.
@@ -227,10 +231,12 @@ test('base32 round-trips exactly — decode(encode(x)) is x, and the vector matc
     const enc = CU.base32(s).lines[0]!
     assert.equal(CU.base32(enc, true).lines[0], s, `round trip failed for ${JSON.stringify(s)}`)
   }
-  // RFC 4648 §10 test vectors — the standard's own answers, not ours
-  assert.equal(CU.base32('f').lines[0], 'MY======')
-  assert.equal(CU.base32('fo').lines[0], 'MZXQ====')
-  assert.equal(CU.base32('foobar').lines[0], 'MZXW6YTBOI======')
+  // the standard's own answers, not ours: RFC 4648 §10's BASE32 set, read from the catalog
+  // (src/tests/vectors/base32.json; uuidna/uuidna#26) and proved by lean/vectors/Base32.lean
+  const B32 = catalogFileOf('src/tests/vectors/base32.json', readFileSync(join(ROOT, 'src/tests/vectors/base32.json'), 'utf8'))
+  for (const v of B32.variants.filter((x) => x.input.message)) {
+    assert.equal(CU.base32(Buffer.from(v.input.message!, 'hex').toString('latin1')).lines[0], Buffer.from(v.output, 'hex').toString('latin1'), v.options.case)
+  }
   assert.equal((CU.base32('!!!', true).data as { error?: string }).error, 'invalid-base32')
 })
 
@@ -294,6 +300,25 @@ test('sum and od answer with the values other tools compute, not with our own co
   assert.equal(CU.od('hi\n', 'c').lines[0], '0000000 h i \\n')
   const dump = CU.od('abc').lines
   assert.match(dump[dump.length - 1]!, /^0000003$/, 'od closes with the total offset')
+})
+
+// XXD ARRIVED IN THE SHELL DOMAIN with Alpine 3.25's vim-classic-xxd (2026-12-10). It is a total function of its
+// bytes, so no refusal cause covers it and it is ported. Every expected line below is the host's /usr/bin/xxd.
+test('xxd dumps in xxd\'s own two layouts, read from the real xxd', () => {
+  assert.deepEqual(CU.xxd('hello\n').lines, ['00000000: 6865 6c6c 6f0a                           hello.'])
+  assert.deepEqual(CU.xxd('ABCDEFGHIJKLMNOPQ\u0001').lines, [
+    '00000000: 4142 4344 4546 4748 494a 4b4c 4d4e 4f50  ABCDEFGHIJKLMNOP',
+    '00000010: 5101                                     Q.',
+  ])
+  assert.deepEqual(CU.xxd('hello\n', 'plain').lines, ['68656c6c6f0a'])
+  assert.deepEqual(CU.xxd('a'.repeat(40), 'plain').lines, ['61'.repeat(30), '61'.repeat(10)], '-p wraps at 30 bytes')
+  assert.deepEqual(CU.xxd('').lines, [], 'no bytes, no lines')
+})
+
+test('xxd through the door: -p ports, and a flag it does not port is refused, never ignored', () => {
+  assert.deepEqual(uuidnaExec('xxd hello').output, ['00000000: 6865 6c6c 6f                             hello'])
+  assert.deepEqual(uuidnaExec('xxd -p hello').output, ['68656c6c6f'])
+  assert.equal(uuidnaExec('xxd -r 68656c6c6f').ok, false, '-r reverses; answering it with a dump would be a wrong answer')
 })
 
 test('pathchk names WHICH component is unportable, and passes a plain path', () => {

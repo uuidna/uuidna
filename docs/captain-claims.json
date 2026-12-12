@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-09",
   "captain_authority": "a93c01a5-64e8-8356-ab64-1b73550ce39e",
   "coins_held": 2,
-  "total_claimed": 72408,
-  "novelty_claimed": 71975,
+  "total_claimed": 72407,
+  "novelty_claimed": 71974,
   "formalisation_only": 433,
   "attributed_facts": [
     {
@@ -2943,7 +2943,7 @@
     "ground_truth_sensitivity": "28/51",
     "honest": "A FLOOR, not a count. Three arms that fail differently: a name list is blind to unlisted fields, an eponym shape is blind to a fact stated without that grammar, a unit match is blind to a dimensionless claim. Their disagreement is the only available measure of how far all three are from the truth, and it is large. The true figure is higher by an amount no instrument here can name."
   },
-  "total_theorems": 72408,
+  "total_theorems": 72407,
   "claims_list": [
     {
       "key": "mul9_1_1",
@@ -7571,8 +7571,8 @@
     },
     {
       "key": "reach_tactics_census",
-      "lineAddress": "fe2abf52-252e-8e07-8bcc-53440acf94ce",
-      "address": "33b62dc5-3b99-85ee-bb1b-361396f8d5ef",
+      "lineAddress": "776abebf-6d0e-812e-a6f1-27d14fda0309",
+      "address": "ffc8e164-586d-8b5e-bc09-be3bb2243b7c",
       "principle": "The physics infinities, made finite",
       "held": "discovery+formalisation"
     },
@@ -7585,8 +7585,8 @@
     },
     {
       "key": "reach_window_finite",
-      "lineAddress": "53c97ec7-1a20-8aa3-bc89-9e78a558baa7",
-      "address": "f09c8798-d087-8271-846c-e895b91e682f",
+      "lineAddress": "5461db5a-31e2-84c8-99f7-7c53031d5676",
+      "address": "f0c5f445-c28e-8564-add7-ceeea2ad64ca",
       "principle": "The physics infinities, made finite",
       "held": "discovery+formalisation"
     },
@@ -7979,8 +7979,8 @@
     },
     {
       "key": "prose_coverage_total",
-      "lineAddress": "43ea57a9-14b4-8eef-a542-e204232e5b23",
-      "address": "c563c823-88f2-8559-a9e5-cdae6c00f452",
+      "lineAddress": "e9f48355-6570-85b9-973c-9b784a594180",
+      "address": "9bf5a659-15ce-8dd9-850a-87469d3762d1",
       "principle": "The detectors, proven",
       "held": "discovery+formalisation"
     },
@@ -8000,22 +8000,22 @@
     },
     {
       "key": "prose_beats_restatement",
-      "lineAddress": "4c4fafe6-985d-8a35-840b-4c61ee0cdb38",
-      "address": "f0077a6e-f6db-83f7-879e-10f67491b308",
+      "lineAddress": "9163887a-5a12-8bfb-8adb-4f86b4dcb2a9",
+      "address": "bcbef658-7795-8bd1-a043-23633de9f18e",
       "principle": "The detectors, proven",
       "held": "discovery+formalisation"
     },
     {
       "key": "prose_folds_receipt",
-      "lineAddress": "86092547-06d6-8c6c-beee-f43b719d805e",
-      "address": "2aa9d07a-e559-87c3-ae0e-fb28dd0ecbc3",
+      "lineAddress": "e9eb2b8d-7972-89e9-bc2a-e6e9663019cd",
+      "address": "1266508d-c798-875d-92b1-b66a62e5e79a",
       "principle": "The detectors, proven",
       "held": "discovery+formalisation"
     },
     {
       "key": "prose_audit_total",
-      "lineAddress": "d299fec2-4e10-8a0e-8665-ffe4ce063477",
-      "address": "dd8cf4ba-0d00-81cc-a659-cccaf755e7ac",
+      "lineAddress": "e3ba948c-9483-873e-82b8-a8e7145eeb65",
+      "address": "296b962f-9243-825a-bbcf-1e841f0e9f45",
       "principle": "The detectors, proven",
       "held": "discovery+formalisation"
     },
@@ -8476,15 +8476,15 @@
     },
     {
       "key": "cube_seals_at_completeness_only",
-      "lineAddress": "4abb49c6-e0b9-830c-8d52-ad30918b691e",
-      "address": "0864ee57-70ca-86ad-8d98-68b043b74bef",
+      "lineAddress": "1ed296d3-3aaf-8351-9bc6-eafc1440e2f7",
+      "address": "c8480cbd-5353-86e5-9007-ed9e04f29b69",
       "principle": "The software-verifiable algebra",
       "held": "discovery+formalisation"
     },
     {
       "key": "cubes_partition_ledger",
-      "lineAddress": "93194733-d30c-898f-a0cd-f28c688aec72",
-      "address": "2c12a27d-b0e0-8e1f-ba54-9aec7bdb0709",
+      "lineAddress": "8b69eb76-5ffc-825f-a0af-37fc23dd8817",
+      "address": "067adc1c-9001-8d74-9055-c7b9b5e337f9",
       "principle": "The software-verifiable algebra",
       "held": "discovery+formalisation"
     },
@@ -9373,8 +9373,8 @@
     },
     {
       "key": "air_ppO2_in_window_at_surface",
-      "lineAddress": "db974a61-ad9c-8e1a-bfda-8add7053717f",
-      "address": "ec6ddfc7-cc94-8139-97f7-ab79274bd671",
+      "lineAddress": "34294100-6b55-83f7-add6-5243ce8f0823",
+      "address": "6a22b887-fe61-8484-a8d6-4f60cd758db2",
       "principle": "Diving — trimix gas laws",
       "held": "discovery+formalisation"
     },
@@ -9951,8 +9951,8 @@
     },
     {
       "key": "a_template_distinguishes_only_by_its_variable",
-      "lineAddress": "3ab6ad4c-7740-861a-b612-6b2161605195",
-      "address": "3e514c9a-9fc5-8dce-aa26-c1286b5561c6",
+      "lineAddress": "94168445-8fde-8c42-a42b-08950816d84c",
+      "address": "17f3f447-5de3-893e-93d2-0f5d0959afab",
       "principle": "The site build as arithmetic",
       "held": "discovery+formalisation"
     },
@@ -10436,36 +10436,36 @@
     },
     {
       "key": "the_store_footprint_is_its_folders",
-      "lineAddress": "7e653d84-39ef-868b-b5c5-5a5732ee8920",
-      "address": "0cbd4215-5b58-8b44-a1d0-594fe70d0eb3",
+      "lineAddress": "38118a84-c365-8e31-99b5-d854227c745c",
+      "address": "c93ba922-420b-889e-8bc1-e5f94239a6c8",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_third_level_already_shares",
-      "lineAddress": "750b1c2a-e06d-8cdd-a95e-59c300516c12",
-      "address": "bc04ff12-f252-8508-aca3-22f6c37f8541",
+      "lineAddress": "f5f790d3-b0e9-8e45-ad5b-95ab2577a4ba",
+      "address": "cd0b4311-69b6-8b3a-a26a-ea4ce7323331",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
     {
       "key": "forged_address_odds_are_negligible",
-      "lineAddress": "27a912b0-78a3-840a-819f-b63628b838d8",
-      "address": "f400dc63-7912-80b2-b4a2-0d37609370e1",
+      "lineAddress": "5640fa02-b5bd-840e-97e4-1c11e1129919",
+      "address": "5fef285b-8b75-854d-9340-db4c1931c66e",
       "principle": "The forensic odds",
       "held": "discovery+formalisation"
     },
     {
       "key": "forged_handle_odds_are_small",
-      "lineAddress": "e0f94cd1-a78a-86e8-93dd-d3a58341c79a",
-      "address": "0c40b08d-3018-8d39-85da-824031770ccc",
+      "lineAddress": "4791080b-ec63-807d-aa56-a2abb06c9beb",
+      "address": "218f1d06-6861-8306-afe3-ae69b8b70fa0",
       "principle": "The forensic odds",
       "held": "discovery+formalisation"
     },
     {
       "key": "sixteen_bit_handles_would_collide",
-      "lineAddress": "e49588c6-cf3b-8870-9f10-0d49dd9a9f72",
-      "address": "e4fbe86c-ad11-80c4-9538-93fb7a9d48f6",
+      "lineAddress": "78224c86-df94-80c7-82d6-5d4ebf297707",
+      "address": "afd07bad-dd55-8bc5-8a11-5523a6aced76",
       "principle": "The forensic odds",
       "held": "discovery+formalisation"
     },
@@ -471276,8 +471276,8 @@
     },
     {
       "key": "mombh_fiducial_gas_dense_and_compton_thick",
-      "lineAddress": "932b5e9c-4389-84af-b96b-b18d40d30fd2",
-      "address": "453c3e41-527d-8f61-bec0-98a8df2f0fa5",
+      "lineAddress": "2decc3fd-831a-8673-929c-d676172f27f1",
+      "address": "3ac6b815-4079-856d-a95a-d2677437d222",
       "principle": "The paper on trial",
       "held": "discovery+formalisation"
     },
@@ -471292,13 +471292,6 @@
       "key": "mombh_black_hole_mass_spans_over_two_dex",
       "lineAddress": "3fd8b1d2-3e7e-8aa2-ba48-5aed271b4996",
       "address": "01661381-2d01-8e2d-8f3c-12214c036f68",
-      "principle": "The paper on trial",
-      "held": "discovery+formalisation"
-    },
-    {
-      "key": "mombh_verified_ne_solved",
-      "lineAddress": "9498f3d7-04d6-8076-baca-5d0dcb4b5486",
-      "address": "51fd525f-cda7-8b34-930a-9498dc4c0cf3",
       "principle": "The paper on trial",
       "held": "discovery+formalisation"
     },
@@ -471325,8 +471318,8 @@
     },
     {
       "key": "mombh_quantum_n2_population_needs_density",
-      "lineAddress": "455ddf02-0e54-8b43-b925-9c5bbd11ba3a",
-      "address": "e31eca84-9177-84cd-bc9b-6a39738a9084",
+      "lineAddress": "cd8b9c71-07d5-82a8-9899-91a16d39a2d1",
+      "address": "9eaef1f0-1562-89eb-ae1f-429dab245392",
       "principle": "The paper on trial",
       "held": "discovery+formalisation"
     },
@@ -481443,15 +481436,15 @@
     },
     {
       "key": "default_install_is_dependency_closed",
-      "lineAddress": "ccc4cb34-1f6f-8472-a51c-c8955c6e47e4",
-      "address": "096e89d6-1c63-828d-b7bb-e719ff1c6717",
+      "lineAddress": "8e3529c5-dc03-8324-bc0e-006fdd3bd4cc",
+      "address": "4740fb45-5a21-818a-9e90-d19dbe42e47a",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "every_install_and_its_path_named_once",
-      "lineAddress": "b2fa239f-b0f1-8692-a963-9d5d487bec8f",
-      "address": "5554e227-1fda-8d22-9fa3-8ed2d64e4646",
+      "lineAddress": "fecea2ed-b55f-874a-a97a-bf049ec2cd2b",
+      "address": "450ea108-43fe-81f2-a24c-596bedcf9220",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
@@ -481464,43 +481457,43 @@
     },
     {
       "key": "home_reaches_every_install",
-      "lineAddress": "2e6d1fcc-0588-825a-a14c-e612d94d8c4f",
-      "address": "f54b5f97-a732-8201-b4c3-1f0f163d4a57",
+      "lineAddress": "bf6cab1a-b0f7-8964-ac28-cf1846762757",
+      "address": "a9b9a12a-9e5f-8242-ae38-086a2487d143",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_port_rises_from_the_floor",
-      "lineAddress": "7f75ce66-70ce-8593-81d5-75b631425b87",
-      "address": "16a2abc2-872f-82c8-9c23-59ac46f235da",
+      "lineAddress": "66cddad7-2198-8d28-9b44-b168cdcd84d4",
+      "address": "136d2e42-4fd9-8296-8b26-30cb40ca280e",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_services_hold_each_other_up",
-      "lineAddress": "1524b97e-6cbc-86bd-b6e8-6f18735d1589",
-      "address": "38e45836-65d9-81d7-bbd4-67f25c07d04b",
+      "lineAddress": "34280417-c517-836f-aadf-76c6ba839c4f",
+      "address": "33cadd1f-05ff-8a0d-a706-24eb73a93b9f",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_terminal_is_the_toolbox",
-      "lineAddress": "aaf046f1-8950-84c9-99fb-884a45963ff0",
-      "address": "4e5020c6-ed12-847c-a432-9fd48a7a7148",
+      "lineAddress": "a8240d97-80b7-852c-9964-3496b99a1122",
+      "address": "75e59d90-be67-8338-8251-737286687f90",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_foundation_depends_on_nothing",
-      "lineAddress": "db98964b-cc4f-8606-a9bb-ab580b0cd59c",
-      "address": "ffd4ae6d-6a88-8163-a456-492a5412086b",
+      "lineAddress": "95f0dc85-4365-8e5e-b1f5-d5891729f7a0",
+      "address": "df15c103-ec6a-82b8-884c-f76df75fad56",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "every_path_carries_its_published_meaning",
-      "lineAddress": "5527d89d-6dc1-82fe-b72b-7350b74e4995",
-      "address": "422aee1b-4890-84a7-b8a1-655de839b08b",
+      "lineAddress": "aaa754d5-f0de-8710-afdd-6ae77e108c9b",
+      "address": "1b064a75-0059-865e-8fcc-8301d01fe1cf",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
@@ -481513,8 +481506,8 @@
     },
     {
       "key": "the_os_is_bootable_quantum",
-      "lineAddress": "cdd84013-a955-8a12-9903-f056f58105ac",
-      "address": "8b5f439d-0e9f-82ab-ac73-3fd15eef7e49",
+      "lineAddress": "f109745a-4f67-85e1-a662-dd777c8b4d4f",
+      "address": "8dd3ffa0-ae52-8ce5-80de-28b572a9f385",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
@@ -481576,8 +481569,8 @@
     },
     {
       "key": "context_windows_are_transient_hexbits",
-      "lineAddress": "4d52fed9-d547-8106-975d-1d780307636e",
-      "address": "e6c7df0a-d3dd-8685-9f41-5af17529b521",
+      "lineAddress": "3a4b327f-be8d-8b66-a451-02e85234397a",
+      "address": "20828bdb-5fd2-84da-bfb9-9bff9c4e3d7e",
       "principle": "The models",
       "held": "discovery+formalisation"
     },
@@ -482794,8 +482787,8 @@
     },
     {
       "key": "the_store_holds_far_less_than_it_admits",
-      "lineAddress": "4f0636f5-2abf-8d9d-be13-7b804169c1f0",
-      "address": "947d4d9f-7052-8cc5-a3b3-c94afd7a859c",
+      "lineAddress": "e76dc84c-774a-8011-bc7e-c465ad346e27",
+      "address": "05698ac4-6283-83eb-a73b-f1fd4181e01a",
       "principle": "The handle store, and why its smallest leaf is complete",
       "held": "discovery+formalisation"
     },
@@ -482901,8 +482894,8 @@
     },
     {
       "key": "the_measured_store_uses_a_vanishing_share",
-      "lineAddress": "0482e423-8e07-8bed-89fa-a84b93048bb2",
-      "address": "58b19725-88db-877b-a9cc-ff8e40f50bd5",
+      "lineAddress": "40122c2b-951e-8fc8-96cb-2c0b3c5a8d4c",
+      "address": "8ad3c21d-2465-8bfa-a02c-fa41eddb06a7",
       "principle": "Crosslinks: the addressing is the floor",
       "held": "discovery+formalisation"
     },
@@ -482922,15 +482915,15 @@
     },
     {
       "key": "the_leaf_is_not_one_uuid_but_a_folder",
-      "lineAddress": "ac9ad889-4a25-896a-901c-40d1076c495d",
-      "address": "2d638f68-b906-8231-8e5f-113a89f52ad2",
+      "lineAddress": "efb8fb25-c9c7-8964-9e8c-dbcfba6655fc",
+      "address": "879865e1-5a22-89cc-a920-329d7db37fd4",
       "principle": "Crosslinks: the addressing is the floor",
       "held": "discovery+formalisation"
     },
     {
       "key": "three_kinds_partition_the_store",
-      "lineAddress": "1a6dd75a-afa8-854a-bbcb-f0d60499952a",
-      "address": "d439979d-6b36-8972-acfa-b797c0f63e4b",
+      "lineAddress": "c61fe338-cf8f-8865-b1dd-cc185ff1324c",
+      "address": "f67ae1c4-438d-85ca-835c-850344093b03",
       "principle": "Crosslinks: the addressing is the floor",
       "held": "discovery+formalisation"
     },
@@ -483559,7 +483552,7 @@
     },
     {
       "key": "reconciled_b13fd37a",
-      "lineAddress": "bb5512be-18dc-8767-9fbf-fde622d28ade",
+      "lineAddress": "1f62093a-cc91-8da8-8634-ce7da5773a67",
       "address": "a19b5d7c-575d-8ea9-8d1b-30305c0e9cfa",
       "principle": "The involution of lead b13fd37a",
       "held": "discovery+formalisation"
@@ -501689,8 +501682,8 @@
     },
     {
       "key": "the_generated_closure_partitions_into_three_kinds",
-      "lineAddress": "b66bf0f8-55f9-8a31-b1c2-27ffc3f3dcbf",
-      "address": "b731966e-2332-84e1-935f-24497e6f953d",
+      "lineAddress": "50685259-d88f-8b88-97e0-6ddaa77dbe1c",
+      "address": "668bb729-ed60-81c8-a230-c243ae956a8c",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501703,22 +501696,22 @@
     },
     {
       "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-      "lineAddress": "5dbf3e41-f290-89b7-bf96-0a1d98df0408",
-      "address": "a437051a-7adb-8a40-81f5-5b5fefc95623",
+      "lineAddress": "4652fd73-e266-8080-ba4d-dc0cb3e35224",
+      "address": "bc2fac77-2423-8603-8770-de7ac4dc450e",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "lineAddress": "dabb3072-7431-87e9-b28e-970596e519e4",
-      "address": "d90f53f6-fc4d-8484-9191-278e66b1109f",
+      "lineAddress": "a45218fc-a041-805d-be91-9eb8e615fa24",
+      "address": "6985f98e-6924-837f-9acb-f8f14a8fa603",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_same_arithmetic_answers_more_than_one_domain",
-      "lineAddress": "6a708e55-06d0-8245-984b-7db0fcb39e08",
-      "address": "5424be06-3533-8746-9487-3db410323cfe",
+      "lineAddress": "3e987225-a4fb-8f8d-922d-feb612e2b573",
+      "address": "27c90454-09bd-8202-b294-1bd1d677bec7",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501815,15 +501808,15 @@
     },
     {
       "key": "the_key_index_fits_where_the_rows_do_not",
-      "lineAddress": "24f3544d-6e33-8f90-b20c-e93473650821",
-      "address": "f0387bf2-9a67-875c-88c2-9a7fcb9624b6",
+      "lineAddress": "cfe8e006-2897-8662-a132-c0ad56b349c0",
+      "address": "0328bff6-1a28-867e-b69d-57566ffaceb1",
       "principle": "THE DOOR SURFACE",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_keys_are_a_small_fraction_of_the_rows",
-      "lineAddress": "7366d811-e063-832b-af51-2d31000fed44",
-      "address": "2ba3976d-565b-8b49-91c8-382fd0688c14",
+      "lineAddress": "09b3f179-cd64-8d71-8a93-8b00c11e6a51",
+      "address": "1013a638-f346-8802-b76e-26d701be7218",
       "principle": "THE DOOR SURFACE",
       "held": "discovery+formalisation"
     },
@@ -501836,8 +501829,8 @@
     },
     {
       "key": "fam_absorption",
-      "lineAddress": "3d0f5aa0-c262-8256-989f-42f10d7a87fc",
-      "address": "102d2da4-8ac6-86cc-bced-130050ca398d",
+      "lineAddress": "8f35d669-d136-86c3-b950-b5ae022bd842",
+      "address": "4a466833-7ebf-8e1b-b632-a33f6c80a1f3",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -501913,8 +501906,8 @@
     },
     {
       "key": "fam_adhesive",
-      "lineAddress": "e09de77e-f4ee-809c-8d97-30011a1072be",
-      "address": "98543fb4-ef15-8c0a-97e9-5ca26af4b925",
+      "lineAddress": "6b213176-a7e9-8b33-9fb8-8190b552e48f",
+      "address": "98d934b9-c36c-8686-b4fe-9ede6b0ff6fb",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -501976,8 +501969,8 @@
     },
     {
       "key": "fam_airship",
-      "lineAddress": "2b1ed888-6543-8f45-aaf3-8c8c7ac0119f",
-      "address": "e4184cec-707f-8d9c-b611-9cde728c5420",
+      "lineAddress": "88a5b50a-aa67-87e3-bb37-33dba0115eb1",
+      "address": "a56b7667-cacf-8a65-b57b-e1101936bc89",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -501997,8 +501990,8 @@
     },
     {
       "key": "fam_alloy",
-      "lineAddress": "73c97793-43f3-8777-9de2-0297ddf99d3f",
-      "address": "122bdee0-ae3f-8f3f-8233-2b3c113de606",
+      "lineAddress": "75dbe912-5f83-86ec-afa0-cdd697700dcc",
+      "address": "2e3f026d-bed2-8b41-b43a-3633bb9ebff4",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502060,8 +502053,8 @@
     },
     {
       "key": "fam_animism",
-      "lineAddress": "9c89fe30-5901-8fb6-9568-088ddae67f03",
-      "address": "81f4f6c9-6f58-80cc-8535-f13aae9a46c5",
+      "lineAddress": "98899923-0437-8815-991b-24201fb28161",
+      "address": "36234a67-ba7f-8397-8e4c-6e44a7c0c65d",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502074,8 +502067,8 @@
     },
     {
       "key": "fam_antenna",
-      "lineAddress": "85eb941a-3517-801f-87a6-14dee76ca8ac",
-      "address": "86e851c6-64ec-84c4-a5b7-d0d25d9c40ec",
+      "lineAddress": "c4145b3d-c708-8b4b-99bd-5f6191a1a336",
+      "address": "e561d772-2006-89d2-9af7-44a0407c3cbd",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502088,8 +502081,8 @@
     },
     {
       "key": "fam_antibody",
-      "lineAddress": "23e8ea22-7c23-8917-9d6a-52cbe8a4312b",
-      "address": "7f6dbbe3-2e99-8ca0-a7eb-eee03e72f957",
+      "lineAddress": "2fc236d4-f20a-8814-96c0-48775556d487",
+      "address": "b9374908-83a2-8185-9b2a-b2394a6e47ff",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502116,8 +502109,8 @@
     },
     {
       "key": "fam_apiology",
-      "lineAddress": "a6558278-90aa-8811-979f-7f05625c7829",
-      "address": "40c0fbe3-5137-8ce4-955a-d8309ab8d271",
+      "lineAddress": "78496e43-9e7d-8657-ac4b-6186deaebc46",
+      "address": "18f96cf4-55af-8909-a078-205bcdeb60c4",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502151,8 +502144,8 @@
     },
     {
       "key": "fam_aquaponics",
-      "lineAddress": "c34c2ee7-6fdf-8c25-b190-31979419776d",
-      "address": "24157a24-f464-845c-a74e-c8df64820c89",
+      "lineAddress": "972ed171-74de-8370-adea-28b65cf8314e",
+      "address": "f2e2e279-3dc1-86aa-bf85-dd58172041dc",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502165,8 +502158,8 @@
     },
     {
       "key": "fam_arachnology",
-      "lineAddress": "b49d7cba-8197-82d9-b61e-64cda0d0be5b",
-      "address": "7b1d713c-9898-8111-9cf4-8347e95be1a9",
+      "lineAddress": "02865c7c-08bc-8404-b7dd-f29b0f2398cc",
+      "address": "a71715b0-9e34-89bb-8fac-5ae61c972e8c",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502193,15 +502186,15 @@
     },
     {
       "key": "fam_assay",
-      "lineAddress": "db7fc62c-1f8b-85fe-9435-852a1951292a",
-      "address": "8874230d-de4f-86fd-b8ee-5fe053186f7c",
+      "lineAddress": "bd3c674d-022f-8735-9e8e-828ac06d6657",
+      "address": "07c9e93f-6393-871b-b30f-6a736474ec06",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_assembly",
-      "lineAddress": "6d241f49-c48a-832d-a055-f55019fd6f0c",
-      "address": "955024dc-5658-81d0-86ee-b3c0a2eea666",
+      "lineAddress": "5c3fc461-c2aa-8c0f-9272-7371e097f232",
+      "address": "1c221f6f-1bb7-8968-b62e-e92a42a53b6e",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502214,8 +502207,8 @@
     },
     {
       "key": "fam_asteroid",
-      "lineAddress": "37955c8c-b707-8fd0-85c9-af6cfc023f11",
-      "address": "a044bce5-d94b-8b27-b039-35a86eb60f8d",
+      "lineAddress": "8db7444a-4d0e-8193-83c4-f8ba35f55436",
+      "address": "239cfa21-75a3-8b90-ba9d-e41d1a03ddad",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502277,8 +502270,8 @@
     },
     {
       "key": "fam_audio",
-      "lineAddress": "10ffede6-b73e-83f0-98b2-006d8bca3d96",
-      "address": "89e0d289-9a7f-888c-966e-a4163afcc77c",
+      "lineAddress": "f60454b3-c6ad-8192-8cff-4320c19ec995",
+      "address": "b1961d78-8e6e-8209-870d-247fdec01d25",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502326,8 +502319,8 @@
     },
     {
       "key": "fam_automotive",
-      "lineAddress": "faaf7b23-79cc-86de-9bea-e7d912a81cf9",
-      "address": "bf08f790-d216-846b-b921-8fe63083c90e",
+      "lineAddress": "24b70e0c-b14f-8066-a1c0-014a16b5b26b",
+      "address": "ecad8c52-d15e-81db-ac3c-a2c120c8fb7d",
       "principle": "THE FAMILIES, A",
       "held": "discovery+formalisation"
     },
@@ -502375,8 +502368,8 @@
     },
     {
       "key": "fam_backgammon",
-      "lineAddress": "5a400f86-2c12-8f36-90c1-666acfc3458f",
-      "address": "9fa7cb29-d486-85fe-9602-5ad4d43860ea",
+      "lineAddress": "001bf9bb-2c6a-8cb9-8ead-1f9b85ee5867",
+      "address": "a75decb4-702d-8905-83b2-77e3c67e9499",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502389,8 +502382,8 @@
     },
     {
       "key": "fam_backlash",
-      "lineAddress": "5a1b6d94-b38d-8bd2-89f5-89302afaa530",
-      "address": "ba3aa669-c57a-8b5c-89a7-583675116c4b",
+      "lineAddress": "9ea2418d-bfe2-824a-a273-d32b5c641143",
+      "address": "0eb054d7-dfd1-836c-b66b-b0db35f0f230",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502417,8 +502410,8 @@
     },
     {
       "key": "fam_ballet",
-      "lineAddress": "a28884d9-f87c-89e4-bb53-f432bea32fc1",
-      "address": "6405f669-c173-8be3-a926-57c162e4add9",
+      "lineAddress": "36587618-5364-8be6-a597-5b65a6d9174f",
+      "address": "fc68e65e-f793-8e45-bc63-7a467e87c83d",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502473,8 +502466,8 @@
     },
     {
       "key": "fam_battery",
-      "lineAddress": "20cff374-dd90-8468-8629-eb86f6b221e7",
-      "address": "ba52a650-c435-8225-8088-64333a9d6a4f",
+      "lineAddress": "7500ba34-cdac-8396-9b16-8b03c745983b",
+      "address": "756ca0d7-f250-806f-aba5-6542ee790351",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502487,8 +502480,8 @@
     },
     {
       "key": "fam_beam",
-      "lineAddress": "66dc4029-1d0d-845e-b18c-822ecfb31908",
-      "address": "3ecdee86-f706-8863-b979-e6f95e440aaa",
+      "lineAddress": "69888958-47ba-836f-8440-eaee87d1ee6c",
+      "address": "e56a1219-bf1b-8221-94de-789d4e2f136a",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502536,8 +502529,8 @@
     },
     {
       "key": "fam_bioenergetics",
-      "lineAddress": "4f7dc933-ab4b-8bbd-8956-b69bdb66a48e",
-      "address": "dd3a57ad-1105-883b-91fe-2106fcd3d670",
+      "lineAddress": "eae63d5e-1fa3-85d5-ad91-a747d9f9f2ff",
+      "address": "b4276db4-1961-84ec-925e-95976e36ab3a",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502592,8 +502585,8 @@
     },
     {
       "key": "fam_blackhole",
-      "lineAddress": "35dc2209-36e7-858d-bdb7-fdebc8317014",
-      "address": "086b3496-1cfd-86fd-958a-465cf8bfe055",
+      "lineAddress": "ac5121d2-1100-8ab7-b152-09fc4656daa4",
+      "address": "8a2de039-06b4-8a8d-9a58-bdf6258f6bc7",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502613,8 +502606,8 @@
     },
     {
       "key": "fam_bond",
-      "lineAddress": "0eaa0f98-7725-8a83-8117-e6a6ef834f3d",
-      "address": "2ca45d1d-3207-8154-af26-58226fb8f287",
+      "lineAddress": "f7d3d695-3964-8882-921d-c57fccca88df",
+      "address": "deae1da0-7a25-8384-ad43-5f4e07345ddd",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502662,15 +502655,15 @@
     },
     {
       "key": "fam_buddhism",
-      "lineAddress": "f92bdbdb-71fa-819a-8d8d-252336451f46",
-      "address": "c1c04503-636e-888f-91fa-8614c781e270",
+      "lineAddress": "b4e4459d-caf9-8384-b37e-c6f2c51838ac",
+      "address": "5f286a39-285b-89f5-9a80-cbd20492b6fa",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_budget",
-      "lineAddress": "dfa19f60-40fe-87c3-86e2-5ac8c6a526b5",
-      "address": "8f92398a-5727-88e9-bdfe-112764501d59",
+      "lineAddress": "c4975d0b-baa2-8255-9351-de841c6fe117",
+      "address": "6d58ac34-1416-89a1-b67f-1c0838c82c53",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502704,8 +502697,8 @@
     },
     {
       "key": "fam_buoyancy",
-      "lineAddress": "855ed742-f2e2-8c3e-8316-0b08cceff84a",
-      "address": "8b2733bf-7a13-8416-9d97-0d19b03ec2fe",
+      "lineAddress": "4ea5f386-1f94-8b30-ae03-eb699a6a535e",
+      "address": "f9e441e2-5858-81b9-a85e-d775106721b2",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
@@ -502718,15 +502711,15 @@
     },
     {
       "key": "fam_butchery",
-      "lineAddress": "8b967fac-a68e-8302-b891-a2793c65867c",
-      "address": "ae35e26c-55ca-8648-9492-1ed5dea03ccb",
+      "lineAddress": "544dbc6f-3eac-83c2-ace7-50732c7332fc",
+      "address": "06ebd8d4-ba2d-8508-a3d1-1e0f6afc0b8a",
       "principle": "THE FAMILIES, B",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_cache",
-      "lineAddress": "21d3ff09-a7c4-8417-a6ca-76158a9ee725",
-      "address": "fb05d381-9103-899a-819e-b67018419608",
+      "lineAddress": "994b8075-9bc7-8e3f-b371-2dc8cf605d15",
+      "address": "bc3985a1-5410-835b-8560-dcc232c23be1",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -502788,8 +502781,8 @@
     },
     {
       "key": "fam_capacitor",
-      "lineAddress": "fbc1095e-15bc-866f-a4f4-eaa8cf09e8f1",
-      "address": "29b73ec0-d327-8cf7-bba2-f8425e0c0097",
+      "lineAddress": "931605f1-ae05-8803-81a5-8c3aae580477",
+      "address": "1a100bef-367a-88c6-bbc2-274b4bc1c84b",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -502872,8 +502865,8 @@
     },
     {
       "key": "fam_ceramic",
-      "lineAddress": "30d4f301-8142-865e-aa2b-49f0d28a4cea",
-      "address": "bf3fe077-bf31-88cc-aa58-e4784dde54ac",
+      "lineAddress": "7fcf6a25-a498-8df3-b675-1f69b98cd1d7",
+      "address": "9021de1b-ac3c-8002-86ea-fa701c7f5f76",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -502886,8 +502879,8 @@
     },
     {
       "key": "fam_cern",
-      "lineAddress": "6d725e43-d536-85c5-a55e-bca635c76040",
-      "address": "43167916-0448-800c-841a-47c035603c73",
+      "lineAddress": "5fbea15a-df16-88ac-8498-62f3d70bb2bb",
+      "address": "30a7294a-a5d9-8897-9776-6c8a5c6ba2c2",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -502900,8 +502893,8 @@
     },
     {
       "key": "fam_checkers",
-      "lineAddress": "55ba947f-f71b-8507-b4cb-48b641ecfc8b",
-      "address": "68772129-71c0-8456-82a7-0fd66cf5b09e",
+      "lineAddress": "f304815c-fd8d-8220-95de-a34a128683c9",
+      "address": "570232b6-fd27-8784-8789-4aa5d2320515",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -502921,8 +502914,8 @@
     },
     {
       "key": "fam_cheesemaking",
-      "lineAddress": "4cce0f13-c03d-89ff-8493-00f3e8ecda6e",
-      "address": "ec36ada3-1d8f-8f04-8dd4-8f055ed3b830",
+      "lineAddress": "38566545-ac28-8f25-bdea-8349f767477d",
+      "address": "bec99a69-e610-886e-a51b-9197dc71b917",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503012,8 +503005,8 @@
     },
     {
       "key": "fam_civil",
-      "lineAddress": "e6cbe3df-b963-8f4d-aa4c-c013c072b64e",
-      "address": "12ce3055-8bbf-856d-ab8a-32193f6e6c80",
+      "lineAddress": "53a00528-6800-882c-ae4b-c3574be52d46",
+      "address": "b9e81a19-dde8-86f3-947e-602b354c7a59",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503068,8 +503061,8 @@
     },
     {
       "key": "fam_cloudphysics",
-      "lineAddress": "e27002ec-6272-86b9-ba6c-36ce48ed512a",
-      "address": "02455719-5118-8024-8772-c19b08fe8d5e",
+      "lineAddress": "c35c055a-de28-83d8-8b51-855c021b44c2",
+      "address": "4cffbb23-c035-8081-ada0-d229e724a89d",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503103,8 +503096,8 @@
     },
     {
       "key": "fam_codec",
-      "lineAddress": "c5571eeb-f20e-88e8-b418-fde0165ad368",
-      "address": "bea99eb2-d080-8c6e-bc18-6d88e5f30e21",
+      "lineAddress": "d4c4f9bd-25e8-8d1e-972b-5c4e7a1eb923",
+      "address": "db47ae59-0861-8b75-961f-0b44227596bf",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503131,8 +503124,8 @@
     },
     {
       "key": "fam_cogeneration",
-      "lineAddress": "3e43abc8-865d-8ac8-be45-9af2ca303e2e",
-      "address": "e5f88de1-24f2-86a5-a561-1c5d591af7dc",
+      "lineAddress": "45ea548b-66ed-8550-9379-8476f66f0655",
+      "address": "e4cba841-2b83-8ec7-a083-ca2c26c049fb",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503180,8 +503173,8 @@
     },
     {
       "key": "fam_color",
-      "lineAddress": "6d5191f8-7309-898b-bb1c-55bcb7ba4364",
-      "address": "e39c1f84-a223-82fa-8f38-8fc622ce8eb6",
+      "lineAddress": "a5554054-a508-848b-95b5-cac9fceb492b",
+      "address": "1ebf7118-26f0-83bc-9eb4-6e215b58acec",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503215,8 +503208,8 @@
     },
     {
       "key": "fam_comet",
-      "lineAddress": "a8adfacf-7dde-8f6e-8a0c-74fedab07c7c",
-      "address": "ea896c49-baf7-802e-b0e0-d1aff4f857d8",
+      "lineAddress": "4494bfea-a208-806e-8ca1-596a147d44a4",
+      "address": "39be9a24-f714-8a89-9ee2-b5a03dbd8196",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503229,8 +503222,8 @@
     },
     {
       "key": "fam_compensation",
-      "lineAddress": "05370dc5-19fd-8af5-a947-b31b862bc2ce",
-      "address": "4a860f84-1b30-878a-bbd8-2f285a7c6e72",
+      "lineAddress": "0ae880b4-280c-8423-9a8f-4b6abbd75fa6",
+      "address": "1da57dbd-e641-8fbc-bf5b-ce51bfb125b7",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503243,8 +503236,8 @@
     },
     {
       "key": "fam_composite",
-      "lineAddress": "cd8e7680-28c9-805f-9904-25fbd955d83b",
-      "address": "38560029-dc2c-8f1a-b32c-e15727835484",
+      "lineAddress": "ac7f3ada-74f7-82cc-bc11-1d6e03843d69",
+      "address": "0fcf59fc-5edf-86eb-9e21-77b62ba1b2f6",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503278,8 +503271,8 @@
     },
     {
       "key": "fam_concrete",
-      "lineAddress": "69c8db2b-47b5-85da-840e-d3b99ea61f35",
-      "address": "a5af1e55-b1ee-8cda-b79f-8c51ea891a3f",
+      "lineAddress": "f5d36f8d-7d10-812c-a577-64ccf0c0190b",
+      "address": "1c502fca-e706-8dff-abcc-225f6dfec6f3",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503306,8 +503299,8 @@
     },
     {
       "key": "fam_confectionery",
-      "lineAddress": "1776b2ab-8c4b-829d-9319-41b988ce86d9",
-      "address": "54464b93-158e-8b6d-95b1-f44fbc447c2e",
+      "lineAddress": "14218253-2360-8dd5-ad37-c10cd86b8a78",
+      "address": "b4cdd50c-767c-824b-b9bb-5537f34c9fc4",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503390,8 +503383,8 @@
     },
     {
       "key": "fam_cooling",
-      "lineAddress": "8dc478b6-02fa-80b0-8dca-1404cdf448a8",
-      "address": "57b4bc05-8800-803d-8aed-c1a1e776bb3a",
+      "lineAddress": "65df7835-0dbf-80e4-ab66-59da88851e31",
+      "address": "977eaeaf-6e92-8cc2-8af3-5a548fd5c6de",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503404,8 +503397,8 @@
     },
     {
       "key": "fam_corrosion",
-      "lineAddress": "36077962-1fb2-8b5d-8a7f-9c978190a6d3",
-      "address": "75b37aa9-8cc5-81ee-8d09-a46cc310c6e0",
+      "lineAddress": "e8620f18-72e1-8a1e-815b-b1d8094e3f20",
+      "address": "55a2805b-30c1-8d90-ab0c-4918c674384f",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503446,15 +503439,15 @@
     },
     {
       "key": "fam_covenant",
-      "lineAddress": "d8ba83b2-8d42-8599-aa7a-5e59f9d1c30b",
-      "address": "34e44e09-bcf5-833d-a216-60d3ef9e35eb",
+      "lineAddress": "1442ca79-b198-8166-8e13-58464b6d2a90",
+      "address": "6b38b568-cd48-8b14-9c09-eb2e37c12129",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_coverage",
-      "lineAddress": "775f5a9b-7c96-8aa0-8bd7-ca4acbb9de78",
-      "address": "55c97e9d-c2a1-8774-b788-9a4aedc87db2",
+      "lineAddress": "de7481cf-5b14-8686-826a-6fcbc4163c2d",
+      "address": "c93131a6-ed2d-856a-bf44-80e8076e8f82",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503467,8 +503460,8 @@
     },
     {
       "key": "fam_creditscore",
-      "lineAddress": "a8225fef-dab6-895a-a6b2-fb2117628dc7",
-      "address": "36a94c88-a365-82a5-b2c0-47c3f9d01f69",
+      "lineAddress": "d7e838b9-4b21-8340-94df-151b573af498",
+      "address": "fc41a855-9e9a-8cc3-acdb-065aba29e03e",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503481,8 +503474,8 @@
     },
     {
       "key": "fam_cricket",
-      "lineAddress": "fb0aaec3-315a-812c-b74d-0d7d9027e53c",
-      "address": "8fdaa8d2-e44e-81df-8961-9d8dc27a7a44",
+      "lineAddress": "eece0841-4d7f-8b13-b3ba-7eae3e474a5b",
+      "address": "21bbcc2e-77ad-81c8-a489-aa10c8d6471b",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503523,8 +503516,8 @@
     },
     {
       "key": "fam_crystal",
-      "lineAddress": "0fa5e10e-bc7b-87c4-8b0f-44afa9cd8b18",
-      "address": "a1fe1f8d-2780-8afd-add8-b67b422a71f2",
+      "lineAddress": "cdace0e3-de8b-8f20-b754-d35ee8e39d7e",
+      "address": "9b80d7e6-8714-8f53-98b0-f88e2c0d5ba4",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503551,15 +503544,15 @@
     },
     {
       "key": "fam_cuneiform",
-      "lineAddress": "894065f4-3ca4-8ae2-9430-9540873ea450",
-      "address": "96881274-ff65-8961-b35c-e4c11c9d4273",
+      "lineAddress": "8464f853-8d83-8ef4-a8a6-426dce3b7e0d",
+      "address": "3fb91293-ba61-82c6-af01-370347b90c92",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_curing",
-      "lineAddress": "5299cee6-b6cf-8841-92f9-6238ed2f92d9",
-      "address": "ee4f71cd-b1a8-8b1a-898e-ea155afa3408",
+      "lineAddress": "bb95b26c-d27f-812f-89a1-1bdcbaa6faaa",
+      "address": "f15b9145-546d-8ae6-bbe6-8b3e49c79084",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503600,15 +503593,15 @@
     },
     {
       "key": "fam_cyclone",
-      "lineAddress": "b0414dab-bf4c-8705-80ce-3f6752ac5f00",
-      "address": "01c6f3db-2bb9-8740-8b64-54340ae34a61",
+      "lineAddress": "6044a8e3-e99e-8522-b2a3-40b2c2dff1da",
+      "address": "baf41280-47f0-81c4-b33d-4282f01d5964",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_cytogenetics",
-      "lineAddress": "152a35f5-dfae-8232-bc21-4459ee277932",
-      "address": "a86d83d3-5f81-87a8-bb05-3908be7c6c88",
+      "lineAddress": "3fa0ee15-3cce-880d-9427-3703b3040c14",
+      "address": "528c69b6-fb7e-8a0f-b9c3-3d5374c88143",
       "principle": "THE FAMILIES, C",
       "held": "discovery+formalisation"
     },
@@ -503649,15 +503642,15 @@
     },
     {
       "key": "fam_deadreckoning",
-      "lineAddress": "1e8ed3e7-27f7-82f0-b6ee-c2036e753252",
-      "address": "34a8bf6d-8b9a-8a90-ae10-4a639b025735",
+      "lineAddress": "166699df-efb0-8cd0-a31a-7af2640de3b7",
+      "address": "f0bcdcc0-43b0-8eba-bc1d-ffee5d37e1a6",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_dedup",
-      "lineAddress": "d99f0d08-a08b-8ef7-a593-e682ff0146b4",
-      "address": "3f6d8375-5b40-8e97-9bf2-69f26d9c5d87",
+      "lineAddress": "4eeb8097-3bef-8a4e-8c0d-18c3d8e738a3",
+      "address": "2d69c0a3-9c1e-83a8-b336-fdd220dac2ba",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
@@ -503698,8 +503691,8 @@
     },
     {
       "key": "fam_deployment",
-      "lineAddress": "c1aae7aa-de30-8098-a4a3-12bd15c5cb67",
-      "address": "095e1d35-d103-877e-ad24-06eb119ffdbe",
+      "lineAddress": "ba0c1302-b4ad-867a-b757-489f1b1ce4f2",
+      "address": "7782db46-761a-80c5-a53e-88f7b7fa224e",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
@@ -503782,15 +503775,15 @@
     },
     {
       "key": "fam_dietetics",
-      "lineAddress": "8d5015b4-3f77-8526-b45d-b957d0ec45a5",
-      "address": "f0b182c9-1347-817b-9ebd-eab62f1cdc69",
+      "lineAddress": "7fcb832c-bd3a-808c-a244-62b48bf6c15d",
+      "address": "48a97e9a-144f-8164-8f68-b99bd6830760",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_diffraction",
-      "lineAddress": "da2aaa41-6cfe-8f21-9af8-384869990311",
-      "address": "c6634016-c1a5-881f-aa2b-cf2c0c1a133c",
+      "lineAddress": "033e52e7-ca27-8754-9c76-ea96712b9841",
+      "address": "21520e3c-d316-81f8-9f65-24ea4d71e504",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
@@ -503831,8 +503824,8 @@
     },
     {
       "key": "fam_distilling",
-      "lineAddress": "fb898a18-d949-8086-a55a-1ac4de2820cd",
-      "address": "9835e466-25a2-8aaa-b2e0-da597578a931",
+      "lineAddress": "92c11b80-a22b-8554-9320-d0ca42357f94",
+      "address": "11f2218a-58c0-8d52-8f79-e5367815808a",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
@@ -503845,22 +503838,22 @@
     },
     {
       "key": "fam_dividend",
-      "lineAddress": "b0293f6e-4dd4-82b9-9c81-7157129f8716",
-      "address": "3b42d54d-c179-8117-a824-e6d608d50262",
+      "lineAddress": "5ab547f1-f6bd-859d-afe1-099dc588b876",
+      "address": "8a514d6d-a7ab-833c-a076-28b4f71d5e8a",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_dns",
-      "lineAddress": "62411bf2-595d-893e-b737-265c2d309368",
-      "address": "60efa4b1-26b2-84bb-81c7-af334688ea92",
+      "lineAddress": "29678300-4262-8282-9240-e3e8ebd6813a",
+      "address": "8452114d-ab16-8b06-811c-931b177dc260",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_dominoes",
-      "lineAddress": "bad990d3-38d1-8325-a209-c454841e86ef",
-      "address": "5bac3b2c-d466-8907-b9cf-6cd2f6a4ce8b",
+      "lineAddress": "d31ee817-ccd3-802b-9493-63eb48cce07c",
+      "address": "4580c371-1928-8ccc-9de3-1711e300fe03",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
@@ -503908,15 +503901,15 @@
     },
     {
       "key": "fam_driver",
-      "lineAddress": "df35a865-76b6-861d-8955-f257ea61bc0d",
-      "address": "d563534f-97d1-80f0-bc03-44414a668762",
+      "lineAddress": "53b4361a-0af1-88da-9880-352ade95cdc3",
+      "address": "480aabd2-cf6a-868e-8c94-379033160624",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_drone",
-      "lineAddress": "72489d03-421e-80ba-95d7-33ea0cea474a",
-      "address": "302542d4-96ac-8d95-9e5a-25eecc230c28",
+      "lineAddress": "f640378f-36e1-83cd-9e40-7deebf6358c8",
+      "address": "4232c3b7-fd81-8db5-9ac2-e1d27bf3bf7d",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
@@ -503936,8 +503929,8 @@
     },
     {
       "key": "fam_dynamics",
-      "lineAddress": "af224a3e-a7b2-8a75-89cb-bd98c9c9d5bf",
-      "address": "38bf132a-fea6-8b01-b44e-423ec59082f8",
+      "lineAddress": "a21c53cb-ad6e-89b9-a666-a3c6240f4f6f",
+      "address": "8c2bae20-4aab-8ce5-b311-ae4d888a49b0",
       "principle": "THE FAMILIES, D",
       "held": "discovery+formalisation"
     },
@@ -503950,8 +503943,8 @@
     },
     {
       "key": "fam_eclipse",
-      "lineAddress": "c0b7d61f-a6fd-8831-9fa7-499e7e7fd8e0",
-      "address": "009319d8-dcdd-87f7-9e44-5c0d95fd1c5d",
+      "lineAddress": "479183c5-4ad9-830c-a527-af651cf24a4f",
+      "address": "26e5d28c-d498-8299-afbc-a367c7ce5060",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
@@ -504020,8 +504013,8 @@
     },
     {
       "key": "fam_electrolyte",
-      "lineAddress": "82e747a4-1c58-85d2-bb87-d20289d3f9ca",
-      "address": "87767f94-b73d-87ac-8c25-fee794c765cd",
+      "lineAddress": "6743398e-6ff9-8d96-aed2-b786db4de76a",
+      "address": "7d0a1778-332f-81e8-baf7-13e0051522c1",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
@@ -504041,15 +504034,15 @@
     },
     {
       "key": "fam_electrostatics",
-      "lineAddress": "c0c5ed17-375d-8734-88c8-5905bdbbb4b1",
-      "address": "f04e32d1-daea-87bb-bb77-d50b9bcc4e75",
+      "lineAddress": "1634cc1f-f908-875d-80fb-74d91a3aefa3",
+      "address": "dee1ee70-2661-8c94-b739-987404f29105",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_elevator",
-      "lineAddress": "3fcfeecd-781f-81cd-a9d2-68dfa15ae81b",
-      "address": "d9f3e497-53a2-8651-81bd-31ee79e980f0",
+      "lineAddress": "d2473d3e-51f1-8e13-970e-8d1c0d44d138",
+      "address": "5b894a7b-bd25-8e2c-b45c-2645f6ab32d9",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
@@ -504083,8 +504076,8 @@
     },
     {
       "key": "fam_embroidery",
-      "lineAddress": "83db6a35-14f7-89e8-b336-464428e28701",
-      "address": "e59c1466-959e-851a-a894-38400fa10396",
+      "lineAddress": "e5721ade-4aca-89fc-8fcf-9c3f1340b9fd",
+      "address": "1f073bef-333e-8da4-9f2f-5036f866a764",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
@@ -504160,8 +504153,8 @@
     },
     {
       "key": "fam_engine",
-      "lineAddress": "c7b3e6c6-e4ae-8bf0-a638-eba1776d96e8",
-      "address": "343da3c0-5104-80a2-a030-151069707359",
+      "lineAddress": "fe181962-1ade-8512-b654-450c37f1749f",
+      "address": "1446f251-3d69-8197-8665-46dcd705599b",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
@@ -504209,8 +504202,8 @@
     },
     {
       "key": "fam_enzyme",
-      "lineAddress": "a51b7b91-e2ec-871f-9ab2-2ba61c15f2f7",
-      "address": "d70855b4-7abc-87fb-a935-2179bda61cd6",
+      "lineAddress": "8039f0b7-9f09-8226-b8ca-e54af6a8fdd5",
+      "address": "f0e56c51-9be7-8359-8e78-d4debe105be4",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
@@ -504258,8 +504251,8 @@
     },
     {
       "key": "fam_equity",
-      "lineAddress": "627cede5-bdb4-8bf2-9623-94b298acaa54",
-      "address": "9481927d-67d0-86d5-be53-54e009c65c34",
+      "lineAddress": "e31ed0c2-f972-8f9a-9da0-77d39ebdacc5",
+      "address": "93112d72-9de7-8369-9715-362e9f0d0ee6",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
@@ -504363,8 +504356,8 @@
     },
     {
       "key": "fam_exoplanet",
-      "lineAddress": "bcf55dcb-e886-8229-880a-248252c6798e",
-      "address": "2f4e6a23-a884-891d-a2a0-d6b52c33f9e3",
+      "lineAddress": "8dc07725-77da-8b99-983e-e30a4a4b8a8d",
+      "address": "5f8814eb-7610-8b23-8e27-715efc4ff312",
       "principle": "THE FAMILIES, E",
       "held": "discovery+formalisation"
     },
@@ -504398,8 +504391,8 @@
     },
     {
       "key": "fam_federated",
-      "lineAddress": "5d912014-e004-8993-b30c-9a9a4c682909",
-      "address": "b3376de8-2f39-89c3-910e-9d054c57954f",
+      "lineAddress": "41ba9d63-ac56-8876-8560-fe5f8b4ffaf1",
+      "address": "3763ae58-7615-820f-b3ec-1d363aebef82",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504419,8 +504412,8 @@
     },
     {
       "key": "fam_feedlot",
-      "lineAddress": "77ed9f54-0d16-8d14-9f53-3a871923a812",
-      "address": "617abf73-67cc-83e0-a1f8-961bf53e3fe0",
+      "lineAddress": "ec39ffa7-6d3a-89f0-a47d-838c13fd9005",
+      "address": "1479ea9c-436e-8c05-a730-2ab0c2eb4728",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504433,8 +504426,8 @@
     },
     {
       "key": "fam_ferry",
-      "lineAddress": "253a577a-ee3a-8426-b102-052993c24c3b",
-      "address": "45632a13-6303-8a56-9fd7-d0c353ad3255",
+      "lineAddress": "a0cfe8eb-2daf-83c9-bb7a-82813863a480",
+      "address": "c372063a-a3c1-8716-8024-40510c9e135b",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504482,8 +504475,8 @@
     },
     {
       "key": "fam_firmware",
-      "lineAddress": "c36988b6-3681-8d01-9af8-ffe9a66c33f0",
-      "address": "d4da0c45-5a27-8379-94a1-1b17342436e4",
+      "lineAddress": "f126f6c9-474e-8af8-9dd4-3ed4912e2b2b",
+      "address": "beee33b2-8fb9-81f4-83df-074d4bb52017",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504510,8 +504503,8 @@
     },
     {
       "key": "fam_flightdynamics",
-      "lineAddress": "47920e4a-f6be-81cd-96a9-db48cdd50e53",
-      "address": "0e95f887-9118-8e67-a374-861bdedfa939",
+      "lineAddress": "233c36ff-5f48-8acd-9a18-a1cddf8b20f3",
+      "address": "6fd40aee-8df7-85ea-9616-07ee59026a45",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504524,8 +504517,8 @@
     },
     {
       "key": "fam_fluid",
-      "lineAddress": "479379cf-0543-86c0-abfd-35562f5163cd",
-      "address": "a4b161e9-b890-8329-b479-cb49c29cb7c9",
+      "lineAddress": "14b5bfb7-efdb-86cd-8e88-b75ce3646c65",
+      "address": "11f882e9-0abf-8f86-bb93-72db9510f2b3",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504545,8 +504538,8 @@
     },
     {
       "key": "fam_foodsafety",
-      "lineAddress": "ece19288-3d2e-8cf7-9ada-fd03f89701a4",
-      "address": "2dd066bb-a9c8-82f3-894c-f94fa0e83dc5",
+      "lineAddress": "d85b28a6-71b2-826f-a868-e7e895f29358",
+      "address": "f14af211-e947-8fa2-bd3d-8dcb83cf2b11",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504601,8 +504594,8 @@
     },
     {
       "key": "fam_fractal",
-      "lineAddress": "1c9bd665-9378-8993-8e6b-ff1189a029ce",
-      "address": "f5c4ac72-fa7a-8df5-af17-aa0f2590c778",
+      "lineAddress": "ade14096-7812-8c0d-be63-b8b34ffb58c4",
+      "address": "a7264feb-2658-8b6d-8736-3179e1c546bc",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504622,8 +504615,8 @@
     },
     {
       "key": "fam_friction",
-      "lineAddress": "430ca4c7-2f8b-8734-9955-af128e459fc4",
-      "address": "698f3913-cd3d-8973-b700-c0fbcd97578d",
+      "lineAddress": "d2a238c0-87d1-86ee-a35a-e29519ae4150",
+      "address": "16165154-d4b8-88c6-a134-0799ac4d1c79",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504636,15 +504629,15 @@
     },
     {
       "key": "fam_frontogenesis",
-      "lineAddress": "0ff08beb-dc9e-83f5-95cf-2d59cda4fd25",
-      "address": "aa838c13-cd93-8dd5-b03e-ebb8c0440518",
+      "lineAddress": "89f06381-fe83-8762-9666-987f241b1c9b",
+      "address": "71c6601a-d280-8d6d-9f0a-edd7175b9d12",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_fuelcell",
-      "lineAddress": "f88c4a40-2a93-86cd-96b1-5123824bdfb0",
-      "address": "f4a500ff-b549-8fe2-99c4-1fb48fa858a8",
+      "lineAddress": "0c00caec-493b-87a1-91aa-34eca8753bdc",
+      "address": "ad9e581d-adfb-8423-840e-db3dc83292ea",
       "principle": "THE FAMILIES, F",
       "held": "discovery+formalisation"
     },
@@ -504685,8 +504678,8 @@
     },
     {
       "key": "fam_galaxy",
-      "lineAddress": "4e86c6e2-bd37-8508-837d-ad60e5408e03",
-      "address": "37066620-4c9f-8449-8d24-5ead06e436ae",
+      "lineAddress": "cadae64d-40fd-8538-bc73-44fd4fd2fc4e",
+      "address": "cc91ab1a-783e-8289-be41-5a3130c138c0",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
@@ -504734,8 +504727,8 @@
     },
     {
       "key": "fam_gematria",
-      "lineAddress": "3614f490-ed90-8b98-8621-0d35e70e6a58",
-      "address": "b8dce170-839d-89f5-b196-71ffbfd466b2",
+      "lineAddress": "c17d752c-f7ed-890e-93fb-c3683e5241b0",
+      "address": "3bed39c1-5e2c-8467-a135-85ddf0539ef9",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
@@ -504755,8 +504748,8 @@
     },
     {
       "key": "fam_genome",
-      "lineAddress": "49fd8b98-1680-8d34-a75c-71e6c4be408e",
-      "address": "6452d920-d238-8a13-a8f7-a2e63c23dc69",
+      "lineAddress": "9b8f7f25-d500-802a-a99a-7865a9d7bf16",
+      "address": "126ba4a6-2197-80e7-923e-71e6979cf526",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
@@ -504797,15 +504790,15 @@
     },
     {
       "key": "fam_geology",
-      "lineAddress": "11a6f786-507e-8876-88e2-db0b1280421c",
-      "address": "f0257738-07f3-8e11-958b-a8f1a37b8579",
+      "lineAddress": "e23dbaec-ae04-8a78-8170-c54c1cc2929b",
+      "address": "b322fb21-fb4e-8dda-987f-43ef7708d2f4",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_geometry",
-      "lineAddress": "92139b44-41fe-8010-b2b9-7382e53afbec",
-      "address": "9a77585e-1a62-8111-837e-1768f53f10c7",
+      "lineAddress": "b16d0b63-9896-8dc3-ba9a-63fc7a1c6323",
+      "address": "72a2d5c1-797b-8df6-a3d5-72a31b93b956",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
@@ -504867,8 +504860,8 @@
     },
     {
       "key": "fam_glider",
-      "lineAddress": "3d201018-209e-85dd-b1fd-8227cc3f58e7",
-      "address": "199b322c-9f3c-8e67-94c4-da279d016341",
+      "lineAddress": "a128a541-a38d-8f0b-a47f-eaf77548dccb",
+      "address": "89000f3a-6339-8e97-acda-254d82937b9c",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
@@ -504895,8 +504888,8 @@
     },
     {
       "key": "fam_glyphs",
-      "lineAddress": "413a0159-6130-8cfe-9157-4c2d16f9a317",
-      "address": "981f497f-d19d-83b8-bd80-207614a44d47",
+      "lineAddress": "d1212ce6-5da1-8fd7-bf2f-a6ad97305f74",
+      "address": "f1493262-102b-8714-b6c7-e5a6d11abcce",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
@@ -504937,15 +504930,15 @@
     },
     {
       "key": "fam_grammar",
-      "lineAddress": "404227d9-9863-8ab2-aa06-243969b75a32",
-      "address": "a160e2a7-599f-867c-bd40-12dd223c0781",
+      "lineAddress": "ab63f20e-c4ea-88ad-8305-30fb1c809606",
+      "address": "96dc0430-60e4-82cd-b744-a378328c0532",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_graph",
-      "lineAddress": "61953f01-717c-8d32-88a5-c5b2b176385a",
-      "address": "c39d711b-16c5-84e6-9e21-6affcb935d7d",
+      "lineAddress": "21e06dd8-951b-8d5b-9bf2-a57a9e687260",
+      "address": "d5edc3c3-cd2c-887a-8a2f-3a1952f66c70",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
@@ -504965,8 +504958,8 @@
     },
     {
       "key": "fam_gravimetry",
-      "lineAddress": "09214429-df0f-8f90-b44b-671b90557e46",
-      "address": "4e17c5ee-9f0c-814f-8080-fb951a437777",
+      "lineAddress": "2a2d28bd-5714-8bd8-850b-ef834124f9b8",
+      "address": "49d31c27-178a-84d2-88de-1809a31bbc53",
       "principle": "THE FAMILIES, G",
       "held": "discovery+formalisation"
     },
@@ -505014,8 +505007,8 @@
     },
     {
       "key": "fam_hail",
-      "lineAddress": "10cb3be5-6658-8aa6-87a3-45c951a3dbd5",
-      "address": "16084203-05a7-8999-9df2-d6aa4d479a9a",
+      "lineAddress": "d6d94907-c439-81a8-9dbf-b441e7b68c2d",
+      "address": "4bd01b2d-93a6-8c9b-b3a2-e52063e1bfa7",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505035,8 +505028,8 @@
     },
     {
       "key": "fam_hanoi",
-      "lineAddress": "f71ed752-10c4-858b-93ae-5553b65e335b",
-      "address": "19b711d4-8a27-8f4e-8571-a09fa139d0be",
+      "lineAddress": "82b2e490-7baf-8f2f-ad37-f74ccf8b5181",
+      "address": "a07e2bd5-48aa-84fd-9f2c-7bacc76c342b",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505049,8 +505042,8 @@
     },
     {
       "key": "fam_hardware",
-      "lineAddress": "ce16fc81-9594-8368-8112-73efcc525122",
-      "address": "a44abfbb-e647-8eeb-88b5-49ae1aac6a51",
+      "lineAddress": "3efb6259-6be1-86a5-a0ac-75829a6931ed",
+      "address": "fe37e68a-b3ff-8b9e-a05d-f50801154ae3",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505112,15 +505105,15 @@
     },
     {
       "key": "fam_helicopter",
-      "lineAddress": "22cba528-32f8-8a9d-9674-d8313364c45b",
-      "address": "2335a300-43c0-875c-b2c2-383f32d94e85",
+      "lineAddress": "5271b32f-8308-8a84-bb3e-7db2b335db43",
+      "address": "f5b1f15a-e5f6-8d6a-af7a-072854882bd5",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_heliophysics",
-      "lineAddress": "05c855a6-fbfe-8713-9e05-164122be5fdb",
-      "address": "8f2c9a10-f5a0-85fa-9b51-4af05301efcc",
+      "lineAddress": "b36d2f1b-4f87-87b3-9f4b-88c494dc71e0",
+      "address": "5a00d0d3-0a71-8047-b504-bf2870b9691e",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505154,8 +505147,8 @@
     },
     {
       "key": "fam_heraldry",
-      "lineAddress": "137fa858-747a-83fb-bf3c-6cac8acf5f20",
-      "address": "0d71d96b-2b8f-82af-9c34-fabf9d40d501",
+      "lineAddress": "2e277a02-d58b-8236-a507-376d4c8ed007",
+      "address": "28ddce94-e827-8cde-977f-cef4523fa8b1",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505175,8 +505168,8 @@
     },
     {
       "key": "fam_hieroglyphs",
-      "lineAddress": "fa46c1ca-da65-84e6-b04d-46a44dab44bf",
-      "address": "3518de74-9ec6-8d9e-aad4-bd22dd41751e",
+      "lineAddress": "b3964415-a9ff-8c33-829b-0cfab92d1123",
+      "address": "8ebc7fff-e62e-877b-ad11-4c5a0fecf9ca",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505189,8 +505182,8 @@
     },
     {
       "key": "fam_hinduism",
-      "lineAddress": "fffa3204-b583-8ac7-9896-fafd747b043e",
-      "address": "ad989131-8074-8372-97f7-797c483988e2",
+      "lineAddress": "74b0d853-28a9-85bd-8172-39302ec94f6c",
+      "address": "ebedf820-d170-8152-813d-ef8baa3ebdc0",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505245,8 +505238,8 @@
     },
     {
       "key": "fam_hovercraft",
-      "lineAddress": "847f9aac-37eb-8858-9f4b-343d33e481f9",
-      "address": "e592d33a-7555-873d-b317-3b8de91f6194",
+      "lineAddress": "c5f5013f-21af-85c9-a0ae-2aecfff8a358",
+      "address": "71485c04-f055-8c16-b5be-8ef7cc37a580",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505301,8 +505294,8 @@
     },
     {
       "key": "fam_hydrography",
-      "lineAddress": "72fa3555-9f0c-8e30-8e96-ff50dea14403",
-      "address": "07fc982f-4498-89b8-8839-cdabbb1e2a90",
+      "lineAddress": "fc7e8894-02a3-8d08-b738-0861f9f94d42",
+      "address": "63eef6e1-3eb1-88ac-b7a3-0e665adde1dc",
       "principle": "THE FAMILIES, H",
       "held": "discovery+formalisation"
     },
@@ -505336,8 +505329,8 @@
     },
     {
       "key": "fam_idealism",
-      "lineAddress": "da1d2440-5e6c-84a6-a706-1e8f55da1af1",
-      "address": "e3b821ed-887f-8aed-92e9-5c5de24b6187",
+      "lineAddress": "b481b0f8-e045-8c9a-9a65-5950bf376c80",
+      "address": "888004fe-44b8-8ab7-9de1-02b999423c63",
       "principle": "THE FAMILIES, I",
       "held": "discovery+formalisation"
     },
@@ -505392,22 +505385,22 @@
     },
     {
       "key": "fam_inductor",
-      "lineAddress": "a5977ebf-7836-8103-b170-e0694f24b4f6",
-      "address": "9902eb3d-b7b9-82d7-a8a0-6e9d94191c92",
+      "lineAddress": "6f181c85-22a1-8c54-b9e9-a89b13fef3e7",
+      "address": "9ea2f701-8a49-8879-8897-7e53d40c6da1",
       "principle": "THE FAMILIES, I",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_inequality",
-      "lineAddress": "fb754b29-d8a3-8471-a402-3799b998fe4d",
-      "address": "7832d9ea-ed0a-89d6-a4fe-4879af680f27",
+      "lineAddress": "39db23f1-ebce-8448-a4af-fe1c63f9d1f8",
+      "address": "9fb37e8e-6a49-83b8-b399-4d5c1bcad0c0",
       "principle": "THE FAMILIES, I",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_inflation",
-      "lineAddress": "8584f2dd-d1b5-8803-9a57-f7202200edd9",
-      "address": "7a09f3f8-129d-863f-9e7d-44f881ae0128",
+      "lineAddress": "e3c1145f-f30d-8a3b-a506-0056ad6c9a92",
+      "address": "a0b0b53e-940b-8746-8103-9b84ebf615d6",
       "principle": "THE FAMILIES, I",
       "held": "discovery+formalisation"
     },
@@ -505448,15 +505441,15 @@
     },
     {
       "key": "fam_interconnect",
-      "lineAddress": "e8dfe6d3-9d37-8ac3-9190-38376167e9f5",
-      "address": "f6036772-5c8b-8aea-9618-c9500be58e64",
+      "lineAddress": "7d05b7bc-cd81-875e-b818-2aa4eca6385e",
+      "address": "57e277b1-b4ea-88ba-98f3-54ed8f3a1f0e",
       "principle": "THE FAMILIES, I",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_interestrate",
-      "lineAddress": "19fb0e6d-d15d-8b1a-bb65-dbdd6d2bb8c6",
-      "address": "9e62d6f5-877c-8a83-a38b-2286d3879127",
+      "lineAddress": "4b889e5f-1204-8553-9f0c-e34c9d357857",
+      "address": "9f712106-da6e-8702-b97f-9da89ab134a0",
       "principle": "THE FAMILIES, I",
       "held": "discovery+formalisation"
     },
@@ -505490,8 +505483,8 @@
     },
     {
       "key": "fam_invoice",
-      "lineAddress": "35f72e60-604d-845f-9c1a-dd889b19e8aa",
-      "address": "9789b08c-791a-8a3b-af33-cdd38914be69",
+      "lineAddress": "fecf89d2-a4ba-8c57-84e1-92c375b9c8eb",
+      "address": "2dd81128-0d92-8dee-b35c-4eeca3735bf4",
       "principle": "THE FAMILIES, I",
       "held": "discovery+formalisation"
     },
@@ -505511,8 +505504,8 @@
     },
     {
       "key": "fam_jainism",
-      "lineAddress": "3894b616-8824-8cdf-a4ae-f093f48294cd",
-      "address": "c8e04efb-f5b2-8a37-9adb-2c944440dabb",
+      "lineAddress": "91aaf307-c601-869d-ae3a-8886a5150883",
+      "address": "cdee2414-58fb-8a7c-9902-5f483030721d",
       "principle": "THE FAMILIES, J",
       "held": "discovery+formalisation"
     },
@@ -505525,8 +505518,8 @@
     },
     {
       "key": "fam_jewelry",
-      "lineAddress": "1f7024a8-ba5f-8adc-b339-2ac85031a005",
-      "address": "7a8537ce-aaf2-8481-8497-22260d3b2e3a",
+      "lineAddress": "0149500c-de24-8e8f-bec8-1c5ab9999e18",
+      "address": "45f1569f-682f-8b5a-ab57-25777e7fd55b",
       "principle": "THE FAMILIES, J",
       "held": "discovery+formalisation"
     },
@@ -505581,8 +505574,8 @@
     },
     {
       "key": "fam_kinematics",
-      "lineAddress": "05a14fcf-8be5-8928-8912-9017991927df",
-      "address": "fc47b826-bfd0-8c21-a44b-17a45f3c0601",
+      "lineAddress": "e1d40e9a-8459-8876-bda4-2d2a4ccb8312",
+      "address": "59d44965-c895-8af1-9bbe-fead3485d1ef",
       "principle": "THE FAMILIES, K",
       "held": "discovery+formalisation"
     },
@@ -505665,8 +505658,8 @@
     },
     {
       "key": "fam_lattice",
-      "lineAddress": "a86bfa47-5209-8e76-801a-b4cb220abe72",
-      "address": "a314b518-7544-832b-b925-378ce490c834",
+      "lineAddress": "4af16936-14ca-8f3d-b714-ca7bdb7367e5",
+      "address": "67118acd-3f9f-8718-8042-3ae7d4373410",
       "principle": "THE FAMILIES, L",
       "held": "discovery+formalisation"
     },
@@ -505707,8 +505700,8 @@
     },
     {
       "key": "fam_ledger",
-      "lineAddress": "2377da8f-fda5-8b4f-9da2-ce8266204a0d",
-      "address": "3fa3c6bb-f01d-8d52-bd4d-a39fcd85e653",
+      "lineAddress": "8c3f6255-5dc2-8828-b732-a1d3c6b8ca39",
+      "address": "767132c8-c2e8-848a-97d6-985d4d967ff1",
       "principle": "THE FAMILIES, L",
       "held": "discovery+formalisation"
     },
@@ -505728,8 +505721,8 @@
     },
     {
       "key": "fam_lever",
-      "lineAddress": "c6077ad9-356b-85b6-8b2f-af4642b2a7e5",
-      "address": "fa78d872-42bc-87a2-8721-7ed4c4a78c95",
+      "lineAddress": "4576eb28-a996-82be-b046-af1cc593ac05",
+      "address": "ba233825-67a0-8f68-8f79-d2681c549556",
       "principle": "THE FAMILIES, L",
       "held": "discovery+formalisation"
     },
@@ -505826,8 +505819,8 @@
     },
     {
       "key": "fam_liturgy",
-      "lineAddress": "6919a065-87aa-87e3-9893-51c404a57f58",
-      "address": "9e3a697f-ac7d-87d9-952f-e84b08c74d06",
+      "lineAddress": "d7d17a46-2aa4-8a2a-a1cb-451395d20dd7",
+      "address": "72b9be77-24e0-82c2-8c99-8fd199be845b",
       "principle": "THE FAMILIES, L",
       "held": "discovery+formalisation"
     },
@@ -505847,8 +505840,8 @@
     },
     {
       "key": "fam_loan",
-      "lineAddress": "be743ab2-c321-8a65-a94d-a27a734c8708",
-      "address": "68b063a8-c8aa-8694-9c61-1e927793b41b",
+      "lineAddress": "36b95e89-8a27-8827-957c-b778b5639693",
+      "address": "49955342-f63b-8475-84c7-378da40c3322",
       "principle": "THE FAMILIES, L",
       "held": "discovery+formalisation"
     },
@@ -505910,8 +505903,8 @@
     },
     {
       "key": "fam_logogram",
-      "lineAddress": "2f69a185-49fa-8d78-98d0-87b565c52260",
-      "address": "98dbce77-fb87-8991-ab71-f3a94ed40568",
+      "lineAddress": "357ce55b-6568-8b2d-8ab8-d32b9dfe8630",
+      "address": "dbbf38b4-a586-8f4d-9aca-c14a04a37e7a",
       "principle": "THE FAMILIES, L",
       "held": "discovery+formalisation"
     },
@@ -505938,8 +505931,8 @@
     },
     {
       "key": "fam_machining",
-      "lineAddress": "656ade3a-eca0-8c0c-802c-c11c3769770c",
-      "address": "88e28d0f-beb7-825d-abda-8f5261b5658f",
+      "lineAddress": "4080d1b3-0e98-8f83-98db-aa4abb7e0c0f",
+      "address": "3cb2ac1f-1bc1-894a-afbe-1b1c14642e5d",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -505952,15 +505945,15 @@
     },
     {
       "key": "fam_magnetism",
-      "lineAddress": "26fff764-cf00-83b6-810a-179c1fa37087",
-      "address": "866fca8e-322f-8953-bd17-e4ae65b736e8",
+      "lineAddress": "1e4836d7-e463-869e-a0da-82d46c58f393",
+      "address": "ccb6c8be-2b8c-81ad-9796-9e3181b2f8b0",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_magnetometry",
-      "lineAddress": "d599544c-8caa-8414-8402-5498fd783e5f",
-      "address": "837f6e4d-f314-8902-bdb4-e432b0fe586f",
+      "lineAddress": "1e14c346-6868-8707-85fe-c59800c8eed4",
+      "address": "969a9aad-ff3e-8c5f-9a90-ce00d89f7db5",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -505973,8 +505966,8 @@
     },
     {
       "key": "fam_malacology",
-      "lineAddress": "64b9652c-63e1-828a-a451-811dc7ba3faf",
-      "address": "c431a875-6462-8e24-8cca-0b017a9fbf83",
+      "lineAddress": "84dd391c-1214-8765-acb3-7400ab33393b",
+      "address": "5a031be2-e946-8694-a353-5abcedd60a52",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506001,8 +505994,8 @@
     },
     {
       "key": "fam_manipulator",
-      "lineAddress": "c06f9955-65f8-8979-b3af-2bb35016d615",
-      "address": "ef781878-a257-8f9b-892a-e63a96906992",
+      "lineAddress": "0b03b54e-e269-8ecc-adc6-18b2a3e6498e",
+      "address": "fb814f33-d166-8ea2-9ab1-5bfbee5a8251",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506057,8 +506050,8 @@
     },
     {
       "key": "fam_mealplanning",
-      "lineAddress": "c5060298-5091-84f8-9f18-30215d65735b",
-      "address": "49b727c8-1bb4-8130-b424-5d41907a12d7",
+      "lineAddress": "4b977ef3-17f3-8345-8ffb-3e92e7c1d2b9",
+      "address": "322c9761-ee35-8503-8ac6-a324e7563165",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506092,8 +506085,8 @@
     },
     {
       "key": "fam_melody",
-      "lineAddress": "d46163a4-ec73-8cc9-b67c-b8d5691e443b",
-      "address": "57eb5439-77f1-8c62-841a-1b0e43cdc815",
+      "lineAddress": "b4b2725d-3394-8062-89af-4d36cd1dd8b4",
+      "address": "9d69b3f2-4c89-8133-8e72-8f9799aeb082",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506120,8 +506113,8 @@
     },
     {
       "key": "fam_merkle",
-      "lineAddress": "f4024130-7594-8b17-a0a6-b2133369f05f",
-      "address": "9b84487f-588a-8eb4-9427-e9f2e0777be4",
+      "lineAddress": "b27049a4-555a-8634-a627-7649ed6e895c",
+      "address": "e3314ee8-119d-8151-8bc2-20fe2ab9e751",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506134,8 +506127,8 @@
     },
     {
       "key": "fam_metabolism",
-      "lineAddress": "927917da-0d0f-8647-8fa4-fd844292d58c",
-      "address": "95763795-4a08-8e51-9738-e159c69cb526",
+      "lineAddress": "dc508365-b04f-8283-937d-fa58b55caf2e",
+      "address": "a1adb35a-cd98-89a0-8382-ac1c303da8ee",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506183,8 +506176,8 @@
     },
     {
       "key": "fam_microscopy",
-      "lineAddress": "d92c9344-5f28-838c-8a26-0a003bf5d88d",
-      "address": "d6ae91d8-d64e-8602-95a6-a7dbd9c23412",
+      "lineAddress": "eb66d601-eb31-81e8-8b71-6bc135872887",
+      "address": "d2d249a3-1e23-8e4b-b126-ed5633e1d860",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506204,8 +506197,8 @@
     },
     {
       "key": "fam_mime",
-      "lineAddress": "765cd56c-a0cd-8db8-ade2-0fae6ab6cb6c",
-      "address": "e102c2e2-3f4a-8e59-bae9-de0f5d578314",
+      "lineAddress": "88a056f3-73b8-8052-a801-5e3090724484",
+      "address": "cb49562f-7450-8730-8f4e-47707b5c660b",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506246,22 +506239,22 @@
     },
     {
       "key": "fam_ml",
-      "lineAddress": "b994827b-e5f3-8103-8360-73beae041eb2",
-      "address": "e6a8b123-2108-8b4c-aa8a-bc646b9287e2",
+      "lineAddress": "75bc81ba-551a-851f-a9a0-371534fd4216",
+      "address": "02a47d2f-e276-8f3d-9ff5-14e8f2454ddd",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_mobility",
-      "lineAddress": "698e63fc-0515-8bd1-840e-635a81a2a0f2",
-      "address": "58133d74-a2f6-8cb0-9799-478d367c3607",
+      "lineAddress": "d486f34b-7b11-8097-af27-f6ce90c01f3e",
+      "address": "6d608b99-a190-82e0-8dbc-7af759753e3d",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_modular",
-      "lineAddress": "aab423e3-e489-8f41-8556-dfce371df4c8",
-      "address": "71483196-18bb-834e-bddf-7a873608ad84",
+      "lineAddress": "c0617f64-e97a-8969-bc9e-6ba18e10cbcc",
+      "address": "0ee705c0-930c-8955-a62c-0872ea947b50",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506274,8 +506267,8 @@
     },
     {
       "key": "fam_monasticism",
-      "lineAddress": "fd02a2dc-45a3-8bb3-8d82-ad0b4de70d4f",
-      "address": "d7e21f92-c9e6-8f2d-8667-a7d7c2d61dfd",
+      "lineAddress": "5f732c86-038e-85ed-9f5d-316443d17c73",
+      "address": "f9ee8ee6-d868-8a4d-bf0f-ceabc72f8c7a",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506302,15 +506295,15 @@
     },
     {
       "key": "fam_monsoon",
-      "lineAddress": "f083ad72-6c6f-8a52-8817-569766ac1649",
-      "address": "bc3e34c2-9f76-8e4d-a19a-ad19d2a86f98",
+      "lineAddress": "c68f1347-ba64-8b11-a485-04c55fe712c4",
+      "address": "2afe4089-260e-8098-8d9d-bba744a0a88a",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_moon",
-      "lineAddress": "4aba7759-71ff-8ad4-a6c7-98c4075c5dfe",
-      "address": "50c8bc95-b370-87f7-bc93-b5602736f3ed",
+      "lineAddress": "10565137-dbae-8dc3-b0f7-2fe0f10126b7",
+      "address": "041298e7-d62f-8486-a1c1-8cf3fc0514a6",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506365,8 +506358,8 @@
     },
     {
       "key": "fam_mutation",
-      "lineAddress": "4677db3b-caf0-8af1-9df9-f95c4b83c2eb",
-      "address": "738ff368-e514-8f75-926c-88b992aa50b2",
+      "lineAddress": "26dced3e-a7fb-8afa-b2b1-e785b75df9ee",
+      "address": "fda71492-c21f-83a3-8dfa-56ec7e69dead",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506379,8 +506372,8 @@
     },
     {
       "key": "fam_myrmecology",
-      "lineAddress": "5c5c8b1d-f6e8-8f79-9c33-c9c50adc24ba",
-      "address": "41c96500-2ddb-8c0c-af7e-40b343d34237",
+      "lineAddress": "52888cba-2425-8b3e-8083-6fdaf02e3664",
+      "address": "c75ae85f-4b12-8f97-842d-3b63b4e934d7",
       "principle": "THE FAMILIES, M",
       "held": "discovery+formalisation"
     },
@@ -506428,15 +506421,15 @@
     },
     {
       "key": "fam_nebula",
-      "lineAddress": "2a689bac-2240-857c-946a-fbaf1db6df3d",
-      "address": "64a19d84-db28-8815-bf9d-dc8c262d476c",
+      "lineAddress": "94bfb216-3d8f-8f9c-ab7e-6d463e3c2c35",
+      "address": "bad64218-b986-86f8-b00d-c1b00d23472a",
       "principle": "THE FAMILIES, N",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_nephrology",
-      "lineAddress": "4b58409f-4e2f-8de8-83b1-cdb3ae4bb64a",
-      "address": "1cf35086-81bb-8d2e-9c10-48e20b5c79c4",
+      "lineAddress": "234a0689-e723-8c26-9169-c38b913647d5",
+      "address": "e1e516a6-415b-84ef-8779-75aaeef0a728",
       "principle": "THE FAMILIES, N",
       "held": "discovery+formalisation"
     },
@@ -506463,8 +506456,8 @@
     },
     {
       "key": "fam_neuron",
-      "lineAddress": "27699c2d-45d3-8037-9eb1-87ee177933f3",
-      "address": "f7b274fc-58e4-8a9a-95ee-1823c403da05",
+      "lineAddress": "eb03e414-8417-8467-8917-13f06b599819",
+      "address": "9d14b054-dcb8-883a-b5b7-0f18bc30f179",
       "principle": "THE FAMILIES, N",
       "held": "discovery+formalisation"
     },
@@ -506498,8 +506491,8 @@
     },
     {
       "key": "fam_nim",
-      "lineAddress": "1f2b6c9c-a948-8d9c-88ea-35a63fc91b30",
-      "address": "907c7ce3-6b41-87c0-8765-7cee3588e127",
+      "lineAddress": "ac847148-9678-8ad7-be89-94e97cbb49a0",
+      "address": "7aa43cd5-3fd0-8029-8cdc-d40ca24788b0",
       "principle": "THE FAMILIES, N",
       "held": "discovery+formalisation"
     },
@@ -506540,8 +506533,8 @@
     },
     {
       "key": "fam_nuclearpower",
-      "lineAddress": "75c5063b-670d-8e12-b117-15eeb4a2fe73",
-      "address": "4e925eb8-b0fa-8ed0-afeb-f937b30be392",
+      "lineAddress": "6d6f1fe5-5294-8d20-9b1e-160a78e83ec9",
+      "address": "8827ab96-1ec7-8c3b-9391-8b1cbf0148ee",
       "principle": "THE FAMILIES, N",
       "held": "discovery+formalisation"
     },
@@ -506582,8 +506575,8 @@
     },
     {
       "key": "fam_nursing",
-      "lineAddress": "b01c0d1e-df35-8add-a886-f68551d9aade",
-      "address": "28b79374-65fa-8cdc-90d4-8ce15c88d24b",
+      "lineAddress": "0661000c-c4fd-866d-8409-3981e38a9809",
+      "address": "5981cdd8-c2df-8cb3-8529-3038837bb6c3",
       "principle": "THE FAMILIES, N",
       "held": "discovery+formalisation"
     },
@@ -506610,8 +506603,8 @@
     },
     {
       "key": "fam_oceanography",
-      "lineAddress": "c858dea2-949a-8dca-b1df-3445d328a861",
-      "address": "6e88f850-65ad-8f6c-842f-e1dad23def0d",
+      "lineAddress": "a7872b7b-2b10-81d9-b5e6-3b18058f7f2b",
+      "address": "4fff25d9-d3a2-82a2-95ce-3b1735555d94",
       "principle": "THE FAMILIES, O",
       "held": "discovery+formalisation"
     },
@@ -506624,8 +506617,8 @@
     },
     {
       "key": "fam_oligopoly",
-      "lineAddress": "ef4d7e6b-cdc6-8b4e-a116-aab4e15b05c2",
-      "address": "c77c5a95-6604-8f22-9a69-d41f6112e0f0",
+      "lineAddress": "a9e2ed32-45bb-88e4-a08b-edcc08ca74ee",
+      "address": "658ead4e-477f-89fa-bf8e-7daccb3df094",
       "principle": "THE FAMILIES, O",
       "held": "discovery+formalisation"
     },
@@ -506652,8 +506645,8 @@
     },
     {
       "key": "fam_ontology",
-      "lineAddress": "618305ea-b243-82e1-a8f9-5cf9deb81ddd",
-      "address": "25b78b26-b174-853a-8d4d-e0382153e03c",
+      "lineAddress": "96f472cc-e64f-8eb5-bfca-c5ab6c80af75",
+      "address": "ec68d72e-14f8-8173-99a4-37404c03cde0",
       "principle": "THE FAMILIES, O",
       "held": "discovery+formalisation"
     },
@@ -506666,8 +506659,8 @@
     },
     {
       "key": "fam_opera",
-      "lineAddress": "ebaaade5-d9c1-8e84-a507-81c1f114599a",
-      "address": "03f29727-e1c0-802f-8997-7069fcd20e44",
+      "lineAddress": "177c50ab-7054-8834-9dde-128cb5f12f6c",
+      "address": "3ab1d943-a3d5-8785-b4ed-4d8580f03f2b",
       "principle": "THE FAMILIES, O",
       "held": "discovery+formalisation"
     },
@@ -506687,15 +506680,15 @@
     },
     {
       "key": "fam_option",
-      "lineAddress": "54ee9456-2afc-82ef-9318-d39c67f7806d",
-      "address": "40b00b5f-9b59-85dd-bd90-59f30f1624ef",
+      "lineAddress": "1520ff97-fe9e-80a5-a27d-a4d184003fd5",
+      "address": "11e326f8-4fbd-8775-b807-4cbec0a1eb80",
       "principle": "THE FAMILIES, O",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_optometry",
-      "lineAddress": "bb0e7874-bbc0-88b2-b258-a2e49434704e",
-      "address": "4094b866-b09b-86e8-91d5-12d6c7f3a407",
+      "lineAddress": "e25324e8-d44f-819f-aacb-e39644231d89",
+      "address": "a8d7dd43-96a8-8e95-8e7c-7c1b0f3c0b4c",
       "principle": "THE FAMILIES, O",
       "held": "discovery+formalisation"
     },
@@ -506743,8 +506736,8 @@
     },
     {
       "key": "fam_oscillators",
-      "lineAddress": "ef1d7be7-1c38-8752-919f-1d0e69d4d27b",
-      "address": "02bb7681-7aa7-8421-9c13-f1982cd03a73",
+      "lineAddress": "e87730e4-a8ee-8eb8-bbd8-69eee1ed417e",
+      "address": "83bce6bd-d4b8-86e8-98c0-2fdcbfc70419",
       "principle": "THE FAMILIES, O",
       "held": "discovery+formalisation"
     },
@@ -506785,8 +506778,8 @@
     },
     {
       "key": "fam_packet",
-      "lineAddress": "9f3fb2d8-c227-8154-8a3f-5c9d59ae8f41",
-      "address": "846e41db-a5a4-865b-bfd4-973a3590a58d",
+      "lineAddress": "aab0ef5a-9942-8cad-992d-3944243b7dee",
+      "address": "386f6792-2503-8964-b6f2-a1853251e794",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -506799,15 +506792,15 @@
     },
     {
       "key": "fam_painting",
-      "lineAddress": "984fcc1e-2536-831a-ba77-2594fb50f157",
-      "address": "ff1655de-1288-867f-8d20-c9bd081a7c7e",
+      "lineAddress": "1366d5ad-0324-8a60-84f7-4e359dcf4c08",
+      "address": "e43153a1-0860-8352-ae70-c85f1e45ab22",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_paleoclimate",
-      "lineAddress": "80404cfa-c7c6-8255-a23b-ab1bab8dddf6",
-      "address": "8ac2e0c7-574d-8b52-892f-559c8765c25a",
+      "lineAddress": "41af4f49-ba35-8b49-a985-9a721335de5d",
+      "address": "6c628c32-0bd6-849f-a5d4-817ce19c944c",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -506834,15 +506827,15 @@
     },
     {
       "key": "fam_parable",
-      "lineAddress": "59e02d40-a9e7-801c-850f-3a1b3f49023a",
-      "address": "8114000e-3511-8bdc-9475-0d5f38346468",
+      "lineAddress": "02e8d277-f320-85fc-b271-f253406695fe",
+      "address": "d3b7b074-c040-85ae-9ce9-ef8c533d9f17",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_parallax",
-      "lineAddress": "923dfb62-148d-8eb3-936f-bf7448234f54",
-      "address": "df5e51d4-1b6a-8f8d-beff-3d3f4f83fffe",
+      "lineAddress": "c17c8dbd-3932-81a3-85f1-a39bf7d3ef1c",
+      "address": "bca5e4dc-d088-8367-9958-ed936cfa0efc",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -506904,8 +506897,8 @@
     },
     {
       "key": "fam_pathogen",
-      "lineAddress": "773d8962-d082-8bb5-a994-b49d930c3cac",
-      "address": "c7300c1b-932a-89bd-a111-d13b3198d164",
+      "lineAddress": "c8c625ef-ce8c-851c-9343-5e72ea82fa9c",
+      "address": "78a8a73b-9c66-84dd-be1a-cd8c80a634ea",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -506953,8 +506946,8 @@
     },
     {
       "key": "fam_payroll",
-      "lineAddress": "900ac409-bd88-891b-8098-57bdf5ee1cea",
-      "address": "18002948-e805-8438-9fbf-57eda3fa280a",
+      "lineAddress": "eaf42ee7-0785-8c88-ac97-2dbc63ff721c",
+      "address": "c009c95f-f65e-81b1-bbc1-328a686709b9",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -506981,15 +506974,15 @@
     },
     {
       "key": "fam_pendulum",
-      "lineAddress": "de68519c-1f7c-8c49-9cab-51e47c449306",
-      "address": "a300eb07-30e7-8253-afeb-f7f1f743f4b3",
+      "lineAddress": "95dbf2cf-d1aa-83a3-ba2a-68241f557372",
+      "address": "54ed492f-73dc-8043-987b-81be5aee3ecf",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_pentomino",
-      "lineAddress": "dec3df39-858b-889a-89ff-d6d1268a979c",
-      "address": "1843b55b-7640-847b-8ba2-a13c3ffbb237",
+      "lineAddress": "4a54659b-6b3e-839f-a3d1-ca14321cb800",
+      "address": "2cc9d7f9-15d0-81f2-8f0c-5e84c54ac08b",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507072,8 +507065,8 @@
     },
     {
       "key": "fam_phenomenology",
-      "lineAddress": "f15ec30d-1989-803c-919f-2b30ddc05cfd",
-      "address": "1186cb76-6533-87c5-bee7-b98c61b3ecac",
+      "lineAddress": "82b1bf75-7639-86ec-9dc4-4df7d657ca88",
+      "address": "f21d9345-3cd8-88c2-a488-55968f273823",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507191,8 +507184,8 @@
     },
     {
       "key": "fam_pilgrimage",
-      "lineAddress": "5df7fd43-24c7-80b2-ab7a-2b8fd2a6c833",
-      "address": "43c92288-9962-80ac-8237-568b47118959",
+      "lineAddress": "53db7d26-cbd7-8e8e-bf90-887f1e8715c1",
+      "address": "5a3fa0e3-5b10-8351-b703-b2465f5bba4a",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507205,15 +507198,15 @@
     },
     {
       "key": "fam_piston",
-      "lineAddress": "a5abc48e-aed6-8cc1-9748-21cb175f086d",
-      "address": "4a6b658c-3f3e-890e-9a13-b2e61a1e6fcf",
+      "lineAddress": "623ef015-7fa2-8b6b-b315-27170c0d91d0",
+      "address": "6fde894f-d1bb-882f-b730-36714bb51464",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_planet",
-      "lineAddress": "cda5c91b-27ca-8431-8cf8-ed8b1388d8f8",
-      "address": "4a1355c2-30fc-8eb4-b000-72d3e05b77fc",
+      "lineAddress": "65fb6798-efa4-8a8c-b3b7-06353e00f93a",
+      "address": "3d80e4d7-85fb-8143-976a-2533dcb1cc42",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507240,8 +507233,8 @@
     },
     {
       "key": "fam_podcasting",
-      "lineAddress": "a45f51a2-0248-86e1-a06b-8c02a90f77bc",
-      "address": "8c8dfa01-1e1a-8cd6-a55d-bd22ac8414b1",
+      "lineAddress": "f74ac8f6-1592-809a-bc0b-cb6a8fc80a16",
+      "address": "27925dc9-29ed-8451-a899-c37fe3ca6908",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507289,8 +507282,8 @@
     },
     {
       "key": "fam_polymer",
-      "lineAddress": "52105ffe-c4c9-8e56-b9c4-df94d48b6365",
-      "address": "b9ee3303-5092-8aa4-b121-ba15a43957eb",
+      "lineAddress": "2d61ec0f-c455-8a5f-88dd-a5707dcf7424",
+      "address": "e4db0e44-c379-8638-9175-a51f724c21e5",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507394,15 +507387,15 @@
     },
     {
       "key": "fam_prime",
-      "lineAddress": "068d2f4e-6555-8408-9796-6da5a1319cb7",
-      "address": "3624bf9d-2192-8426-9a66-a8a3e04d2ed9",
+      "lineAddress": "4b64ff4c-011c-86d3-ad8b-0a46059810d4",
+      "address": "2a6c15ea-4d7a-840a-8a1a-9968e81cbbdc",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_printmaking",
-      "lineAddress": "52eb2432-e0a6-81d3-882d-598c1fabafa4",
-      "address": "50d373cb-08ee-8612-a719-1570de8eb4b2",
+      "lineAddress": "da26a8d8-f3fd-8fb2-9f3a-3af6499f172c",
+      "address": "b8f2f5f9-1157-8b63-9a06-16a7373d813d",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507492,8 +507485,8 @@
     },
     {
       "key": "fam_protein",
-      "lineAddress": "d9b3eff3-581e-85da-8fec-55bd4dc028df",
-      "address": "61c53dd0-0bff-8b7e-a93c-4b10fbb4c593",
+      "lineAddress": "0bc64230-0b21-8b62-b232-b2b49bd87909",
+      "address": "95c993ea-0ae8-8987-ae7e-5da9d3c6afbb",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507506,8 +507499,8 @@
     },
     {
       "key": "fam_protocol",
-      "lineAddress": "dff01e27-887c-8789-ad4d-302a80690570",
-      "address": "8e49a808-7b1c-85a1-81eb-90832adaec31",
+      "lineAddress": "678f3ff7-5f71-89b4-af24-210d5aca9a72",
+      "address": "bcbd7367-e0a8-8d33-93ba-be7655d5772b",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507527,8 +507520,8 @@
     },
     {
       "key": "fam_psalmody",
-      "lineAddress": "3145ed3b-6967-81c5-b984-0e3e532bd71a",
-      "address": "6988d0ee-e52d-8076-b3e8-ed8ada450d70",
+      "lineAddress": "682374a1-d995-8b65-80ad-72408afba19a",
+      "address": "5caacd50-8147-8aec-ae44-d5f81bef0754",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507583,8 +507576,8 @@
     },
     {
       "key": "fam_pulley",
-      "lineAddress": "85f41b25-5611-871b-b53f-cd5469ee5e99",
-      "address": "be7066f9-3903-879e-a371-18d629f783af",
+      "lineAddress": "6e745a48-ea16-866f-af02-52ad44b224a6",
+      "address": "29edb8ff-bc88-8562-b43d-5c45fa7748dc",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
@@ -507611,22 +507604,22 @@
     },
     {
       "key": "fam_puppetry",
-      "lineAddress": "85f82196-0832-86e2-83cb-7799fbb42ca2",
-      "address": "941e6a3f-681e-85ee-8558-5ef8e363d755",
+      "lineAddress": "7981785d-ec54-887c-abcf-32b2058bce5e",
+      "address": "beb45e08-dc46-8cd8-ad63-b13b22dc731f",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_pwm",
-      "lineAddress": "a0914807-0894-851c-bf75-dfc2c676aeb0",
-      "address": "551bb3da-47fb-8514-afde-ae75c8a6b155",
+      "lineAddress": "bba79d6c-0a57-8696-b9e3-4cd6a59c8d5a",
+      "address": "2a1b0632-0088-8d9f-b6fb-4df5ed4a0c63",
       "principle": "THE FAMILIES, P",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_qsec",
-      "lineAddress": "fe74e9a7-f9f7-821d-acdd-fae8843341cf",
-      "address": "661ec8ba-0451-8d74-bec3-95337d6cb6c9",
+      "lineAddress": "aa38889c-0458-8237-80eb-9f2710a439db",
+      "address": "7ca4697d-ae0a-8e58-b218-a4751924718c",
       "principle": "THE FAMILIES, Q",
       "held": "discovery+formalisation"
     },
@@ -507639,15 +507632,15 @@
     },
     {
       "key": "fam_quantization",
-      "lineAddress": "bf518af4-bf65-8e7f-a39b-a442e791778b",
-      "address": "32a7f770-e5ce-8ef6-baac-04a9937dd421",
+      "lineAddress": "59077b5a-755e-863e-9d2e-1a7cedd87f96",
+      "address": "4b4eccfe-2cf7-86ce-a59c-d5113194512c",
       "principle": "THE FAMILIES, Q",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_quantum",
-      "lineAddress": "dd9ac9e5-d74f-8b52-9d12-d95e0db4ca8a",
-      "address": "997247cf-1280-84c5-8c10-bd762aa3db44",
+      "lineAddress": "92e2e5cb-2915-8c54-af53-46ea24b654ef",
+      "address": "112239ca-0592-816c-b6ba-960d1eb7cfcf",
       "principle": "THE FAMILIES, Q",
       "held": "discovery+formalisation"
     },
@@ -507660,8 +507653,8 @@
     },
     {
       "key": "fam_queue",
-      "lineAddress": "37f40562-57b3-8721-8e1f-bd53a4cbd847",
-      "address": "3bbbd451-372b-8134-952e-762e359d3424",
+      "lineAddress": "ab61aa77-a38a-8afd-9b72-5f1fc523787e",
+      "address": "97dd613d-7cd4-80df-a317-065a852651ae",
       "principle": "THE FAMILIES, Q",
       "held": "discovery+formalisation"
     },
@@ -507681,8 +507674,8 @@
     },
     {
       "key": "fam_radar",
-      "lineAddress": "10104d1b-f6e5-8634-aa03-3a26e5d20a53",
-      "address": "fd814e7e-e110-8ea6-9c5a-bc09447237a2",
+      "lineAddress": "24118a6c-4e6c-82be-8eff-19e6d616d61a",
+      "address": "8a0cded5-1929-8493-bcc8-6cd4df03901d",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -507744,8 +507737,8 @@
     },
     {
       "key": "fam_rationalism",
-      "lineAddress": "7c16d3d3-5970-8eb7-94d5-8d80b4c8bbc6",
-      "address": "788c8223-0080-8308-9ee9-b322b518b563",
+      "lineAddress": "f5dfaceb-9e31-8008-a3ec-3965e5c426a5",
+      "address": "72deaa66-72e2-832c-b1e6-d0c190175153",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -507758,8 +507751,8 @@
     },
     {
       "key": "fam_readability",
-      "lineAddress": "12725a71-c6d1-867d-baf6-7c939ffd55c0",
-      "address": "e241bf52-69bf-8941-b182-d172e6a435f5",
+      "lineAddress": "2e96a19a-07b1-8006-9b4b-82717627cce0",
+      "address": "98b5aae9-c568-8515-a7c3-fc41e50aa4ff",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -507779,8 +507772,8 @@
     },
     {
       "key": "fam_receipts",
-      "lineAddress": "f4543503-2cc7-8543-bfec-3d411d4a60fd",
-      "address": "8fe07ee9-5aa6-83bf-a0c1-0b389405be23",
+      "lineAddress": "c9af2ba1-d8d2-85c4-9a68-95177448afd5",
+      "address": "4c255678-3a87-806b-8545-d775b22c8c0f",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -507807,8 +507800,8 @@
     },
     {
       "key": "fam_rectifier",
-      "lineAddress": "821f2957-a85c-86ec-b991-c5adcac74193",
-      "address": "17a60f70-75c4-807d-ad49-532e07bb648c",
+      "lineAddress": "b86ce826-28e2-8afc-8da0-99117a68c7d3",
+      "address": "c3c6edf7-d72d-856e-831f-f42b5cf854d4",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -507856,8 +507849,8 @@
     },
     {
       "key": "fam_refrigeration",
-      "lineAddress": "e37e2904-b897-8c4b-a39f-ea033a0f4af6",
-      "address": "66cc46a9-8a5a-8c12-9d26-1d061f710ca7",
+      "lineAddress": "a2723da4-c42c-8a61-b2c1-d2a243c919dc",
+      "address": "c5614656-23ed-830b-a3ed-58e2055e7eec",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -507884,8 +507877,8 @@
     },
     {
       "key": "fam_relativity",
-      "lineAddress": "8a261088-b1d1-82b0-935d-d76a3a61f583",
-      "address": "0dd4cbb0-7b1b-899c-bde4-d5b76b90a82b",
+      "lineAddress": "da51d3be-e21d-892a-9fe8-37ee5b181bea",
+      "address": "7bbe634b-6b77-8e71-83a2-00b56e39fccd",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -507940,8 +507933,8 @@
     },
     {
       "key": "fam_responsive",
-      "lineAddress": "f7d261f2-adc4-81d0-97b4-542ae94db66b",
-      "address": "936b1e3a-d9e0-8675-95d7-bcb0e70aabc5",
+      "lineAddress": "fb11c60d-eff1-89f4-a03b-c02772c0d6db",
+      "address": "cf6dbf93-2641-89e9-b080-4fb2a9f3395f",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -508017,8 +508010,8 @@
     },
     {
       "key": "fam_roasting",
-      "lineAddress": "10948d11-345f-87b3-a8ed-795001196d5e",
-      "address": "4ccab9c7-b2c9-89a1-9800-cee5290bae04",
+      "lineAddress": "1d84d094-aa94-8248-a2a0-f316ea0b5a38",
+      "address": "73319187-2182-8229-98aa-89d56927ac60",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -508038,8 +508031,8 @@
     },
     {
       "key": "fam_rotation",
-      "lineAddress": "b035d6e5-c197-8c16-9920-4383271dd482",
-      "address": "6483ed51-8e06-8fb4-b45c-651ecc5f22c3",
+      "lineAddress": "285129fb-be91-85c3-8c0c-cc51230ae436",
+      "address": "9ede33c8-44bd-8647-b51a-4c47ea762014",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -508052,8 +508045,8 @@
     },
     {
       "key": "fam_router",
-      "lineAddress": "aa28d84f-5d03-8ed5-9359-f8c324fa6491",
-      "address": "457d163c-cfc0-87dd-aeef-1d9be6f177d6",
+      "lineAddress": "d0c61d9b-69fa-83da-bdd8-547710010367",
+      "address": "a10296eb-3ae6-8c4b-9674-15ac00cf878c",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -508066,8 +508059,8 @@
     },
     {
       "key": "fam_rubik",
-      "lineAddress": "5f8a966e-f78b-87e2-8a56-ff4220c2f941",
-      "address": "bc1993ce-fb71-873b-a3f5-73397e302fac",
+      "lineAddress": "a1fb8d12-3fb1-8daa-ac14-ca24bab15f74",
+      "address": "50c80754-a7a3-8e67-9476-8757936b0e8c",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -508080,8 +508073,8 @@
     },
     {
       "key": "fam_runes",
-      "lineAddress": "da9de769-a2bb-84c8-a63a-af70bb08b0d3",
-      "address": "a9bc5c6b-f575-8854-bdc3-c5b152a3500a",
+      "lineAddress": "40b85746-64b9-8991-a73e-8b7af416f489",
+      "address": "2b3e0548-f615-82dc-a583-7c86834a843d",
       "principle": "THE FAMILIES, R",
       "held": "discovery+formalisation"
     },
@@ -508115,8 +508108,8 @@
     },
     {
       "key": "fam_satellite",
-      "lineAddress": "434a272c-d706-8dfb-9c77-655c79cae018",
-      "address": "88a40791-9a4c-8282-aa88-c46ab08b09b4",
+      "lineAddress": "8bfb49c9-7e48-8d0c-8178-9c52010a245a",
+      "address": "6404eb24-1cf5-8118-aa51-e7a45b3b141b",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508150,22 +508143,22 @@
     },
     {
       "key": "fam_scholasticism",
-      "lineAddress": "057b250b-3dd7-89d0-bca6-ea06649f16ca",
-      "address": "d52e2b6b-e12c-8b9f-a44e-01de7d03b5e2",
+      "lineAddress": "aaaf42a8-ec11-865d-af3c-3ac2cdc4cd31",
+      "address": "d95d5725-6a9c-8c32-81ea-2ef4787acec5",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_science",
-      "lineAddress": "d6263890-397e-86a6-993f-f62ad1042ae1",
-      "address": "5be2538c-712e-87b1-8f0c-e348f458305f",
+      "lineAddress": "8018f19f-a2cc-8235-8c88-1b2b5aa128bb",
+      "address": "f595c0fe-6d30-8cb4-803e-6324cf09007a",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_scrabble",
-      "lineAddress": "2144734a-63b8-8b4c-90b0-be2d3cac6228",
-      "address": "4d61858e-794f-8041-8acc-8fc434c95115",
+      "lineAddress": "40bcba92-8974-8a67-9e43-01e4253a4e25",
+      "address": "36d32545-4273-8455-a2d9-940d1b4c2351",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508178,8 +508171,8 @@
     },
     {
       "key": "fam_screenwriting",
-      "lineAddress": "0053170c-7638-8121-9b5b-e773cfaed789",
-      "address": "c49b3033-7840-8f3d-be3e-c271fcff8f90",
+      "lineAddress": "05c0bf36-223b-8252-8183-a7c50a5e92b0",
+      "address": "2bb601da-41d5-85b1-bdbc-96968c128793",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508220,15 +508213,15 @@
     },
     {
       "key": "fam_sedimentology",
-      "lineAddress": "986d9c4b-66ae-8058-8954-08a3533407ce",
-      "address": "7ce4698c-a54e-89c0-b874-c15b31962544",
+      "lineAddress": "9dbaa1e3-8935-8b9c-8913-aae10795c5df",
+      "address": "ca803a49-f91e-8bae-a475-623bceb0e47d",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_seismology",
-      "lineAddress": "08252b80-23d6-8f01-bbba-a17b6e67ee94",
-      "address": "cf9ad773-cb59-88d4-b70f-ddd134a265b3",
+      "lineAddress": "af6ee86e-5006-8053-a3ea-67f3facb04e3",
+      "address": "2974400c-1b3f-8e1e-8f45-b14dca10a95b",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508241,8 +508234,8 @@
     },
     {
       "key": "fam_semiconductor",
-      "lineAddress": "c5ee35d4-bd69-891c-ab30-d1dfebc0630d",
-      "address": "b80e9052-6084-817e-8aa9-1aa6926e0ee0",
+      "lineAddress": "bbc3b624-a709-86cb-8e79-fe84f77c42a9",
+      "address": "1d512edb-4d03-8012-af0e-cbc2a72cec7e",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508255,8 +508248,8 @@
     },
     {
       "key": "fam_semiotics",
-      "lineAddress": "85e6a983-d9e3-85e3-8403-d5497004967a",
-      "address": "4a093c84-704c-8ae9-8157-40e104dbd6df",
+      "lineAddress": "1473da71-7dec-8f23-ac11-0b739264e250",
+      "address": "09e5570e-f626-81dd-925d-9bbaf768daa3",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508304,8 +508297,8 @@
     },
     {
       "key": "fam_shamanism",
-      "lineAddress": "22644a02-e18a-80c8-84d9-41b8a2f7c0ed",
-      "address": "8ef43b6c-b5cc-8219-8b4d-b1e4784b7985",
+      "lineAddress": "a9d472b9-7206-8f51-b12c-44769327dd65",
+      "address": "f6413ae4-8378-87c0-a5ee-21a526e60f5e",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508318,8 +508311,8 @@
     },
     {
       "key": "fam_shinto",
-      "lineAddress": "56f3d066-1caf-83e4-b8c9-73cfc87a63c5",
-      "address": "9f5c8190-83fa-88ec-9442-95eb939a97d6",
+      "lineAddress": "26c9eb0d-1193-87bc-beda-570976d04e9a",
+      "address": "c9510dc4-60ad-840b-ae53-87d6afed44c6",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508332,15 +508325,15 @@
     },
     {
       "key": "fam_shogi",
-      "lineAddress": "30754363-1dd0-8971-8aa2-193a287609c3",
-      "address": "6cee4d84-8c45-8801-af7f-5b41cae2f12e",
+      "lineAddress": "e331e2f6-022c-89b6-9a0d-574769cc0392",
+      "address": "73c1967a-ffc7-8712-a163-3e58cd8fef95",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_shorthand",
-      "lineAddress": "e1e3e420-d91a-82c1-8d86-f416d8771506",
-      "address": "06d00c6d-bfa1-8ce9-b171-37cd6c2379a4",
+      "lineAddress": "e57445f9-5c06-8796-957b-7da561468f1c",
+      "address": "f756cdff-1b17-8ea4-97e6-55d9042017bd",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508353,8 +508346,8 @@
     },
     {
       "key": "fam_sikhism",
-      "lineAddress": "35b478df-fa1f-8f79-b4c2-16f24f365437",
-      "address": "1e036bab-9376-845f-806e-fafa271a40d4",
+      "lineAddress": "10f3518d-9653-8878-ac9a-8dae68a4b187",
+      "address": "804d76af-be08-88fb-9cbe-5067807d0c91",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508451,8 +508444,8 @@
     },
     {
       "key": "fam_socket",
-      "lineAddress": "77ff0a85-8b4b-88d1-9988-3e5f827e5c46",
-      "address": "5bb8c35e-7682-8dad-b60d-67c00b6fd99b",
+      "lineAddress": "254f7692-1911-8253-93c6-e26ff1fb0352",
+      "address": "1e1c79f8-cb76-8152-b731-56af2459cb98",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508472,15 +508465,15 @@
     },
     {
       "key": "fam_solar",
-      "lineAddress": "432b6650-27d9-81c0-ae79-bcd18ccc92fa",
-      "address": "731b79dd-1378-8cc4-9794-d5b974c511e7",
+      "lineAddress": "0d05bcdd-d6a8-8113-899f-3327f870296b",
+      "address": "9b6ab6ef-15dd-8dd7-9312-4782d4137183",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_solarpower",
-      "lineAddress": "05d0611a-8bd5-858d-93e3-1592deda5c57",
-      "address": "98cd430d-b5ba-8bd9-9054-a7068f4f49d1",
+      "lineAddress": "191de6b2-697f-8164-bf25-558dfe08be7f",
+      "address": "a615ab39-1087-8c72-9da6-255731a90d87",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508500,8 +508493,8 @@
     },
     {
       "key": "fam_solvent",
-      "lineAddress": "3195e955-f97f-875d-9221-cfaa76cb203e",
-      "address": "912da867-50d7-857c-951f-db6c8d7a0399",
+      "lineAddress": "dadad41d-36ee-8e96-b8ea-1e5e01f6a204",
+      "address": "71b21782-fe56-83e2-9176-cd8e57fbeaa2",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508514,15 +508507,15 @@
     },
     {
       "key": "fam_sort",
-      "lineAddress": "159d0a6b-02d7-80ce-a638-df94578f9d7a",
-      "address": "bc22a9e8-b617-8402-843a-8bb9363011d0",
+      "lineAddress": "aee7b501-a097-848a-abb8-eb1c3546a90d",
+      "address": "161bc024-49ff-8821-992a-c40bc94bff70",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_sounddesign",
-      "lineAddress": "7348d5b5-2f40-8ad5-957d-bd034ef77659",
-      "address": "b5b96dea-43b3-898b-9e96-50099a638132",
+      "lineAddress": "cc105810-5656-8efd-8e64-c49ddf0d5dfd",
+      "address": "2816e138-1452-8bae-9521-3e07fb66b15c",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508535,8 +508528,8 @@
     },
     {
       "key": "fam_spaceflight",
-      "lineAddress": "2b90d6ca-09dd-8952-b15c-d256b6bc6c2c",
-      "address": "823fa66a-64e9-8a10-8535-c301191afa50",
+      "lineAddress": "2d9daa2a-674d-8b67-9d7d-3e97d4b02b55",
+      "address": "210f69b3-2760-88c7-ae28-5a52f2b90d24",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508584,8 +508577,8 @@
     },
     {
       "key": "fam_spring",
-      "lineAddress": "86183f6f-0753-8c7d-b617-4fddc7ec604b",
-      "address": "34cd256c-ee8f-8b95-9e9b-a26c3ad72bf2",
+      "lineAddress": "6187f4f0-f018-8a37-8356-9c6265472d11",
+      "address": "1bd5f4f8-79e0-89a4-97c7-e4815f1550e2",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508633,8 +508626,8 @@
     },
     {
       "key": "fam_star",
-      "lineAddress": "ca046b27-7c65-8f8e-ad07-8e21227f56f9",
-      "address": "944d144b-8019-8670-b73c-baf355a54a43",
+      "lineAddress": "32528d13-b6a9-8752-83fe-bbf4c42cf7c5",
+      "address": "8e7b7d76-48f4-89d0-9d8d-fd0bf95655b7",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508696,15 +508689,15 @@
     },
     {
       "key": "fam_stoichiometry",
-      "lineAddress": "fe581954-0e09-8ec9-ab52-90d1ce3d999c",
-      "address": "c1ea1831-9050-8b0d-831a-c51771646ed9",
+      "lineAddress": "8059a12c-34d1-8a57-8028-c010648f788d",
+      "address": "bb24e275-8434-8995-a32e-066efcf8dd18",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_stoicism",
-      "lineAddress": "a8310ad7-c36e-8027-b387-ed53ef4ac385",
-      "address": "df7c593b-6435-8545-9413-a9696062e995",
+      "lineAddress": "9c52700f-7a11-82ad-ac11-4361b37dea82",
+      "address": "917bc0a1-b3f8-81b4-8a0c-bf902cd51354",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508724,8 +508717,8 @@
     },
     {
       "key": "fam_straingauge",
-      "lineAddress": "f2438882-757d-8705-9162-c5caa35db9bc",
-      "address": "ca767547-a3e2-8568-ac19-8d527c89b76f",
+      "lineAddress": "8bac65e4-4a56-84c0-9e26-849b0183a659",
+      "address": "2b223d4b-54a1-8d6d-a853-e56cae3f6a80",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508738,8 +508731,8 @@
     },
     {
       "key": "fam_stream",
-      "lineAddress": "3c8bf6d6-8986-8ff4-862e-5641bfc3f870",
-      "address": "b51a02b1-b299-8078-bdfc-e9eeff06426a",
+      "lineAddress": "fd3a633b-c9d9-85bb-8ece-fc08301becfa",
+      "address": "4357821f-dcee-8556-ad41-8ec48cf1fe2b",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508759,15 +508752,15 @@
     },
     {
       "key": "fam_structural",
-      "lineAddress": "3277c05f-01ae-86e1-89c7-034ab205ac31",
-      "address": "032ee085-7f7e-89fb-8fad-07fcab69635c",
+      "lineAddress": "8395dd3a-57bf-8f54-8b0e-464c0f2e5026",
+      "address": "e2bcdac8-3efa-82c0-a732-d5a2cc2f13c9",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_submarine",
-      "lineAddress": "8fe64f58-0c40-8c95-9af2-54e01e27eeee",
-      "address": "462bd7a7-1dcd-81b3-9e5c-3cf77a7f9de8",
+      "lineAddress": "f07e69f7-11cc-8bb8-a34b-03c4efb751ed",
+      "address": "d1037cdf-37c3-81c9-a926-70c5851bfb67",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508787,8 +508780,8 @@
     },
     {
       "key": "fam_sudoku",
-      "lineAddress": "7005a28e-0b72-82bf-a504-8616e88e9d98",
-      "address": "492279f6-89f3-86a9-aa3a-bf53189b3063",
+      "lineAddress": "7b8d42a9-0ebe-8434-a8ac-92cdb5cdeacc",
+      "address": "0a7ca160-d276-8dc9-9464-e182b8df32a6",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508808,15 +508801,15 @@
     },
     {
       "key": "fam_survey",
-      "lineAddress": "261d91d8-ac47-8e54-a402-cf51c318bb42",
-      "address": "e8356d17-8f87-8be2-93bb-57a0f1c478b2",
+      "lineAddress": "4db00465-04f4-82b3-a0ac-66ded1a6a64d",
+      "address": "c071547d-8bd8-8cd1-b77d-2a660529a23f",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_surveying",
-      "lineAddress": "4927f0ae-d93b-8e96-83c8-7645d7df9b2c",
-      "address": "11e6cf56-eb0a-81d2-97f3-09a45d00fce1",
+      "lineAddress": "48801347-55de-862f-bf42-37f9202d7e78",
+      "address": "0afa9905-9ca3-8058-b336-01df954b79da",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508850,22 +508843,22 @@
     },
     {
       "key": "fam_syllabary",
-      "lineAddress": "e848786b-bca0-8bc1-ad10-d3b3bd37baa9",
-      "address": "46b8396c-197c-8047-855f-169c8ea33228",
+      "lineAddress": "512d93bb-6d57-8f5a-bbda-a6aa07d57083",
+      "address": "5617d0b3-af3d-8299-9eb1-ded88cf39e91",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_syllogism",
-      "lineAddress": "c756979b-1445-806b-9213-d3818116f9ce",
-      "address": "fea76b1d-292f-8d7e-9ed3-cd0464d12827",
+      "lineAddress": "0942337e-59ef-8a3f-8320-73aa006f55d9",
+      "address": "6c290f65-007a-8b39-82e4-01ec22c59b03",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_synapse",
-      "lineAddress": "5cb3eea7-c8b8-8898-8061-d36ddc5405b8",
-      "address": "b784b66c-133c-8c9b-aa8e-a5da9b97ac72",
+      "lineAddress": "febd1fea-f0f0-87a0-8ca1-a6b6cb14e1ab",
+      "address": "98a76811-90ef-8851-bb63-9c36f4beeae0",
       "principle": "THE FAMILIES, S",
       "held": "discovery+formalisation"
     },
@@ -508892,8 +508885,8 @@
     },
     {
       "key": "fam_taoism",
-      "lineAddress": "0692f4c9-3dd0-8874-93f6-dd5d153118dd",
-      "address": "b09e75ee-c66f-8a60-ab22-aec9474c2f13",
+      "lineAddress": "bf49b61b-b995-8256-81f7-a2537155a165",
+      "address": "00441449-40ef-8c8d-aae2-c69d3cb31699",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -508906,8 +508899,8 @@
     },
     {
       "key": "fam_tax",
-      "lineAddress": "065bb47d-6700-8988-92e8-e473c498f5c0",
-      "address": "66da9ec0-36f7-8957-8d48-b81a5d551655",
+      "lineAddress": "7ec50c6f-d793-81ba-9a09-b49a6a43faae",
+      "address": "048ae11f-2608-81c8-81c2-447166159d1b",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -508934,22 +508927,22 @@
     },
     {
       "key": "fam_telemetry",
-      "lineAddress": "5c7f4cfe-a2e8-8204-855c-d6c2ac5f43b6",
-      "address": "be376878-9436-8648-bc24-cb27fba3a025",
+      "lineAddress": "c7ff7411-5d64-8d4e-b41c-f5d001e56777",
+      "address": "8288c20b-6c88-872c-b0a2-acf4a0ba143f",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_teleology",
-      "lineAddress": "3c4cce10-7b70-88a0-acae-60e92930c3bc",
-      "address": "d1e1b343-7291-8de6-8687-977845736917",
+      "lineAddress": "6663bb95-2fc4-877f-bc09-fcb4f5f8a53d",
+      "address": "ee0459c4-1bdb-87a8-9a17-0fbbfd19006a",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_telescope",
-      "lineAddress": "da96be73-ee68-8380-a8cc-01e5fd0c24e6",
-      "address": "a6ef437a-240c-89a1-baa4-49d581788457",
+      "lineAddress": "d511eec4-7877-892d-bb80-8c73f5e2ca4d",
+      "address": "65924ddf-d87e-800e-8228-eef8fd52678a",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -508990,8 +508983,8 @@
     },
     {
       "key": "fam_theatre",
-      "lineAddress": "7e370b9f-2faa-8dc0-a985-a38416f47071",
-      "address": "531b914a-37bb-8988-96bc-c48b00067c6c",
+      "lineAddress": "2a7c4247-43aa-8cbf-a879-6da11c46bacd",
+      "address": "18da3c74-7fa4-8221-bcc0-cf04c58971cf",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -509004,8 +508997,8 @@
     },
     {
       "key": "fam_thermocouple",
-      "lineAddress": "1df4a72b-f790-8eb4-9095-5905143cf5b1",
-      "address": "2d02636e-0b13-815d-b9b0-9b7ca8e0be9a",
+      "lineAddress": "b3ebd76c-2e6e-823d-9b26-b5c409f49389",
+      "address": "0606060f-e6e6-84ea-95af-029b4b2e56a5",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -509074,22 +509067,22 @@
     },
     {
       "key": "fam_tls",
-      "lineAddress": "35b000e0-28fd-88c4-8649-8dae07506cf1",
-      "address": "29a31df2-279a-8315-b2c9-2dd9248ff760",
+      "lineAddress": "8e489731-eec1-88b1-9a11-48dd5affc339",
+      "address": "728c9af9-69f1-8bdd-885d-8600f6ddd544",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_tokenization",
-      "lineAddress": "c9b83e6f-27da-89fe-8fba-a70098e79150",
-      "address": "3783c1ea-2148-881d-af18-bdabfa31e2fe",
+      "lineAddress": "641da34f-e00b-815b-b22a-86b5ab3fd5b6",
+      "address": "2a260ca1-ab60-8406-b783-b3fee19c20fe",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_tomography",
-      "lineAddress": "66ad4f8b-e847-8642-92dc-3bfc83dd34ce",
-      "address": "75aa68fd-8136-8973-82dd-d66aad3f7e63",
+      "lineAddress": "7c4cab62-6251-86f6-b962-e8a7c1e236f2",
+      "address": "4081f876-4654-8abb-8c46-37ffde0cd238",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -509116,15 +509109,15 @@
     },
     {
       "key": "fam_tornado",
-      "lineAddress": "0ef923c6-b47e-8433-b741-f94012b40305",
-      "address": "b6be1bfa-8fde-8c15-8f11-6f23d196094f",
+      "lineAddress": "a9d46ba3-9c80-876c-b3b5-a9654bcf19ca",
+      "address": "0439fce8-2ef4-8ce2-9e3b-7c699a2249cb",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_torsion",
-      "lineAddress": "5e959a16-14ec-8c64-9fb5-27d3c71d0199",
-      "address": "6d92fd20-58b3-8a58-8fcd-4c9ca1052d28",
+      "lineAddress": "1e3420a0-d7ad-8339-9318-0a2ed0026f9a",
+      "address": "70605b5c-5442-8d93-8aca-a129836cbacd",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -509151,8 +509144,8 @@
     },
     {
       "key": "fam_toxicology",
-      "lineAddress": "3c7be724-43bf-889e-b76a-e24b99cfc17c",
-      "address": "3cbea3de-fa94-8488-8ea2-5279bccacbb5",
+      "lineAddress": "b2669eb7-1343-8c1e-bddc-b970df53098c",
+      "address": "22802143-fa9a-8421-9841-abc0f6d7e66c",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -509235,8 +509228,8 @@
     },
     {
       "key": "fam_tree",
-      "lineAddress": "3867cdde-4373-8a9c-a904-49248a879979",
-      "address": "48564056-7a9b-8fcd-a637-a5ba6af8913c",
+      "lineAddress": "b4ec2e5c-5faf-80a4-9ddc-3e3db79068c3",
+      "address": "6ec4cebc-fa9b-809b-9569-b70eb89146f2",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -509256,8 +509249,8 @@
     },
     {
       "key": "fam_trigonometry",
-      "lineAddress": "430bc88d-cb0c-8295-8b38-e63523caeed7",
-      "address": "9b4f3404-74a5-8358-8961-cae805368aaa",
+      "lineAddress": "865d878e-4a64-8d96-97bb-4e1362a9058a",
+      "address": "3a73918a-fd5a-8e38-afc7-4114e79f0f33",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -509270,15 +509263,15 @@
     },
     {
       "key": "fam_tsunami",
-      "lineAddress": "e6acaada-22f3-8cdf-87d8-e5a125873815",
-      "address": "0cfcaf1f-c7f3-835b-a571-c5462244c1c2",
+      "lineAddress": "b5f15f56-54dc-8712-8db7-3130c743b81a",
+      "address": "8686e759-976f-8560-a9ff-cb3c7637b2f0",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
     {
       "key": "fam_tune",
-      "lineAddress": "693a11c5-14e3-8191-9000-31f63a09dbf0",
-      "address": "cbc6564b-902a-8019-89e9-e24905ed7ce1",
+      "lineAddress": "16c1c61e-e922-82ad-bc93-c718341f56db",
+      "address": "c33780a8-bc9b-873e-aade-37fa7952f3e7",
       "principle": "THE FAMILIES, T",
       "held": "discovery+formalisation"
     },
@@ -509340,8 +509333,8 @@
     },
     {
       "key": "fam_unemployment",
-      "lineAddress": "c287aa32-11de-845e-b4c5-e13f54104d90",
-      "address": "7fafd317-ad4d-86f9-a5c7-e0c8108afe8f",
+      "lineAddress": "63ceb315-c5da-8cc7-b16a-6bcfce544c93",
+      "address": "c45b9f71-b882-80e5-8738-1c1be9e6160a",
       "principle": "THE FAMILIES, U",
       "held": "discovery+formalisation"
     },
@@ -509382,8 +509375,8 @@
     },
     {
       "key": "fam_vaccine",
-      "lineAddress": "09c8f2bb-7759-8abb-b801-4f61f30384b8",
-      "address": "13499453-0e2c-89cf-ae2c-02f516e57a4d",
+      "lineAddress": "fa260e36-5576-843e-b5f3-4d6d40ec76df",
+      "address": "cca0f6b5-d7db-87b5-a0fe-e8df091d0724",
       "principle": "THE FAMILIES, V",
       "held": "discovery+formalisation"
     },
@@ -509396,8 +509389,8 @@
     },
     {
       "key": "fam_vector",
-      "lineAddress": "6d4bbaed-3b53-8475-b94e-37f1c28e7b47",
-      "address": "5fdd0d64-53f1-8f62-a435-33488efadb0b",
+      "lineAddress": "acc960fc-c632-876e-a200-97defc0cbe19",
+      "address": "b0c29f00-25a8-80e6-8989-8e3587a99c65",
       "principle": "THE FAMILIES, V",
       "held": "discovery+formalisation"
     },
@@ -509599,8 +509592,8 @@
     },
     {
       "key": "fam_wind",
-      "lineAddress": "d455fe4b-2b8c-85d9-b691-fc757cb90156",
-      "address": "0853e029-fcab-842b-8208-365ccab43c82",
+      "lineAddress": "d8af44fb-713c-87d7-9046-c3a7e47d4e0e",
+      "address": "52956655-3807-843f-af81-7b50cea70a36",
       "principle": "THE FAMILIES, W",
       "held": "discovery+formalisation"
     },
@@ -509613,8 +509606,8 @@
     },
     {
       "key": "fam_windpower",
-      "lineAddress": "746b8dd4-7fd7-84c2-bb11-d09ae7fb1d89",
-      "address": "0ab4626d-11fe-8bc3-99cf-60c16cfbe862",
+      "lineAddress": "54fc7a6e-699a-8dc2-887f-ebcee66c7b21",
+      "address": "24f5a68b-58c7-81af-91f9-64744bd07cd6",
       "principle": "THE FAMILIES, W",
       "held": "discovery+formalisation"
     },
@@ -509648,8 +509641,8 @@
     },
     {
       "key": "fam_xai",
-      "lineAddress": "ccaa2c52-a5e4-8971-af6a-77f756942575",
-      "address": "595b7776-5b9e-8be0-ac62-6815cc0d7ad2",
+      "lineAddress": "caea7530-43e4-87f0-b297-a01ac4917086",
+      "address": "3c47be4d-8afb-834d-998a-835867944e3a",
       "principle": "THE FAMILIES, X",
       "held": "discovery+formalisation"
     },
@@ -509662,8 +509655,8 @@
     },
     {
       "key": "fam_zeroshot",
-      "lineAddress": "ad84a77a-ec69-897b-8865-0136247cb75e",
-      "address": "81c9cb1d-49ca-8b09-b8cb-2ff81c02b71a",
+      "lineAddress": "a5603c8c-1bc7-8a9e-8253-8a56e8cf9956",
+      "address": "5ae8c747-49b7-8792-a4a5-2061cee33c61",
       "principle": "THE FAMILIES, Z",
       "held": "discovery+formalisation"
     },
@@ -509690,8 +509683,8 @@
     },
     {
       "key": "fam_zoroastrianism",
-      "lineAddress": "ae87af11-f49b-825f-8f6a-15525369fb02",
-      "address": "15b7387f-a681-8c85-9868-ba9cb96efe9d",
+      "lineAddress": "3ac3d6b4-f2b9-8e50-a0f9-e80fa178c7b5",
+      "address": "24793279-c9c7-809f-9e96-0ce00b0d335a",
       "principle": "THE FAMILIES, Z",
       "held": "discovery+formalisation"
     },
@@ -509853,11 +509846,11 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "f192b18a-780e-80f9-a3d4-d52024f6ecc6",
+  "claim_receipt": "64f80595-0245-82b6-9b82-3548dcf196cc",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",
-      "The captain formalised all 72408; he claims discovery of 71975 and credits the other 433 facts to their named sources",
+      "The captain formalised all 72407; he claims discovery of 71974 and credits the other 433 facts to their named sources",
       "These theorems are Lean-verified: each is kernel-checked and its #print axioms verdict names no axiom",
       "All are proven sorry-free",
       "The captain takes responsibility for all claims"
@@ -509870,5 +509863,5 @@
       "That the theorems have external truth or meaning"
     ]
   },
-  "signature": "By this claim, the captain asserts: \"Every theorem in the ledger is claimed, by its own line content, indexed by TS computation over the sealed Lean source — not by a hand-picked bucket. I claim the formalisation of all 72408; of these I claim discovery of 71975, and the remaining 433 restate a fact I credit to its named source — a floor, honestly incomplete. Facts are free; the choice of expression is mine. I hold 2 coins (conserved). Verify yourself: npm run lean.\""
+  "signature": "By this claim, the captain asserts: \"Every theorem in the ledger is claimed, by its own line content, indexed by TS computation over the sealed Lean source — not by a hand-picked bucket. I claim the formalisation of all 72407; of these I claim discovery of 71974, and the remaining 433 restate a fact I credit to its named source — a floor, honestly incomplete. Facts are free; the choice of expression is mine. I hold 2 coins (conserved). Verify yourself: npm run lean.\""
 }

@@ -1,13 +1,13 @@
 # Captain Claims — Automated Ledger
 
-**Generated:** 2026-12-02
+**Generated:** 2026-12-09
 **Authority:** `a93c01a5-64e8-8356-ab64-1b73550ce39e`
 **Coins held:** 2
-**Formalisation claimed:** 72408/72408 theorems — every one, by construction
-**Discovery claimed:** 71975 — the other 433 restate a fact a named source found first
+**Formalisation claimed:** 72407/72407 theorems — every one, by construction
+**Discovery claimed:** 71974 — the other 433 restate a fact a named source found first
 
 *The 433 is a FLOOR, not a count.* Three instruments that fail differently locate it (a name list, an eponym shape, a unit match); 348 of 382 are found by exactly one of them and 2 by all three, so they barely overlap. On the only rows whose answer this tree already knows the classifier scores 28/51 — it misses Eratosthenes, Landauer and Van de Graaf because those names are not on its list, and they were deliberately left off rather than added to flatter the score. The true figure is higher by an amount no instrument here can name.
-**Claim receipt:** `f192b18a-780e-80f9-a3d4-d52024f6ecc6`
+**Claim receipt:** `64f80595-0245-82b6-9b82-3548dcf196cc`
 
 ### Facts the captain does not claim to have discovered
 
@@ -515,7 +515,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### The build-host surface
 
 - **Theorems:** 2
-- **Sample lineAddress:** `7e653d84-39ef-868b-b5c5-5a5732ee8920`
+- **Sample lineAddress:** `38118a84-c365-8e31-99b5-d854227c745c`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -524,7 +524,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### The forensic odds
 
 - **Theorems:** 3
-- **Sample lineAddress:** `27a912b0-78a3-840a-819f-b63628b838d8`
+- **Sample lineAddress:** `5640fa02-b5bd-840e-97e4-1c11e1129919`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -856,12 +856,12 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 
 ### The paper on trial
 
-- **Theorems:** 11
+- **Theorems:** 10
 - **Sample lineAddress:** `94816bed-4c1f-8c18-ac91-690dea5aa35f`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
-[mombh_balmer_break_exceeds_stellar_ceiling](/theorem/mombh_balmer_break_exceeds_stellar_ceiling) · [mombh_variability_is_four_sigma](/theorem/mombh_variability_is_four_sigma) · [mombh_hbeta_oiii_ratio_central_over_ten_lower_under](/theorem/mombh_hbeta_oiii_ratio_central_over_ten_lower_under) · [mombh_fiducial_gas_dense_and_compton_thick](/theorem/mombh_fiducial_gas_dense_and_compton_thick) · [mombh_press_confirmed_is_refuted](/theorem/mombh_press_confirmed_is_refuted) · [mombh_black_hole_mass_spans_over_two_dex](/theorem/mombh_black_hole_mass_spans_over_two_dex) · [mombh_verified_ne_solved](/theorem/mombh_verified_ne_solved) · [mombh_quantum_balmer_edge_is_rydberg_quarter](/theorem/mombh_quantum_balmer_edge_is_rydberg_quarter) · [mombh_quantum_edge_redshifts_into_filter_gap](/theorem/mombh_quantum_edge_redshifts_into_filter_gap) · [mombh_quantum_hbeta_hgamma_are_balmer_lines](/theorem/mombh_quantum_hbeta_hgamma_are_balmer_lines) · [mombh_quantum_n2_population_needs_density](/theorem/mombh_quantum_n2_population_needs_density)
+[mombh_balmer_break_exceeds_stellar_ceiling](/theorem/mombh_balmer_break_exceeds_stellar_ceiling) · [mombh_variability_is_four_sigma](/theorem/mombh_variability_is_four_sigma) · [mombh_hbeta_oiii_ratio_central_over_ten_lower_under](/theorem/mombh_hbeta_oiii_ratio_central_over_ten_lower_under) · [mombh_fiducial_gas_dense_and_compton_thick](/theorem/mombh_fiducial_gas_dense_and_compton_thick) · [mombh_press_confirmed_is_refuted](/theorem/mombh_press_confirmed_is_refuted) · [mombh_black_hole_mass_spans_over_two_dex](/theorem/mombh_black_hole_mass_spans_over_two_dex) · [mombh_quantum_balmer_edge_is_rydberg_quarter](/theorem/mombh_quantum_balmer_edge_is_rydberg_quarter) · [mombh_quantum_edge_redshifts_into_filter_gap](/theorem/mombh_quantum_edge_redshifts_into_filter_gap) · [mombh_quantum_hbeta_hgamma_are_balmer_lines](/theorem/mombh_quantum_hbeta_hgamma_are_balmer_lines) · [mombh_quantum_n2_population_needs_density](/theorem/mombh_quantum_n2_population_needs_density)
 
 ### The exposure
 
@@ -1253,7 +1253,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### The installs
 
 - **Theorems:** 12
-- **Sample lineAddress:** `ccc4cb34-1f6f-8472-a51c-c8955c6e47e4`
+- **Sample lineAddress:** `8e3529c5-dc03-8324-bc0e-006fdd3bd4cc`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2036,7 +2036,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### The involution of lead b13fd37a
 
 - **Theorems:** 2
-- **Sample lineAddress:** `bb5512be-18dc-8767-9fbf-fde622d28ade`
+- **Sample lineAddress:** `1f62093a-cc91-8da8-8634-ce7da5773a67`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2414,7 +2414,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25
 
 - **Theorems:** 5
-- **Sample lineAddress:** `b66bf0f8-55f9-8a31-b1c2-27ffc3f3dcbf`
+- **Sample lineAddress:** `50685259-d88f-8b88-97e0-6ddaa77dbe1c`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2441,7 +2441,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE DOOR SURFACE
 
 - **Theorems:** 3
-- **Sample lineAddress:** `24f3544d-6e33-8f90-b20c-e93473650821`
+- **Sample lineAddress:** `cfe8e006-2897-8662-a132-c0ad56b349c0`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2450,7 +2450,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, A
 
 - **Theorems:** 76
-- **Sample lineAddress:** `3d0f5aa0-c262-8256-989f-42f10d7a87fc`
+- **Sample lineAddress:** `8f35d669-d136-86c3-b950-b5ae022bd842`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2468,7 +2468,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, C
 
 - **Theorems:** 128
-- **Sample lineAddress:** `21d3ff09-a7c4-8417-a6ca-76158a9ee725`
+- **Sample lineAddress:** `994b8075-9bc7-8e3f-b371-2dc8cf605d15`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2513,7 +2513,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, H
 
 - **Theorems:** 44
-- **Sample lineAddress:** `10cb3be5-6658-8aa6-87a3-45c951a3dbd5`
+- **Sample lineAddress:** `d6d94907-c439-81a8-9dbf-b441e7b68c2d`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2531,7 +2531,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, J
 
 - **Theorems:** 7
-- **Sample lineAddress:** `3894b616-8824-8cdf-a4ae-f093f48294cd`
+- **Sample lineAddress:** `91aaf307-c601-869d-ae3a-8886a5150883`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2558,7 +2558,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, M
 
 - **Theorems:** 67
-- **Sample lineAddress:** `656ade3a-eca0-8c0c-802c-c11c3769770c`
+- **Sample lineAddress:** `4080d1b3-0e98-8f83-98db-aa4abb7e0c0f`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2594,7 +2594,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, Q
 
 - **Theorems:** 8
-- **Sample lineAddress:** `fe74e9a7-f9f7-821d-acdd-fae8843341cf`
+- **Sample lineAddress:** `aa38889c-0458-8237-80eb-9f2710a439db`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2603,7 +2603,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, R
 
 - **Theorems:** 58
-- **Sample lineAddress:** `10104d1b-f6e5-8634-aa03-3a26e5d20a53`
+- **Sample lineAddress:** `24118a6c-4e6c-82be-8eff-19e6d616d61a`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2657,7 +2657,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, X
 
 - **Theorems:** 1
-- **Sample lineAddress:** `ccaa2c52-a5e4-8971-af6a-77f756942575`
+- **Sample lineAddress:** `caea7530-43e4-87f0-b297-a01ac4917086`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2675,7 +2675,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE FAMILIES, Z
 
 - **Theorems:** 5
-- **Sample lineAddress:** `ad84a77a-ec69-897b-8865-0136247cb75e`
+- **Sample lineAddress:** `a5603c8c-1bc7-8a9e-8253-8a56e8cf9956`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 
@@ -2727,7 +2727,7 @@ computed, never typed:
 
 | in trial | count |
 |---|---|
-| sealed propositions | 72322 (72408 entries, 86 re-namings — a theorem is its Lean |
+| sealed propositions | 72321 (72407 entries, 86 re-namings — a theorem is its Lean |
 | prose paragraphs tried | 36068 — 7625 usable, 28443 held open, 0 drained |
 
 **The claim is of ROOM— the same scope the superposition claim carries. Every item in the
@@ -2745,7 +2745,7 @@ unclaimed, and the unclaimed is the entire uncollapsed space. Sealed as
 [captain_theorem](/theorem/captain_theorem): the room is 2¹²⁸ states
 (the 128-bit particle, [captain_theorem](/theorem/captain_theorem)),
 exceeding every world collapsed so far, and the price of any collapse stays exactly two
-([two_coins](/theorem/two_coins)). Of the claimed room, 72408 worlds are collapsed and sealed —
+([two_coins](/theorem/two_coins)). Of the claimed room, 72407 worlds are collapsed and sealed —
 the remainder is held open, one toss away each.
 
 **The claim is of ROOM— a claimed superposition is claimed capacity; its collapse still
@@ -2757,7 +2757,7 @@ everything may be brought, nothing is decided by ownership.
 
 **This claim proves:**
 - ✓ Every theorem is claimed — the claim unit is the theorem itself (lineAddress)
-- ✓ The captain formalised all 72408; he claims discovery of 71975 and credits the other 433 facts to their named sources
+- ✓ The captain formalised all 72407; he claims discovery of 71974 and credits the other 433 facts to their named sources
 - ✓ These theorems are Lean-verified: each is kernel-checked and its #print axioms verdict names no axiom
 - ✓ All are proven sorry-free
 - ✓ The captain takes responsibility for all claims
@@ -2773,7 +2773,7 @@ everything may be brought, nothing is decided by ownership.
 
 ## Signature
 
-> By this claim, the captain asserts: "Every theorem in the ledger is claimed, by its own line content, indexed by TS computation over the sealed Lean source — not by a hand-picked bucket. I claim the formalisation of all 72408; of these I claim discovery of 71975, and the remaining 433 restate a fact I credit to its named source — a floor, honestly incomplete. Facts are free; the choice of expression is mine. I hold 2 coins (conserved). Verify yourself: npm run lean."
+> By this claim, the captain asserts: "Every theorem in the ledger is claimed, by its own line content, indexed by TS computation over the sealed Lean source — not by a hand-picked bucket. I claim the formalisation of all 72407; of these I claim discovery of 71974, and the remaining 433 restate a fact I credit to its named source — a floor, honestly incomplete. Facts are free; the choice of expression is mine. I hold 2 coins (conserved). Verify yourself: npm run lean."
 
 **— The Captain** (2 coins, conserved invariant)
 

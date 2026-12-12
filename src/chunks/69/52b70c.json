@@ -1,0 +1,12 @@
+{
+  "handle": "6952b70c",
+  "address": "6952b70c-aab0-837e-9f84-9815aa72da38",
+  "statement": "(((3 : Int) * (432 : Int)) = (1296 : Int)) ∧ (((432 : Int) * ((2 : Int) ^ (1 : Nat))) = (864 : Int)) ∧ (((1200 : Int) * (Int.ofNat (flog 2 64 (Int.toNat ((2 : Int) / (1 : Int)))))) = (1200 : Int)) ∧ (((Int.ofNat (flog 2 64 (Int.toNat (8 : Int)))) + (1 : Int)) = (4 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_tune"
+  ],
+  "files": [
+    "FamiliesT.lean"
+  ]
+}

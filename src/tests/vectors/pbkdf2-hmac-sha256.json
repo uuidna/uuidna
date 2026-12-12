@@ -1,0 +1,66 @@
+{
+  "category": {
+    "slug": "kdf",
+    "title": "Key derivation function"
+  },
+  "product": {
+    "slug": "pbkdf2-hmac-sha256",
+    "title": "PBKDF2-HMAC-SHA256",
+    "enableVariants": true,
+    "variantTypes": [
+      "source",
+      "case"
+    ],
+    "lean": "Pbkdf2HmacSha256"
+  },
+  "variants": [
+    {
+      "options": {
+        "source": "RFC 8018",
+        "case": "c=1 dk=32"
+      },
+      "input": {
+        "password": "70617373776f7264",
+        "salt": "73616c74",
+        "iterations": "00000001"
+      },
+      "output": "120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b"
+    },
+    {
+      "options": {
+        "source": "RFC 8018",
+        "case": "c=2 dk=32"
+      },
+      "input": {
+        "password": "70617373776f7264",
+        "salt": "73616c74",
+        "iterations": "00000002"
+      },
+      "output": "ae4d0c95af6b46d32d0adff928f06dd02a303f8ef3c251dfd6e2d85a95474c43"
+    },
+    {
+      "options": {
+        "source": "RFC 8018",
+        "case": "c=4096 dk=32"
+      },
+      "input": {
+        "password": "70617373776f7264",
+        "salt": "73616c74",
+        "iterations": "00001000"
+      },
+      "output": "c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a"
+    },
+    {
+      "options": {
+        "source": "RFC 8018",
+        "case": "c=4096 dk=40 multi-block"
+      },
+      "input": {
+        "password": "70617373776f726450415353574f524470617373776f7264",
+        "salt": "73616c7453414c5473616c7453414c5473616c7453414c5473616c7453414c5473616c74",
+        "iterations": "00001000"
+      },
+      "output": "348c89dbcbd32b2f32d814b8116e84cf2b17347ebc1800181c4e2a1fb8dd53e1c635518c7dac47e9"
+    }
+  ]
+}

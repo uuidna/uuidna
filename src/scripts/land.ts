@@ -10,18 +10,50 @@
 // holder is an ancestor pid of the acquirer; pid liveness alone is unsound to RECYCLING, so the lock also
 // stores the holder's command name and start time, both re-checked). NOTHING here bypasses the gate:
 // --no-verify does not appear in this file, and an untaught denial is the loop's honest end, not an obstacle.
+//
+// AND THE CHAIN RUNS IT, NOT A HAND (the captain, 2026-12-08: "push comes after deploy via hook and not manually",
+// beside "always deploy green before commit and push. always!!!"; issue #22). A commit's post-commit hook starts the
+// chain (scripts/chain.ts), and the chain runs land with UUIDNA_CHAIN set; pre-push refuses any push without it, so a
+// land typed at a prompt would walk a whole mint only to be refused at the end, and it is refused here first instead.
+// It lands the CURRENT BRANCH by SHA: main is pushed, read back, deposited, waited on at the forge and released, as
+// before; any other branch is pushed, read back and deposited, and the chain opens its pull request. Before the push
+// it asks the deploy receipt for HEAD's tree, and earns it with a local deploy when there is none.
 import { execSync } from 'node:child_process'
 import { ROOT, DRAIN_PATHS, inFlightFiles } from './api.js'
 import { existsSync, mkdtempSync, symlinkSync, copyFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { acquire, awaitAcquire, release, LOCK_PATH, working } from './one-writer.js'
+import { CHAIN_ENV } from '../hook-chain.js'
+import { recordExit } from './exit-out.js'
 
 const ROUNDS = 4   // bounded: more than the worst day needed once every cure is taught; never a spin loop
 
 const run = (cmd: string): { ok: boolean; out: string } => {
   try { return { ok: true, out: execSync(cmd, { cwd: ROOT, encoding: 'utf8', stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 }) } }
   catch (e) { const err = e as { stdout?: string; stderr?: string }; return { ok: false, out: (err.stdout ?? '') + (err.stderr ?? '') } }
+}
+
+if (!process.env[CHAIN_ENV]) {
+  console.error('✗ land — a push comes from the hook chain, never by hand (the captain, 2026-12-08: "push comes after deploy via hook and not manually"). Nothing was healed, committed or pushed.\n  next: node dist/scripts/chain.js start   # what post-commit runs: deploy → land → pull request')
+  process.exit(1)
+}
+// EVERY EXIT PASSES ITS METADATA TO THE NEXT COMMAND (the captain, 2026-12-08). The chain hands land a path in
+// UUIDNA_EXIT_OUT (src/exit-record.ts), and whichever exit land takes writes there how far it got, the branch, the tree
+// it pushed and the commit it pushed (src/hook-chain.ts landExitOf reads it). open-pr and ship act on that commit,
+// never on HEAD, which a neighbour may have moved by then.
+const EXIT = recordExit('land', { stage: 'start', branch: '' } as { stage: string; branch: string; pushed?: string; tree?: string })
+// THE BRANCH THIS LANDING SENDS, named once: the chain lands whatever branch the commit was made on
+const BRANCH = run('git rev-parse --abbrev-ref HEAD').out.trim()
+EXIT.branch = BRANCH
+if (!BRANCH || BRANCH === 'HEAD') {
+  console.error('✗ land — HEAD is detached; there is no branch to land. Nothing was healed, committed or pushed.')
+  process.exit(1)
+}
+// the name rides in shell commands below, and git allows `$`, `;` and backticks in a branch name, so only plain names land
+if (!/^[A-Za-z0-9._/-]+$/.test(BRANCH)) {
+  console.error(`✗ land — the branch name ${JSON.stringify(BRANCH)} holds characters a shell would read; rename the branch. Nothing was pushed.`)
+  process.exit(1)
 }
 
 // the taught cures for gate denials, MOST SPECIFIC FIRST (develop's own law: first match wins, and a cure
@@ -63,6 +95,7 @@ const CURES: { name: string; when: RegExp; cmd: string }[] = [
 // is the LOCK'S own (awaitAcquire), not a shell re-written here: that is the eighth hand-copy this law exists
 // to stop, and delegating inherits reentrancy, stale reclaim and atomicity instead of re-implementing them.
 // `--no-wait` keeps the old refusal for a caller that would rather be told.
+EXIT.stage = 'lock'
 const gate = process.argv.includes('--no-wait')
   ? acquire('land', process.pid)
   : awaitAcquire('land', process.pid, LOCK_PATH, (h) =>
@@ -94,6 +127,7 @@ const pathspec = (): string => (drainOnly ? ' -- gate-receipt.json ' + drainPath
 
 for (let round = 1; round <= ROUNDS; round++) {
   console.log(`\nland — round ${round}/${ROUNDS}: verify the seal, then push …`)
+  EXIT.stage = 'heal'
   const coveredAtStart = run('node dist/scripts/gate-receipt.js --verify')
   if (!coveredAtStart.ok) {
     // PUSH-PATH VERIFY (verify_beats_recompute_by_magnitudes; fuse-two-coins): seal moved means remint over a
@@ -152,6 +186,7 @@ for (let round = 1; round <= ROUNDS; round++) {
   // It is the tree's own recurring defect, and the most dangerous variant: a green report over an ABSENT action.
   // Nothing failed. No output was wrong. The only way to see it was to ask git what HEAD actually was, which is
   // why the verification below asks that and does not trust the exit code of anything.
+  EXIT.stage = 'commit'
   const dirty = run(drainOnly ? 'git status --porcelain -- gate-receipt.json ' + drainPaths().map((p) => JSON.stringify(p)).join(' ') : 'git status --porcelain').out.trim()
   if (dirty) {
     stage()
@@ -180,6 +215,7 @@ for (let round = 1; round <= ROUNDS; round++) {
   // BEFORE the worktree and the worktree is opened at that name, so a neighbour's commit cannot change what was proven.
   let pinned = ''
   if (!covered.ok) {
+    EXIT.stage = 'mint'
     pinned = run('git rev-parse HEAD').out.trim()
     console.log(`\nland — HEAD moved past its receipt; earning a new one over a clean worktree of ${pinned.slice(0, 8)} before the push …`)
     const wt = mkdtempSync(join(tmpdir(), 'uuidna-land-'))
@@ -249,18 +285,37 @@ for (let round = 1; round <= ROUNDS; round++) {
   }
 
   const before = run('git rev-parse HEAD').out.trim()
+  // PUSH COMES AFTER DEPLOY (issue #22). The tree this push sends holds a green local deploy receipt, or earns one now;
+  // a red local deploy ends the landing here, before anything leaves the machine. pre-commit left the receipt for a
+  // tree this landing committed, so the usual answer is the O(1) read; pre-push asks the same receipt again.
+  // The chain hands land the tree its deploy step proved and that tree's receipt (UUIDNA_CHAIN_TREE, UUIDNA_CHAIN_RECEIPT):
+  // when the tree to push is that tree, the receipt it names is read, not asked for again; a tree this landing changed
+  // by its own commits is asked of the receipts, and deployed now if it holds none.
+  EXIT.stage = 'deploy'
+  const tree = run(`git rev-parse ${before}^{tree}`).out.trim()
+  EXIT.tree = tree
+  const handed = process.env.UUIDNA_CHAIN_RECEIPT
+  const deployed = tree === process.env.UUIDNA_CHAIN_TREE && handed && existsSync(join(ROOT, handed))
+    ? { ok: true, out: `land — tree ${tree.slice(0, 12)} is the tree the chain deployed green (${handed}), handed on by its deploy step` }
+    : run(`node dist/scripts/chain.js deployed --tree ${tree}`)
+  console.log(deployed.out.trim())
+  if (!deployed.ok) {
+    console.error(`✗ land — tree ${tree.slice(0, 12)} of ${before.slice(0, 8)} holds no green local deploy, so nothing is pushed (always deploy green before commit and push).`)
+    process.exit(1)
+  }
   // BY NAME, NEVER BY REF. `git push origin main` sends whatever `main` points at when git reads it, which is not
   // necessarily the commit two lines above certified — and then the remote check below compared origin/main against a
   // SHA that was never sent and printed "NOTHING LANDED" after a push that had in fact succeeded. Pushing
-  // `<sha>:main` sends exactly the bytes the receipt covers; a neighbour's later commits are simply not in this
+  // `<sha>:<branch>` sends exactly the bytes the receipt covers; a neighbour's later commits are simply not in this
   // landing, and they land in the next one.
-  const push = run(`git push origin ${before}:main`)
+  EXIT.stage = 'push'
+  const push = run(`git push origin ${before}:refs/heads/${BRANCH}`)
   if (push.ok) {
     // VERIFY THE REMOTE MOVED, because "Everything up-to-date" is also a success. The push is only a landing if
-    // origin/main now holds this commit — asked of git, never inferred from an exit code.
-    const remote = run('git rev-parse origin/main').out.trim()
+    // origin/<branch> now holds this commit — asked of git, never inferred from an exit code.
+    const remote = run(`git rev-parse origin/${BRANCH}`).out.trim()
     if (remote !== before) {
-      console.error(`✗ land — push reported success but origin/main is ${remote.slice(0, 8)}, not ${before.slice(0, 8)}. NOTHING LANDED.`)
+      console.error(`✗ land — push reported success but origin/${BRANCH} is ${remote.slice(0, 8)}, not ${before.slice(0, 8)}. NOTHING LANDED.`)
       process.exit(1)
     }
     // AND THE FORGE IS ASKED, because the court that just passed ran BEFORE the push and is structurally unable
@@ -268,7 +323,9 @@ for (let round = 1; round <= ROUNDS; round++) {
     // sessions and a full day, every one of them under a green local gate, and nobody was blocked. A landing is
     // not complete because the remote moved; it is complete when the forge agrees. DEPLOYMENTS MUST SUCCEED:
     // forge refuse exits non-zero (incomplete landing, even though the commit is public).
-    console.log(`✓ land — pushed on round ${round}: origin/main is now ${before.slice(0, 8)}.`)
+    EXIT.pushed = before
+    EXIT.stage = 'deposit'
+    console.log(`✓ land — pushed on round ${round}: origin/${BRANCH} is now ${before.slice(0, 8)}.`)
     // THE PROOF GOES WHERE PROOFS LIVE: deposit the receipt's covers on qpu.uuidna.com under this commit.
     const deposited = run(`node dist/scripts/receipt-deposit.js ${before}`)
     console.log(deposited.out.trim())
@@ -276,6 +333,14 @@ for (let round = 1; round <= ROUNDS; round++) {
       console.error('✗ land — receipt-deposit failed after push; deployments must succeed — cure the deposit.')
       process.exit(1)
     }
+    // A BRANCH IS LANDED WHEN ITS REMOTE HOLDS THE PROVEN COMMIT: the forge's checks run on its pull request, which
+    // the chain opens next, and nothing is released from a branch. Main goes on to the forge and the release.
+    if (BRANCH !== 'main') {
+      console.log(`✓ land — ${BRANCH} is landed on origin; the chain opens its pull request, and main is reached only through it.`)
+      EXIT.stage = 'landed'
+      process.exit(0)
+    }
+    EXIT.stage = 'forge'
     const forge = run(`node dist/scripts/post-push.js ${before} --wait`)
     console.log(forge.out.trim() || forge.out)
     if (!forge.ok) {
@@ -287,7 +352,9 @@ for (let round = 1; round <= ROUNDS; round++) {
     // minted"). release.js skips its own land (HEAD is no longer ahead), asks the forge, and cuts the release only when
     // its gates pass: release-cut runs the leads gate first, so an open lead refuses here and nothing is tagged or
     // minted. Its verdict is printed; a refused release does not rewrite the landing (DOI ≠ deploy).
+    EXIT.stage = 'release'
     const released = run('node dist/scripts/release.js')
+    EXIT.stage = released.ok ? 'released' : 'landed'
     console.log(released.out.trim())
     console.log(released.ok
       ? '✓ land → release — released; the tag mints the DOI'
@@ -317,8 +384,10 @@ for (let round = 1; round <= ROUNDS; round++) {
     process.exit(1)
   }
   console.log(`· land — gate denied; taught cure applies: ${cure.name} → ${cure.cmd}`)
+  EXIT.stage = `cure: ${cure.name}`
   const cured = run(cure.cmd)
   if (!cured.ok) { console.error(`✗ land — the cure itself failed (${cure.name}); a human decides here.`); process.exit(1) }
 }
+EXIT.stage = 'rounds spent'
 console.error(`✗ land — ${ROUNDS} rounds spent without a landing; the tree is healthy but the gate keeps moving. A human decides here (and the round log above is the evidence for the next fold).`)
 process.exit(1)

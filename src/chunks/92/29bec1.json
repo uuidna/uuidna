@@ -1,0 +1,12 @@
+{
+  "handle": "9229bec1",
+  "address": "9229bec1-f501-8e7f-90b2-815ceeb8c4d9",
+  "statement": "(((10 : Int) * (64 : Int)) = (640 : Int)) ∧ (((10 : Int) * (5 : Int)) = (50 : Int)) ∧ (((8 : Int) * (2 : Int)) = (16 : Int)) ∧ (((100 : Int) * (10 : Int)) = (1000 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (3 : Int))) = (7 : Int)) ∧ ((fmax (0 : Int) ((3 : Int) - (5 : Int))) = (0 : Int)) ∧ (((8 : Int) * (10 : Int)) = (80 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ (((10 : Int) / (5 : Int)) = (2 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_zeroshot"
+  ],
+  "files": [
+    "FamiliesZ.lean"
+  ]
+}

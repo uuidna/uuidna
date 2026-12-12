@@ -1,0 +1,12 @@
+{
+  "handle": "f971a905",
+  "address": "f971a905-f6fa-88cb-b6a6-98a453abd303",
+  "statement": "(((12 : Int) * (3 : Int)) = (36 : Int)) ∧ ((((10 : Int) * (60 : Int)) / (60 : Int)) = (10 : Int)) ∧ (((360 : Int) / (12 : Int)) = (30 : Int)) ∧ (((360 : Int) / (30 : Int)) = (12 : Int)) ∧ (((3 : Int) * (4 : Int)) = (12 : Int)) ∧ (((100 : Int) + (36 : Int)) = (136 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_deadreckoning"
+  ],
+  "files": [
+    "FamiliesD.lean"
+  ]
+}

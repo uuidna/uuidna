@@ -38,6 +38,7 @@
 import { KNOWN_DEFS, KNOWN_ARITY, KNOWN_BIG_DEFS, simpleDefs } from '../wing-defs.js'
 import { theorems } from '../theorems/index.js'
 import { merkleGravity } from '../gravity/index.js'
+import { UUID_HEXBITS } from '../hexbit/index.js'
 import {
   BFS_ORDER, BOOT_PAGE_COUNT, INSTALL_EDGE_PAIRS, INSTALL_MEANINGS, INSTALL_NAMES, INSTALL_ROUTES,
   INV_ORDER, modelContextRows, modelTransientRows, modelUuidCountRows,
@@ -550,7 +551,7 @@ const compFn = (f: number, g: number): number => ((avFn(f) * avFn(g)) % 9) * 9 +
 const toNatLst = (xs: readonly number[]): Lst => lst(xs.map((n) => n))
 const toStrLst = (xs: readonly string[]): Lst => lst(xs.slice())
 const INSTALL_EDGES: Val[] = INSTALL_EDGE_PAIRS.map(([a, b]) => pair(a, b))
-const BOOT_PAGES: Val[] = Array.from({ length: BOOT_PAGE_COUNT }, () => lst(Array(32).fill(0)))
+const BOOT_PAGES: Val[] = Array.from({ length: BOOT_PAGE_COUNT }, () => lst(Array(UUID_HEXBITS).fill(0)))
 const ROOTFS_NIBBLES: Val[] = Array(ROOTFS_NIBBLE_COUNT).fill(0)
 const RELEASE_ADDRESS: Val[] = Array(RELEASE_ADDRESS_COUNT).fill(0)
 // DEFERRED FOR THE SAME CYCLE the tables file names: this module is itself inside it (quantum/models →

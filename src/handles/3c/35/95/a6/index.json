@@ -1,0 +1,12 @@
+{
+  "handle": "3c3595a6",
+  "address": "3c3595a6-9e1f-838c-8e40-61531bc22e44",
+  "kind": "chunk",
+  "keys": [
+    "three_kinds_partition_the_store"
+  ],
+  "statement": "72321 + 484 + 293 = 73098",
+  "files": [
+    "Crosslink.lean"
+  ]
+}

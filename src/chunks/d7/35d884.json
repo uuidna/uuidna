@@ -1,0 +1,12 @@
+{
+  "handle": "d735d884",
+  "address": "d735d884-7080-8355-a661-205705473887",
+  "statement": "(((5 : Int) * (200 : Int)) = (1000 : Int)) ∧ ((((18 : Int) * (100 : Int)) / (24 : Int)) = (75 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((4 : Int) + (2 : Int)) = (6 : Int)) ∧ (((10 : Int) * (5 : Int)) = (50 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2000 : Int) * (3 : Int)) = (6000 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_jewelry"
+  ],
+  "files": [
+    "FamiliesJ.lean"
+  ]
+}

@@ -47,7 +47,9 @@ const EXEMPT: Record<string, string> = {
 // mention without a runner is the same use/mention collision the first cut already named.
 const RUNNER = /(?:execSync|spawnSync|execFileSync|execFile|spawn|\brun)\s*\(\s*/
 const PUSH = new RegExp(RUNNER.source + '["\'`]git push\\b')
-const COMMIT = /['"`]git commit\b/
+// the same runner-and-quote cut for commit: a string that only names `git commit` as the next command a person types
+// (local-deploy's green exit) is mention; await run(`git commit …`) is the act (landing-control.test.ts holds both)
+const COMMIT = new RegExp(RUNNER.source + '["\'`]git commit\\b')
 // reading a ref back, in any of the spellings this tree actually uses
 const VERIFIES_REF = /rev-parse|rev-list|ls-remote|git log -1|%H/
 // noticing whether the commit call itself succeeded

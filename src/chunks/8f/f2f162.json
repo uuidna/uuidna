@@ -1,0 +1,12 @@
+{
+  "handle": "8ff2f162",
+  "address": "8ff2f162-d9ce-8212-81f8-39025c1dfe1a",
+  "statement": "(((10 : Int) * (25 : Int)) = (250 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (120 : Int)) = (25 : Int)) ∧ (((5730 : Int) * (3 : Int)) = (17190 : Int)) ∧ (((500 : Int) / (100 : Int)) = (5 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (200 : Int)) = (7 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_geology"
+  ],
+  "files": [
+    "FamiliesG.lean"
+  ]
+}

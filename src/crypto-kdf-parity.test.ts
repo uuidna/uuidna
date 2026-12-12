@@ -9,16 +9,21 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { deriveKeyPure, kdfInstrument, encrypt, decrypt } from './index.js'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { ROOT } from './boundary.js'
+import { catalogFileOf } from './vector-catalog.js'
 
 const enc = (s: string): Uint8Array => new TextEncoder().encode(s)
 const hex = (u: Uint8Array): string => [...u].map((b) => b.toString(16).padStart(2, '0')).join('')
 
-// PUBLISHED PBKDF2-HMAC-SHA256 test vectors — ground truth this repository did not write.
-const VECTORS: Array<[string, string, number, number, string]> = [
-  ['password', 'salt', 1, 32, '120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b'],
-  ['password', 'salt', 2, 32, 'ae4d0c95af6b46d32d0adff928f06dd02a303f8ef3c251dfd6e2d85a95474c43'],
-  ['password', 'salt', 4096, 32, 'c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a'],
-]
+// PUBLISHED PBKDF2-HMAC-SHA256 test vectors — ground truth this repository did not write. They are the catalog's
+// (src/tests/vectors/pbkdf2-hmac-sha256.json, uuidna/uuidna#26), proved by lean/vectors/Pbkdf2HmacSha256.lean; the
+// rows here are the 32-byte ones over ('password', 'salt').
+const PBKDF2 = catalogFileOf('src/tests/vectors/pbkdf2-hmac-sha256.json', readFileSync(join(ROOT, 'src/tests/vectors/pbkdf2-hmac-sha256.json'), 'utf8'))
+const VECTORS: Array<[string, string, number, number, string]> = PBKDF2.variants
+  .filter((v) => v.output.length === 64 && v.input.password === '70617373776f7264' && v.input.salt === '73616c74')
+  .map((v) => ['password', 'salt', parseInt(v.input.iterations!, 16), 32, v.output])
 
 test('the pure KDF matches the published PBKDF2-HMAC-SHA256 vectors', () => {
   for (const [p, s, c, dk, want] of VECTORS) {

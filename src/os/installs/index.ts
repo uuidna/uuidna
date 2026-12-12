@@ -12,13 +12,45 @@ import { fetchDriverLatest } from '../../drivers/driver/index.js'
 import { type InstallsMirror } from '../../quantum/os/mirror/index.js'
 
 const CDN = 'https://dl-cdn.alpinelinux.org/alpine'
-interface IndexRecord { name: string; version: string; checksum: string; desc: string; deps: string[]; provides: string[] }
+/** One APKINDEX record; `priority` is the published provider_priority (k:), 0 where none is published. */
+export interface IndexRecord { name: string; version: string; checksum: string; desc: string; deps: string[]; provides: string[]; priority: number }
 
-const parseIndex = (apkindex: string): IndexRecord[] =>
+export const parseIndex = (apkindex: string): IndexRecord[] =>
   apkindex.split('\n\n').filter((r) => r.includes('P:')).map((r) => {
     const g = (k: string) => (r.match(new RegExp(`^${k}:(.+)$`, 'm')) || [])[1] ?? ''
-    return { name: g('P'), version: g('V'), checksum: g('C'), desc: g('T'), deps: g('D').split(' ').filter(Boolean), provides: g('p').split(' ').filter(Boolean) }
+    const k = g('k')
+    return { name: g('P'), version: g('V'), checksum: g('C'), desc: g('T'), deps: g('D').split(' ').filter(Boolean), provides: g('p').split(' ').filter(Boolean), priority: /^\d+$/.test(k) ? Number(k) : 0 }
   }).filter((p) => p.name)
+
+/** installClosureOf(recs, seed) → seed's dependency closure as apk resolves it: a plain name is that package, and a
+ *  virtual name (so:, cmd:, /bin/sh) is its HIGHEST provider_priority provider, index order breaking a tie
+ *  (index.test.ts holds Alpine 3.25's four /bin/sh providers). depsOf(name) is a member's resolved dependencies. */
+export function installClosureOf(recs: readonly IndexRecord[], seed: string): { names: string[]; depsOf: (name: string) => string[] } {
+  const byName = new Map(recs.map((r) => [r.name, r]))
+  const providers = new Map<string, IndexRecord>()
+  for (const r of recs) {
+    for (const pv of r.provides) {
+      const key = pv.split('=')[0]!
+      const held = providers.get(key)
+      if (!held || r.priority > held.priority) providers.set(key, r)
+    }
+  }
+  const resolve = (dep: string): string | null => {
+    if (dep.startsWith('!')) return null                        // a conflict marker excludes, it never adds
+    const bare = dep.split(/[<>=~]/)[0]!
+    return byName.has(bare) ? bare : providers.get(bare)?.name ?? null
+  }
+  const inSet = new Set<string>(byName.has(seed) ? [seed] : [])
+  const queue = [...inSet]
+  while (queue.length) {
+    for (const d of byName.get(queue.shift()!)!.deps) {
+      const t = resolve(d)
+      if (t && !inSet.has(t)) { inSet.add(t); queue.push(t) }
+    }
+  }
+  const depsOf = (name: string): string[] => [...new Set((byName.get(name)?.deps ?? []).map(resolve).filter((x): x is string => x !== null))].sort()
+  return { names: [...inSet].sort(), depsOf }
+}
 
 /** fetchDefaultInstalls(branch, repo, arch) → recompute the default install from the PUBLISHED index, LIVE:
  *  read APKINDEX, resolve alpine-base's dependency closure (plain names, versioned constraints, and the
@@ -32,29 +64,14 @@ export async function fetchDefaultInstalls(branch = 'latest-stable', repo = 'mai
     // default install set". See untarGzipMember in os/packages for the format and the measurement.
     const recs = parseIndex(await untarGzipMember(gz, 'APKINDEX'))
     const byName = new Map(recs.map((r) => [r.name, r]))
-    const providers = new Map<string, string>()
-    for (const r of recs) for (const pv of r.provides) { const key = pv.split('=')[0]!; if (!providers.has(key)) providers.set(key, r.name) }
-    const resolve = (dep: string): string | null => {
-      if (dep.startsWith('!')) return null                        // a conflict marker excludes, it never adds
-      const bare = dep.split(/[<>=~]/)[0]!
-      return byName.has(bare) ? bare : providers.get(bare) ?? null
-    }
     const seed = 'alpine-base'
     if (!byName.has(seed)) return null
-    const inSet = new Set<string>([seed])
-    const queue = [seed]
-    while (queue.length) {
-      const r = byName.get(queue.shift()!)!
-      for (const d of r.deps) {
-        const t = resolve(d)
-        if (t && !inSet.has(t)) { inSet.add(t); queue.push(t) }
-      }
-    }
+    const closure = installClosureOf(recs, seed)
     const release = await fetchAlpineLatest(arch, branch)
     if (!release) return null                                     // the set without its release pin is half a port
     const driverPin = await fetchDriverLatest(arch, branch)
     if (!driverPin) return null                                   // drivers/modloop pin moves with the release or nothing
-    const names = [...inSet].sort()
+    const names = closure.names
     return {
       branch, repo, arch,
       release: { version: release.version, rootfsSha256: release.rootfsSha256 },
@@ -62,7 +79,7 @@ export async function fetchDefaultInstalls(branch = 'latest-stable', repo = 'mai
       count: names.length,
       packages: names.map((n) => {
         const r = byName.get(n)!
-        return { name: n, version: r.version, checksum: r.checksum, desc: r.desc, deps: [...new Set(r.deps.map(resolve).filter((x): x is string => x !== null))].sort() }
+        return { name: n, version: r.version, checksum: r.checksum, desc: r.desc, deps: closure.depsOf(n) }
       }),
     }
   } catch {

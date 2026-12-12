@@ -8,7 +8,7 @@ import { ROOT } from '../../../boundary.js'
 import {
   BROWSER_SURFACES, MAN_BROWSER_SAMPLES, browserAppsUsable, docHasMount,
 } from '../../apps/browser-usable.js'
-import { resolveManPage, manAppWitness, primeCatalogue, resetCatalogue, catalogue, catalogueBrowse, cataloguePackage, CATALOGUE_FILE } from './index.js'
+import { resolveManPage, manAppWitness, primeCatalogue, resetCatalogue, catalogue, catalogueBrowse, cataloguePackage, CATALOGUE_FILE, closeFromTesting, type CataloguePackage } from './index.js'
 
 const loadDocs = (): Map<string, string> => {
   const m = new Map<string, string>()
@@ -92,4 +92,26 @@ test('CONTROL — priming reports the row count without materialising the rows',
   t.after(() => resetCatalogue())
   assert.ok(st.present && st.count > 28000, `primed count is real (${st.count})`)
   assert.equal(cataloguePackage('busybox')?.name, 'busybox', 'and a lookup answers from the index')
+})
+
+// A DEPENDENCY NO ALPINE REPOSITORY PUBLISHES IS ALPINE'S DEFECT, NAMED, NOT A REASON TO STOP THE DERIVED LAYER (the
+// owner, 2026-12-10: "Change generator"). Alpine moved ocaml 4.14.4 → 4.14.5 and rebuilt ocaml-dns 6.2.2-r6 against an
+// ocaml4-impl:Base64 build its own ocaml-base64 3.5.0-r6 does not provide; neither latest-stable nor edge/testing
+// publishes it, so the closure threw and every reconcile stopped. It now closes what testing can close and returns
+// the rest with the packages that need them, the same split isUpstreamClosureGap already makes for the self-test.
+const row = (name: string, deps: string[] = [], provides: string[] = []): CataloguePackage =>
+  ({ repo: 'community', name, version: '1.0-r0', checksum: '', desc: name, deps, provides })
+
+test('closeFromTesting fills a gap edge/testing publishes and names the deps no repository publishes', () => {
+  const base = [row('needs-testing', ['only-in-testing']), row('ocaml-dns', ['ocaml4-impl:Base64:a2997', 'so:libc.musl-x86_64.so.1'])]
+  const testing = [{ ...row('only-in-testing'), repo: 'testing' }]
+  const { leads, unpublished } = closeFromTesting(base, testing)
+  assert.deepEqual(leads.map((p) => p.name), ['only-in-testing'], 'a testing-only dependency is still filled from testing')
+  assert.deepEqual(unpublished, [{ dep: 'ocaml4-impl:Base64:a2997', neededBy: ['ocaml-dns 1.0-r0'] }])
+})
+
+test('closeFromTesting names nothing when every dependency resolves', () => {
+  const { leads, unpublished } = closeFromTesting([row('a', ['b']), row('b')], [])
+  assert.deepEqual(leads, [])
+  assert.deepEqual(unpublished, [])
 })

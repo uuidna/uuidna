@@ -16,8 +16,9 @@
 // Idempotent; runs in docs:build (and thus in the Cloudflare deploy build). Integrity— it serves the
 // source, it proves nothing new.
 import { readdirSync, mkdirSync, copyFileSync, existsSync, readFileSync, writeFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { ROOT } from './api.js'
+import { siteOutOf } from '../local-deploy.js'
 // the served list has one declaration, which ship-preflight measures against the asset limit before a landing
 import { LEAN_JSON_SERVE } from '../ship-preflight.js'
 import { CATALOGUE_FILE, CATALOGUE_OVERLAY_FILE, CATALOGUE_TESTING_FILE, parseCatalogue, mergeCatalogueLayers, catalogueTsvBody } from '../quantum/os/catalogue/index.js'
@@ -33,12 +34,15 @@ import { searchChunksOf } from '../ledger-search.js'
 const LEAN = join(ROOT, 'lean')
 const SEEDS = join(ROOT, 'src', 'seeds')
 // the VitePress outDir — the DEFAULT (<srcDir>/.vitepress/dist); keep in lock-step with `vitepress build docs`
-const SITE = join(ROOT, 'docs', '.vitepress', 'dist')
+const OUTDIR = join(ROOT, 'docs', '.vitepress', 'dist')
+// argv `--out <directory>`: deploy-run --local (uuidna/uuidna#22)
+const SITE = resolve(siteOutOf(process.argv, OUTDIR))
 
-if (!existsSync(SITE)) {
+if (SITE === OUTDIR && !existsSync(SITE)) {
   console.error('✗ copy-lean-to-site — ./docs/.vitepress/dist (the VitePress outDir) does not exist; run `vitepress build docs` first (this step runs after it in docs:build)')
   process.exit(1)
 }
+mkdirSync(SITE, { recursive: true })
 
 const OUT = join(SITE, 'lean')
 mkdirSync(OUT, { recursive: true })
