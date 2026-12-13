@@ -55,7 +55,7 @@ test('a script that pushed by hand before the chain and pushes again is named: r
     files.set(f, `const a = 1\nrun('${byHand}')\n`)
     const gaps = hookChainGaps(files)
     assert.equal(gaps.length, 1, f)
-    assert.match(gaps[0]!, new RegExp(f.replace(/[./]/g, '\\$&')))
+    assert.ok(gaps[0]!.includes(f), `${f} must be named: ${gaps[0]}`)
     files.set(f, `// it used to run('${byHand}')\n * and the doc said ${byHand}\nrun('node dist/scripts/chain.js start')\n`)
     assert.deepEqual(hookChainGaps(files), [], `${f}: a comment naming the old push is not a push`)
   }

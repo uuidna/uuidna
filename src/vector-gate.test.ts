@@ -11,7 +11,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './boundary.js'
-import { variantTypesOf, inlineVectorsOf, theoremOf, catalogFileOf, type CatalogFile, type Variant } from './vector-catalog.js'
+import { variantTypesOf, inlineVectorsOf, theoremOf, catalogFileOf, katMissingOf, type CatalogFile, type Variant } from './vector-catalog.js'
 import { KERNEL_BUDGET, sourceOf, partsOf, proofOf, stepFileOf, stepPartsOf, stepTheoremOf, PORTS, type Port, type Step } from './vector-lean.js'
 import { judgeVectors, receiptContentOf, type ReceiptStore, type SealItem } from './vector-gate.js'
 import { sha256Hex } from './core/crypt/index.js'
@@ -125,6 +125,22 @@ test('the finder flags a published vector inline in a test (positive control) an
   // a file that cites no standard pins values, not published vectors
   const pinned = ["test('a pinned address', () => {", `  assert.equal(addr, '${'0123456789abcdef'.repeat(2)}')`, '})'].join('\n')
   assert.deepEqual(inlineVectorsOf('src/y.test.ts', pinned, new Set()), [])
+})
+
+test('a standard anchor is asserted when a test types it or opens the catalog file holding it, and missing otherwise', () => {
+  const abc = SHA.variants[0]!.output
+  const label = 'FIPS 180-4 SHA-256 "abc"'
+  const anchors: [string, string][] = [[label, abc]]
+  // typed in a test: the route before uuidna/uuidna#26 moved the vectors into the catalog
+  assert.deepEqual(katMissingOf(anchors, [`assert.equal(h('abc'), '${abc}')`], []), [])
+  // held by a catalog file a test opens, by its quoted name or its quoted path: the two ways the tests open one
+  assert.deepEqual(katMissingOf(anchors, ["const SHA256 = product('sha-256')"], [SHA]), [])
+  assert.deepEqual(katMissingOf(anchors, ["catalogFileOf('src/tests/vectors/sha-256.json', text)"], [SHA]), [])
+  // negative controls: a catalog file no test opens asserts nothing, a comment naming its path does not open it,
+  // and an anchor held nowhere is missing
+  assert.deepEqual(katMissingOf(anchors, ["const other = product('sha-512')"], [SHA]), [label])
+  assert.deepEqual(katMissingOf(anchors, ['// the vectors: src/tests/vectors/sha-256.json'], [SHA]), [label])
+  assert.deepEqual(katMissingOf(anchors, [], []), [label])
 })
 
 test('the finder reads a citation anywhere in the file, a table outside any test, and a run of RFC vectors that are not hex', () => {

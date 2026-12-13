@@ -83,6 +83,25 @@ export function cataloguedHex(files: readonly CatalogFile[]): Set<string> {
   return out
 }
 
+/** opens(test, file) → whether a test's source opens a catalog file the way the tests do: by quoting its path
+ *  ('src/tests/vectors/pbkdf2-hmac-sha256.json') or its bare name (product('hmac-sha256')). A comment that only names
+ *  the path opens nothing. */
+const opens = (test: string, file: string): boolean => {
+  const name = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, '')
+  return ["'", '"', '`'].some((q) => test.includes(q + file + q) || test.includes(q + name + q))
+}
+
+/** katMissingOf(anchors, tests, catalog) → the label of every standard anchor no test asserts. A test asserts a vector
+ *  when it types it, or when it opens a catalog file whose variant outputs hold it: since uuidna/uuidna#26 the catalog
+ *  is the vectors' one source, read by the tests and proved by the Lean products, so a vector moved there is still
+ *  asserted. A catalog file no test opens asserts nothing, and an anchor held nowhere is missing. */
+export function katMissingOf(anchors: readonly (readonly [string, string])[], tests: readonly string[],
+  catalog: readonly CatalogFile[]): string[] {
+  const outputs = catalog.filter((f) => tests.some((t) => opens(t, f.file))).flatMap((f) => f.variants.map((v) => v.output))
+  const asserted = (vector: string): boolean => tests.some((t) => t.includes(vector)) || outputs.some((o) => o.includes(vector))
+  return anchors.filter(([, vector]) => !asserted(vector)).map(([label]) => label)
+}
+
 /** a standard a test cites, or its own words that a table is published vectors — what makes a literal inside it a
  *  PUBLISHED vector rather than a pinned value */
 export const CITES = /\b(FIPS|RFC\s?\d{3,5}|NIST|ACVP|CAVP|SP\s?800)|\bpublished\b[^\n]*\bvectors?\b/i

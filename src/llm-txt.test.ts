@@ -124,7 +124,11 @@ test('the no-waiting payload links every theorem to its page, its Lean source an
     assert.ok(body.includes(`https://uuidna.com/lean/${th.file}`), `${k}: the Lean source it is proved in`)
     assert.ok(body.includes(th.address), `${k}: its content address`)
   }
-  assert.ok(body.includes('https://uuidna.com/mcp'), 'the site MCP endpoint')
+  // the endpoint as a parsed URL, never a substring: https://uuidna.com/mcp-old or a foreign host carrying the
+  // string in its query would pass a substring check and name no endpoint
+  const urls = [...body.matchAll(/https?:\/\/[^\s`'"<>()]+/g)].map((m) => m[0].replace(/[.,:;!?]+$/, ''))
+    .flatMap((s) => { try { return [new URL(s)] } catch { return [] } })
+  assert.ok(urls.some((u) => u.origin === 'https://uuidna.com' && u.pathname === '/mcp'), 'the site MCP endpoint')
   const tools = new Set(MCP_CATALOG.map((x) => x.name))
   const named = [...body.matchAll(/`(uuidna_[a-z_]+)`/g)].map((m) => m[1]).filter((n) => !byKey.has(n))
   assert.ok(named.length > 0, 'the payload must name the tool that re-checks a theorem')
