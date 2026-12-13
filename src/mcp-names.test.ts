@@ -86,13 +86,15 @@ test('ALIASES: every old name and every standard name resolve to the same tool, 
 test('ALIASES ANSWER IDENTICALLY: every zero-argument edge tool, by old name and by standard name — same answer, gate and deposit', async (t) => {
   const zero = MCP_CATALOG.filter((c) => mcpHttpToolNames().includes(c.name) && !isDoorTool(c.name) &&!((c.inputSchema as { required?: unknown[] }).required ?? []).length)
   const differs: string[] = [], varies: string[] = []
+  // the whole of what a name says: its answer, its gate receipt and its deposit
+  const said = (r: Rpc): string => JSON.stringify([answer(r), r.result?._meta?.gate?.receipt, r.result?._meta?.deposit?.id])
   for (const c of zero) {
     const old = await edge(c.name, {}), std = await edge(STANDARD_NAMES[c.name]!, {})
-    const same = answer(old) === answer(std) && old.result?._meta?.gate?.receipt === std.result?._meta?.gate?.receipt &&
-      old.result?._meta?.deposit?.id === std.result?._meta?.deposit?.id
-    if (same) continue
-    // CONTROL: a tool that answers differently to ITSELF is named, not counted as agreement or as a failure
-    if (answer(await edge(c.name, {})) !== answer(old)) { varies.push(c.name); continue }
+    if (said(old) === said(std)) continue
+    // CONTROL: a tool that answers differently to ITSELF is named, not counted as agreement or as a failure. Both names
+    // are asked again (2026-12-13): uuidna_alpine reads eight live mirrors, and one fetch dropped under the land mint's
+    // load during its standard-name call alone; asking only the old name again blamed that drop on the alias.
+    if (said(await edge(c.name, {})) !== said(old) || said(await edge(STANDARD_NAMES[c.name]!, {})) !== said(std)) { varies.push(c.name); continue }
     differs.push(c.name)
   }
   assert.deepEqual(differs, [], 'these tools answer differently by their standard name than by their old name')
