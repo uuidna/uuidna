@@ -513,8 +513,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "deepseek/deepseek-v4.1-flash",
    "name": "DeepSeek: DeepSeek V4.1 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.0000000498",
-   "completionPrice": "0.0000001992"
+   "promptPrice": "0.00000014",
+   "completionPrice": "0.00000042"
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -1178,8 +1178,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "minimax/minimax-m3.1-flash",
    "name": "MiniMax: MiniMax M3.1 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000015",
-   "completionPrice": "0.0000006"
+   "promptPrice": "0.000000075",
+   "completionPrice": "0.0000003"
   },
   {
    "id": "minimax/minimax-m3:batch",
@@ -2508,8 +2508,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.8-27b",
    "name": "Qwen: Qwen3.8 27B",
    "contextTokens": 1024000,
-   "promptPrice": "0.00000004",
-   "completionPrice": "0.00000135"
+   "promptPrice": "0.00000006",
+   "completionPrice": "0.00000196"
   },
   {
    "id": "qwen/qwen3.8-27b:batch",
@@ -2977,8 +2977,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "z-ai/glm-4.7",
    "name": "Z.ai: GLM 4.7",
    "contextTokens": 202752,
-   "promptPrice": "0.0000004",
-   "completionPrice": "0.00000175"
+   "promptPrice": "0.0000006",
+   "completionPrice": "0.0000022"
   },
   {
    "id": "z-ai/glm-4.7-flash",
@@ -3258,7 +3258,7 @@ export const MODELS_MIRROR: ModelsMirror = {
    "name": "Z.ai: GLM Flash Latest",
    "contextTokens": 1048576,
    "promptPrice": "0.0000000356",
-   "completionPrice": "0.000000093"
+   "completionPrice": "0.0000000815"
   },
   {
    "id": "~z-ai/glm-flash-latest:tee",

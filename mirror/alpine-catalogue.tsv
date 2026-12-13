@@ -19824,7 +19824,7 @@ community	stunnel	5.82-r0	Q1tu1l+VF9czg9N541ep7EuDlvMp8=	SSL encryption wrapper 
 community	stunnel-doc	5.82-r0	Q1FUt21qLQxdPrHBopS0a13ERMD/0=	SSL encryption wrapper between network client and server (documentation)		
 community	stunnel-openrc	5.82-r0	Q10zIsTKUVom80YMvmvRxPgddFdhk=	SSL encryption wrapper between network client and server (OpenRC init scripts)		
 community	stunnel3	5.82-r0	Q1H4a9qq4Mzxi3TbjyKhUghKZMggc=	Perl wrapper to use stunnel 3.x syntax in stunnel >=4.05	perl	cmd:stunnel3=5.82-r0
-community	stylua	2.6.0-r0	Q1IgjeB1Ggt5hlvAi1dCV9SG0Jvgg=	Opinionated Lua code formatter	so:libc.musl-x86_64.so.1 so:libgcc_s.so.1	cmd:stylua=2.6.0-r0
+community	stylua	2.7.0-r0	Q1yZlyfUlsiMSqpuFOelRtdI+fPFk=	Opinionated Lua code formatter	so:libc.musl-x86_64.so.1 so:libgcc_s.so.1	cmd:stylua=2.7.0-r0
 community	subtitlecomposer	0.8.2-r4	Q1nbQS3dyO7nIo7tDbIGllsAPar98=	The open source text-based subtitle editor	so:libKF6Codecs.so.6 so:libKF6Completion.so.6 so:libKF6ConfigCore.so.6 so:libKF6ConfigGui.so.6 so:libKF6ConfigWidgets.so.6 so:libKF6CoreAddons.so.6 so:libKF6I18n.so.6 so:libKF6KIOWidgets.so.6 so:libKF6SonnetCore.so.6 so:libKF6SonnetUi.so.6 so:libKF6TextWidgets.so.6 so:libKF6WidgetsAddons.so.6 so:libKF6XmlGui.so.6 so:libQt6Core.so.6 so:libQt6Core5Compat.so.6 so:libQt6Gui.so.6 so:libQt6Network.so.6 so:libQt6OpenGL.so.6 so:libQt6OpenGLWidgets.so.6 so:libQt6Qml.so.6 so:libQt6Widgets.so.6 so:libavcodec.so.63 so:libavformat.so.63 so:libavutil.so.61 so:libc.musl-x86_64.so.1 so:libcrypto.so.3 so:libicui18n.so.78 so:libopenal.so.1 so:libstdc++.so.6 so:libswresample.so.7 so:libswscale.so.10	cmd:subtitlecomposer=0.8.2-r4
 community	subtitlecomposer-lang	0.8.2-r4	Q1SWOHY5FdR8MPnZjiqjtyxcUKmqg=	Languages for package subtitlecomposer		
 community	sudo	1.9.17_p2-r4	Q1alt4kbjahwoO8XQN8mARZeasX3I=	Give certain users the ability to run some commands as root	so:libc.musl-x86_64.so.1 so:libz.so.1	sudo-virt cmd:cvtsudoers=1.9.17_p2-r4 cmd:sudo=1.9.17_p2-r4 cmd:sudo_logsrvd=1.9.17_p2-r4 cmd:sudo_sendlog=1.9.17_p2-r4 cmd:sudoedit=1.9.17_p2-r4 cmd:sudoreplay=1.9.17_p2-r4 cmd:visudo=1.9.17_p2-r4 so:audit_json.so=0 so:group_file.so=0 so:libsudo_util.so.0=0.0.0 so:sudo_intercept.so=0 so:sudo_noexec.so=0 so:sudoers.so=0 so:system_group.so=0
@@ -21457,16 +21457,16 @@ community	websocket++	0.8.2-r1	Q18G6GPlsxXaf3GfMPOwvTmsQr4Sk=	C++/Boost Asio bas
 community	websocketd	0.4.2-r3	Q1/O+jzFQfSiZX+O2v5X/AeemVYFk=	Like inetd, but for WebSockets. Turn any application that uses STDIO/STDOUT into a WebSocket server.	so:libc.musl-x86_64.so.1	cmd:websocketd=0.4.2-r3
 community	websockify	0.13.0-r2	Q1FOYmKbczC1P8h26rNhN2Kl8ieH4=	WebSockets support for any application/server	py3-jwcrypto py3-numpy py3-redis py3-requests python3~3.14	cmd:websockify=0.13.0-r2 py3.14:websockify=0.13.0-r2
 community	websockify-pyc	0.13.0-r2	Q10BzWQiUlxlZXvna+MB+Mbi6rYJ8=	Precompiled Python bytecode for websockify	python3~3.14	
-community	weechat	4.10.5-r0	Q1mVZQwhH0jhwTcY99S1/32qMabVM=	Fast, light, extensible ncurses-based chat client	so:libc.musl-x86_64.so.1 so:libcjson.so.1 so:libcurl.so.4 so:libgcrypt.so.20 so:libgnutls.so.30 so:libintl.so.8 so:libncursesw.so.6 so:libz.so.1 so:libzstd.so.1	cmd:weechat-curses=4.10.5-r0 cmd:weechat-headless=4.10.5-r0 cmd:weechat=4.10.5-r0
-community	weechat-dev	4.10.5-r0	Q1zTjyeM5IYxJP2F6GeffSCk1eBTo=	Fast, light, extensible ncurses-based chat client (development files)	aspell-dev cjson-dev curl-dev gettext-dev gnutls-dev libgcrypt-dev lua5.3-dev ncurses-dev perl-dev python3-dev zlib-dev zstd-dev pkgconfig	pc:weechat=4.10.5
-community	weechat-doc	4.10.5-r0	Q1z6m1AUUOiUY72Vzqx69FNZ4gqAQ=	Fast, light, extensible ncurses-based chat client (documentation)		
-community	weechat-lang	4.10.5-r0	Q1m/uwL40k2C1+yxjRSQT8lspIDrE=	Languages for package weechat		
-community	weechat-lua	4.10.5-r0	Q1NwTrIOQX5acHVjGRBHJlreUSKTU=	WeeChat lua plugin	weechat so:libc.musl-x86_64.so.1 so:liblua-5.3.so.0	
+community	weechat	4.10.6-r0	Q1WnQultHh+iJ8vP6dRl+lpNddj1E=	Fast, light, extensible ncurses-based chat client	so:libc.musl-x86_64.so.1 so:libcjson.so.1 so:libcurl.so.4 so:libgcrypt.so.20 so:libgnutls.so.30 so:libintl.so.8 so:libncursesw.so.6 so:libz.so.1 so:libzstd.so.1	cmd:weechat-curses=4.10.6-r0 cmd:weechat-headless=4.10.6-r0 cmd:weechat=4.10.6-r0
+community	weechat-dev	4.10.6-r0	Q1P8iO2CxpcskiblVsQmSCrx+4BEk=	Fast, light, extensible ncurses-based chat client (development files)	aspell-dev cjson-dev curl-dev gettext-dev gnutls-dev libgcrypt-dev lua5.3-dev ncurses-dev perl-dev python3-dev zlib-dev zstd-dev pkgconfig	pc:weechat=4.10.6
+community	weechat-doc	4.10.6-r0	Q1pVaL+P/8vLAiNMenZJtsQPCdQBs=	Fast, light, extensible ncurses-based chat client (documentation)		
+community	weechat-lang	4.10.6-r0	Q1FbHrgGSMBN+RXNit1z3gj1656V0=	Languages for package weechat		
+community	weechat-lua	4.10.6-r0	Q13gFJrMMPNxdvyiLG7asUcTR/qlQ=	WeeChat lua plugin	weechat so:libc.musl-x86_64.so.1 so:liblua-5.3.so.0	
 community	weechat-matrix	0.3.0_git20230723-r7	Q1Z3eSBp1LtUYn0L0hVsHWMQIMyY8=	WeeChat Matrix protocol script	py3-aiohttp py3-atomicwrites py3-attrs py3-cachetools py3-logbook py3-magic py3-matrix-nio py3-olm py3-openssl py3-peewee py3-pygments py3-requests py3-webcolors python3 weechat weechat-python xdg-utils /bin/sh python3~3.14	cmd:matrix_decrypt=0.3.0_git20230723-r7 cmd:matrix_sso_helper=0.3.0_git20230723-r7 cmd:matrix_upload=0.3.0_git20230723-r7 py3.14:matrix=0.3.0_git20230723-r7
 community	weechat-matrix-pyc	0.3.0_git20230723-r7	Q1WwEexB6KYy7AnuSiB2B9ivRiruk=	Precompiled Python bytecode for weechat-matrix	python3~3.14	
-community	weechat-perl	4.10.5-r0	Q16kMqT6m0R6W89keixYI/gditPmI=	WeeChat perl plugin	weechat perl-pod-parser so:libc.musl-x86_64.so.1 so:libperl.so	
-community	weechat-python	4.10.5-r0	Q1fifFKX006YBPiMkIekLnA3bdvC0=	WeeChat python plugin	weechat so:libc.musl-x86_64.so.1 so:libpython3.14.so.1.0	
-community	weechat-spell	4.10.5-r0	Q1oq5nKuqpmJQdvWT8tjylzFWvkmc=	WeeChat spell plugin	weechat so:libaspell.so.15 so:libc.musl-x86_64.so.1	weechat-aspell=4.10.5-r0
+community	weechat-perl	4.10.6-r0	Q1/sSiE0dEk9y6/avOc5buwEMpFr4=	WeeChat perl plugin	weechat perl-pod-parser so:libc.musl-x86_64.so.1 so:libperl.so	
+community	weechat-python	4.10.6-r0	Q1a92NIklSLB1MGlNNyZCuxFrNg7A=	WeeChat python plugin	weechat so:libc.musl-x86_64.so.1 so:libpython3.14.so.1.0	
+community	weechat-spell	4.10.6-r0	Q1rEdkppmJJtRUR1hfi/6DlVdT6Ok=	WeeChat spell plugin	weechat so:libaspell.so.15 so:libc.musl-x86_64.so.1	weechat-aspell=4.10.6-r0
 community	weex	2.8.4.5-r0	Q1Ks7CHHCC3iEry8xuGbyuS8dWfE0=	Non-interactive FTP and FTPS client for updating web pages	so:libc.musl-x86_64.so.1 so:libcrypto.so.3 so:libssl.so.3	cmd:weex=2.8.4.5-r0
 community	weex-doc	2.8.4.5-r0	Q1osa1gcpFc88fJ7EFrywGLqx8GnI=	Non-interactive FTP and FTPS client for updating web pages (documentation)		
 community	wego	2.4-r3	Q189OWqNsjCM+o1h1GTHpCz8FtyK8=	A weather app for the terminal	so:libc.musl-x86_64.so.1	cmd:wego=2.4-r3
@@ -22330,18 +22330,18 @@ community	yq-go-fish-completion	4.54.1-r1	Q1ydI5Ji/ZpFovZMUJojOKCR6q8as=	Fish co
 community	yq-go-zsh-completion	4.54.1-r1	Q1Qwo9558u/bxpmDVJNCw1LU+a23I=	Zsh completions for yq-go		
 community	yq-python	3.2.3-r1	Q1J8a5zvxY7K5ACUCpB8T1WA27bno=	jq wrapper for YAML/XML/TOML documents	!yq-go jq py3-pyaml py3-xmltodict py3-tomlkit py3-argcomplete python3~3.14	cmd:tomlq=3.2.3-r1 cmd:xq=3.2.3-r1 cmd:yq=3.2.3-r1 py3.14:yq=3.2.3-r1
 community	yq-python-pyc	3.2.3-r1	Q1JEfxnqbMGCHUuNrV2bNX/LKmEZ4=	Precompiled Python bytecode for yq-python	python3~3.14	
-community	yt-dlp	2026.12.06-r0	Q15zjdjaZEx5qQBHkHvfd+6Z6Hq7o=	Command-line program to download videos from YouTube	attr ca-certificates ffmpeg py3-brotli py3-mutagen py3-pycryptodomex py3-secretstorage py3-websockets yt-dlp-ejs yt-dlp-core=2026.12.06-r0	
-community	yt-dlp-bash-completion	2026.12.06-r0	Q1gMlGu0H6/1RCVuIhSeZG5c+cxzo=	Bash completions for yt-dlp		
-community	yt-dlp-core	2026.12.06-r0	Q1LsDslQLFjuZXVSArpxZYjRYt7Ao=	Command-line program to download videos from YouTube	python3 python3~3.14	youtube-dl=2026.12.06-r0 cmd:youtube-dl=2026.12.06-r0 cmd:yt-dlp=2026.12.06-r0 py3.14:yt_dlp=2026.12.06-r0
-community	yt-dlp-core-pyc	2026.12.06-r0	Q1i4PmHtqL+yrmsMopW/vpIKwOuG0=	Precompiled Python bytecode for yt-dlp-core	python3~3.14	
-community	yt-dlp-doc	2026.12.06-r0	Q1xvr3u7dwFf8/E8HBXzLFqXZf6l4=	Command-line program to download videos from YouTube (documentation)		
+community	yt-dlp	2026.12.12-r0	Q1ySnGNANYtufVQ34XQ4ZMXm1/GKk=	Command-line program to download videos from YouTube	attr ca-certificates ffmpeg py3-brotli py3-mutagen py3-pycryptodomex py3-secretstorage py3-websockets yt-dlp-ejs yt-dlp-core=2026.12.12-r0	
+community	yt-dlp-bash-completion	2026.12.12-r0	Q1c8jy+IBue1gFfTsthgTL2BuhI9I=	Bash completions for yt-dlp		
+community	yt-dlp-core	2026.12.12-r0	Q1D6Lvn6p2mG0Dy/VuWDHa6ZDvVgk=	Command-line program to download videos from YouTube	python3 python3~3.14	youtube-dl=2026.12.12-r0 cmd:youtube-dl=2026.12.12-r0 cmd:yt-dlp=2026.12.12-r0 py3.14:yt_dlp=2026.12.12-r0
+community	yt-dlp-core-pyc	2026.12.12-r0	Q1O7xKfzH1sN2bw9EIHcu2V5yzCwg=	Precompiled Python bytecode for yt-dlp-core	python3~3.14	
+community	yt-dlp-doc	2026.12.12-r0	Q1lo5h9ZnXzxodVrzvl70PmC9kPjs=	Command-line program to download videos from YouTube (documentation)		
 community	yt-dlp-ejs	0.9.0-r0	Q1jdxSlLcE2Awn3w1ZRwwRYNPEIHU=	External JavaScript for yt-dlp	yt-dlp-ejs-rt=0.9.0-r0 python3~3.14	py3.14:yt_dlp_ejs=0.9.0-r0
 community	yt-dlp-ejs-pyc	0.9.0-r0	Q1vNYWDVjmY0Zw6Yt1BUVR9AKNRAI=	Precompiled Python bytecode for yt-dlp-ejs	python3~3.14	
 community	yt-dlp-ejs-rt-deno	0.9.0-r0	Q1gJmaLj3M0lt6S4PLVLH0b4VzUp4=	External JavaScript for yt-dlp	deno	yt-dlp-ejs-rt=0.9.0-r0
 community	yt-dlp-ejs-rt-nodejs	0.9.0-r0	Q1nnEYSsPhyVsOBLbazsfgR2xl8SU=	External JavaScript for yt-dlp	nodejs	yt-dlp-ejs-rt=0.9.0-r0
 community	yt-dlp-ejs-rt-quickjs	0.9.0-r0	Q1ieBZOqL2z1HcQDiancbtPqrwuZQ=	External JavaScript for yt-dlp	quickjs /bin/sh	yt-dlp-ejs-rt=0.9.0-r0
-community	yt-dlp-fish-completion	2026.12.06-r0	Q1VrUQGrv6swrVFGq80WT9B9gZHOI=	Fish completions for yt-dlp		
-community	yt-dlp-zsh-completion	2026.12.06-r0	Q1BztwZCQiaYfJmJzFPZNvR5wyIxY=	Zsh completions for yt-dlp		
+community	yt-dlp-fish-completion	2026.12.12-r0	Q11D3WdB7+z6TFXVjfQkEjZcN4Ibs=	Fish completions for yt-dlp		
+community	yt-dlp-zsh-completion	2026.12.12-r0	Q1qnTzsg2ilbfDhzQyVD7j+J2Qjog=	Zsh completions for yt-dlp		
 community	ytdl-sub	2026.08.26_p1-r0	Q1mD0tsUgKFwEt1Oi3ucS+h+UY238=	tool for downloading media with yt-dlp and creating metadata	ffmpeg py3-colorama py3-mediafile py3-mergedeep py3-yaml yt-dlp-core python3~3.14	cmd:ytdl-sub=2026.08.26_p1-r0 py3.14:ytdl_sub=2026.08.26_p1-r0
 community	ytdl-sub-pyc	2026.08.26_p1-r0	Q1zPxCd/gSLMyqi0kqBUbitBXVxxo=	Precompiled Python bytecode for ytdl-sub	python3~3.14	
 community	ytfzf	2.6.2-r0	Q1SJS4v1LgqEAW/7UG+pLfVfRJ384=	Posix script to find and watch Youtube videos from the terminal	curl jq /bin/sh	cmd:ytfzf=2.6.2-r0
