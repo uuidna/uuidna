@@ -513,8 +513,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "deepseek/deepseek-v4.1-flash",
    "name": "DeepSeek: DeepSeek V4.1 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000005",
-   "completionPrice": "0.00000048"
+   "promptPrice": "0.0000000498",
+   "completionPrice": "0.0000001992"
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -3194,8 +3194,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "~moonshotai/kimi-pro-latest",
    "name": "MoonshotAI: Kimi Pro Latest",
    "contextTokens": 1048576,
-   "promptPrice": "0.0000002403",
-   "completionPrice": "0.0000081523"
+   "promptPrice": "0.000000253",
+   "completionPrice": "0.0000081"
   },
   {
    "id": "~openai/gpt-astra-latest",

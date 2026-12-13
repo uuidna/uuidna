@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "captain_authority": "a93c01a5-64e8-8356-ab64-1b73550ce39e",
   "coins_held": 2,
   "total_claimed": 72407,
@@ -9951,8 +9951,8 @@
     },
     {
       "key": "a_template_distinguishes_only_by_its_variable",
-      "lineAddress": "94168445-8fde-8c42-a42b-08950816d84c",
-      "address": "17f3f447-5de3-893e-93d2-0f5d0959afab",
+      "lineAddress": "ad2c13f8-1f1a-8d87-874f-3dfbac631c70",
+      "address": "89124682-7a01-8fbc-b500-342ce35fb2f0",
       "principle": "The site build as arithmetic",
       "held": "discovery+formalisation"
     },
@@ -10436,8 +10436,8 @@
     },
     {
       "key": "the_store_footprint_is_its_folders",
-      "lineAddress": "e29d3d5d-8642-82d5-825c-9ad0bf1f5000",
-      "address": "7144d067-1171-8403-9e08-68c8469e6d27",
+      "lineAddress": "873fc279-0340-8e1f-b637-916763745c61",
+      "address": "355d5f84-4c75-83a7-823a-0369caf3e59e",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
@@ -501682,8 +501682,8 @@
     },
     {
       "key": "the_generated_closure_partitions_into_three_kinds",
-      "lineAddress": "9038f680-8bc9-8024-85a7-2642f6db6289",
-      "address": "16f840b1-2387-86f2-8028-24b04eef521d",
+      "lineAddress": "907a4760-9ac2-8b87-a22a-fd0f7ffd7e8d",
+      "address": "884fa8e8-5052-89c7-aff4-839f7ea1c931",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501696,22 +501696,22 @@
     },
     {
       "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-      "lineAddress": "fbee5615-3584-8f1f-85be-1efc33cb0ee7",
-      "address": "59c34d5e-2dcf-87fc-bdbf-3aef37256371",
+      "lineAddress": "cea875be-71d3-84f5-86a7-b1f4b1b0c665",
+      "address": "060a9f7a-5d51-830c-88ad-a98a88715975",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "lineAddress": "2ab3d292-cfcb-8ecf-a838-4e68073c5b2c",
-      "address": "f33bd65a-fef1-87c9-abef-ee291eb0467a",
+      "lineAddress": "71535bcd-cb94-8d52-a599-f1ebc1a12db5",
+      "address": "16c47286-94d5-8548-8313-4c58f6f9efc3",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_same_arithmetic_answers_more_than_one_domain",
-      "lineAddress": "3e987225-a4fb-8f8d-922d-feb612e2b573",
-      "address": "27c90454-09bd-8202-b294-1bd1d677bec7",
+      "lineAddress": "2e983bc7-1e51-8327-b6cf-5270c01652a9",
+      "address": "622feb37-2aaf-84d4-bbcd-115394a9801d",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -509846,7 +509846,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "229d3dcb-8b20-8da8-b9c2-36e3ceb2cc29",
+  "claim_receipt": "5c45c9aa-2cc9-867a-a53c-42705ca0e3fa",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",

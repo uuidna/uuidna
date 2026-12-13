@@ -915,8 +915,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "f991df28-623a-7825-8ca1-fe5ec0056c5d",
-   "sha256": "a50ba74394e9b054fffa0d458539dab428f4ae41b468aa3a3364df4c1087b9e3"
+   "receipt": "ba6a0c72-4c85-146f-9b9d-77d566686c4e",
+   "sha256": "b0618968846ca247a4878ba08d651fd8d2865ad88664676a24f908c56fb3875a"
   },
   {
    "wing": "CrossProof",
@@ -1006,8 +1006,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "a9e2f66b-2b02-319d-9f24-69ae8cbc54fa",
-   "sha256": "3ae3f61da1ccd846bfc06cfcd3bdd44dcaf68390b03179bb57c5ade06b6bca69"
+   "receipt": "691edb21-b7bf-8795-aa4b-175d33572e50",
+   "sha256": "7ba0f575942c648907b217078c7e009975ada2fa0d1dead4de28dfc021ec098e"
   },
   {
    "wing": "Decipher",

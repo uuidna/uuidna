@@ -1,0 +1,12 @@
+{
+  "handle": "47e8de9b",
+  "address": "47e8de9b-ee39-85df-9621-09808063b460",
+  "statement": "((140299 * 5 < 760714) ∧ (140299 * 6 > 760714)) ∧ (140299 < 760714)",
+  "tactic": "decide",
+  "keys": [
+    "most_of_the_unstated_remainder_stays_inside_one_wing"
+  ],
+  "files": [
+    "CrossFormulas.lean"
+  ]
+}

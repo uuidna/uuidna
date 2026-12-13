@@ -15002,7 +15002,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"polarities\":{\"minus\":29049,\"neutral\":14414,\"plus\":28944,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4189,\"neutral\":2036,\"plus\":4140…"
+   "excerpt": "{\"polarities\":{\"minus\":29048,\"neutral\":14416,\"plus\":28943,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4189,\"neutral\":2036,\"plus\":4138…"
   }
  },
  "uuidna_treason": {
@@ -15488,7 +15488,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"total\":true,\"failures\":[],\"receipt\":\"784f982a-f072-82fd-afa1-c200611593e7\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
+   "excerpt": "{\"count\":72407,\"total\":true,\"failures\":[],\"receipt\":\"0c3c0438-415c-8e02-b094-839c7b97b47b\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
   }
  },
  "uuidna_dictionary": {
@@ -15530,7 +15530,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"terms\":72407,\"skills\":133,\"principles\":293,\"receipt\":\"018e4355-07c2-8e0f-a6b0-8d55feec972f\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
+   "excerpt": "{\"terms\":72407,\"skills\":133,\"principles\":293,\"receipt\":\"b54c6e5a-ee00-8e04-b0e2-ea4d9b1a992d\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
   }
  },
  "uuidna_quantum_voting": {
@@ -18370,7 +18370,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"verifiedAll\":{\"theorems\":72407,\"verified\":72407,\"unverified\":0,\"receipt\":\"018e4355-07c2-8e0f-a6b0-8d55feec972f\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
+   "excerpt": "{\"verifiedAll\":{\"theorems\":72407,\"verified\":72407,\"unverified\":0,\"receipt\":\"b54c6e5a-ee00-8e04-b0e2-ea4d9b1a992d\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
   }
  },
  "uuidna_cloudflare_audit": {
@@ -18691,7 +18691,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"fnvReceipt\":\"018e4355-07c2-8e0f-a6b0-8d55feec972f\",\"sha256\":\"13961a639b55ff937427fb0a1c8d7b9768e1596bcfd8ff08ea4c9092eecbfec4\",\"tamperCost\":\"A …"
+   "excerpt": "{\"count\":72407,\"fnvReceipt\":\"b54c6e5a-ee00-8e04-b0e2-ea4d9b1a992d\",\"sha256\":\"926116335c9a54696c58f5a80e40d0da9d21310667e81a1ac1003587c9611770\",\"tamperCost\":\"A …"
   }
  },
  "uuidna_forensics": {
@@ -19107,7 +19107,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"verified\":72407,\"unverified\":0,\"leanBacked\":72407,\"receipt\":\"018e4355-07c2-8e0f-a6b0-8d55feec972f\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
+   "excerpt": "{\"count\":72407,\"verified\":72407,\"unverified\":0,\"leanBacked\":72407,\"receipt\":\"b54c6e5a-ee00-8e04-b0e2-ea4d9b1a992d\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
   }
  },
  "uuidna_css": {
@@ -20254,7 +20254,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"b6aae0f1\",\"theorems\":{\"count\":72407,\"verified\":72407,\"receipt\":\"018e4355-07c2-8e0f-a6b0-8d55feec972f\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
+   "excerpt": "{\"handle\":\"aa955529\",\"theorems\":{\"count\":72407,\"verified\":72407,\"receipt\":\"b54c6e5a-ee00-8e04-b0e2-ea4d9b1a992d\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
   }
  },
  "uuidna_quantum_profile": {
@@ -20369,7 +20369,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"6cd1daf9\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
+   "excerpt": "{\"handle\":\"80d2bc0a\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
   }
  },
  "uuidna_social_profile": {
@@ -21623,7 +21623,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"fingerprint\":{\"count\":72407,\"fnvReceipt\":\"018e4355-07c2-8e0f-a6b0-8d55feec972f\",\"sha256\":\"13961a639b55ff937427fb0a1c8d7b9768e1596bcfd8ff08ea4c9092eecbfec4\",\"…"
+   "excerpt": "{\"fingerprint\":{\"count\":72407,\"fnvReceipt\":\"b54c6e5a-ee00-8e04-b0e2-ea4d9b1a992d\",\"sha256\":\"926116335c9a54696c58f5a80e40d0da9d21310667e81a1ac1003587c9611770\",\"…"
   }
  },
  "uuidna_audit_agent_statement": {

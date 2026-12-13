@@ -1,9 +1,29 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { byWing, formulaAxes, formulaGaps, formulas, opsOf } from './formulas.js'
+import { byWing, corpusAlgebra, formulaAxes, formulaGaps, formulas, opsOf } from './formulas.js'
 import { parseFormula } from './formula.js'
 import { theorems } from './theorems/index.js'
+
+/**
+ * A WING THAT STATES THE CENSUS IS NO INPUT TO IT. CrossFormulas seals counts of what the corpus's integers generate,
+ * and its own statements carried integers into that corpus, so every derivation moved the counts it states
+ * (2026-12-13: 3,531,994, then 3,532,014, then 3,532,109, and the last landed on handle 0e84713b, already held).
+ * Cyber leaves its own records out of the store it measures for the same reason; a census taken without a wing
+ * carries none of that wing's integers or crosses.
+ */
+test('a census taken without a wing carries none of its integers or crosses', () => {
+  const W = 'CrossFormulas.lean'
+  const all = corpusAlgebra(), without = corpusAlgebra(W)
+  assert.ok(all.integers.some((i) => i.wings.includes(W)), 'positive control: the whole corpus carries the wing')
+  assert.deepEqual(without.integers.filter((i) => i.wings.includes(W)).map((i) => i.value), [])
+  assert.deepEqual([...without.stated].filter(([, ws]) => ws.includes(W)).map(([c]) => c), [])
+  const inAll = new Set(all.integers.map((i) => i.value))
+  assert.deepEqual(without.integers.filter((i) => !inAll.has(i.value)).map((i) => i.value), [], 'leaving a wing out adds nothing')
+  assert.ok(without.integers.length < all.integers.length)
+  assert.equal(corpusAlgebra(W), without, 'each census is read once')
+  assert.equal(corpusAlgebra(), all)
+})
 
 /**
  * THE TWO WALKS MUST AGREE. formulas() collects rows and byWing() counts them in a separate pass, so a reader
