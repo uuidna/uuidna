@@ -1,0 +1,12 @@
+{
+  "handle": "6cc622b6",
+  "address": "6cc622b6-ae21-860f-af00-ec93a73aecb0",
+  "statement": "(((11 : Int) * (1000 : Int)) = (11000 : Int)) ∧ (((5400 : Int) / (60 : Int)) = (90 : Int)) ∧ ((((4 : Int) * (100 : Int)) / (100 : Int)) = (4 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (3 : Int)))) = (6 : Int)) ∧ (((480 : Int) / (2 : Int)) = (240 : Int)) ∧ (((150 : Int) / (100 : Int)) = (1 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_spaceflight"
+  ],
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

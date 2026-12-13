@@ -1,67 +1,67 @@
 {
   "definition": "alpine-port·theorem·axiom·discovery",
-  "packages": 28669,
-  "origins": 16106,
+  "packages": 28642,
+  "origins": 15898,
   "bindings": {
-    "harmonised": 2054,
-    "crypto": 3085,
-    "port": 23530
+    "harmonised": 2102,
+    "crypto": 3124,
+    "port": 23416
   },
   "bindingOrigins": {
-    "harmonised": 1288,
-    "crypto": 2818,
-    "port": 13857
+    "harmonised": 1318,
+    "crypto": 2859,
+    "port": 13581
   },
   "theorems": [
     {
       "key": "the_os_is_bootable_quantum",
-      "packages": 23530,
-      "origins": 13857
+      "packages": 23416,
+      "origins": 13581
     },
     {
       "key": "sha256_grover_margin_is_the_address",
-      "packages": 3085,
-      "origins": 2818
+      "packages": 3124,
+      "origins": 2859
     },
     {
       "key": "the_congruence_form_is_the_modulus_form",
-      "packages": 406,
-      "origins": 333
+      "packages": 408,
+      "origins": 335
     },
     {
       "key": "fifth_cycles_all_twelve",
-      "packages": 378,
-      "origins": 202
+      "packages": 398,
+      "origins": 218
     },
     {
       "key": "birthday_halves_the_exponent",
-      "packages": 358,
+      "packages": 359,
       "origins": 207
     },
     {
       "key": "a_gapless_index_admits_nothing_between",
-      "packages": 342,
-      "origins": 207
+      "packages": 354,
+      "origins": 212
     },
     {
       "key": "frame_ring_undo_involutive",
-      "packages": 320,
-      "origins": 176
+      "packages": 330,
+      "origins": 181
     },
     {
       "key": "aura_alphabet_is_pairwise_distinct",
-      "packages": 92,
-      "origins": 67
+      "packages": 93,
+      "origins": 68
     },
     {
       "key": "xor_checksum_is_involutive_over_every_nibble_pair",
-      "packages": 52,
-      "origins": 35
+      "packages": 51,
+      "origins": 34
     },
     {
       "key": "equivalent_exposure",
-      "packages": 47,
-      "origins": 29
+      "packages": 50,
+      "origins": 31
     },
     {
       "key": "the_kin_shortlist_accounts_for_every_edge",
@@ -96,20 +96,20 @@
   ],
   "harvest": [
     {
-      "key": "alpine_bindings_partition_packages_28669",
-      "fragment": "2054+3085+23530=28669",
-      "lean": "theorem alpine_bindings_partition_packages_28669 : (2054 + 3085 + 23530 = 28669) := by decide",
-      "packages": 28669,
-      "origins": 16106,
+      "key": "alpine_bindings_partition_packages_28642",
+      "fragment": "2102+3124+23416=28642",
+      "lean": "theorem alpine_bindings_partition_packages_28642 : (2102 + 3124 + 23416 = 28642) := by decide",
+      "packages": 28642,
+      "origins": 15898,
       "sample": "every package holds exactly one binding — the classes are exhaustive and disjoint"
     },
     {
-      "key": "alpine_binding_origins_overcount_16106",
-      "fragment": "1288+2818+13857=17963",
-      "lean": "theorem alpine_binding_origins_overcount_16106 : (1288 + 2818 + 13857 = 17963) ∧ (17963 - 16106 = 1857) := by decide",
-      "packages": 28669,
-      "origins": 16106,
-      "sample": "1857 origins ship into more than one class — origins do NOT partition"
+      "key": "alpine_binding_origins_overcount_15898",
+      "fragment": "1318+2859+13581=17758",
+      "lean": "theorem alpine_binding_origins_overcount_15898 : (1318 + 2859 + 13581 = 17758) ∧ (17758 - 15898 = 1860) := by decide",
+      "packages": 28642,
+      "origins": 15898,
+      "sample": "1860 origins ship into more than one class — origins do NOT partition"
     }
   ],
   "harvestTotal": 2,
@@ -119,6 +119,6 @@
     "exposed": 0,
     "refuted": 0
   },
-  "receipt": "0bfdd894-5028-88af-8b46-0ba316eacd0a",
+  "receipt": "3bdc3970-c8ea-83ae-b542-22e9f074b6bc",
   "honest": "Alpine port census: harmonised skill witnesses, crypto-census bindings, port-only identities, harvest fragments decide() confirms but the ledger does not seal, and axiom-hunt exposed runtime assumptions. Integrity and meaning only — nothing installed, linked, or executed. Desk proposes; captain seals."
 }

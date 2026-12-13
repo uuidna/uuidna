@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DiffusionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('diffusion: flux, gradient, meansquare, permeability, fickrate, concentrationdrop, effusionratio, steadyflux — crossing to chemistry', async (t) => {
   assert.equal(DiffusionFormulas.flux(5, 20).value, 100, 'diffusivity times the gradient')

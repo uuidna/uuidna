@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FuelcellFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('fuelcell: cellvoltage, stackvoltage, efficiency, currentdensity, powerdensity, stackcells, h2consumption, degradation — crossing to energy', async (t) => {
   assert.equal(FuelcellFormulas.cellvoltage(1, 700).value, 700)

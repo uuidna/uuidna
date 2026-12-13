@@ -1,5 +1,5 @@
 import { hexRegisterOf, hexFamiliesOf } from '../../quantum/processing/unit/index.js'
-import { DOORS } from '../../mcp/discovery.js'
+import { DOORS } from '../../mcp/discovery/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { maxOf, quot } from '../../exact.js'
 
@@ -21,7 +21,7 @@ export class FeedFormulas {
   static async domain(i: number): Promise<CrossFormula> {
     const name = domainsOf()[i]
     if (!name) return f('feed-domain', 'domain(i)', 0, false, 'domain', [i])
-    const { dataOf } = await import('../../mcp/qpu-fused.js')
+    const { dataOf } = await import('../../mcp/qpufused/index.js')
     const r = (await dataOf('news', { about: name })) as { reading?: { leads?: { title: string; points: number }[] } }
     const leads = r.reading?.leads ?? []
     return f('feed-domain', 'domain(i) = |latest stories about the i-th family\'s domain|', leads.length, nat(i) && leads.length > 0, 'domain', [i], { family: name, headlines: leads.slice(0, 8).map((l) => l.title) })
@@ -32,7 +32,7 @@ export class FeedFormulas {
   static async leads(i: number): Promise<CrossFormula> {
     const name = domainsOf()[i]
     if (!name) return f('feed-leads', 'leads(i)', 0, false, 'leads', [i])
-    const { dataOf } = await import('../../mcp/qpu-fused.js')
+    const { dataOf } = await import('../../mcp/qpufused/index.js')
     const [news, open, research] = await Promise.all([
       dataOf('news', { about: name }).then((r) => (r as { reading?: { leads?: { title: string }[] } }).reading?.leads ?? []).catch(() => []),
       dataOf('unanswered', { about: name, site: 'stackoverflow' }).then((r) => (r as { reading?: { leads?: { title: string }[] } }).reading?.leads ?? []).catch(() => []),

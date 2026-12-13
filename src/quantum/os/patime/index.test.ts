@@ -9,7 +9,9 @@ import {
   renderRemainingAlpine, type PackageCheck,
 } from './index.js'
 import { planAlpineRuns } from '../../../os/runtime/index.js'
-import { catalogue, cataloguePackage, isAlpineDistroPackage, providedCommands } from '../catalogue/index.js'
+import {
+  catalogue, cataloguePackage, isAlpineDistroPackage, isUpstreamClosureGap, packageSelfTest, providedCommands,
+} from '../catalogue/index.js'
 import { UUID_HEXBITS, UUID_BITS, nativeBitWidths } from '../../../hexbit/index.js'
 import { theoremByKey } from '../../../index.js'
 import { fresh, exec } from '../harness/index.js'
@@ -155,15 +157,23 @@ test('remaining Alpine port reverse-and-quantumizes any language in one major ba
   assert.equal(rem.reversed, rem.remaining)
   assert.equal(rem.execs, 0)
   assert.equal(rem.bitWidth, UUID_BITS)
-  assert.equal(rem.complete, true, `failed ${rem.failedCount}: ${rem.failed.join(', ')}`)
-  assert.equal(rem.passed, rem.remaining)
+  // EVERY FAILURE IS ALPINE'S, NAMED: a row whose self-test fails only on deps no Alpine repository publishes is an
+  // upstream gap (isUpstreamClosureGap; the owner, 2026-12-10, when the ocaml 4.14.5 rebuild left 10 rows needing
+  // unpublished builds; os.test holds the same rule). An unnamed failure, or one that is uuidna's own, still fails.
+  assert.equal(rem.failed.length, rem.failedCount, `every failed row is named: ${rem.failed.join(', ')}`)
+  const own = rem.failed.filter((name) => {
+    const p = cataloguePackage(name)
+    return !p || !isUpstreamClosureGap(packageSelfTest(p).unresolved)
+  })
+  assert.deepEqual(own, [], `failed rows that are not upstream gaps: ${own.join(', ')}`)
+  assert.equal(rem.passed + rem.failedCount, rem.remaining)
   assert.ok(rem.withBinary > 0)
   assert.ok(rem.withMan > 0)
   assert.ok(rem.withBinary < rem.remaining, 'a 100% that found cmd: on every row would be padding')
   const budgetMs = rem.remaining > 2000 ? rem.remaining : 2000
   assert.ok(ms < budgetMs, `remaining reverse-quantumize took ${ms} ms (budget ${budgetMs} ms for ${rem.remaining} rows)`)
   assert.equal(rem.hexbits.length, UUID_HEXBITS)
-  assert.match(shown, /^COMPLETE remaining Alpine port /)
+  assert.match(shown, rem.failedCount ? /^INCOMPLETE remaining Alpine port / : /^COMPLETE remaining Alpine port /)
 })
 
 test('1-bit grain and uuid-bit grain are a schedule change, never a scope change', () => {

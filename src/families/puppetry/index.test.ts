@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PuppetryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('puppetry: strings, jointcount, controlbars, manipulators, gesturecombos, articulationpoints, riggingsubsets, motionrange — crossing to kinematics', async (t) => {
   assert.equal(PuppetryFormulas.strings(9, 0).value, 9)

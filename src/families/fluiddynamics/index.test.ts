@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FluiddynamicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('fluiddynamics: reynolds, flowrate, pressuredrop, velocity, bernoulli, viscosity, froude, machnumber — crossing to aerodynamics', async (t) => {
   assert.equal(FluiddynamicsFormulas.reynolds(200, 3, 2).value, 300, 'turbulent flow')

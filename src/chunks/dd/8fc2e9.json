@@ -1,0 +1,12 @@
+{
+  "handle": "dd8fc2e9",
+  "address": "dd8fc2e9-18b5-8c84-8c9b-03c7c21fe955",
+  "statement": "(bootPages.length = 27) ∧ (27 * 32 = 864) ∧ (bootPages.all (fun p => p.length = 32)) ∧ (bootPages.all (fun p => p.all (fun h => h < 16)))",
+  "tactic": "decide",
+  "keys": [
+    "the_os_is_bootable_quantum"
+  ],
+  "files": [
+    "Installs.lean"
+  ]
+}

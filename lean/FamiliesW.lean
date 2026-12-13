@@ -70,8 +70,8 @@ theorem fam_welding : (((24 : Int) * (200 : Int)) = (4800 : Int)) ∧ (((600 : I
 theorem fam_welfare : ((((25 : Int) * (100 : Int)) / (100 : Int)) = (25 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((((600 : Int) * (100 : Int)) / (1000 : Int)) = (60 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (100 : Int)) = (30 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) := by decide
 
 /-- wind: power(50, 50, 1) = 2500; turbines(20, 4) = 24; capacity(35, 100) = 35; rated(3, 1000) = 3000;
-    tipratio(70, 10) = 7; farm(20, 2000) = 40000; blades(3, 0) = 3; pairs(8, 2) = 28 -/
-theorem fam_wind : ((((50 : Int) * (50 : Int)) * (1 : Int)) = (2500 : Int)) ∧ (((20 : Int) + (4 : Int)) = (24 : Int)) ∧ ((((35 : Int) * (100 : Int)) / (100 : Int)) = (35 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((20 : Int) * (2000 : Int)) = (40000 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+    tipratio(70, 10) = 7; farm(20, 2000) = 40000; pairs(8, 2) = 28 -/
+theorem fam_wind : ((((50 : Int) * (50 : Int)) * (1 : Int)) = (2500 : Int)) ∧ (((20 : Int) + (4 : Int)) = (24 : Int)) ∧ ((((35 : Int) * (100 : Int)) / (100 : Int)) = (35 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((20 : Int) * (2000 : Int)) = (40000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- windchill: index(50, 20) = 40; apparenttemp(80, 50) = 85; frostbitetime(10, 15) = 20; heatindex(90, 60) =
     95; windfactor(20) = 30; exposurerisk(5, 10) = 1; exposurerisk(20, 10) = 0; effectivetemp(50, 20, 40) = 42;
@@ -79,9 +79,9 @@ theorem fam_wind : ((((50 : Int) * (50 : Int)) * (1 : Int)) = (2500 : Int)) ∧ 
 theorem fam_windchill : ((fmax (0 : Int) ((50 : Int) - ((20 : Int) / (2 : Int)))) = (40 : Int)) ∧ (((80 : Int) + ((50 : Int) / (10 : Int))) = (85 : Int)) ∧ ((((10 : Int) * (30 : Int)) / (15 : Int)) = (20 : Int)) ∧ (((90 : Int) + (((90 : Int) * (60 : Int)) / (1000 : Int))) = (95 : Int)) ∧ ((((20 : Int) * (3 : Int)) / (2 : Int)) = (30 : Int)) ∧ ((if (if (5 : Int) ≤ (10 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((if (if (20 : Int) ≤ (10 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (0 : Int)) ∧ ((fmax (0 : Int) (((50 : Int) - ((20 : Int) / (2 : Int))) + ((40 : Int) / (20 : Int)))) = (42 : Int)) ∧ ((((20 : Int) + (40 : Int)) / (2 : Int)) = (30 : Int)) := by decide
 
 /-- windpower: turbineoutput(2, 1000) = 2000; sweptarea(50, 50) = 2500; capacityfactor(35, 100) = 35;
-    cutinspeed(3, 0) = 3; ratedpower(3, 1000) = 3000; tipspeedratio(70, 10) = 7; farmoutput(20, 2000) = 40000;
-    availability(95, 100) = 95 -/
-theorem fam_windpower : (((2 : Int) * (1000 : Int)) = (2000 : Int)) ∧ (((50 : Int) * (50 : Int)) = (2500 : Int)) ∧ ((((35 : Int) * (100 : Int)) / (100 : Int)) = (35 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((20 : Int) * (2000 : Int)) = (40000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) := by decide
+    ratedpower(3, 1000) = 3000; tipspeedratio(70, 10) = 7; farmoutput(20, 2000) = 40000; availability(95, 100) =
+    95 -/
+theorem fam_windpower : (((2 : Int) * (1000 : Int)) = (2000 : Int)) ∧ (((50 : Int) * (50 : Int)) = (2500 : Int)) ∧ ((((35 : Int) * (100 : Int)) / (100 : Int)) = (35 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((20 : Int) * (2000 : Int)) = (40000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) := by decide
 
 /-- winemaking: abv(24, 6) = 9; brix(240, 1000) = 24; acidity(7, 1000) = 7; sulfite(200, 50) = 10000;
     yield(5000, 650) = 3250; extraction(1000, 70) = 700; fermentation(24, 0, 12) = 2; blend(60, 30, 10) = 100 -/

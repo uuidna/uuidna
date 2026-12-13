@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PaleographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('paleography: letterforms, scriptorderings, ligaturepairs, abbreviationsubsets, dateestimate, handcount, minusculeratio, graphemecombos — crossing to linguistics', async (t) => {
   assert.equal(PaleographyFormulas.letterforms(26, 4).value, 104)

@@ -1,9 +1,9 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DbFormulas, PORTED_DB } from './index.js'
-import { dataOf } from '../../mcp/qpu-fused.js'
-import '../../mcp/families.js'
+import { dataOf } from '../../mcp/qpufused/index.js'
+import '../../mcp/families/index.js'
 
 /** QPU OS runs databases as adapter facades over one Cloudflare-binding store: no migrations, Postgres and SQLite in the
  *  browser for real, Mongo as a facade, every adapter × mode an address — unlimited, stable experiments. */

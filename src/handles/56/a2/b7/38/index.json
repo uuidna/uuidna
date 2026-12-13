@@ -1,0 +1,12 @@
+{
+  "handle": "56a2b738",
+  "address": "56a2b738-a112-8f3b-94c1-05e9122fbedf",
+  "kind": "chunk",
+  "keys": [
+    "fam_corrosion"
+  ],
+  "statement": "(((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((50 : Int) * (2 : Int)) = (100 : Int)) ∧ (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((fmax (0 : Int) ((800 : Int) - (300 : Int))) = (500 : Int)) ∧ (((10000 : Int) / (50 : Int)) = (200 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

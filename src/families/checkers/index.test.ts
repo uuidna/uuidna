@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CheckersFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('checkers: squares, playablesquares, pieces, movepaths, kingrows, jumpcombos, positionsubsets, branchingfactor — crossing to graphtheory', async (t) => {
   assert.equal(CheckersFormulas.squares(8, 8).value, 64)

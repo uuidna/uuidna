@@ -1,4 +1,4 @@
-import { ed25519PublicKey, ed25519Sign, fromHex, hexOf, md5, sha256, sha512, x25519 } from '../../core/crypt.js'
+import { ed25519PublicKey, ed25519Sign, fromHex, hexOf, md5, sha256, sha512, x25519 } from '../../core/crypt/index.js'
 import { hexRegisterOf } from '../../quantum/processing/unit/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { ceilQuot } from '../../exact.js'

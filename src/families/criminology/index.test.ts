@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CriminologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('criminology: rate, clearance, recidivism, conviction, deterrence, victimization, severity, arrest — crossing to law', async (t) => {
   assert.equal(CriminologyFormulas.rate(500, 100000).value, 500, 'crimes per 100k')

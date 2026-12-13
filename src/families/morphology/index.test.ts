@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MorphologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('morphology: morphemes, inflection, derivation, affixation, productivity, allomorphy, transparency, density — crossing to linguistics', async (t) => {
   assert.equal(MorphologyFormulas.morphemes(300, 100).value, 3, 'morphemes per word')

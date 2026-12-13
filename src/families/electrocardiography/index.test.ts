@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ElectrocardiographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('electrocardiography: heartrate, qtinterval, printerval, qrsduration, rraverage, axisdeviation, correctedqt, intervalratio — crossing to cardiology', async (t) => {
   assert.equal(ElectrocardiographyFormulas.heartrate(1000).value, 60, '60 bpm at a 1000 ms R-R')

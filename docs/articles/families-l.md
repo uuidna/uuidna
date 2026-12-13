@@ -7,7 +7,7 @@ description: "Computed from lean/FamiliesL.lean — 45 sealed theorems, every cl
 
 > THE FAMILIES, L — each family's formulas sealed at the witnesses its own test states: the formula's right-hand side as exact integer arithmetic at the test's arguments, equal to the test's value, and equal to what the family's method returns. — held by [fam_landslide](/theorem/fam_landslide) and its 44 siblings below.
 
-**45 theorems** and **17,410 decided cases**, from [fam_landslide](/theorem/fam_landslide) onward, each proven `by decide` in <a href="/lean/FamiliesL.lean">lean/FamiliesL.lean</a>, axiom-free against the bare Lean kernel. The case count is what the generator's own walk visited while computing the facts — the ledger's tally, never a number typed into prose. This article is computed from the ledger — nothing here is authored, and every claim carries its citation. This wing states what HOLDS and seals no boundary of its own — read its honest scope in the wing header, which is not a theorem.
+**45 theorems** and **17,005 decided cases**, from [fam_landslide](/theorem/fam_landslide) onward, each proven `by decide` in <a href="/lean/FamiliesL.lean">lean/FamiliesL.lean</a>, axiom-free against the bare Lean kernel. The case count is what the generator's own walk visited while computing the facts — the ledger's tally, never a number typed into prose. This article is computed from the ledger — nothing here is authored, and every claim carries its citation. This wing states what HOLDS and seals no boundary of its own — read its honest scope in the wing header, which is not a theorem.
 
 **[Re-prove this wing in your browser ↗](https://live.lean-lang.org/#project=mathlib-stable&url=https%3A%2F%2Fraw.githubusercontent.com%2Fuuidna%2Fuuidna%2Frefs%2Fheads%2Fmain%2Flean%2FFamiliesL.lean)** — nothing to install. The editor fetches `lean/FamiliesL.lean` from the repository and re-decides all 45 proofs on Lean v4.33.0, the toolchain this ledger is sealed against. The wing imports nothing, so what the reader runs is the whole input: a green run there is the reader's own verdict, not ours.
 
@@ -53,11 +53,11 @@ The ledger holds this as [fam_latinsquare](/theorem/fam_latinsquare) — proven 
 (((4 : Int) ^ (2 : Nat)) = (16 : Int)) ∧ (((4 : Int) - (1 : Int)) = (3 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (4 : Int)))) ^ (3 : Nat)) = (13824 : Int)) ∧ (((6 : Int) * ((Int.ofNat (ffact (Int.toNat (4 : Int)))) ^ (3 : Nat))) = (82944 : Int)) ∧ (((2 : Int) ^ (2 : Nat)) = (4 : Int))
 ```
 
-### lattice: points(10, 10, 10) = 1000; unitcells(100, 8) = 800; coordinationnumber(6, 6) = 12; symmetryorderings(4) = 24; planepairs(6, 2) = 15; packingfraction(74, 100) = 74; latticevectors(3, 0) = 3; millerindices(3) = 8
+### lattice: points(10, 10, 10) = 1000; unitcells(100, 8) = 800; coordinationnumber(6, 6) = 12; symmetryorderings(4) = 24; planepairs(6, 2) = 15; packingfraction(74, 100) = 74; millerindices(3) = 8
 The ledger holds this as [fam_lattice](/theorem/fam_lattice) — proven `by decide`, sorry-free:
 
 ```lean
-((((10 : Int) * (10 : Int)) * (10 : Int)) = (1000 : Int)) ∧ (((100 : Int) * (8 : Int)) = (800 : Int)) ∧ (((6 : Int) + (6 : Int)) = (12 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ ((((74 : Int) * (100 : Int)) / (100 : Int)) = (74 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int))
+((((10 : Int) * (10 : Int)) * (10 : Int)) = (1000 : Int)) ∧ (((100 : Int) * (8 : Int)) = (800 : Int)) ∧ (((6 : Int) + (6 : Int)) = (12 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ ((((74 : Int) * (100 : Int)) / (100 : Int)) = (74 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int))
 ```
 
 ### law: limitation(6) = 2190; deadline(2460000, 21) = 2460021; quorum(9, 50) = 5; majority(5, 9) = 1; majority(4, 9) = 0; supermajority(6, 9, 66) = 1; supermajority(5, 9, 66) = 0; supermajority(6, 9, 67) = 0; notice(14, 21) = 1; notice(28, 21) = 0; redirected(14, 9) = 5; redirected(14, 14) = 0; fast(90121, 400) = 89721; fast(400, 400) = 0; fast(10, 14) = 0
@@ -95,11 +95,11 @@ The ledger holds this as [fam_leavening](/theorem/fam_leavening) — proven `by 
 ((((200 : Int) * (100 : Int)) / (100 : Int)) = (200 : Int)) ∧ (((5 : Int) * (40 : Int)) = (200 : Int)) ∧ (((600 : Int) / (30 : Int)) = (20 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ (((120 : Int) / (2 : Int)) = (60 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((50 : Int) / (10 : Int)) = (5 : Int)) ∧ ((fmax (0 : Int) ((120 : Int) - (100 : Int))) = (20 : Int))
 ```
 
-### ledger: debits(1000, 5) = 5000; credits(1000, 5) = 5000; balance(10000, 4000) = 6000; accounts(500, 0) = 500; entries(1000, 2) = 2000; periods(12, 0) = 12; reconciled(98, 100) = 98; combos(6, 2) = 15
+### ledger: debits(1000, 5) = 5000; credits(1000, 5) = 5000; balance(10000, 4000) = 6000; entries(1000, 2) = 2000; reconciled(98, 100) = 98; combos(6, 2) = 15
 The ledger holds this as [fam_ledger](/theorem/fam_ledger) — proven `by decide`, sorry-free:
 
 ```lean
-(((1000 : Int) * (5 : Int)) = (5000 : Int)) ∧ (((1000 : Int) * (5 : Int)) = (5000 : Int)) ∧ ((fmax (0 : Int) ((10000 : Int) - (4000 : Int))) = (6000 : Int)) ∧ (((500 : Int) + (0 : Int)) = (500 : Int)) ∧ (((1000 : Int) * (2 : Int)) = (2000 : Int)) ∧ (((12 : Int) + (0 : Int)) = (12 : Int)) ∧ ((((98 : Int) * (100 : Int)) / (100 : Int)) = (98 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))
+(((1000 : Int) * (5 : Int)) = (5000 : Int)) ∧ (((1000 : Int) * (5 : Int)) = (5000 : Int)) ∧ ((fmax (0 : Int) ((10000 : Int) - (4000 : Int))) = (6000 : Int)) ∧ (((1000 : Int) * (2 : Int)) = (2000 : Int)) ∧ ((((98 : Int) * (100 : Int)) / (100 : Int)) = (98 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))
 ```
 
 ### lemmatization: lemmacount(1000, 5) = 200; inflectionratio(300, 100) = 300; formsperlemma(500, 100) = 5; accuracy(950, 1000) = 95; ambiguityrate(50, 1000) = 5; reductionratio(1000, 200) = 80; posmatch(900, 1000) = 90; coverage(8000, 10000) = 80
@@ -116,11 +116,11 @@ The ledger holds this as [fam_lenses](/theorem/fam_lenses) — proven `by decide
 ((((30 : Int) * (60 : Int)) / ((30 : Int) + (60 : Int))) = (20 : Int)) ∧ (((100 : Int) / (25 : Int)) = (4 : Int)) ∧ (((50 : Int) / (25 : Int)) = (2 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ ((((30 : Int) * (20 : Int)) / ((30 : Int) - (20 : Int))) = (60 : Int)) ∧ ((((1000 : Int) * (36 : Int)) / (50 : Int)) = (720 : Int)) ∧ ((((500 : Int) * (50 : Int)) / (50 : Int)) = (500 : Int)) ∧ ((((50 : Int) ^ (2 : Nat)) / ((2 : Int) * (25 : Int))) = (50 : Int))
 ```
 
-### lever: ratio(200, 50) = 4; effort(1000, 4) = 250; load(250, 4) = 1000; moment(100, 2) = 200; arm(3, 1) = 4; advantage(400, 100) = 4; classes(3, 0) = 3; combos(6, 2) = 15
+### lever: ratio(200, 50) = 4; effort(1000, 4) = 250; load(250, 4) = 1000; moment(100, 2) = 200; arm(3, 1) = 4; advantage(400, 100) = 4; combos(6, 2) = 15
 The ledger holds this as [fam_lever](/theorem/fam_lever) — proven `by decide`, sorry-free:
 
 ```lean
-(((200 : Int) / (50 : Int)) = (4 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ (((250 : Int) * (4 : Int)) = (1000 : Int)) ∧ (((100 : Int) * (2 : Int)) = (200 : Int)) ∧ (((3 : Int) + (1 : Int)) = (4 : Int)) ∧ (((400 : Int) / (100 : Int)) = (4 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))
+(((200 : Int) / (50 : Int)) = (4 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ (((250 : Int) * (4 : Int)) = (1000 : Int)) ∧ (((100 : Int) * (2 : Int)) = (200 : Int)) ∧ (((3 : Int) + (1 : Int)) = (4 : Int)) ∧ (((400 : Int) / (100 : Int)) = (4 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))
 ```
 
 ### leverage: debttoequity(60, 40) = 150; debtratio(40, 100) = 40; equitymultiplier(200, 50) = 400; interestcoverage(5000, 1000) = 5; capitalratio(12, 150) = 8; degreeofleverage(300, 120) = 250; marginratio(25, 200) = 12; gearingratio(60, 40) = 60; gearingratio(0, 0) = 0
@@ -214,11 +214,11 @@ The ledger holds this as [fam_literacy](/theorem/fam_literacy) — proven `by de
 ((((300 : Int) * (60 : Int)) / (60 : Int)) = (300 : Int)) ∧ ((((8 : Int) * (100 : Int)) / (10 : Int)) = (80 : Int)) ∧ ((((300 : Int) * (80 : Int)) / (100 : Int)) = (240 : Int)) ∧ (((120 : Int) / (8 : Int)) = (15 : Int)) ∧ ((((4500 : Int) * (100 : Int)) / (5000 : Int)) = (90 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (850 : Int))) = (150 : Int)) ∧ ((fmax (0 : Int) ((800 : Int) - (850 : Int))) = (0 : Int)) ∧ ((((((100 : Int) / (5 : Int)) + (((10 : Int) * (100 : Int)) / (100 : Int))) * (2 : Int)) / (5 : Int)) = (12 : Int))
 ```
 
-### liturgy: feastdays(40, 12) = 52; cyclelength(7, 52) = 364; hourorderings(7) = 5040; rubriccombos(12, 3) = 220; seasons(4, 2) = 6; chantmodes(8, 1) = 8; vestmentsubsets(5) = 32; processionpaths(6, 2) = 30
+### liturgy: feastdays(40, 12) = 52; cyclelength(7, 52) = 364; hourorderings(7) = 5040; rubriccombos(12, 3) = 220; seasons(4, 2) = 6; vestmentsubsets(5) = 32; processionpaths(6, 2) = 30
 The ledger holds this as [fam_liturgy](/theorem/fam_liturgy) — proven `by decide`, sorry-free:
 
 ```lean
-(((40 : Int) + (12 : Int)) = (52 : Int)) ∧ (((7 : Int) * (52 : Int)) = (364 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (7 : Int)))) = (5040 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((4 : Int) + (2 : Int)) = (6 : Int)) ∧ (((8 : Int) * (1 : Int)) = (8 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (6 : Int)))) / (Int.ofNat (ffact (Int.toNat ((6 : Int) - (2 : Int)))))) = (30 : Int))
+(((40 : Int) + (12 : Int)) = (52 : Int)) ∧ (((7 : Int) * (52 : Int)) = (364 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (7 : Int)))) = (5040 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((4 : Int) + (2 : Int)) = (6 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (6 : Int)))) / (Int.ofNat (ffact (Int.toNat ((6 : Int) - (2 : Int)))))) = (30 : Int))
 ```
 
 ### livestock: feedconversion(600, 100) = 600; fertility(90, 100) = 90; forage(1200, 1000) = 120; mortality(3, 100) = 3; output(5000, 100) = 50; stocking(100, 40) = 2; weaning(85, 100) = 85; weightgain(450, 120) = 330; weightgain(100, 150) = 0
@@ -235,11 +235,11 @@ The ledger holds this as [fam_loadplanning](/theorem/fam_loadplanning) — prove
 ((((900 : Int) * (100 : Int)) / (1000 : Int)) = (90 : Int)) ∧ ((((48 : Int) * (100 : Int)) / (60 : Int)) = (80 : Int)) ∧ ((fmax (0 : Int) ((20000 : Int) - (18000 : Int))) = (2000 : Int)) ∧ (((240 : Int) / (40 : Int)) = (6 : Int)) ∧ (((52 : Int) / (2 : Int)) = (26 : Int)) ∧ (((36000 : Int) / (3 : Int)) = (12000 : Int)) ∧ ((fmax (0 : Int) ((60 : Int) - (48 : Int))) = (12 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (50 : Int)) = (100 : Int))
 ```
 
-### loan: principal(20000, 1) = 20000; interest(5, 100) = 5; payment(24000, 360) = 66; term(30, 12) = 360; ltv(80, 100) = 80; amortization(20000, 360) = 55; points(2, 0) = 2; combos(6, 2) = 15
+### loan: interest(5, 100) = 5; payment(24000, 360) = 66; term(30, 12) = 360; ltv(80, 100) = 80; amortization(20000, 360) = 55; combos(6, 2) = 15
 The ledger holds this as [fam_loan](/theorem/fam_loan) — proven `by decide`, sorry-free:
 
 ```lean
-(((20000 : Int) * (1 : Int)) = (20000 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((24000 : Int) / (360 : Int)) = (66 : Int)) ∧ (((30 : Int) * (12 : Int)) = (360 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((20000 : Int) / (360 : Int)) = (55 : Int)) ∧ (((2 : Int) + (0 : Int)) = (2 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))
+((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((24000 : Int) / (360 : Int)) = (66 : Int)) ∧ (((30 : Int) * (12 : Int)) = (360 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((20000 : Int) / (360 : Int)) = (55 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))
 ```
 
 ### locale: coverage(750, 1000) = 75; fallback(250, 1000) = 25; fields(12, 40) = 30; words(5000, 1200) = 3800; words(1200, 5000) = 0; rtl(2, 8) = 25; complete(6, 8) = 75; storage(40, 7) = 280
@@ -298,11 +298,11 @@ The ledger holds this as [fam_logistics](/theorem/fam_logistics) — proven `by 
 ((-((-(1000 : Int)) / (80 : Int))) = (13 : Int)) ∧ (((1000 : Int) / (40 : Int)) = (25 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (40 : Int)) = (75 : Int)) ∧ (((1000 : Int) * (2 : Int)) = (2000 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (120 : Int))) = (380 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (150 : Int))) = (0 : Int)) ∧ ((fmax (0 : Int) ((17 : Int) - (10 : Int))) = (7 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ (((12 : Int) * (50 : Int)) = (600 : Int))
 ```
 
-### logogram: symbols(2000, 1) = 2000; compoundpairs(20, 2) = 190; radicals(214, 0) = 214; strokeorderings(5) = 120; semanticsubsets(6) = 64; readingsper(3, 2) = 5; frequencyrank(2000, 10) = 200; literacyratio(95, 100) = 95
+### logogram: compoundpairs(20, 2) = 190; strokeorderings(5) = 120; semanticsubsets(6) = 64; readingsper(3, 2) = 5; frequencyrank(2000, 10) = 200; literacyratio(95, 100) = 95
 The ledger holds this as [fam_logogram](/theorem/fam_logogram) — proven `by decide`, sorry-free:
 
 ```lean
-(((2000 : Int) * (1 : Int)) = (2000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (20 : Int)) (Int.toNat (2 : Int)))) = (190 : Int)) ∧ (((214 : Int) + (0 : Int)) = (214 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ (((2000 : Int) / (10 : Int)) = (200 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int))
+((Int.ofNat (fchoose (Int.toNat (20 : Int)) (Int.toNat (2 : Int)))) = (190 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ (((2000 : Int) / (10 : Int)) = (200 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int))
 ```
 
 ### lottery: combinations(49, 6) = 13983816; coverage(250, 1000) = 25; expectedvalue(50000, 10000) = 5; houseedge(1000, 500) = 50; jackpotshare(60000, 4) = 15000; oddsdenominator(69, 5, 26) = 292201338; rollover(50000, 15000) = 65000; ticketcost(1000, 2) = 2000

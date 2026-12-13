@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BakingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('baking: hydration, leavening, bakerspercent, ovenspring, crumb, proof, temperature, scaling — crossing to cuisine', async (t) => {
   assert.equal(BakingFormulas.hydration(70, 100).value, 70, 'a 70% hydration dough')

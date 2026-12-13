@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LeverageFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('leverage: debttoequity, debtratio, equitymultiplier, interestcoverage, capitalratio, degreeofleverage, marginratio, gearingratio — crossing to banking', async (t) => {
   assert.equal(LeverageFormulas.debttoequity(60, 40).value, 150, 'geared half again over equity')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ActuarialFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('actuarial: mortality, lossratio, reserve, annuity, premium, lifeexpectancy, discount, solvency — crossing to accounting', async (t) => {
   assert.equal(ActuarialFormulas.mortality(5, 1000).value, 5, 'deaths per mille')

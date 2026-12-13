@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ApoptosisFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('apoptosis: deathrate, survivalfraction, caspaseactivity, turnover, clearance, netgrowth, apoptoticindex, halflife — crossing to physiology', async (t) => {
   assert.equal(ApoptosisFormulas.deathrate(250, 1000).value, 25, 'a quarter of the cells dead')

@@ -1,0 +1,12 @@
+{
+  "handle": "54feef8a",
+  "address": "54feef8a-80b0-8658-910e-9211e7899ef9",
+  "kind": "chunk",
+  "keys": [
+    "fam_monsoon"
+  ],
+  "statement": "(((150 : Int) + (10 : Int)) = (160 : Int)) ∧ ((fmax (180 : Int) (90 : Int)) = (180 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ (((120 : Int) / (2 : Int)) = (60 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int))",
+  "files": [
+    "FamiliesM.lean"
+  ]
+}

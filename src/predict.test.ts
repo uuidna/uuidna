@@ -29,6 +29,14 @@ test('the engine never predicts what the repository has already declared', () =>
     'these are predicted AND declared — the engine is reporting a boundary that was written down on purpose')
 })
 
+// A TEST IS RUN BY THE TEST RUNNER, NOT BY AN NPM SCRIPT (found 2026-12-08, issue #22): every colocated
+// src/scripts/*.test.ts was predicted "unwired-script" — 43 of the 67 predictions, each with an auto-fill telling the
+// reader to wire a test into package.json. The runner's own definition of a test (isTestSource) is what invokes them.
+test('a colocated test is never predicted unwired — the test runner is what runs it', () => {
+  const tests = predictGaps().gaps.filter((g) => g.pattern === 'unwired-script' && g.location.endsWith('.test.ts'))
+  assert.deepEqual(tests.map((g) => g.location), [], 'these are tests the runner runs, reported as scripts nobody runs')
+})
+
 // NO SILENT CAPS: what the declaration absorbed must be COUNTED. A number that quietly shrinks reads as progress;
 // this one is a boundary being respected, and those are different facts.
 test('what the declaration absorbed is reported', () => {

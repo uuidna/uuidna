@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ConcreteFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('concrete: volume, cement, watercement, slump, strength, cure, mix, rebar — crossing to materials', async (t) => {
   assert.equal(ConcreteFormulas.volume(10, 4, 2).value, 80, 'a slab of 80 units')

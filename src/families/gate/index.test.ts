@@ -1,7 +1,7 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexRunOf, qpuHexUuidOf } from '../../quantum/processing/unit/index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** gate.push is computed here, on this unit. The receipt's 503 is the live host not answering the cite, a remote
  *  lead. It is not the value of the formula. One slice: the walk is push(from) then next, and this call does not

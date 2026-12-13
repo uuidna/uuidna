@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WastewaterFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('wastewater: aeration, bod, clarifier, cod, loading, removal, retention, sludge — crossing to hydrology', async (t) => {
   assert.equal(WastewaterFormulas.aeration(1000, 30).value, 34, 'blowers for the demand')

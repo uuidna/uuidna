@@ -1,0 +1,56 @@
+# THE AUDIT, ON ITS OWN CLOCK — every finding GitHub holds against uuidna/* becomes an issue the moment it is read.
+#
+# (the captain, 2026-12-05: "update the pipeline to catch and fix them immediately")
+#
+# The audit used to run once a day as the last-but-two step of the research desk, behind a two-hour search and every
+# gate that can fail, with its exit swallowed. So while the desk was red nothing audited anything: next.yml failed
+# twice a day from 2026-11-28 and research.yml from 2026-12-02 while lean/github-audit.json still read 2026-11-09.
+# Here it depends on nothing but a build, and it runs:
+#   · when any other workflow of this repository ends in failure — within the minute, not at the next desk;
+#   · every hour, for the other repositories of the owner, whose events do not reach this one;
+#   · on demand.
+# Each finding is filed as an issue in the repository it concerns (at home when that repository refuses the write)
+# and closed by the audit when it clears; src/github-audit.ts holds the law and its tests. The run is green when
+# every finding has its issue: a tracked finding is not a second failure, and a red audit would file itself.
+name: audit
+on:
+  workflow_run:
+    workflows: [books, "CodeQL Advanced", deploy, improve, next, outward, port, publish, release, research, school-grade, school, security, wave, zenodo-orcid]
+    types: [completed]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: audit
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # the audit reads these of its own repository through the workflow token; the other repositories of the owner, and
+  # branch protection, need GITHUB_AUDIT_TOKEN (read-only, fine-grained) and are written down as unread without it
+  pull-requests: read
+  actions: read
+  security-events: read
+  # the one write: filing and closing the audit's own issues, here at home
+  issues: write
+
+jobs:
+  audit:
+    # a workflow that ended well changed no answer; a failure, the clock and a hand all run it
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: build (the door is dist/scripts/mcp-call.js; a fresh runner has none)
+        run: npm run build
+      - name: AUDIT — issues, pull requests, alerts, failing workflows and branch protection across uuidna/*, each finding an issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_AUDIT_TOKEN || github.token }}
+          GITHUB_AUDIT_ISSUES_TOKEN: ${{ secrets.GITHUB_AUDIT_ISSUES_TOKEN || github.token }}
+        run: npm run -s mcp -- uuidna_ci '{"step":"github-audit","args":["uuidna","--issues"]}' --local

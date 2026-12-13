@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LastmileFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('lastmile: stopspermile, deliverydensity, costperstop, successrate, routetime, failedratio, packagespervehicle, detourfactor — crossing to logistics', async (t) => {
   assert.equal(LastmileFormulas.stopspermile(40, 10).value, 4)

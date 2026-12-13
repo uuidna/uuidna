@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ThermodynamicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('thermodynamics: carnot, work, efficiency, entropy, heatflow, cop, expansion, internal, gibbs — crossing to heat', async (t) => {
   assert.equal(ThermodynamicsFormulas.carnot(400, 300).value, 25, 'carnot ceiling from the two reservoirs')

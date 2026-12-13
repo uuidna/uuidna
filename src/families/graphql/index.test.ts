@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GraphqlFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('graphql: querydepth, complexity, resolvers, nplusone, fieldcount, batchsize, cachehit, fragmentreuse — crossing to networking', async (t) => {
   assert.equal(GraphqlFormulas.querydepth(20, 5).value, 100, 'nodes across five levels')

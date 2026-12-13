@@ -1,0 +1,12 @@
+{
+  "handle": "6b9d3a58",
+  "address": "6b9d3a58-972e-8c70-a97d-10f422581b1b",
+  "kind": "chunk",
+  "keys": [
+    "fam_vaccine"
+  ],
+  "statement": "(((2 : Int) + (1 : Int)) = (3 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ ((fmax (0 : Int) ((8 : Int) - (2 : Int))) = (6 : Int)) ∧ (((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesV.lean"
+  ]
+}

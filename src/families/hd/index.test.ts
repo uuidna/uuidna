@@ -1,4 +1,4 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import type { TestContext } from 'node:test'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
@@ -6,7 +6,7 @@ import { CENTERS, CENTER_GATES, CHANNELS, HdFormulas, chartOf, gateLineOf, desig
 import { CalFormulas } from '../cal/index.js'
 import { YiFormulas } from '../yi/index.js'
 import { KinFormulas } from '../kin/index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 import { maxOf, minOf, roundOf } from '../../exact.js'
 
 /** THE COMBINATIONS OF THE STRUCTURE, EVERY ONE. The wheel partitions the circle into 64 gates of 6 lines; the nine

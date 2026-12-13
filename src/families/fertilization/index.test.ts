@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FertilizationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('fertilization: nitrogenrate, npkratio, applicationrate, nutrientuptake, leachingloss, soiltestindex, splitapplication, efficiency — crossing to agronomy', async (t) => {
   assert.equal(FertilizationFormulas.nitrogenrate(200, 50).value, 150, 'N rate after the soil credit')

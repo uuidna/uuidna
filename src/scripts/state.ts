@@ -141,7 +141,7 @@ const next =
   : dirty.length ? 'npm run reconcile   # the tree is dirty; the drain regenerates and stages what it owns'
   : behind > 0 && ahead > 0 ? 'git pull --no-rebase   # diverged; the derived layer merges by recomputation (merge=derived)'
   : behind > 0 ? 'git pull --rebase'
-  : ahead > 0 ? 'git push origin main'
+  : ahead > 0 ? 'node dist/scripts/chain.js start   # the hook chain lands it: deploy → land → pull request, or the ship on main'
   // ── AND ONLY THEN THE QUEUES. A red gate blocks everything, so the gate terms come first; an unpushed commit is
   // cheap to clear, so sync comes next. What follows is the work itself, and it precedes the release seat because
   // release-cut's own first gate is "NO RELEASE OVER AN OPEN LEAD" — naming the seat while an order stands would

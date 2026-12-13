@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MineralogyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('mineralogy: hardness, density, cleavage, refraction, grade, crystallinity, purity, specific — crossing to materials', async (t) => {
   assert.equal(MineralogyFormulas.hardness(7).value, 7, 'quartz on the Mohs scale')

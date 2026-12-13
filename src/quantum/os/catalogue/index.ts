@@ -260,6 +260,41 @@ export function missingPackageNameDeps(packages: readonly CataloguePackage[]): s
   return [...missing].sort()
 }
 
+/** A dependency no Alpine repository read here publishes, with the rows that need it ("name version"). */
+export interface UnpublishedDep { dep: string; neededBy: string[] }
+
+/** closeFromTesting(base, testing) → the edge/testing rows that close latest-stable's package-name deps, and the deps
+ *  that neither latest-stable nor edge/testing publishes: Alpine's defects, named with what needs them, never filled. */
+export function closeFromTesting(base: CataloguePackage[], testingIndex: CataloguePackage[]): { leads: CataloguePackage[]; unpublished: UnpublishedDep[] } {
+  const byName = new Map(testingIndex.map((p) => [p.name, p]))
+  const leads: CataloguePackage[] = []
+  const taken = new Set<string>()
+  for (let round = 0; round < 32; round++) {
+    const world = mergeCatalogueLayers(base, leads)
+    const missing = missingPackageNameDeps(world)
+    const add = missing.filter((n) => byName.has(n) && !taken.has(n))
+    if (!add.length) {
+      const absent = new Set(missing.filter((n) => !byName.has(n)))
+      const neededBy = new Map<string, string[]>()
+      for (const p of world) {
+        for (const d of p.deps) {
+          const b = d.split('=')[0]!.split(/[<>~]/)[0]!
+          if (absent.has(b)) neededBy.set(b, [...(neededBy.get(b) ?? []), `${p.name} ${p.version}`])
+        }
+      }
+      return {
+        leads: leads.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0),
+        unpublished: [...absent].sort().map((dep) => ({ dep, neededBy: [...new Set(neededBy.get(dep) ?? [])].sort() })),
+      }
+    }
+    for (const n of add) {
+      taken.add(n)
+      leads.push(byName.get(n)!)
+    }
+  }
+  throw new Error('testing-lead closure did not finish in 32 rounds')
+}
+
 /** serialize package rows for TSV (no header). */
 export function catalogueTsvBody(packages: CataloguePackage[]): string {
   return packages.map((p) =>

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CaramelizationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('caramelization: temperaturethreshold, browningrate, sugarconversion, masslosspct, colorindex, timeattemp, activationstage, residualsugar — crossing to chemistry', async (t) => {
   assert.equal(CaramelizationFormulas.temperaturethreshold(160, 170).value, 170)

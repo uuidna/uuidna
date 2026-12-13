@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RestFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('rest: throughput, latency, payloadsize, statusclass, ratelimit, cachettl, pagination, errorrate — crossing to networking', async (t) => {
   assert.equal(RestFormulas.throughput(6000, 60).value, 100, 'requests per second')

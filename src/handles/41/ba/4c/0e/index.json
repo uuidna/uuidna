@@ -1,0 +1,12 @@
+{
+  "handle": "41ba4c0e",
+  "address": "41ba4c0e-0988-8bcf-8f10-484f468f0a3f",
+  "kind": "chunk",
+  "keys": [
+    "the_same_arithmetic_answers_more_than_one_domain"
+  ],
+  "statement": "((1461 < 1594) ∧ (1666 - 1461 = 205)) ∧ ((129 > 8 * 15) ∧ (3 > 2))",
+  "files": [
+    "CrossFormulas.lean"
+  ]
+}

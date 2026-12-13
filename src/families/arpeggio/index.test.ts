@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ArpeggioFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('arpeggio: notespan, cyclelength, noteduration, patternrepeats, rangeoctaves, velocitycurve, sweeprate, totalnotes — crossing to music', async (t) => {
   assert.equal(ArpeggioFormulas.notespan(60, 72).value, 12, 'an octave of semitones')

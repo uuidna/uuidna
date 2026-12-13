@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ManipulatorFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('manipulator: dof, reach, payload, workspace, jointrange, repeatability, linkspeed, singularities — crossing to kinematics', async (t) => {
   assert.equal(ManipulatorFormulas.dof(6, 0).value, 6, 'a free six-axis arm')

@@ -1,0 +1,12 @@
+{
+  "handle": "db954594",
+  "address": "db954594-1ab9-895b-9da6-4e9ea8e71577",
+  "kind": "chunk",
+  "keys": [
+    "fam_packet"
+  ],
+  "statement": "((fmax (0 : Int) ((1500 : Int) - (40 : Int))) = (1460 : Int)) ∧ ((-((-(5000 : Int)) / (1480 : Int))) = (4 : Int)) ∧ (((20 : Int) * (8 : Int)) = (160 : Int)) ∧ (((1000000 : Int) / (1000 : Int)) = (1000 : Int)) ∧ (((65535 : Int) % (256 : Int)) = (255 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))",
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

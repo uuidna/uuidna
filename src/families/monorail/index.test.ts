@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MonorailFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('monorail: speed, headwayseconds, capacity, stations, traveltime, accelrate, gradientpct, throughput — crossing to kinematics', async (t) => {
   assert.equal(MonorailFormulas.speed(8000, 60).value, 133)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AuctionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('auction: clearing, competition, estimate, increment, premium, proxy, reserve, selltrough — crossing to trading', async (t) => {
   assert.equal(AuctionFormulas.clearing(150, 100).value, 150, 'demand clears supply')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TelemetryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('telemetry: metrics, spanpairs, samplingrate, cardinality, retentiondays, dimensionsubsets, aggregationpaths, ingestrate — crossing to statistics', async (t) => {
   assert.equal(TelemetryFormulas.metrics(50, 30).value, 80)

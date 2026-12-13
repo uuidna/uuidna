@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhotographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('photography: exposure, fstop, depthoffield, iso, megapixels, crop, dynamicrange, composition — crossing to optics', async (t) => {
   assert.equal(PhotographyFormulas.exposure(8, 125).value, 1000, 'aperture by shutter, an EV proxy')

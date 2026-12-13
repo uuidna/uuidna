@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EstimationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('estimation: meansquareerror, bias, variance, confidence, residual, likelihood, innovation, estimategain — crossing to cybernetics', async (t) => {
   assert.equal(EstimationFormulas.meansquareerror(1000, 10).value, 100, 'mean of the squared errors')

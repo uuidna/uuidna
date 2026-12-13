@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BrakingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('braking: distance, force, torque, fade, pressure, bias, deceleration, pad — crossing to automotive', async (t) => {
   assert.equal(BrakingFormulas.distance(30, 9).value, 50, 'stopping distance under constant deceleration')

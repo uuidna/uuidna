@@ -23,9 +23,8 @@ theorem fam_ultrasonics : ((((2 : Int) * (7500 : Int)) / (1500 : Int)) = (10 : I
 theorem fam_underwriting : ((((50 : Int) * (100 : Int)) / (10 : Int)) = (500 : Int)) ∧ ((((1000 : Int) * (12 : Int)) / (100 : Int)) = (120 : Int)) ∧ ((((120 : Int) * (25 : Int)) / (100 : Int)) = (30 : Int)) ∧ (((850 : Int) / (5 : Int)) = (170 : Int)) ∧ ((if (if (170 : Int) ≥ (150 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((if (if (100 : Int) ≥ (150 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (0 : Int)) ∧ (((100 : Int) * (500 : Int)) = (50000 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (400 : Int))) = (600 : Int)) ∧ ((((600 : Int) * (100 : Int)) / (1000 : Int)) = (60 : Int)) := by decide
 
 /-- unemployment: ratepct(5, 100) = 5; labourforce(1000, 100) = 100000; unemployed(100000, 20) = 5000;
-    participationrate(63, 100) = 63; naturalrate(4, 100) = 4; okunsgap(5, 4) = 1; jobseekers(5000, 1) = 5000;
-    durationweeks(20, 6) = 26 -/
-theorem fam_unemployment : ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((1000 : Int) * (100 : Int)) = (100000 : Int)) ∧ (((100000 : Int) / (20 : Int)) = (5000 : Int)) ∧ ((((63 : Int) * (100 : Int)) / (100 : Int)) = (63 : Int)) ∧ ((((4 : Int) * (100 : Int)) / (100 : Int)) = (4 : Int)) ∧ ((fmax (0 : Int) ((5 : Int) - (4 : Int))) = (1 : Int)) ∧ (((5000 : Int) * (1 : Int)) = (5000 : Int)) ∧ (((20 : Int) + (6 : Int)) = (26 : Int)) := by decide
+    participationrate(63, 100) = 63; naturalrate(4, 100) = 4; okunsgap(5, 4) = 1; durationweeks(20, 6) = 26 -/
+theorem fam_unemployment : ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((1000 : Int) * (100 : Int)) = (100000 : Int)) ∧ (((100000 : Int) / (20 : Int)) = (5000 : Int)) ∧ ((((63 : Int) * (100 : Int)) / (100 : Int)) = (63 : Int)) ∧ ((((4 : Int) * (100 : Int)) / (100 : Int)) = (4 : Int)) ∧ ((fmax (0 : Int) ((5 : Int) - (4 : Int))) = (1 : Int)) ∧ (((20 : Int) + (6 : Int)) = (26 : Int)) := by decide
 
 /-- upload: area(1920, 1080) = 2073600; aspect(1920, 1080) = 177; resize(1920, 50) = 960; quality(1000000, 80) =
     800000; thumbnail(150, 12) = 1800; filesize(2073600, 24) = 6220800; within(500, 1000) = 1; within(1500,

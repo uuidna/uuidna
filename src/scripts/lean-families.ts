@@ -12,6 +12,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { emit, ROOT, type Fact } from './lean-gen.js'
+import { cannotFail } from '../padding-conjunct.js'
 
 const FAM = join(ROOT, 'src', 'families')
 const DIST_FAM = join(ROOT, 'dist', 'families')
@@ -209,10 +210,17 @@ for (const d of readdirSync(FAM).sort()) {
     // a formula that hands its witness back unchanged states x = x, which holds for every x and proves nothing about the
     // method: the witness is recorded as a gap, never sealed as a theorem of the family
     if (leanOf(e, env) === lit(big(exp!))) { gap('formula is the identity on its witness'); continue }
+    // THE SAME CLASS, ONE STEP OUT. A test that reads a formula at an argument of 0 or 1 gets its other argument back, and
+    // the witness prints `a + 0 = a`, `a × 1 = a` or `a ÷ 1 = a`: true for every a, so it distinguishes the formula from
+    // none of its neighbours. 441 of these were sealed and the padding census reported each one (2026-12-07). The
+    // question is the census's own, asked of the term in the parentheses the statement gives it, so what is refused
+    // here is exactly what would have been reported there. The witness stays in the family's test and is counted as a gap.
+    const lean = `${leanOf(e, env)} = ${lit(big(exp!))}`
+    if (cannotFail(`(${lean})`)) { gap('formula cannot fail at its witness'); continue }
     const nums = args.map((a) => Number(big(a))), want = Number(big(exp!))
     parts.push({
       call,
-      lean: `${leanOf(e, env)} = ${lit(big(exp!))}`,
+      lean,
       js: () => fn.apply(mod[cls!], nums).value === want,
       defs: ['max', 'min', 'fact', 'C', 'P', 'gcd', 'log', 'clog', 'sqrt'].filter((k) => usesOf(e, k)),
     })

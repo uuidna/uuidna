@@ -5,6 +5,7 @@ import { buildOrder } from '../../quantum/os/index.js'
 import { routeOf } from '../../quantum/os/routes/index.js'
 import { MODELS_MIRROR } from '../../quantum/models/mirror.js'
 import { modelComparison } from '../../quantum/models/index.js'
+import { compileToHexbits, UUID_HEXBITS } from '../../hexbit/index.js'
 
 const chunk32 = (xs: number[]): number[][] => {
   const rows: number[][] = []
@@ -46,9 +47,14 @@ const inv = new Array(names.length).fill(0)
 build.forEach((node: number, pos: number) => { inv[node] = pos })
 export const INV_ORDER: readonly number[] = inv
 
-export const BOOT_PAGE_COUNT = 26
-export const ROOTFS_NIBBLE_COUNT = 64
-export const RELEASE_ADDRESS_COUNT = 32
+// THE SHAPES THE EVALUATOR HOLDS ARE READ OFF THE MIRROR THE WING IS GENERATED FROM, never typed. BOOT_PAGE_COUNT was
+// the literal 26 while lean-installs writes bootPages from the port — one page per spec in build order, then the
+// receipt's — so the day reconcile re-pinned Alpine upstream to 30 pages (2026-12-09), the sealed
+// the_os_is_bootable_quantum said 30 and gen-falsifiers found it FALSE against 26. The anchor's two shapes are read
+// the way lean-installs compiles them: the mirror's rootfs digest a nibble a state, the release address UUID_HEXBITS.
+export const BOOT_PAGE_COUNT = build.length + 1
+export const ROOTFS_NIBBLE_COUNT = compileToHexbits(INSTALLS_MIRROR.release.rootfsSha256).length
+export const RELEASE_ADDRESS_COUNT = UUID_HEXBITS
 
 // THESE ARE FUNCTIONS BECAUSE THE CALL WAS A CYCLE, not because a value would not do. `const cmp =
 // modelComparison(MODELS_MIRROR)` ran at MODULE SCOPE, and quantum/models reaches this file through quantum/os —

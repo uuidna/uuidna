@@ -8,7 +8,7 @@
 import { hologramLattice, sweaterOf } from './hologram-lattice.js'
 import { hologramFanout } from './hologram-fanout.js'
 import { qpuHopOf } from './qpu-hologram.js'
-import { isClifford, cliffordOutcomes } from './quantum/stabilizer.js'
+import { isClifford, cliffordOutcomes } from './quantum/stabilizer/index.js'
 import { runEvidence } from './run-evidence.js'
 import { auditCallSaved, auditState } from './legal-audit.js'
 import { invitation } from './invitation.js'
@@ -2383,7 +2383,7 @@ export function messagingSession(): { agent: string; payments: readonly CoinPaym
   return { agent: PAYING_AGENT, payments: PAYMENTS, receiptSeq: rSeq, receiptTip: rTip }
 }
 // the dispatch chain — gated calls serialize on it (one writer, one chain; see the dispatch comment)
-/** a Clifford circuit past the dense width, answered exactly by the stabilizer tableau (quantum/stabilizer.ts): the
+/** a Clifford circuit past the dense width, answered exactly by the stabilizer tableau (quantum/stabilizer/index.ts): the
  *  outcomes and their one shared probability, no amplitudes. The tableau's local rules are the theorems it cites. */
 const stabilizerAnswer = (circuit: string, n: number, ops: GateOp[]): Record<string, unknown> => {
   const r = cliffordOutcomes(n, ops)

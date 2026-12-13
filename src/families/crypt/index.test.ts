@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { CryptFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** THE INTERNAL CRYPTO, AS FORMULAS. knownAnswers checks the unit's own SHA-256/512, MD5, x25519 and ed25519 against
  *  the published RFC vectors — all pass, so the crypto the QPU computes is the standard one, taken from nothing

@@ -84,6 +84,8 @@ run('npm run build')                                  // REBUILD dist from the f
 // by this chain. The manifest is now the single list: adding a generator there reaches the reconcile automatically,
 // and drainGaps expands `generate` to the manifest so every one still declares what it writes.
 run('node dist/scripts/generate.js')                  // every emitter, in manifest order, one process
+run('node dist/scripts/vector-receipts.js')           // lean/vectors — every catalog vector's kernel receipt from qpu's lean; an unchanged source keeps its receipt with no call (uuidna/uuidna#26)
+run('node dist/scripts/claim-receipts.js')            // lean/claims/receipts.json — every wing's theorems through qpu's lean, the same way (uuidna/uuidna#25)
 run('node dist/scripts/sync-changelog.js')            // RE-STAMP CHANGELOG from the FRESH dist. `npm run lean` above stamps it during its OWN pre-lean-all build, so it reads the STALE (pre-new-theorem) count; without this re-stamp the committed CHANGELOG lags by the just-added theorems, and the pre-push gate (`npm run next`) recomputes the true count and BLOCKS on the drift — forcing a manual second reconcile. Re-stamping here makes reconcile ONE-SHOT (the measured cost of manual work, sealed as manipulation_never_faster / guard-before-reconcile).
 run('node dist/scripts/lean-axioms.js')               // lean/axioms.json — re-derive the axiom-free audit from the CURRENT ledger (gated under lean/; the pre-push gate regenerates it, so reconcile must too or the git-diff blocks the push)
 run('node dist/scripts/lean-heartbeats.js --sync')    // heartbeats.json — prune stale, measure the new, 100% coverage
@@ -184,20 +186,20 @@ if (unstagedNow !== '' && !deriveOnly) {
   console.log('    git add <your files>')
   console.log('    npm run guard && node dist/scripts/test-plan.js')
   console.log('    node dist/scripts/gate-receipt.js --verified guard,tests   # AFTER staging: staging moves files')
-  console.log('    git add gate-receipt.json && git commit -m "… Backed by theorem <key>" && git push origin HEAD')
+  console.log('    git add gate-receipt.json && git commit -m "… Backed by theorem <key>"   # post-commit starts the hook chain: deploy → land → publish')
   console.log('')
   process.exit(0)
 }
+// THE PUSH IS THE CHAIN'S (the captain, 2026-12-08: "push comes after deploy via hook and not manually"; issue #22).
+// reconcile's commit started the chain through post-commit; asking again is harmless (a running chain lands HEAD before
+// it ends) and covers a commit made with the hooks off. pre-push refuses any push from outside the chain, so reconcile
+// no longer pushes, and it no longer reads origin back here: the chain lands asynchronously, reads the remote back
+// itself, and its record names the outcome and the next command.
 try {
-  run('git push origin HEAD')                          // the pre-push readiness gate re-verifies; passes if reconciled
+  run('node dist/scripts/chain.js start')
 } catch {
-  console.error('✗ reconcile — push REJECTED (the gate\'s verdict is printed above). The commit is LOCAL; fix the denial, then push — nothing is synced.')
+  console.error('✗ reconcile — the hook chain did not start; the commit is LOCAL and nothing was pushed.\n  next: node dist/scripts/chain.js start')
   process.exit(1)
 }
-run('git fetch origin')
-const ahead = out('git rev-list --count origin/main..HEAD')
-if (ahead !== '0') {
-  console.error(`✗ reconcile — NOT SYNCED: ${ahead} commit(s) still ahead of origin/main after the push. Reconciled-means-synced; failing loudly instead of exiting 0 unsynced.`)
-  process.exit(1)
-}
-console.log('✓ reconciled and pushed — verified synced with origin (0 ahead).')
+const landing = out('git rev-parse HEAD').trim()
+console.log(`✓ reconciled and committed — the hook chain lands ${landing.slice(0, 8)}; .uuidna/chain/${landing}.json names the outcome and the next command.`)

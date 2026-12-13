@@ -14,9 +14,9 @@ def fchoose (n : Nat) : Nat → Nat
     60) = 100; saturation(75, 100) = 75 -/
 theorem fam_backend : (((500 : Int) * (60 : Int)) = (30000 : Int)) ∧ (((5000 : Int) / (100 : Int)) = (50 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (1000 : Int)) = (0 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (1000 : Int)) = (3 : Int)) ∧ ((fmin (120 : Int) (100 : Int)) = (100 : Int)) ∧ ((((950 : Int) * (100 : Int)) / (1000 : Int)) = (95 : Int)) ∧ ((fmax (0 : Int) ((500 : Int) - (300 : Int))) = (200 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (300 : Int))) = (0 : Int)) ∧ (((6000 : Int) / (60 : Int)) = (100 : Int)) ∧ ((((75 : Int) * (100 : Int)) / (100 : Int)) = (75 : Int)) := by decide
 
-/-- backgammon: points(24, 0) = 24; dicecombos(6, 2) = 15; pipcount(167, 1) = 167; doublescube(6) = 64;
-    checkers(15, 0) = 15; rolloutcomes(6, 6) = 36; bearoffperms(6) = 720; winprob(50, 100) = 50 -/
-theorem fam_backgammon : (((24 : Int) + (0 : Int)) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ (((167 : Int) * (1 : Int)) = (167 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((15 : Int) + (0 : Int)) = (15 : Int)) ∧ (((6 : Int) * (6 : Int)) = (36 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (6 : Int)))) = (720 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int)) := by decide
+/-- backgammon: dicecombos(6, 2) = 15; doublescube(6) = 64; rolloutcomes(6, 6) = 36; bearoffperms(6) = 720;
+    winprob(50, 100) = 50 -/
+theorem fam_backgammon : ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((6 : Int) * (6 : Int)) = (36 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (6 : Int)))) = (720 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int)) := by decide
 
 /-- backhaul: emptymiles(1000, 700) = 300; utilization(700, 1000) = 70; revenuemiles(700, 2) = 1400;
     matchrate(80, 100) = 80; deadheadratio(300, 1000) = 30; savings(300, 2) = 600; payloadratio(18000, 20000) =
@@ -24,8 +24,8 @@ theorem fam_backgammon : (((24 : Int) + (0 : Int)) = (24 : Int)) ∧ ((Int.ofNat
 theorem fam_backhaul : ((fmax (0 : Int) ((1000 : Int) - (700 : Int))) = (300 : Int)) ∧ ((((700 : Int) * (100 : Int)) / (1000 : Int)) = (70 : Int)) ∧ (((700 : Int) * (2 : Int)) = (1400 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((((300 : Int) * (100 : Int)) / (1000 : Int)) = (30 : Int)) ∧ (((300 : Int) * (2 : Int)) = (600 : Int)) ∧ ((((18000 : Int) * (100 : Int)) / (20000 : Int)) = (90 : Int)) ∧ (((700 : Int) + (300 : Int)) = (1000 : Int)) := by decide
 
 /-- backlash: deadband(100, 97) = 3; compensation(95, 100) = 95; hysteresis(50, 45) = 5; lostmotion(20, 4) = 5;
-    positioningerror(2, 100) = 2; gearplay(1, 3) = 3; reversaldelay(100, 20) = 5; stiffnessloss(10, 100) = 10 -/
-theorem fam_backlash : ((fmax (0 : Int) ((100 : Int) - (97 : Int))) = (3 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (45 : Int))) = (5 : Int)) ∧ (((20 : Int) / (4 : Int)) = (5 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ (((1 : Int) * (3 : Int)) = (3 : Int)) ∧ (((100 : Int) / (20 : Int)) = (5 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (100 : Int)) = (10 : Int)) := by decide
+    positioningerror(2, 100) = 2; reversaldelay(100, 20) = 5; stiffnessloss(10, 100) = 10 -/
+theorem fam_backlash : ((fmax (0 : Int) ((100 : Int) - (97 : Int))) = (3 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (45 : Int))) = (5 : Int)) ∧ (((20 : Int) / (4 : Int)) = (5 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ (((100 : Int) / (20 : Int)) = (5 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (100 : Int)) = (10 : Int)) := by decide
 
 /-- backlog: agedays(100, 130) = 30; agedays(130, 100) = 0; clearancetime(100, 30) = 4; cycletime(1000, 40) =
     25; groomingrate(30, 40) = 75; prioritization(100, 4) = 25; size(50, 3) = 150; throughput(60, 5) = 12;
@@ -41,9 +41,9 @@ theorem fam_bacteriology : (((120 : Int) / (6 : Int)) = (20 : Int)) ∧ (((50 : 
     scaling(500, 3) = 1500 -/
 theorem fam_baking : ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ ((((200 : Int) * (100 : Int)) / (100 : Int)) = (200 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ ((fmax (0 : Int) ((120 : Int) - (100 : Int))) = (20 : Int)) ∧ ((fmax (0 : Int) ((90 : Int) - (100 : Int))) = (0 : Int)) ∧ (((1000 : Int) / (400 : Int)) = (2 : Int)) ∧ (((180 : Int) / (60 : Int)) = (3 : Int)) ∧ (((((212 : Int) - (32 : Int)) * (5 : Int)) / (9 : Int)) = (100 : Int)) ∧ (((500 : Int) * (3 : Int)) = (1500 : Int)) := by decide
 
-/-- ballet: positions(5, 0) = 5; barreexercises(8, 4) = 32; turnrotations(1440, 360) = 4; jumpheight(100, 2) =
-    50; sequenceorderings(5) = 120; portpairs(8, 2) = 28; tempobpm(120, 1) = 120; balancemargin(100, 20) = 80 -/
-theorem fam_ballet : (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ (((8 : Int) * (4 : Int)) = (32 : Int)) ∧ (((1440 : Int) / (360 : Int)) = (4 : Int)) ∧ (((100 : Int) / (2 : Int)) = (50 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((120 : Int) * (1 : Int)) = (120 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int)) := by decide
+/-- ballet: barreexercises(8, 4) = 32; turnrotations(1440, 360) = 4; jumpheight(100, 2) = 50;
+    sequenceorderings(5) = 120; portpairs(8, 2) = 28; balancemargin(100, 20) = 80 -/
+theorem fam_ballet : (((8 : Int) * (4 : Int)) = (32 : Int)) ∧ (((1440 : Int) / (360 : Int)) = (4 : Int)) ∧ (((100 : Int) / (2 : Int)) = (50 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int)) := by decide
 
 /-- ballistics: energy(10, 400) = 800; momentum(10, 400) = 4000; velocity(800, 2) = 400; drop(100, 700) = 10;
     penetration(800, 4) = 200; recoil(10, 400, 4000) = 1; spread(2, 300) = 6; time(800, 400) = 2 -/
@@ -78,18 +78,18 @@ theorem fam_basketball : ((((9 : Int) * (100 : Int)) / (20 : Int)) = (45 : Int))
     contourinterval(1000, 10) = 100 -/
 theorem fam_bathymetry : ((((1500 : Int) * (4 : Int)) / (2 : Int)) = (3000 : Int)) ∧ ((((2 : Int) * (3000 : Int)) / (1500 : Int)) = (4 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (100 : Int)) = (30 : Int)) ∧ ((((1500 : Int) * (1000 : Int)) / (1500 : Int)) = (1000 : Int)) ∧ (((10000 : Int) / (100 : Int)) = (100 : Int)) ∧ (((3000 : Int) * (7 : Int)) = (21000 : Int)) ∧ (((500 : Int) * (40 : Int)) = (20000 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) := by decide
 
-/-- battery: capacity(100, 12) = 1200; cells(12, 4) = 16; runtime(1000, 50) = 20; cyclelife(500, 1) = 500;
-    voltage(3, 12) = 36; chargepct(80, 100) = 80; packs(6, 4) = 24; seriescombos(8, 2) = 28 -/
-theorem fam_battery : (((100 : Int) * (12 : Int)) = (1200 : Int)) ∧ (((12 : Int) + (4 : Int)) = (16 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ (((500 : Int) * (1 : Int)) = (500 : Int)) ∧ (((3 : Int) * (12 : Int)) = (36 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((6 : Int) * (4 : Int)) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+/-- battery: capacity(100, 12) = 1200; cells(12, 4) = 16; runtime(1000, 50) = 20; voltage(3, 12) = 36;
+    chargepct(80, 100) = 80; packs(6, 4) = 24; seriescombos(8, 2) = 28 -/
+theorem fam_battery : (((100 : Int) * (12 : Int)) = (1200 : Int)) ∧ (((12 : Int) + (4 : Int)) = (16 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ (((3 : Int) * (12 : Int)) = (36 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((6 : Int) * (4 : Int)) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- bayesian: posterior(250, 800, 400) = 500; likelihood(90, 100) = 900; prior(1, 4) = 250; evidence(300, 100) =
     400; oddsratio(250) = 333; oddsratio(1000) = 0; bayesfactor(800, 200) = 4000; update(333, 4000) = 1332;
     marginal(300, 100, 100) = 500 -/
 theorem fam_bayesian : ((((250 : Int) * (800 : Int)) / (400 : Int)) = (500 : Int)) ∧ ((((90 : Int) * (1000 : Int)) / (100 : Int)) = (900 : Int)) ∧ ((((1 : Int) * (1000 : Int)) / (4 : Int)) = (250 : Int)) ∧ (((300 : Int) + (100 : Int)) = (400 : Int)) ∧ ((((250 : Int) * (1000 : Int)) / ((1000 : Int) - (250 : Int))) = (333 : Int)) ∧ ((((1000 : Int) * (1000 : Int)) / ((1000 : Int) - (1000 : Int))) = (0 : Int)) ∧ ((((800 : Int) * (1000 : Int)) / (200 : Int)) = (4000 : Int)) ∧ ((((333 : Int) * (4000 : Int)) / (1000 : Int)) = (1332 : Int)) ∧ ((((300 : Int) + (100 : Int)) + (100 : Int)) = (500 : Int)) := by decide
 
-/-- beam: moment(100, 5) = 500; deflection(1000, 48) = 20; span(6, 1) = 6; load(500, 6) = 3000; supports(2, 1) =
-    3; sections(4, 0) = 4; safety(300, 100) = 3; combos(6, 2) = 15 -/
-theorem fam_beam : (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ (((1000 : Int) / (48 : Int)) = (20 : Int)) ∧ (((6 : Int) * (1 : Int)) = (6 : Int)) ∧ (((500 : Int) * (6 : Int)) = (3000 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ (((300 : Int) / (100 : Int)) = (3 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- beam: moment(100, 5) = 500; deflection(1000, 48) = 20; load(500, 6) = 3000; supports(2, 1) = 3; safety(300,
+    100) = 3; combos(6, 2) = 15 -/
+theorem fam_beam : (((100 : Int) * (5 : Int)) = (500 : Int)) ∧ (((1000 : Int) / (48 : Int)) = (20 : Int)) ∧ (((500 : Int) * (6 : Int)) = (3000 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ (((300 : Int) / (100 : Int)) = (3 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- benchmark: opspersec(60000, 60) = 1000; throughput(1000, 10) = 10000; latencyp50(5000, 100) = 50;
     speedup(400, 100) = 4; iterationpairs(10, 2) = 45; variance(500, 5) = 100; percentilesubsets(4) = 16;
@@ -120,8 +120,8 @@ theorem fam_biodiversity : (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ ((((2
 
 /-- bioenergetics: atphydrolysis(10, 31) = 310; efficiency(40, 100) = 40; electrontransport(10, 3) = 30;
     gibbsfree(100, 10, 5) = 50; phosphateratio(25, 10) = 25; protonmotive(140, 1) = 199; redoxpotential(820,
-    320) = 500; yield(1, 38) = 38; redoxpotential(320, 820) = 0 -/
-theorem fam_bioenergetics : (((10 : Int) * (31 : Int)) = (310 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - ((10 : Int) * (5 : Int)))) = (50 : Int)) ∧ ((((25 : Int) * (10 : Int)) / (10 : Int)) = (25 : Int)) ∧ (((140 : Int) + ((59 : Int) * (1 : Int))) = (199 : Int)) ∧ ((fmax (0 : Int) ((820 : Int) - (320 : Int))) = (500 : Int)) ∧ (((1 : Int) * (38 : Int)) = (38 : Int)) ∧ ((fmax (0 : Int) ((320 : Int) - (820 : Int))) = (0 : Int)) := by decide
+    320) = 500; redoxpotential(320, 820) = 0 -/
+theorem fam_bioenergetics : (((10 : Int) * (31 : Int)) = (310 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - ((10 : Int) * (5 : Int)))) = (50 : Int)) ∧ ((((25 : Int) * (10 : Int)) / (10 : Int)) = (25 : Int)) ∧ (((140 : Int) + ((59 : Int) * (1 : Int))) = (199 : Int)) ∧ ((fmax (0 : Int) ((820 : Int) - (320 : Int))) = (500 : Int)) ∧ ((fmax (0 : Int) ((320 : Int) - (820 : Int))) = (0 : Int)) := by decide
 
 /-- biogeography: speciescount(500, 10) = 5000; endemismratio(30, 100) = 30; rangesize(200, 300) = 60000;
     dispersalpaths(5) = 120; islandpairs(15, 2) = 105; latitudegradient(1000, 10) = 100; habitatsubsets(6) = 64;
@@ -155,9 +155,8 @@ theorem fam_biometrics : ((((2 : Int) * (10000 : Int)) / (10000 : Int)) = (2 : I
 theorem fam_biophysics : ((((10 : Int) ^ (2 : Nat)) / (4 : Int)) = (25 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((2000 : Int) / (5 : Int)) = (400 : Int)) ∧ ((((3 : Int) * (1000 : Int)) / (1000 : Int)) = (3 : Int)) ∧ (((90 : Int) / (10 : Int)) = (9 : Int)) ∧ (((50 : Int) / (10 : Int)) = (5 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((600 : Int) / (20 : Int)) = (30 : Int)) := by decide
 
 /-- blackhole: schwarzschildradius(10) = 30; hawkingtemp(620) = 1000; entropy(100) = 10000; photonsphere(10) =
-    45; isco(10) = 90; tidalforce(1000, 2) = 250; evaporationtime(10) = 1000; accretionrate(1000, 4) = 250;
-    accretionrate(1000, 0) = 0 -/
-theorem fam_blackhole : (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ (((620000 : Int) / (620 : Int)) = (1000 : Int)) ∧ (((100 : Int) * (100 : Int)) = (10000 : Int)) ∧ ((((9 : Int) * (10 : Int)) / (2 : Int)) = (45 : Int)) ∧ (((10 : Int) * (9 : Int)) = (90 : Int)) ∧ ((((2 : Int) * (1000 : Int)) / ((2 : Int) ^ (3 : Nat))) = (250 : Int)) ∧ ((((10 : Int) * (10 : Int)) * (10 : Int)) = (1000 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ (((1000 : Int) / (0 : Int)) = (0 : Int)) := by decide
+    45; isco(10) = 90; tidalforce(1000, 2) = 250; evaporationtime(10) = 1000; accretionrate(1000, 4) = 250 -/
+theorem fam_blackhole : (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ (((620000 : Int) / (620 : Int)) = (1000 : Int)) ∧ (((100 : Int) * (100 : Int)) = (10000 : Int)) ∧ ((((9 : Int) * (10 : Int)) / (2 : Int)) = (45 : Int)) ∧ (((10 : Int) * (9 : Int)) = (90 : Int)) ∧ ((((2 : Int) * (1000 : Int)) / ((2 : Int) ^ (3 : Nat))) = (250 : Int)) ∧ ((((10 : Int) * (10 : Int)) * (10 : Int)) = (1000 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) := by decide
 
 /-- blockchain: throughput(6000, 60) = 100; difficulty(1000, 25) = 40; blocktime(600, 50) = 12; confirmation(3,
     6) = 50; fee(250, 8) = 2000; stake(30, 100) = 30; finality(4, 8) = 50 -/
@@ -167,9 +166,9 @@ theorem fam_blockchain : (((6000 : Int) / (60 : Int)) = (100 : Int)) ∧ (((1000
     pagination(95, 10) = 10; slug(12, 4) = 8; related(3, 10) = 30; freshness(1000, 850) = 150 -/
 theorem fam_blog : ((-((-(1000 : Int)) / (200 : Int))) = (5 : Int)) ∧ ((if (if (140 : Int) ≤ (160 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((if (if (200 : Int) ≤ (160 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (0 : Int)) ∧ (((100 : Int) / (8 : Int)) = (12 : Int)) ∧ ((-((-(95 : Int)) / (10 : Int))) = (10 : Int)) ∧ ((fmax (0 : Int) ((12 : Int) - (4 : Int))) = (8 : Int)) ∧ ((((3 : Int) * (100 : Int)) / (10 : Int)) = (30 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (850 : Int))) = (150 : Int)) := by decide
 
-/-- bond: coupon(5, 100) = 5; facevalue(1000, 1) = 1000; yield(4, 100) = 4; maturity(10, 0) = 10; duration(90,
-    10) = 9; payments(10, 2) = 20; rating(10, 2) = 8; combos(6, 2) = 15 -/
-theorem fam_bond : ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((1000 : Int) * (1 : Int)) = (1000 : Int)) ∧ ((((4 : Int) * (100 : Int)) / (100 : Int)) = (4 : Int)) ∧ (((10 : Int) + (0 : Int)) = (10 : Int)) ∧ (((90 : Int) / (10 : Int)) = (9 : Int)) ∧ (((10 : Int) * (2 : Int)) = (20 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (2 : Int))) = (8 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- bond: coupon(5, 100) = 5; yield(4, 100) = 4; duration(90, 10) = 9; payments(10, 2) = 20; rating(10, 2) = 8;
+    combos(6, 2) = 15 -/
+theorem fam_bond : ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ ((((4 : Int) * (100 : Int)) / (100 : Int)) = (4 : Int)) ∧ (((90 : Int) / (10 : Int)) = (9 : Int)) ∧ (((10 : Int) * (2 : Int)) = (20 : Int)) ∧ ((fmax (0 : Int) ((10 : Int) - (2 : Int))) = (8 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- botany: photosynthesis(10, 5) = 50; germination(80, 100) = 80; transpiration(20, 3) = 60; growth(150, 40) =
     110; growth(40, 150) = 0; leafarea(12, 5) = 60; chlorophyll(75, 100) = 75; cropyield(5000, 20) = 250;
@@ -198,13 +197,12 @@ theorem fam_brewing : (((((1075 : Int) - (1000 : Int)) * (1000 : Int)) / (75 : I
     = 600; rating(45, 1000) = 4; bandwidth(8, 6) = 48; dropout(3, 300) = 1 -/
 theorem fam_broadcasting : ((((250 : Int) * (100 : Int)) / (1000 : Int)) = (25 : Int)) ∧ ((((300 : Int) * (100 : Int)) / (1200 : Int)) = (25 : Int)) ∧ (((6000000 : Int) / (2 : Int)) = (3000000 : Int)) ∧ (((50 : Int) * (12 : Int)) = (600 : Int)) ∧ ((((45 : Int) * (100 : Int)) / (1000 : Int)) = (4 : Int)) ∧ (((8 : Int) * (6 : Int)) = (48 : Int)) ∧ ((((3 : Int) * (100 : Int)) / (300 : Int)) = (1 : Int)) := by decide
 
-/-- buddhism: nobletruths(4, 0) = 4; pathfactors(8, 0) = 8; preceptsubsets(5) = 32; suttacount(10000, 1) =
-    10000; pathorderings(8) = 40320; aggregates(5, 0) = 5; rebirthrealms(6, 0) = 6; meditationcombos(8, 2) = 28 -/
-theorem fam_buddhism : (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ (((8 : Int) + (0 : Int)) = (8 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((10000 : Int) * (1 : Int)) = (10000 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (8 : Int)))) = (40320 : Int)) ∧ (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ (((6 : Int) + (0 : Int)) = (6 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+/-- buddhism: preceptsubsets(5) = 32; pathorderings(8) = 40320; meditationcombos(8, 2) = 28 -/
+theorem fam_buddhism : (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (8 : Int)))) = (40320 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
-/-- budget: allocated(10000, 12) = 120000; spent(120000, 90000) = 30000; variance(100, 85) = 15; categories(8,
-    0) = 8; surplus(120000, 110000) = 10000; utilization(90, 100) = 90; quarters(4, 0) = 4; combos(6, 2) = 15 -/
-theorem fam_budget : (((10000 : Int) * (12 : Int)) = (120000 : Int)) ∧ ((fmax (0 : Int) ((120000 : Int) - (90000 : Int))) = (30000 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (85 : Int))) = (15 : Int)) ∧ (((8 : Int) + (0 : Int)) = (8 : Int)) ∧ ((fmax (0 : Int) ((120000 : Int) - (110000 : Int))) = (10000 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- budget: allocated(10000, 12) = 120000; spent(120000, 90000) = 30000; variance(100, 85) = 15; surplus(120000,
+    110000) = 10000; utilization(90, 100) = 90; combos(6, 2) = 15 -/
+theorem fam_budget : (((10000 : Int) * (12 : Int)) = (120000 : Int)) ∧ ((fmax (0 : Int) ((120000 : Int) - (90000 : Int))) = (30000 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (85 : Int))) = (15 : Int)) ∧ ((fmax (0 : Int) ((120000 : Int) - (110000 : Int))) = (10000 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- budgeting: variance(1100, 1000) = 10; utilization(750, 1000) = 75; surplus(5000, 3000) = 2000; forecast(100,
     12) = 1200; allocation(250, 1000) = 25; burnrate(12000, 6) = 2000; runway(24000, 2000) = 12; savings(1000,
@@ -224,15 +222,15 @@ theorem fam_bundle : ((-((-(100 : Int)) / (30 : Int))) = (4 : Int)) ∧ ((((300 
     dedupe(20, 50) = 0 -/
 theorem fam_bundling : ((-((-(100 : Int)) / (30 : Int))) = (4 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (600 : Int))) = (400 : Int)) ∧ ((((fmax (0 : Int) ((1000 : Int) - (400 : Int))) * (100 : Int)) / (1000 : Int)) = (60 : Int)) ∧ (((1000 : Int) / (250 : Int)) = (4 : Int)) ∧ (((8 : Int) + (2 : Int)) = (10 : Int)) ∧ (((((1000 : Int) * (31 : Int)) + (7 : Int)) % (65536 : Int)) = (31007 : Int)) ∧ (((10000 : Int) / (100 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (20 : Int))) = (30 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (50 : Int))) = (0 : Int)) := by decide
 
-/-- buoyancy: force(1000, 9) = 9000; displaced(100, 10) = 1000; density(1000, 1) = 1000; volume(10, 5, 2) = 100;
-    weight(500, 9) = 4500; margin(1000, 800) = 200; floats(1000, 800) = 1; combos(6, 2) = 15 -/
-theorem fam_buoyancy : (((1000 : Int) * (9 : Int)) = (9000 : Int)) ∧ (((100 : Int) * (10 : Int)) = (1000 : Int)) ∧ (((1000 : Int) / (1 : Int)) = (1000 : Int)) ∧ ((((10 : Int) * (5 : Int)) * (2 : Int)) = (100 : Int)) ∧ (((500 : Int) * (9 : Int)) = (4500 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (800 : Int))) = (200 : Int)) ∧ ((if (if (1000 : Int) ≥ (800 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- buoyancy: force(1000, 9) = 9000; displaced(100, 10) = 1000; volume(10, 5, 2) = 100; weight(500, 9) = 4500;
+    margin(1000, 800) = 200; floats(1000, 800) = 1; combos(6, 2) = 15 -/
+theorem fam_buoyancy : (((1000 : Int) * (9 : Int)) = (9000 : Int)) ∧ (((100 : Int) * (10 : Int)) = (1000 : Int)) ∧ ((((10 : Int) * (5 : Int)) * (2 : Int)) = (100 : Int)) ∧ (((500 : Int) * (9 : Int)) = (4500 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (800 : Int))) = (200 : Int)) ∧ ((if (if (1000 : Int) ≥ (800 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- burndown: remaining(100, 40) = 60; remaining(40, 100) = 0; idealrate(100, 10) = 10; actualrate(80, 10) = 8;
     completionforecast(60, 8) = 8; scopecreep(20, 5) = 15; velocity(120, 6) = 20; sprintprogress(40, 80) = 50;
     variance(50, 40) = 10 -/
 theorem fam_burndown : ((fmax (0 : Int) ((100 : Int) - (40 : Int))) = (60 : Int)) ∧ ((fmax (0 : Int) ((40 : Int) - (100 : Int))) = (0 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ (((80 : Int) / (10 : Int)) = (8 : Int)) ∧ ((-((-(60 : Int)) / (8 : Int))) = (8 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (5 : Int))) = (15 : Int)) ∧ (((120 : Int) / (6 : Int)) = (20 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (80 : Int)) = (50 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (40 : Int))) = (10 : Int)) := by decide
 
-/-- butchery: yield(60, 100) = 60; primalcuts(8, 0) = 8; weightkg(300, 1) = 300; cutcombos(12, 3) = 220;
-    boneratio(15, 100) = 15; aginggraysdays(21, 1) = 21; portionsper(300, 2) = 150; gradescore(90, 100) = 90 -/
-theorem fam_butchery : ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ (((8 : Int) + (0 : Int)) = (8 : Int)) ∧ (((300 : Int) * (1 : Int)) = (300 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((21 : Int) * (1 : Int)) = (21 : Int)) ∧ (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide
+/-- butchery: yield(60, 100) = 60; cutcombos(12, 3) = 220; boneratio(15, 100) = 15; portionsper(300, 2) = 150;
+    gradescore(90, 100) = 90 -/
+theorem fam_butchery : ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) := by decide

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RouteFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('route: hopcount, pathcombos, shortestpath, bandwidthsum, routingtable, hoporderings, redundantpaths, latencysum — crossing to networking', async (t) => {
   assert.equal(RouteFormulas.hopcount(5, 3).value, 8)

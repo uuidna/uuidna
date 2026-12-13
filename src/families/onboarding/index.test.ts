@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OnboardingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('onboarding: rampup, completion, milestone, enablement, timetoproductive, checklist, mentoring, satisfaction — crossing to pedagogy', async (t) => {
   assert.equal(OnboardingFormulas.rampup(30, 2).value, 60, 'a month of ramp')

@@ -1,0 +1,12 @@
+{
+  "handle": "3da93b01",
+  "address": "3da93b01-4d25-8197-95e9-48b3255b8be4",
+  "statement": "((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((5 : Int) + (3 : Int)) = (8 : Int)) ∧ (((360 : Int) / (12 : Int)) = (30 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((40 : Int) * (30 : Int)) = (1200 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_painting"
+  ],
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

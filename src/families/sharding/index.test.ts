@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ShardingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sharding: shards, keyrange, rebalance, hotspot, fanout, skew, placement, resharding — crossing to indexing', async (t) => {
   assert.equal(ShardingFormulas.shards(1000, 256).value, 4, 'four shards for the key set')

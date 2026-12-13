@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ConcurrencyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('concurrency: amdahl, speedup, throughput, utilization, contention, latency, deadlock, scalability, steal — crossing to code', async (t) => {
   assert.equal(ConcurrencyFormulas.amdahl(90, 10).value, 10, 'Amdahl: denom 910, speedup ×100')
@@ -13,7 +13,7 @@ test('concurrency: amdahl, speedup, throughput, utilization, contention, latency
   assert.equal(ConcurrencyFormulas.latency(5000, 100).value, 50)
   assert.equal(ConcurrencyFormulas.deadlock(3).value, 3, 'three cycles hold')
   assert.equal(ConcurrencyFormulas.scalability(800, 100).value, 800)
-  const { ParallelExecutor } = await import('../../optimization/parallel-executor.js')
+  const { ParallelExecutor } = await import('../../optimization/parallelexecutor/index.js')
   const exec = new ParallelExecutor(2)
   exec.enqueue({ id: 'a', formulaId: 'f', input: [1], priority: 1 })
   await exec.executeAll((v) => v)

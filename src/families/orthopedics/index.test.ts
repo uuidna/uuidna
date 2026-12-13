@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OrthopedicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('orthopedics: rangeofmotion, bonedensity, fractureload, legdiscrepancy, cobbangle, gait, alignment, implantsize — crossing to anatomy', async (t) => {
   assert.equal(OrthopedicsFormulas.rangeofmotion(120, 150).value, 80, 'active flexion as a percent of passive')

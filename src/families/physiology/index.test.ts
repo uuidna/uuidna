@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhysiologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('physiology: bmr, vo2, clearance, gfr, osmolality, ph, tidal, saturation — crossing to med', async (t) => {
   assert.equal(PhysiologyFormulas.bmr(70, 24).value, 1680, 'basal metabolic rate proxy')

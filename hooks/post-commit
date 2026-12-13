@@ -1,3 +1,14 @@
 #!/bin/sh
 command -v git-lfs >/dev/null 2>&1 || { printf >&2 "\n%s\n\n" "This repository is configured for Git LFS but 'git-lfs' was not found on your path. If you no longer wish to use Git LFS, remove this hook by deleting the 'post-commit' file in the hooks directory (set by 'core.hookspath'; usually '.git/hooks')."; exit 2; }
-git lfs post-commit "$@"
+git lfs post-commit "$@" || exit $?
+# THE PUSH IS THE CHAIN'S, AND THE COMMIT STARTS IT (the captain, 2026-12-08: "push comes after deploy via hook and
+# not manually"). chain.js start detaches the chain and returns at once; the chain proves HEAD's tree deployed green,
+# runs land (heal, certify, push the branch by SHA, read the remote back), then opens a branch's pull request or ships
+# main. The chain's own commits (land's drain and receipt) carry UUIDNA_CHAIN and start nothing (issue #22).
+[ -n "$UUIDNA_CHAIN" ] && exit 0
+if [ ! -f dist/scripts/chain.js ]; then
+  echo "post-commit: dist/scripts/chain.js missing — the chain cannot start, so nothing is pushed. next: npm run reconcile -- --derive-only && node dist/scripts/chain.js start"
+  exit 0
+fi
+node dist/scripts/chain.js start
+exit 0

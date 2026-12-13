@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BotanyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('botany: photosynthesis, germination, transpiration, growth, leafarea, chlorophyll, cropyield, pollination — crossing to agriculture', async (t) => {
   assert.equal(BotanyFormulas.photosynthesis(10, 5).value, 50, 'light captured into sugar')

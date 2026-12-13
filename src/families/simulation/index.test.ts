@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SimulationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('simulation: timestep, convergence, montecarlo, stability, resolution, speedup, accuracy, iterations — crossing to code', async (t) => {
   assert.equal(SimulationFormulas.timestep(1000, 100).value, 10, 'ten units per step')

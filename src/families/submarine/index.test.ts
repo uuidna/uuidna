@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SubmarineFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('submarine: depth, pressure, buoyancy, displacement, ballasttanks, sonarrange, crushdepth, trimangle — crossing to physics', async (t) => {
   assert.equal(SubmarineFormulas.depth(300, 1).value, 300)

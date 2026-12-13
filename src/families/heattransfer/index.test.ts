@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HeattransferFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('heattransfer: conduction, convection, radiation, lmtd, nusselt, biot, fourier, effectiveness — crossing to thermodynamics', async (t) => {
   assert.equal(HeattransferFormulas.conduction(50, 20, 10).value, 100, 'Fourier conduction flux through the wall')

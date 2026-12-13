@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EquineFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('equine: speed, stride, heartrate, bodycondition, gestation, feedratio, height, recovery — crossing to vet', async (t) => {
   assert.equal(EquineFormulas.speed(100, 10).value, 10, 'ground covered per second')

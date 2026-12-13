@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { VibrationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('vibration: naturalfrequency, amplitude, dampingratio, resonance, period, acceleration, transmissibility, modeshape — crossing to mechanical', async (t) => {
   assert.equal(VibrationFormulas.naturalfrequency(5000, 10).value, 500, 'stiffness over mass')

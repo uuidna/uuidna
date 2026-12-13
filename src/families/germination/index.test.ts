@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GerminationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('germination: rate, meantime, energy, viability, speedindex, uniformity, finalpercent, vigorindex — crossing to botany', async (t) => {
   assert.equal(GerminationFormulas.rate(200, 10).value, 20, 'twenty seeds a day')

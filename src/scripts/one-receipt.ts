@@ -1988,9 +1988,11 @@ export function seal(): void {
       if (st.leftForHumans.length) console.log('· seal — left for a human (not staged' + st.leftForHumans.join(', '))
       step('commit', 'git commit -m "Seal: the landing folds and passes on — gate-clean, unattended. Backed by theorem two_coins"')
     }
-    const push = step('push', 'git push origin main')
-    if (push.ok) { console.log(`✓ one-receipt seal — pushed (round ${round})`); continue }
-    lastFailure = `push:\n${push.tail}`
+    // THE PUSH IS THE HOOK CHAIN'S (issue #22): the seal commit started it through post-commit, and asking again covers a
+    // commit made with the hooks off. The chain lands asynchronously, so the seal ends here instead of polling origin.
+    const chain = step('chain', 'node dist/scripts/chain.js start')
+    if (chain.ok) { console.log(`✓ one-receipt seal — committed and handed to the hook chain (round ${round}); its record under .uuidna/chain/ names the outcome`); return }
+    lastFailure = `chain:\n${chain.tail}`
     const rec = step('reconcile', 'npm run reconcile')
     if (rec.ok) { console.log(`✓ one-receipt seal — reconciled (round ${round})`); continue }
     lastFailure = `reconcile:\n${rec.tail}`
@@ -2293,6 +2295,27 @@ async function mint(statement: string) {
   console.log(`✓ one-receipt mint — ${id} VERIFIED via ${a.name}, recorded in trials-receipts.json (deterministic: the same statement, the same id)`)
 }
 
+/** THE KEYS A TEXT CITES BY THE PHRASE `theorem <key>`. NOT the Lean definition form. An emitter WRITES
+ *  `theorem <key> : <prop> := by decide`; that is where a theorem is born. Only a bare mention is a citation.
+ *
+ *  A DEFINITION MAY TAKE PARAMETERS. `theorem <key> (app : Nat) : <prop>` is the same birth with a binder between
+ *  the name and the colon, and the first form of this reader knew only the parameterless shape: it read the qpu
+ *  unit's two universal theorems, printed on the unit's page exactly as index.lean states them, as citations of keys
+ *  the ledger does not hold (2026-12-07). A binder is a bracket, then names, then a colon. Prose that follows a key
+ *  with a parenthesis, `theorem <key> (commission 110 = 2)`, has no names-then-colon and stays a citation.
+ *
+ *  DECLARED ABOVE THE COMMAND DISPATCH (2026-12-08). It was a `const` below the dispatch, so `one-receipt citations`
+ *  reached citationsGaps → this reader during module evaluation, before the const initialised, and died on a
+ *  ReferenceError; guard and state import the module first, so they never saw it. A reader the dispatch needs is
+ *  declared before the dispatch. */
+const DEFINITION_TAIL = String.raw`\s*:|\s*[({⦃\[]\s*[A-Za-z_][\w']*(?:\s+[A-Za-z_][\w']*)*\s*:`
+export const citedTheoremKeysOf = (src: string): string[] => {
+  const cited: string[] = []
+  const mention = new RegExp(String.raw`\btheorem ([a-z][a-z0-9]*(?:_[a-z0-9]+){2,})\b(${DEFINITION_TAIL})?`, 'g')
+  for (const m of src.matchAll(mention)) if (!m[2]) cited.push(m[1]!)
+  return cited
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const cmd = process.argv[2]
   if (cmd === 'legal') report('one-receipt legal', legalGaps().gaps, 'the legal record is internally consistent — one license, terms stated, no overclaim, no rate, one identity, every deposit recomputes. Consistency.')
@@ -2402,9 +2425,7 @@ export function citationsGaps(): Gap[] {
     // key out of six and reporting the other five clean.
     for (const blk of src.matchAll(/export const [A-Z_]*THEOREMS\s*=\s*\[([\s\S]*?)\n\]/g))
       for (const m of blk[1].matchAll(/['`"]([a-z0-9_]+)['`"]/g)) declared.add(m[1])
-    // NOT the Lean definition form. An emitter WRITES `theorem <key> : <prop> := by decide`; that is where a
-    // theorem is born. Only a bare mention is a citation.
-    for (const m of src.matchAll(/\btheorem ([a-z][a-z0-9]*(?:_[a-z0-9]+){2,})\b(\s*:)?/g)) if (!m[2]) declared.add(m[1])
+    for (const key of citedTheoremKeysOf(src)) declared.add(key)
     // A FABRICATED CITATION FED TO THE GATE IS A FIXTURE.ts asserts that a
     // deliberately made-up key scores 0, which REQUIRES a key no ledger will ever hold. (This note named that
     // key in its first draft and the provenance audit rightly flagged the note itself — a comment is not exempt
@@ -2442,9 +2463,19 @@ export function citationsGaps(): Gap[] {
  *  nothing about time, light or verification, so the name is doing work the algebra never does. This is distinct
  *  from vacuousGaps (a proposition true regardless of content) and from a real table entry like (1*2) % 9 = 2,
  *  which computes: the test is that EVERY conjunct compares two bare literals with no operation between them. */
-export function literalGaps(): Gap[] {
+/** The clause the finder reads as a bare literal-vs-literal comparison: an optional paren, a literal, one comparison
+ *  operator, a literal. The operator set carries BOTH spellings of each comparison — the unicode glyph and its ASCII
+ *  twin — because a Lean statement may write `3 ≥ 1` or `3 >= 1`, and a finder blind to one spelling lets the shape
+ *  through under it (mombh_verified_ne_solved reached the ledger as `(3 >= 1) ∧ (0 < 1) ∧ (30 > 3)`, caught 2026-12-08).
+ *  Two-char twins lead the alternation so `>` never matches ahead of `>=`. A function, not a module const, so the
+ *  command dispatch above can call literalGaps() before this line without a TDZ. */
+export function bareLiteralClause(): RegExp {
   const LIT = String.raw`(?:\(\s*\d+\s*:\s*Nat\s*\)|\d+)`
-  const clause = new RegExp('^\\s*\\(?\\s*' + LIT + '\\s*(?:≠|<|>|≤|≥|=)\\s*' + LIT + '\\s*\\)?\\s*$')
+  const OP = '>=|<=|!=|≠|≤|≥|<|>|='
+  return new RegExp('^\\s*\\(?\\s*' + LIT + '\\s*(?:' + OP + ')\\s*' + LIT + '\\s*\\)?\\s*$')
+}
+export function literalGaps(): Gap[] {
+  const clause = bareLiteralClause()
   return theorems()
     .filter((t) => t.statement.split('∧').every((c) => clause.test(c.trim())))
     .map((t) => ({
@@ -2454,7 +2485,7 @@ export function literalGaps(): Gap[] {
 }
 
 /** HEAT IS GATED (the captain, 2026-12-01: "gate any heat"). The heat family measures a file as Qpu.Physics measures a
- *  qubit: its temperature is commits per thousand days of its active span, its signal is photon / thermal T from the Lean
+ *  qubit: its temperature is changes per thousand days of its life to HEAD, its signal is photon / thermal T from the Lean
  *  source's constants, and a file whose signal has fallen to 0 is HOT — it keeps changing faster than the cold threshold.
  *  heatReadingsOf reads every src file's history in one git pass, timed against HEAD's own commit (no wall clock); heatGaps
  *  names every hot file with the family's own cure, heat.ways — split it k ways so each part carries T / k. `readings`
@@ -2462,6 +2493,14 @@ export function literalGaps(): Gap[] {
 export function heatReadingsOf(): HeatReading[] {
   let log = ''
   try { log = execSync('git log --format=@%ct%x09%s --name-only -- src', { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }) } catch { return [] }
+  return heatReadingsFromLog(log, (file) => { try { return fileText(join(ROOT, file)).split('\n').length } catch { return null } })
+}
+/** heatReadingsFromLog(log, linesOf) — the readings from `git log --format=@%ct%x09%s --name-only` text, newest first.
+ *  A FILE'S DAYS ARE ITS LIFE TO HEAD, first commit to HEAD's own commit, not its active span: a span that stops at the
+ *  file's last commit stops growing the moment the file holds still, so the cure the gate prints ("let it hold still")
+ *  could never cool it (2,183 of the 2,202 files it named on 2026-12-09 had not changed in a week). `linesOf` returns
+ *  null for a file since removed, which carries no heat. */
+export function heatReadingsFromLog(log: string, linesOf: (file: string) => number | null): HeatReading[] {
   const head = Number((/^@(\d+)/m.exec(log) ?? [])[1] ?? 0)
   const by = new Map<string, { commits: number; first: number; last: number; fixes: number }>()
   let at = 0, fix = false
@@ -2475,9 +2514,9 @@ export function heatReadingsOf(): HeatReading[] {
   }
   const day = 86400
   return [...by].flatMap(([file, r]) => {
-    let lines = 0
-    try { lines = fileText(join(ROOT, file)).split('\n').length } catch { return [] }   // a file since removed carries no heat
-    return [{ file, commits: r.commits, days: quot(r.last - r.first, day) + 1, fixes: r.fixes, lines, age: quot(head - r.first, day), since: quot(head - r.last, day) }]
+    const lines = linesOf(file)
+    if (lines === null) return []   // a file since removed carries no heat
+    return [{ file, commits: r.commits, days: quot(head - r.first, day) + 1, fixes: r.fixes, lines, age: quot(head - r.first, day), since: quot(head - r.last, day) }]
   })
 }
 export function heatGaps(readings: readonly HeatReading[] = heatReadingsOf()): Gap[] {

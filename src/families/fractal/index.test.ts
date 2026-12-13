@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FractalFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('fractal: boxcount, dimensionscaled, hausdorffscaled, iterationdepth, perimetergrowth, piececount, scaleratio, selfsimilarity — crossing to topology', async (t) => {
   assert.equal(FractalFormulas.boxcount(2, 3).value, 8, 'eight boxes')

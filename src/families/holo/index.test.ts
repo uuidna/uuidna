@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { HoloFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** THE HOLOGRAM, AS FORMULAS. A fragment reaches the whole through one Merkle sibling per level, so a proof over n
  *  scales is ⌈log₂ n⌉ deep; and splicing a fragment needs a hash collision, so forgery is the birthday bound

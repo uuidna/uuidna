@@ -12,18 +12,16 @@ def flog (b : Nat) : Nat → Nat → Nat
   | fuel + 1, n => if n < b then 0 else 1 + flog b fuel (n / b)
 def fclog (b n : Nat) : Nat := if n ≤ 1 then 0 else flog b 64 (n - 1) + 1
 
-/-- jainism: vows(5, 0) = 5; principles(3, 0) = 3; tirthankaras(24, 0) = 24; karmatypes(8, 0) = 8;
-    substancecombos(6, 2) = 15; stageorderings(5) = 120; nonviolencelevels(5, 0) = 5; liberationpaths(3) = 8 -/
-theorem fam_jainism : (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((24 : Int) + (0 : Int)) = (24 : Int)) ∧ (((8 : Int) + (0 : Int)) = (8 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int)) := by decide
+/-- jainism: substancecombos(6, 2) = 15; stageorderings(5) = 120; liberationpaths(3) = 8 -/
+theorem fam_jainism : ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int)) := by decide
 
 /-- jetstream: windspeed(100, 2) = 200; altitude(10, 1000) = 10000; latitude(50, 10) = 60; meandercount(5, 3) =
     8; waveamplitude(1000, 4) = 250; rossbynumber(100, 10) = 10; coresubsets(4) = 16; shearindex(60, 100) = 60 -/
 theorem fam_jetstream : (((100 : Int) * (2 : Int)) = (200 : Int)) ∧ (((10 : Int) * (1000 : Int)) = (10000 : Int)) ∧ (((50 : Int) + (10 : Int)) = (60 : Int)) ∧ (((5 : Int) + (3 : Int)) = (8 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) := by decide
 
-/-- jewelry: caratweight(5, 200) = 1000; facetcount(57, 1) = 57; karatfineness(18, 24) = 75; stonecombos(12, 3)
-    = 220; settingprongs(4, 2) = 6; metalgrams(10, 5) = 50; symmetryorderings(4) = 24; pricetotal(2000, 3) =
-    6000 -/
-theorem fam_jewelry : (((5 : Int) * (200 : Int)) = (1000 : Int)) ∧ (((57 : Int) * (1 : Int)) = (57 : Int)) ∧ ((((18 : Int) * (100 : Int)) / (24 : Int)) = (75 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((4 : Int) + (2 : Int)) = (6 : Int)) ∧ (((10 : Int) * (5 : Int)) = (50 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2000 : Int) * (3 : Int)) = (6000 : Int)) := by decide
+/-- jewelry: caratweight(5, 200) = 1000; karatfineness(18, 24) = 75; stonecombos(12, 3) = 220; settingprongs(4,
+    2) = 6; metalgrams(10, 5) = 50; symmetryorderings(4) = 24; pricetotal(2000, 3) = 6000 -/
+theorem fam_jewelry : (((5 : Int) * (200 : Int)) = (1000 : Int)) ∧ ((((18 : Int) * (100 : Int)) / (24 : Int)) = (75 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((4 : Int) + (2 : Int)) = (6 : Int)) ∧ (((10 : Int) * (5 : Int)) = (50 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((2000 : Int) * (3 : Int)) = (6000 : Int)) := by decide
 
 /-- jitter: meandeviation(400, 8) = 50; bufferdepth(20, 3) = 60; peaktopeak(120, 40) = 80; peaktopeak(40, 120) =
     0; playoutdelay(50, 10, 4) = 90; rfc3550estimate(16, 48) = 18; packetspacing(1000, 50) = 20 -/

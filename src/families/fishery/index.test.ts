@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FisheryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('fishery: catch, biomass, quota, cpue, sustainable, bycatch, spawning, mortality — crossing to environment', async (t) => {
   assert.equal(FisheryFormulas.catch(40, 25).value, 1000, 'effort landed at a rate')

@@ -7,8 +7,9 @@
 const fsm = (): typeof import('node:fs') => (process as unknown as { getBuiltinModule(id: string): unknown }).getBuiltinModule('node:fs') as typeof import('node:fs') // lazy: this chunk uploads to the edge, which has no fs
 const pathm = (): typeof import('node:path') => (process as unknown as { getBuiltinModule(id: string): unknown }).getBuiltinModule('node:path') as typeof import('node:path') // lazy: this chunk uploads to the edge, which has no path
 const urlm = (): typeof import('node:url') => (process as unknown as { getBuiltinModule(id: string): unknown }).getBuiltinModule('node:url') as typeof import('node:url') // lazy: this chunk uploads to the edge, which has no url
+import { isTestSource } from '../test-paths.js'
 import { theorems, PRINCIPLES } from '../index.js'
-import { ROOT, invokesFile, rd } from './api.js'
+import { ROOT, invocationIndexOf, invokedIn, rd } from './api.js'
 
 export interface PredictedGap {
   pattern: string
@@ -258,7 +259,11 @@ function predictFeatureGaps(): PredictedGap[] {
 
   // Pattern: New files in src/scripts but not wired to npm scripts
   const scriptsDir = pathm().join(ROOT, 'src', 'scripts')
-  const scriptFiles = fsm().readdirSync(scriptsDir).filter((f) => f.endsWith('.ts'))
+  const scriptSources = fsm().readdirSync(scriptsDir).filter((f) => f.endsWith('.ts'))
+  // A TEST IS RUN BY THE TEST RUNNER (found 2026-12-08): the runner's own definition (isTestSource) invokes every
+  // colocated *.test.ts, so none is a candidate — 43 of 67 predictions were tests reported as scripts nobody runs.
+  // They stay invokers below (scriptSources): a test that spawns a script is real wiring.
+  const scriptFiles = scriptSources.filter((f) => !isTestSource(`src/scripts/${f}`))
   const packageJsonPath = pathm().join(ROOT, 'package.json')
   const packageJson = JSON.parse(fsm().readFileSync(packageJsonPath, 'utf-8'))
 
@@ -276,7 +281,7 @@ function predictFeatureGaps(): PredictedGap[] {
     // omitting this directory reported a script as unwired that a hook has been running on every commit.
     ...(fsm().existsSync(pathm().join(ROOT, 'hooks'))
       ? fsm().readdirSync(pathm().join(ROOT, 'hooks')).map((f) => pathm().join(ROOT, 'hooks', f)) : []),
-    ...scriptFiles.map((f) => pathm().join(scriptsDir, f)),
+    ...scriptSources.map((f) => pathm().join(scriptsDir, f)),
     ...fsm().readdirSync(pathm().join(ROOT, 'src')).filter((f) => f.endsWith('.ts')).map((f) => pathm().join(ROOT, 'src', f)),
   ]
   // COMMENTS ARE NOT WIRING. Stripped before searching, because a mention in prose is not an invocation — the first
@@ -292,11 +297,16 @@ function predictFeatureGaps(): PredictedGap[] {
     if (stripped.has(p)) continue
     try { stripped.set(p, stripComments(fsm().readFileSync(p, 'utf-8'))) } catch { stripped.set(p, '') }
   }
-  const invocationText = (self: string): string => {
-    let out = ''
-    for (const [p, text] of stripped) if (p !== self) out += text + '\n'   // a script re-spawning itself is not wiring
-    return out
+  // indexed once (invocationIndexOf), imports and discovery globs read once per source; each question leaves the
+  // asker's own source out. Measured 2026-12-08: re-joining per script was 138 s of a 218 s site bake.
+  const index = invocationIndexOf(stripped)
+  const importedBy = new Map<string, Set<string>>()
+  for (const [p, text] of stripped) for (const m of text.matchAll(/from '\.\/([^']*)'/g)) {
+    const at = importedBy.get(m[1]!) ?? new Set<string>()
+    at.add(p)
+    importedBy.set(m[1]!, at)
   }
+  const importedByOther = (spec: string, self: string): boolean => [...(importedBy.get(spec) ?? [])].some((p) => p !== self)
 
   // DISCOVERY IS WIRING TOO. lean-all deliberately auto-discovers `dist/scripts/lean-*.js` so a new domain needs no
   // package.json entry, and half this repo's generators are wired that way. Rather than hardcode that one pattern
@@ -304,20 +314,21 @@ function predictFeatureGaps(): PredictedGap[] {
   // matches `<something>.js` is applied to the candidate, so a future `/^gen-.*\.js$/` discovery works unchanged.
   const discoveryGlobs = (text: string): RegExp[] => [...text.matchAll(/\/(\^[^/\n]{1,80}\\\.js\$?)\//g)]
     .flatMap((m) => { try { return [new RegExp(m[1])] } catch { return [] } })
+  const globs: [string, RegExp][] = [...stripped].flatMap(([p, text]) => discoveryGlobs(text).map((re): [string, RegExp] => [p, re]))
 
   for (const file of scriptFiles) {
     const scriptName = file.replace('.ts', '')
-    const others = invocationText(pathm().join(scriptsDir, file))
+    const self = pathm().join(scriptsDir, file)
     // A file another module IMPORTS is a shared library (scripts/api.ts is the declared one)
     // runs — reachability for those is support.ts's dead-module scan. Only files nothing imports must be INVOKED.
-    if (others.includes(`from './${scriptName}.js'`) || others.includes(`from './scripts/${scriptName}.js'`)) continue
+    if (importedByOther(`${scriptName}.js`, self) || importedByOther(`scripts/${scriptName}.js`, self)) continue
     // ONE LAW, NOT TWO OPINIONS. This used to match the literal string `dist/scripts/<name>.js`, which knows
     // nothing about the `x` dispatcher (`npm run x -- <name>`), a path built up inside execSync, or node running
     // the TypeScript directly — so after the 57 thin wrappers were collapsed it declared 36 live scripts unwired,
     // and its auto-fill offered to restore exactly the wrapper scriptsGaps now BLOCKS. Two gap reporters giving
     // opposite advice is worse than either alone. Both now use invokesFile from api.ts.
-    const isWired = invokesFile(others, scriptName)
-      || discoveryGlobs(others).some((re) => re.test(`${scriptName}.js`))
+    const isWired = invokedIn(index, scriptName, self)
+      || globs.some(([p, re]) => p !== self && re.test(`${scriptName}.js`))
     // A DECLARED BOUNDARY IS EXACTLY WHAT PASSES. lean/dormant-scripts.json names the scripts that are BUILT and
     // reachable and that nothing runs — a list that already exists, is exercised by exercise-dormant.ts, and may
     // only shrink. Re-reporting its 30 entries as PREDICTED gaps made 30 of this engine's 32 predictions noise,

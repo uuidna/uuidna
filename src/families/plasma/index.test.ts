@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PlasmaFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('plasma: temperature, density, debye, confinement, ionization, fusion, magnetic, frequency — crossing to energy', async (t) => {
   assert.equal(PlasmaFormulas.temperature(1000, 40).value, 25, 'energy per particle')

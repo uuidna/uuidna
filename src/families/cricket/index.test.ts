@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CricketFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cricket: battingaverage, strikerate, bowlingaverage, economy, runrate, partnership, required, boundary — crossing to sports', async (t) => {
   assert.equal(CricketFormulas.battingaverage(500, 10).value, 50, 'fifty runs per dismissal')

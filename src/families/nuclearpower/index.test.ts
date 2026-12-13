@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NuclearpowerFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('nuclearpower: thermaloutput, electricaloutput, efficiency, fuelburnup, capacityfactor, halflifecycles, coolingloops, decayheat — crossing to energy', async (t) => {
   assert.equal(NuclearpowerFormulas.thermaloutput(3, 1000).value, 3000)

@@ -1,0 +1,12 @@
+{
+  "handle": "50746b02",
+  "address": "50746b02-fd5f-8001-b92f-93787eb2924f",
+  "statement": "((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((24000 : Int) / (360 : Int)) = (66 : Int)) ∧ (((30 : Int) * (12 : Int)) = (360 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((20000 : Int) / (360 : Int)) = (55 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_loan"
+  ],
+  "files": [
+    "FamiliesL.lean"
+  ]
+}

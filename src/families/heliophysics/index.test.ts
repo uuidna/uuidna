@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HeliophysicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('heliophysics: coronalmass, cycle, flareclass, flux, irradiance, magneticindex, solarwind, sunspot — crossing to astronomy', async (t) => {
   assert.equal(HeliophysicsFormulas.coronalmass(12, 1000).value, 12000, 'mass by speed is momentum')

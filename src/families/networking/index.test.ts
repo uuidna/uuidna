@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NetworkingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('networking: bandwidth, latency, throughput, loss, hops, utilization, jitter, subnet — crossing to logistics', async (t) => {
   assert.equal(NetworkingFormulas.bandwidth(1000, 8).value, 125, 'bits per second')

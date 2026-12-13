@@ -1,6 +1,6 @@
 import { foldOf, hexRegisterOf } from '../../quantum/processing/unit/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
-import { drbgOf, randomBytes, sha256, utf8 } from '../../core/crypt.js'
+import { drbgOf, randomBytes, sha256, utf8 } from '../../core/crypt/index.js'
 import { ceilQuot, maxOf, minOf, quot, truncOf } from '../../exact.js'
 
 export interface SecureSignal {

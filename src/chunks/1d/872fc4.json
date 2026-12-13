@@ -1,0 +1,12 @@
+{
+  "handle": "1d872fc4",
+  "address": "1d872fc4-f548-800d-af98-572b5d73bcec",
+  "statement": "(installEdges.contains (22, 23)) ∧ (installEdges.contains (23, 22)) ∧ (nthS installNames 22 = \"openrc\") ∧ (nthS installNames 23 = \"openrc-user\")",
+  "tactic": "decide",
+  "keys": [
+    "the_services_hold_each_other_up"
+  ],
+  "files": [
+    "Installs.lean"
+  ]
+}

@@ -13,9 +13,9 @@ def fsqrtGo (n : Nat) : Nat → Nat → Nat → Nat
   | fuel + 1, lo, hi => if hi ≤ lo + 1 then lo else if ((lo + hi) / 2) * ((lo + hi) / 2) ≤ n then fsqrtGo n fuel ((lo + hi) / 2) hi else fsqrtGo n fuel lo ((lo + hi) / 2)
 def fsqrt (n : Nat) : Nat := fsqrtGo n 64 0 (n + 1)
 
-/-- radar: range(100, 1) = 100; pulses(1000, 1) = 1000; resolution(300, 2) = 150; sweeps(12, 0) = 12;
-    targets(50, 2) = 100; dwell(1000, 10) = 100; channels(4) = 16; pairs(8, 2) = 28 -/
-theorem fam_radar : (((100 : Int) * (1 : Int)) = (100 : Int)) ∧ (((1000 : Int) * (1 : Int)) = (1000 : Int)) ∧ (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ (((12 : Int) + (0 : Int)) = (12 : Int)) ∧ (((50 : Int) * (2 : Int)) = (100 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+/-- radar: resolution(300, 2) = 150; targets(50, 2) = 100; dwell(1000, 10) = 100; channels(4) = 16; pairs(8, 2)
+    = 28 -/
+theorem fam_radar : (((300 : Int) / (2 : Int)) = (150 : Int)) ∧ (((50 : Int) * (2 : Int)) = (100 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- radiology: dose(1000, 4) = 250; contrast(50, 5) = 1000; attenuation(100, 30) = 70; halflife(2, 3) = 16;
     resolution(1024, 16) = 64; exposure(200, 3) = 600; coverage(80, 100) = 80; uptake(30, 120) = 25 -/
@@ -52,17 +52,17 @@ theorem fam_raster : (((1920 : Int) * (1080 : Int)) = (2073600 : Int)) ∧ (((30
     10; quotaremaining(1000, 250) = 750 -/
 theorem fam_ratelimiting : ((fmin ((10 : Int) * (5 : Int)) (100 : Int)) = (50 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((500 : Int) / (5 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (30 : Int))) = (70 : Int)) ∧ (((600 : Int) / (60 : Int)) = (10 : Int)) ∧ (((100 : Int) + (50 : Int)) = (150 : Int)) ∧ ((-((-(100 : Int)) / (10 : Int))) = (10 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (250 : Int))) = (750 : Int)) := by decide
 
-/-- rationalism: axioms(5, 0) = 5; deductionchains(5) = 120; innateideas(3, 2) = 6; proofpaths(6, 3) = 120;
-    premisesubsets(5) = 32; inferencepairs(8, 2) = 28; aprioriratio(80, 100) = 80; necessitylevels(3, 1) = 4 -/
-theorem fam_rationalism : (((5 : Int) + (0 : Int)) = (5 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((3 : Int) * (2 : Int)) = (6 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (6 : Int)))) / (Int.ofNat (ffact (Int.toNat ((6 : Int) - (3 : Int)))))) = (120 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((3 : Int) + (1 : Int)) = (4 : Int)) := by decide
+/-- rationalism: deductionchains(5) = 120; innateideas(3, 2) = 6; proofpaths(6, 3) = 120; premisesubsets(5) =
+    32; inferencepairs(8, 2) = 28; aprioriratio(80, 100) = 80; necessitylevels(3, 1) = 4 -/
+theorem fam_rationalism : ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((3 : Int) * (2 : Int)) = (6 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (6 : Int)))) / (Int.ofNat (ffact (Int.toNat ((6 : Int) - (3 : Int)))))) = (120 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((3 : Int) + (1 : Int)) = (4 : Int)) := by decide
 
 /-- ray: sectors(40) = 32; opposite(0) = 16; opposite(20) = 4; foldpair(20) = 11; address(10, 5) = 165 -/
 theorem fam_ray : ((fmin (40 : Int) (32 : Int)) = (32 : Int)) ∧ ((((0 : Int) + (16 : Int)) % (32 : Int)) = (16 : Int)) ∧ ((((20 : Int) + (16 : Int)) % (32 : Int)) = (4 : Int)) ∧ ((if (if (20 : Int) < (16 : Int) then (1 : Int) else 0) ≠ 0 then (20 : Int) else ((31 : Int) - (20 : Int))) = (11 : Int)) ∧ ((((10 : Int) * (16 : Int)) + (5 : Int)) = (165 : Int)) := by decide
 
-/-- readability: wordspersentence(120, 6) = 20; wordspersentence(100, 0) = 0; syllablesperword(150, 100) = 150;
-    fleschscaled(20, 150) = 60; fleschkincaid(20, 150) = 8; colemanliau(500, 5) = 12; automatedindex(500, 100,
-    5) = 12; gunningfog(100, 5, 10) = 12; smogscaled(30, 30) = 8 -/
-theorem fam_readability : (((120 : Int) / (6 : Int)) = (20 : Int)) ∧ (((100 : Int) / (0 : Int)) = (0 : Int)) ∧ ((((150 : Int) * (100 : Int)) / (100 : Int)) = (150 : Int)) ∧ ((fmax (0 : Int) (((206 : Int) - (20 : Int)) - (((846 : Int) * (150 : Int)) / (1000 : Int)))) = (60 : Int)) ∧ ((fmax (0 : Int) (((((39 : Int) * (20 : Int)) / (100 : Int)) + (((118 : Int) * (150 : Int)) / (1000 : Int))) - (16 : Int))) = (8 : Int)) ∧ ((fmax (0 : Int) (((((588 : Int) * (500 : Int)) / (10000 : Int)) - (((296 : Int) * (5 : Int)) / (1000 : Int))) - (16 : Int))) = (12 : Int)) ∧ ((fmax (0 : Int) (((((471 : Int) * (500 : Int)) / ((100 : Int) * (100 : Int))) + ((100 : Int) / ((2 : Int) * (5 : Int)))) - (21 : Int))) = (12 : Int)) ∧ ((fmax (0 : Int) (((((100 : Int) / (5 : Int)) + (((100 : Int) * (10 : Int)) / (100 : Int))) * (2 : Int)) / (5 : Int))) = (12 : Int)) ∧ (((Int.ofNat (fsqrt (Int.toNat (((30 : Int) * (30 : Int)) / (30 : Int))))) + (3 : Int)) = (8 : Int)) := by decide
+/-- readability: wordspersentence(120, 6) = 20; syllablesperword(150, 100) = 150; fleschscaled(20, 150) = 60;
+    fleschkincaid(20, 150) = 8; colemanliau(500, 5) = 12; automatedindex(500, 100, 5) = 12; gunningfog(100, 5,
+    10) = 12; smogscaled(30, 30) = 8 -/
+theorem fam_readability : (((120 : Int) / (6 : Int)) = (20 : Int)) ∧ ((((150 : Int) * (100 : Int)) / (100 : Int)) = (150 : Int)) ∧ ((fmax (0 : Int) (((206 : Int) - (20 : Int)) - (((846 : Int) * (150 : Int)) / (1000 : Int)))) = (60 : Int)) ∧ ((fmax (0 : Int) (((((39 : Int) * (20 : Int)) / (100 : Int)) + (((118 : Int) * (150 : Int)) / (1000 : Int))) - (16 : Int))) = (8 : Int)) ∧ ((fmax (0 : Int) (((((588 : Int) * (500 : Int)) / (10000 : Int)) - (((296 : Int) * (5 : Int)) / (1000 : Int))) - (16 : Int))) = (12 : Int)) ∧ ((fmax (0 : Int) (((((471 : Int) * (500 : Int)) / ((100 : Int) * (100 : Int))) + ((100 : Int) / ((2 : Int) * (5 : Int)))) - (21 : Int))) = (12 : Int)) ∧ ((fmax (0 : Int) (((((100 : Int) / (5 : Int)) + (((100 : Int) * (10 : Int)) / (100 : Int))) * (2 : Int)) / (5 : Int))) = (12 : Int)) ∧ (((Int.ofNat (fsqrt (Int.toNat (((30 : Int) * (30 : Int)) / (30 : Int))))) + (3 : Int)) = (8 : Int)) := by decide
 
 /-- realestate: appreciation(150, 100) = 50; caprate(8, 100) = 8; equity(500, 300) = 200; equity(300, 500) = 0;
     ltv(80, 100) = 80; mortgage(12000, 6) = 60; occupancy(95, 100) = 95; pricesqft(200000, 1000) = 200;
@@ -75,8 +75,8 @@ theorem fam_realestate : (((((150 : Int) - (100 : Int)) * (100 : Int)) / (100 : 
 theorem fam_reasoning : (((5 : Int) * (3 : Int)) = (15 : Int)) ∧ ((((45 : Int) * (100 : Int)) / (50 : Int)) = (90 : Int)) ∧ ((if (if (2 : Int) ≤ (3 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((if (if (3 : Int) ≤ (2 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (0 : Int)) ∧ ((((1 : Int) * (100 : Int)) / (20 : Int)) = (5 : Int)) ∧ (((7 : Int) * (4 : Int)) = (28 : Int)) ∧ (((6000 : Int) / (120 : Int)) = (50 : Int)) ∧ (((8 : Int) * (5 : Int)) = (40 : Int)) ∧ ((fmax (0 : Int) ((80 : Int) - (60 : Int))) = (20 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (70 : Int))) = (0 : Int)) := by decide
 
 /-- receipts: total(100, 12) = 1200; linepairs(10, 2) = 45; taxamount(1000, 10) = 100; subtotal(1200, 100) =
-    1100; itemcount(8, 4) = 12; orderings(5) = 120; discountpct(15, 100) = 15; chainlength(30, 1) = 30 -/
-theorem fam_receipts : (((100 : Int) * (12 : Int)) = (1200 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((1200 : Int) - (100 : Int))) = (1100 : Int)) ∧ (((8 : Int) + (4 : Int)) = (12 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((30 : Int) * (1 : Int)) = (30 : Int)) := by decide
+    1100; itemcount(8, 4) = 12; orderings(5) = 120; discountpct(15, 100) = 15 -/
+theorem fam_receipts : (((100 : Int) * (12 : Int)) = (1200 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ ((fmax (0 : Int) ((1200 : Int) - (100 : Int))) = (1100 : Int)) ∧ (((8 : Int) + (4 : Int)) = (12 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) := by decide
 
 /-- receivables: turnover(1000, 250) = 4; dso(50000, 365000) = 50; aging(1000, 600) = 400; baddebt(10000, 3) =
     300; collection(950, 1000) = 95; outstanding(1000, 750) = 250; outstanding(500, 800) = 0; factoring(5000,
@@ -93,10 +93,9 @@ theorem fam_recovery : (((48 : Int) * (2 : Int)) = (96 : Int)) ∧ ((fmax (0 : I
     retention(50, 100) = 50 -/
 theorem fam_recruitment : (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (1000 : Int)) = (5 : Int)) ∧ (((300 : Int) / (10 : Int)) = (30 : Int)) ∧ (((50000 : Int) / (10 : Int)) = (5000 : Int)) ∧ (((10 : Int) * (90000 : Int)) = (900000 : Int)) ∧ ((((45 : Int) * (100 : Int)) / (50 : Int)) = (90 : Int)) ∧ ((-((-(100 : Int)) / (30 : Int))) = (4 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int)) := by decide
 
-/-- rectifier: ripplefactor(48, 100) = 48; outputvoltage(900, 10) = 90; efficiency(81, 100) = 81; diodecount(4,
-    0) = 4; pivrating(2, 340) = 680; formfactor(111, 100) = 1; loadcombos(8, 2) = 28; conductionangle(180, 1) =
-    180 -/
-theorem fam_rectifier : ((((48 : Int) * (100 : Int)) / (100 : Int)) = (48 : Int)) ∧ (((900 : Int) / (10 : Int)) = (90 : Int)) ∧ ((((81 : Int) * (100 : Int)) / (100 : Int)) = (81 : Int)) ∧ (((4 : Int) + (0 : Int)) = (4 : Int)) ∧ (((2 : Int) * (340 : Int)) = (680 : Int)) ∧ (((111 : Int) / (100 : Int)) = (1 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((180 : Int) / (1 : Int)) = (180 : Int)) := by decide
+/-- rectifier: ripplefactor(48, 100) = 48; outputvoltage(900, 10) = 90; efficiency(81, 100) = 81; pivrating(2,
+    340) = 680; formfactor(111, 100) = 1; loadcombos(8, 2) = 28 -/
+theorem fam_rectifier : ((((48 : Int) * (100 : Int)) / (100 : Int)) = (48 : Int)) ∧ (((900 : Int) / (10 : Int)) = (90 : Int)) ∧ ((((81 : Int) * (100 : Int)) / (100 : Int)) = (81 : Int)) ∧ (((2 : Int) * (340 : Int)) = (680 : Int)) ∧ (((111 : Int) / (100 : Int)) = (1 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- rectifiers: average(1000, 8) = 125; ripple(12, 9) = 3; efficiency(81, 100) = 81; pivrating(100, 2) = 200;
     formfactor(111, 100) = 111; ripplefactor(148, 100) = 48; regulation(120, 100) = 20; conductionangle(1, 2) =
@@ -126,10 +125,9 @@ theorem fam_redundancy : ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int
     prismdeviation(40, 35, 60) = 15; totalinternal(50, 48) = 1; totalinternal(40, 48) = 0 -/
 theorem fam_refraction : ((((300 : Int) * (1000 : Int)) / (225 : Int)) = (1333 : Int)) ∧ ((((1000 : Int) * (30 : Int)) / (1333 : Int)) = (22 : Int)) ∧ ((((1000 : Int) * (90 : Int)) / (1333 : Int)) = (67 : Int)) ∧ ((fmax (0 : Int) ((1340 : Int) - (1330 : Int))) = (10 : Int)) ∧ ((((1333 : Int) * (100 : Int)) / (1000 : Int)) = (133 : Int)) ∧ ((((300 : Int) * (1000 : Int)) / (1333 : Int)) = (225 : Int)) ∧ ((fmax (0 : Int) (((40 : Int) + (35 : Int)) - (60 : Int))) = (15 : Int)) ∧ ((if (if (50 : Int) ≥ (48 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((if (if (40 : Int) ≥ (48 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (0 : Int)) := by decide
 
-/-- refrigeration: capacity(5, 12000) = 60000; cooling(10, 400, 150) = 2500; cop(1200, 400) = 3; cop(1200, 0) =
-    0; defrost(1440, 360) = 4; load(10, 4, 20) = 800; pulldown(1000, 250) = 4; subcool(40, 33) = 7;
-    superheat(50, 42) = 8 -/
-theorem fam_refrigeration : (((5 : Int) * (12000 : Int)) = (60000 : Int)) ∧ (((10 : Int) * (fmax (0 : Int) ((400 : Int) - (150 : Int)))) = (2500 : Int)) ∧ (((1200 : Int) / (400 : Int)) = (3 : Int)) ∧ (((1200 : Int) / (0 : Int)) = (0 : Int)) ∧ (((1440 : Int) / (360 : Int)) = (4 : Int)) ∧ ((((10 : Int) * (4 : Int)) * (20 : Int)) = (800 : Int)) ∧ ((-((-(1000 : Int)) / (250 : Int))) = (4 : Int)) ∧ ((fmax (0 : Int) ((40 : Int) - (33 : Int))) = (7 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (42 : Int))) = (8 : Int)) := by decide
+/-- refrigeration: capacity(5, 12000) = 60000; cooling(10, 400, 150) = 2500; cop(1200, 400) = 3; defrost(1440,
+    360) = 4; load(10, 4, 20) = 800; pulldown(1000, 250) = 4; subcool(40, 33) = 7; superheat(50, 42) = 8 -/
+theorem fam_refrigeration : (((5 : Int) * (12000 : Int)) = (60000 : Int)) ∧ (((10 : Int) * (fmax (0 : Int) ((400 : Int) - (150 : Int)))) = (2500 : Int)) ∧ (((1200 : Int) / (400 : Int)) = (3 : Int)) ∧ (((1440 : Int) / (360 : Int)) = (4 : Int)) ∧ ((((10 : Int) * (4 : Int)) * (20 : Int)) = (800 : Int)) ∧ ((-((-(1000 : Int)) / (250 : Int))) = (4 : Int)) ∧ ((fmax (0 : Int) ((40 : Int) - (33 : Int))) = (7 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (42 : Int))) = (8 : Int)) := by decide
 
 /-- regression: slope(100, 20) = 5; intercept(50, 2, 10) = 30; residual(80, 75) = 5; sse(5, 4) = 100;
     rsquared(80, 100) = 80; prediction(2, 10, 30) = 50; leverage(25, 100) = 25; mse(100, 4) = 25 -/
@@ -146,9 +144,9 @@ theorem fam_rehabilitation : ((((90 : Int) * (100 : Int)) / (120 : Int)) = (75 :
 theorem fam_reinsurance : ((((1000 : Int) * (30 : Int)) / (100 : Int)) = (300 : Int)) ∧ ((fmax (0 : Int) ((1000 : Int) - (300 : Int))) = (700 : Int)) ∧ ((fmax (0 : Int) ((300 : Int) - (1000 : Int))) = (0 : Int)) ∧ (((500 : Int) * (4 : Int)) = (2000 : Int)) ∧ ((((40 : Int) * (5000 : Int)) / (100 : Int)) = (2000 : Int)) ∧ (((9 : Int) * (1000 : Int)) = (9000 : Int)) ∧ ((fmax (0 : Int) ((5000 : Int) - (1000 : Int))) = (4000 : Int)) ∧ ((fmax (0 : Int) ((10000 : Int) - (2000 : Int))) = (8000 : Int)) ∧ (((8000 : Int) / (4 : Int)) = (2000 : Int)) := by decide
 
 /-- relativity: energy(2, 300) = 600; dilation(10, 3) = 30; lorentz(50, 100) = 50; lorentz(10, 0) = 0;
-    momentum(5, 20) = 100; redshift(1000, 900) = 100; redshift(0, 5) = 0; curvature(100, 4) = 25; curvature(100,
-    0) = 0; horizon(7) = 21; interval(50, 20) = 30; interval(20, 50) = 0 -/
-theorem fam_relativity : (((2 : Int) * (300 : Int)) = (600 : Int)) ∧ (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((5 : Int) * (20 : Int)) = (100 : Int)) ∧ ((((fmax (0 : Int) ((1000 : Int) - (900 : Int))) * (1000 : Int)) / (1000 : Int)) = (100 : Int)) ∧ ((((fmax (0 : Int) ((0 : Int) - (5 : Int))) * (1000 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((100 : Int) / (0 : Int)) = (0 : Int)) ∧ (((7 : Int) * (3 : Int)) = (21 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (20 : Int))) = (30 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (50 : Int))) = (0 : Int)) := by decide
+    momentum(5, 20) = 100; redshift(1000, 900) = 100; redshift(0, 5) = 0; curvature(100, 4) = 25; horizon(7) =
+    21; interval(50, 20) = 30; interval(20, 50) = 0 -/
+theorem fam_relativity : (((2 : Int) * (300 : Int)) = (600 : Int)) ∧ (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((5 : Int) * (20 : Int)) = (100 : Int)) ∧ ((((fmax (0 : Int) ((1000 : Int) - (900 : Int))) * (1000 : Int)) / (1000 : Int)) = (100 : Int)) ∧ ((((fmax (0 : Int) ((0 : Int) - (5 : Int))) * (1000 : Int)) / (0 : Int)) = (0 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((7 : Int) * (3 : Int)) = (21 : Int)) ∧ ((fmax (0 : Int) ((50 : Int) - (20 : Int))) = (30 : Int)) ∧ ((fmax (0 : Int) ((20 : Int) - (50 : Int))) = (0 : Int)) := by decide
 
 /-- reliability: mtbf(10000, 5) = 2000; mttr(600, 4) = 150; availability(999, 1000) = 99; failurerate(3,
     1000000) = 3; redundancy(3, 2) = 150; survival(950, 1000) = 95; nines(99999, 100000) = 9999; reliability(95,
@@ -183,9 +181,8 @@ theorem fam_replication : ((((2 : Int) * (100 : Int)) / (3 : Int)) = (66 : Int))
 theorem fam_respiration : (((2 : Int) * (38 : Int)) = (76 : Int)) ∧ (((5 : Int) * (50 : Int)) = (250 : Int)) ∧ ((((8 : Int) * (100 : Int)) / (10 : Int)) = (80 : Int)) ∧ (((500 : Int) * (12 : Int)) = (6000 : Int)) ∧ (((6000 : Int) / (12 : Int)) = (500 : Int)) ∧ ((fmax (0 : Int) ((150 : Int) - (100 : Int))) = (50 : Int)) ∧ (((250 : Int) * (5 : Int)) = (1250 : Int)) ∧ (((3 : Int) * (6 : Int)) = (18 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (150 : Int))) = (0 : Int)) := by decide
 
 /-- responsive: breakpoint(1280, 320) = 4; fluidsize(16, 48) = 32; columns(1200, 300) = 4; gutter(96, 12) = 8;
-    scalefactor(16, 2) = 32; viewportunits(50, 1440) = 720; aspectfit(1600, 16, 9) = 900; density(320, 3) = 960;
-    breakpoint(1280, 0) = 0 -/
-theorem fam_responsive : (((1280 : Int) / (320 : Int)) = (4 : Int)) ∧ ((((16 : Int) + (48 : Int)) / (2 : Int)) = (32 : Int)) ∧ (((1200 : Int) / (300 : Int)) = (4 : Int)) ∧ (((96 : Int) / (12 : Int)) = (8 : Int)) ∧ (((16 : Int) * (2 : Int)) = (32 : Int)) ∧ ((((50 : Int) * (1440 : Int)) / (100 : Int)) = (720 : Int)) ∧ ((((1600 : Int) * (9 : Int)) / (16 : Int)) = (900 : Int)) ∧ (((320 : Int) * (3 : Int)) = (960 : Int)) ∧ (((1280 : Int) / (0 : Int)) = (0 : Int)) := by decide
+    scalefactor(16, 2) = 32; viewportunits(50, 1440) = 720; aspectfit(1600, 16, 9) = 900; density(320, 3) = 960 -/
+theorem fam_responsive : (((1280 : Int) / (320 : Int)) = (4 : Int)) ∧ ((((16 : Int) + (48 : Int)) / (2 : Int)) = (32 : Int)) ∧ (((1200 : Int) / (300 : Int)) = (4 : Int)) ∧ (((96 : Int) / (12 : Int)) = (8 : Int)) ∧ (((16 : Int) * (2 : Int)) = (32 : Int)) ∧ ((((50 : Int) * (1440 : Int)) / (100 : Int)) = (720 : Int)) ∧ ((((1600 : Int) * (9 : Int)) / (16 : Int)) = (900 : Int)) ∧ (((320 : Int) * (3 : Int)) = (960 : Int)) := by decide
 
 /-- rest: throughput(6000, 60) = 100; latency(5000, 100) = 50; payloadsize(10, 256) = 2560; statusclass(404) =
     4; ratelimit(1000, 60) = 16; cachettl(300, 120) = 180; pagination(100, 30) = 4; errorrate(50, 1000) = 5;
@@ -234,8 +231,8 @@ theorem fam_rheumatology : ((fmax (0 : Int) ((15 : Int) - (5 : Int))) = (10 : In
 theorem fam_rhythm : (((60000 : Int) / (120 : Int)) = (500 : Int)) ∧ (((4 : Int) * (500 : Int)) = (2000 : Int)) ∧ (((4 : Int) * (4 : Int)) = (16 : Int)) ∧ (((3 : Int) * (2 : Int)) = (6 : Int)) ∧ (((500 : Int) / (4 : Int)) = (125 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (1 : Int)) = (200 : Int)) ∧ ((((3 : Int) * (100 : Int)) / (8 : Int)) = (37 : Int)) ∧ ((((1 : Int) * (500 : Int)) / (3 : Int)) = (166 : Int)) := by decide
 
 /-- roasting: weightloss(1000, 850) = 15; developmenttime(600, 480) = 20; rampspeed(200, 10) = 20; moisture(120,
-    108) = 10; density(640, 1) = 640; batchsize(900, 1200) = 75 -/
-theorem fam_roasting : (((((1000 : Int) - (850 : Int)) * (100 : Int)) / (1000 : Int)) = (15 : Int)) ∧ (((((600 : Int) - (480 : Int)) * (100 : Int)) / (600 : Int)) = (20 : Int)) ∧ (((200 : Int) / (10 : Int)) = (20 : Int)) ∧ (((((120 : Int) - (108 : Int)) * (100 : Int)) / (120 : Int)) = (10 : Int)) ∧ (((640 : Int) / (1 : Int)) = (640 : Int)) ∧ ((((900 : Int) * (100 : Int)) / (1200 : Int)) = (75 : Int)) := by decide
+    108) = 10; batchsize(900, 1200) = 75 -/
+theorem fam_roasting : (((((1000 : Int) - (850 : Int)) * (100 : Int)) / (1000 : Int)) = (15 : Int)) ∧ (((((600 : Int) - (480 : Int)) * (100 : Int)) / (600 : Int)) = (20 : Int)) ∧ (((200 : Int) / (10 : Int)) = (20 : Int)) ∧ (((((120 : Int) - (108 : Int)) * (100 : Int)) / (120 : Int)) = (10 : Int)) ∧ ((((900 : Int) * (100 : Int)) / (1200 : Int)) = (75 : Int)) := by decide
 
 /-- robotics: torque(50, 3) = 150; reach(4, 25) = 100; speed(1000, 20) = 50; payload(100, 30) = 70; payload(30,
     100) = 0; accuracy(5, 1000) = 0; accuracy(250, 1000) = 25; battery(10000, 250) = 40; cycle(12, 5) = 60 -/
@@ -246,28 +243,28 @@ theorem fam_robotics : (((50 : Int) * (3 : Int)) = (150 : Int)) ∧ (((4 : Int) 
 theorem fam_rocketry : (((300 : Int) * (3000 : Int)) = (900000 : Int)) ∧ (((900 : Int) * (120 : Int)) = (108000 : Int)) ∧ ((((1500 : Int) * (100 : Int)) / (1000 : Int)) = (150 : Int)) ∧ (((3000 : Int) * (2 : Int)) = (6000 : Int)) ∧ ((((1000 : Int) * (100 : Int)) / (250 : Int)) = (400 : Int)) ∧ (((9000 : Int) / (30 : Int)) = (300 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int)) := by decide
 
 /-- rotation: torque(100, 3) = 300; rpm(3600, 60) = 60; angular(2, 180) = 360; inertia(50, 4) = 200;
-    revolutions(60, 10) = 600; radians(628, 100) = 6; spokes(12, 0) = 12; combos(6, 2) = 15 -/
-theorem fam_rotation : (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ (((3600 : Int) / (60 : Int)) = (60 : Int)) ∧ (((2 : Int) * (180 : Int)) = (360 : Int)) ∧ (((50 : Int) * (4 : Int)) = (200 : Int)) ∧ (((60 : Int) * (10 : Int)) = (600 : Int)) ∧ (((628 : Int) / (100 : Int)) = (6 : Int)) ∧ (((12 : Int) + (0 : Int)) = (12 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+    revolutions(60, 10) = 600; radians(628, 100) = 6; combos(6, 2) = 15 -/
+theorem fam_rotation : (((100 : Int) * (3 : Int)) = (300 : Int)) ∧ (((3600 : Int) / (60 : Int)) = (60 : Int)) ∧ (((2 : Int) * (180 : Int)) = (360 : Int)) ∧ (((50 : Int) * (4 : Int)) = (200 : Int)) ∧ (((60 : Int) * (10 : Int)) = (600 : Int)) ∧ (((628 : Int) / (100 : Int)) = (6 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- route: hopcount(5, 3) = 8; pathcombos(10, 2) = 45; shortestpath(100, 4) = 25; bandwidthsum(100, 4) = 400;
     routingtable(50, 3) = 150; hoporderings(5) = 120; redundantpaths(3) = 8; latencysum(10, 20, 30) = 60 -/
 theorem fam_route : (((5 : Int) + (3 : Int)) = (8 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((100 : Int) * (4 : Int)) = (400 : Int)) ∧ (((50 : Int) * (3 : Int)) = (150 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int)) ∧ ((((10 : Int) + (20 : Int)) + (30 : Int)) = (60 : Int)) := by decide
 
-/-- router: routes(1000, 4) = 4000; hops(16, 0) = 16; ttl(64, 1) = 63; tables(4, 256) = 1024; interfaces(48, 0)
-    = 48; latency(1000, 100) = 10; queues(8, 2) = 16; combos(8, 2) = 28 -/
-theorem fam_router : (((1000 : Int) * (4 : Int)) = (4000 : Int)) ∧ (((16 : Int) + (0 : Int)) = (16 : Int)) ∧ ((fmax (0 : Int) ((64 : Int) - (1 : Int))) = (63 : Int)) ∧ (((4 : Int) * (256 : Int)) = (1024 : Int)) ∧ (((48 : Int) + (0 : Int)) = (48 : Int)) ∧ (((1000 : Int) / (100 : Int)) = (10 : Int)) ∧ (((8 : Int) * (2 : Int)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
+/-- router: routes(1000, 4) = 4000; ttl(64, 1) = 63; tables(4, 256) = 1024; latency(1000, 100) = 10; queues(8,
+    2) = 16; combos(8, 2) = 28 -/
+theorem fam_router : (((1000 : Int) * (4 : Int)) = (4000 : Int)) ∧ ((fmax (0 : Int) ((64 : Int) - (1 : Int))) = (63 : Int)) ∧ (((4 : Int) * (256 : Int)) = (1024 : Int)) ∧ (((1000 : Int) / (100 : Int)) = (10 : Int)) ∧ (((8 : Int) * (2 : Int)) = (16 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) := by decide
 
 /-- routing: params(3, 12) = 25; redirect(1) = 1; redirect(3) = 0; match(50, 100) = 50; nested(10, 3) = 3;
     lazy(8, 40) = 20; prefetch(75, 100) = 75 -/
 theorem fam_routing : ((((3 : Int) * (100 : Int)) / (12 : Int)) = (25 : Int)) ∧ ((if (if (1 : Int) ≤ (1 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((if (if (3 : Int) ≤ (1 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (0 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int)) ∧ (((10 : Int) / (3 : Int)) = (3 : Int)) ∧ ((((8 : Int) * (100 : Int)) / (40 : Int)) = (20 : Int)) ∧ ((((75 : Int) * (100 : Int)) / (100 : Int)) = (75 : Int)) := by decide
 
-/-- rubik: faces(6, 0) = 6; stickers(6, 9) = 54; cornerperms(8) = 40320; edgepairs(12, 2) = 66; movesubsets(6) =
-    64; godsnumber(20, 0) = 20; cubies(26, 0) = 26; solvedratio(100, 100) = 100 -/
-theorem fam_rubik : (((6 : Int) + (0 : Int)) = (6 : Int)) ∧ (((6 : Int) * (9 : Int)) = (54 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (8 : Int)))) = (40320 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((20 : Int) + (0 : Int)) = (20 : Int)) ∧ (((26 : Int) + (0 : Int)) = (26 : Int)) ∧ ((((100 : Int) * (100 : Int)) / (100 : Int)) = (100 : Int)) := by decide
+/-- rubik: stickers(6, 9) = 54; cornerperms(8) = 40320; edgepairs(12, 2) = 66; movesubsets(6) = 64;
+    solvedratio(100, 100) = 100 -/
+theorem fam_rubik : (((6 : Int) * (9 : Int)) = (54 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (8 : Int)))) = (40320 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (2 : Int)))) = (66 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((((100 : Int) * (100 : Int)) / (100 : Int)) = (100 : Int)) := by decide
 
 /-- rule: cap() = 15 -/
 theorem fam_rule : (((16 : Int) - (1 : Int)) = (15 : Int)) := by decide
 
-/-- runes: futharkletters(24, 0) = 24; inscriptionpairs(16, 2) = 120; stavecount(16, 2) = 32; orderingchoices(6)
-    = 720; boundrunes(3, 2) = 5; magicsubsets(5) = 32; rowdivisions(3, 0) = 3; legibility(70, 100) = 70 -/
-theorem fam_runes : (((24 : Int) + (0 : Int)) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (16 : Int)) (Int.toNat (2 : Int)))) = (120 : Int)) ∧ (((16 : Int) * (2 : Int)) = (32 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (6 : Int)))) = (720 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) := by decide
+/-- runes: inscriptionpairs(16, 2) = 120; stavecount(16, 2) = 32; orderingchoices(6) = 720; boundrunes(3, 2) =
+    5; magicsubsets(5) = 32; legibility(70, 100) = 70 -/
+theorem fam_runes : ((Int.ofNat (fchoose (Int.toNat (16 : Int)) (Int.toNat (2 : Int)))) = (120 : Int)) ∧ (((16 : Int) * (2 : Int)) = (32 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (6 : Int)))) = (720 : Int)) ∧ (((3 : Int) + (2 : Int)) = (5 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) := by decide

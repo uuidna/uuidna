@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BacklogFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('backlog: agedays, clearancetime, cycletime, groomingrate, prioritization, size, throughput, wipfill — crossing to logistics', async (t) => {
   assert.equal(BacklogFormulas.agedays(100, 130).value, 30, 'thirty days in the queue')

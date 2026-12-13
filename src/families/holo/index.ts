@@ -1,4 +1,4 @@
-import { concat, ed25519PublicKey, ed25519Sign, ed25519Verify, equal, fromHex, hexOf, hkdf, randomBytes, sha256, utf8, uuidFromBytesOf, type Bytes } from '../../core/crypt.js'
+import { concat, ed25519PublicKey, ed25519Sign, ed25519Verify, equal, fromHex, hexOf, hkdf, randomBytes, sha256, utf8, uuidFromBytesOf, type Bytes } from '../../core/crypt/index.js'
 import { hexRegisterOf, qpuHologramOf } from '../../quantum/processing/unit/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { clog2, quot } from '../../exact.js'

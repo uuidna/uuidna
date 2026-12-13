@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TriangulationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('triangulation: angleclosure, areacoords, baseline, bearingsum, intersection, networkredundancy, pointdensity, resection — crossing to surveying', async (t) => {
   assert.equal(TriangulationFormulas.angleclosure(60, 70).value, 50, 'the triangle\'s third angle')

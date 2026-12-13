@@ -1,0 +1,12 @@
+{
+  "handle": "103ca3ff",
+  "address": "103ca3ff-4a4c-8e59-ba98-761200d0c6a2",
+  "statement": "(((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((2 : Int) * (2 : Int)) = (4 : Int)) ∧ (((1000 : Int) * (2 : Int)) = (2000 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_antibody"
+  ],
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

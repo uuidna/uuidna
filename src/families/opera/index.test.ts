@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OperaFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('opera: acts, arias, voicetypes, ensemblecombos, orchestrasize, scoreorderings, rangeoctaves, dynamicspan — crossing to music', async (t) => {
   assert.equal(OperaFormulas.acts(3, 1).value, 4)

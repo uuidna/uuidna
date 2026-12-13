@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MillingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('milling: extraction, yield, throughput, flour, bran, fineness, moisture, blend — crossing to agriculture', async (t) => {
   assert.equal(MillingFormulas.extraction(720, 1000).value, 72, 'a 72% extraction rate')

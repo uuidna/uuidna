@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ControllabilityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('controllability: matrixrank, reachablestates, controllabilitymatrix, degree, inputcoupling, statedimension, gramiantrace, modescontrolled — crossing to control', async (t) => {
   assert.equal(ControllabilityFormulas.matrixrank(4, 6).value, 4, 'rank at most the smaller dimension')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SerologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('serology: titer, dilutionfactor, antibodypairs, antigencombos, seroconversion, crossreactivity, bindingaffinity, panelsubsets — crossing to immunology', async (t) => {
   assert.equal(SerologyFormulas.titer(8).value, 256)

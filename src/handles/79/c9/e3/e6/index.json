@@ -1,0 +1,12 @@
+{
+  "handle": "79c9e3e6",
+  "address": "79c9e3e6-24b7-83d0-b1a2-15779503d617",
+  "kind": "chunk",
+  "keys": [
+    "the_terminal_is_the_toolbox"
+  ],
+  "statement": "(nthS installNames 8 = \"busybox\") ∧ (nthS installRoutes 8 = \"/terminal\") ∧ (nthS installNames 9 = \"busybox-binsh\") ∧ (nthS installRoutes 9 = \"/terminal/sh\") ∧ (nthS installNames 10 = \"busybox-mdev-openrc\") ∧ (nthS installRoutes 10 = \"/terminal/devices\") ∧ (nthS installNames 11 = \"busybox-openrc\") ∧ (nthS installRoutes 11 = \"/terminal/services\") ∧ (nthS installNames 12 = \"busybox-suid\") ∧ (nthS installRoutes 12 = \"/terminal/privileged\") ∧ ((5 : Nat) = 5)",
+  "files": [
+    "Installs.lean"
+  ]
+}

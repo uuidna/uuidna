@@ -1,4 +1,8 @@
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { ROOT } from './boundary.js'
+import { catalogFileOf, type Variant } from './vector-catalog.js'
 import assert from 'node:assert/strict'
 import { sha512, sha384, sha224, hex, K512, IV512, IV384, IV224 } from './sha512.js'
 import { sha256, IV256 } from './sha256.js'
@@ -23,24 +27,25 @@ test('the derived round constants and initial values equal the published ones', 
   assert.equal(Number(IV384[0]! & 0xffffffffn).toString(16), IV224[0]!.toString(16))
 })
 
+// THE VECTORS ARE THE CATALOG'S (src/tests/vectors/sha-512.json, sha-384.json, sha-224.json; uuidna/uuidna#26), proved
+// by the Lean products generated from the same files; a repeated message is its bytes and its count
+const product = (slug: string) => catalogFileOf(`src/tests/vectors/${slug}.json`, readFileSync(join(ROOT, `src/tests/vectors/${slug}.json`), 'utf8'))
+const messageOf = (v: Variant): Uint8Array => {
+  const one = Buffer.from(v.input.message!, 'hex'), r = v.input.repeat ? parseInt(v.input.repeat, 16) : 1
+  return new Uint8Array(Buffer.concat(Array.from({ length: r }, () => one)))
+}
+const conforms = (slug: string, fn: (m: Uint8Array) => Uint8Array): void => {
+  for (const v of product(slug).variants) assert.equal(hex(fn(messageOf(v))).slice(0, v.output.length), v.output, `${slug} ${v.options.case}`)
+}
+
 test('SHA-512 matches the standard test vectors, including the million-character one', () => {
-  assert.equal(hex(sha512(e('abc'))),
-    'ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f')
-  assert.equal(hex(sha512(e(''))),
-    'cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e')
-  assert.equal(hex(sha512(e('abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmnoijklmnopjklmnopqklmnopqrlmnopqrsmnopqrstnopqrstu'))),
-    '8e959b75dae313da8cf4f72814fc143f8f7779c6eb9f7fa17299aeadb6889018501d289e4900f7e4331b99dec4b5433ac7d329eeb6dd26545e96e55b874be909')
-  // the multi-block boundary case: exactly one block of padding overflow
-  assert.equal(hex(sha512(e('a'.repeat(1_000_000)))).slice(0, 32), 'e718483d0ce769644e2e42c7bc15b463')
+  assert.equal(product('sha-512').variants.length, 4)
+  conforms('sha-512', sha512)
 })
 
 test('SHA-384 and SHA-224 match their vectors, and are truncations of the right compression', () => {
-  assert.equal(hex(sha384(e('abc'))),
-    'cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7')
-  assert.equal(hex(sha384(e(''))),
-    '38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b')
-  assert.equal(hex(sha224(e('abc'))), '23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7')
-  assert.equal(hex(sha224(e(''))), 'd14a028c2a3a2bc9476102bb288234c415a2b01f828ea62ac5b3e42f')
+  conforms('sha-384', sha384)
+  conforms('sha-224', sha224)
   assert.equal(sha384(e('x')).length, 48)
   assert.equal(sha224(e('x')).length, 28)
 })

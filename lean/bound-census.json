@@ -1,6 +1,6 @@
 {
  "why": "Every bounded statement (List.range) widened by one element and re-decided: load-bearing = the bound carries the theorem; survived-widening = ONE step survived, a lower bound and never a verdict that the bound is decorative. Written by scripts/gen-bound-census, incrementally: a row keeps its verdict while its statement and the instrument are unchanged.",
- "digest": "f0ba5c786b4dc626",
+ "digest": "e27f8d6f3f03597e",
  "instrument": "25a72de7a87d2fce",
  "census": {
   "bounded": 970,
@@ -1076,7 +1076,7 @@
    "key": "cube_seals_at_completeness_only",
    "wing": "Software.lean",
    "verdict": "load-bearing",
-   "statement": "(((List.range 293).filter (fun k => k == 292)).length = 1) ∧ (((List.range 292).filter (fun k => k == 292)).length = 0) ∧ ([[17,6,13,6,6,9,13,8,31,11,22,11,6,29,17,6,5,16],[5,5,6,9,13,24,38,8,6,9,25,1,20,7,4,5,64,5],[3,6,11,9,2,2,10,16,13,8,10,3,6,14,4,13,8,65],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,12,76,51,128,46,62,43,48],[44,27,7,9,45,67,27,26,121,8,58,114,62,8,18,21,1,1],[5,10,35,57,69,71,96,66,76,82,82,79,78,55,58,58,46,63],[72,73,82,63,75,83,567,25,3,15,6,6,6,18,18,8,4096,4096],[4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,23,6,13,12],[3,2,1,1,2,2,3,3,6,7,353,10,12,6,5,8,11,7],[7,5,8,18,93,6,2,6,6,9,9,8,13,6,6,8,10,10],[6,10,1,1,5,6,8,65,5,5,17,25,11,15,6,6,11,8],[7,6,234,148,10,7,6,6,12,4,33,3,5,15,11,11,8,6],[9,6,6,4,6,6,6,16,6,18,8,6,13,7,9,2,11,15],[19,16,1088,21]].all (fun c => c.all (fun n => (n == n) && !(n - 1 == n)))) ∧ ((([[17,6,13,6,6,9,13,8,31,11,22,11,6,29,17,6,5,16],[5,5,6,9,13,24,38,8,6,9,25,1,20,7,4,5,64,5],[3,6,11,9,2,2,10,16,13,8,10,3,6,14,4,13,8,65],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,12,76,51,128,46,62,43,48],[44,27,7,9,45,67,27,26,121,8,58,114,62,8,18,21,1,1],[5,10,35,57,69,71,96,66,76,82,82,79,78,55,58,58,46,63],[72,73,82,63,75,83,567,25,3,15,6,6,6,18,18,8,4096,4096],[4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,23,6,13,12],[3,2,1,1,2,2,3,3,6,7,353,10,12,6,5,8,11,7],[7,5,8,18,93,6,2,6,6,9,9,8,13,6,6,8,10,10],[6,10,1,1,5,6,8,65,5,5,17,25,11,15,6,6,11,8],[7,6,234,148,10,7,6,6,12,4,33,3,5,15,11,11,8,6],[9,6,6,4,6,6,6,16,6,18,8,6,13,7,9,2,11,15],[19,16,1088,21]].map (fun c => c.foldl (· + ·) 0)).foldl (· + ·) 0) = 72392)"
+   "statement": "(((List.range 293).filter (fun k => k == 292)).length = 1) ∧ (((List.range 292).filter (fun k => k == 292)).length = 0) ∧ ([[17,6,13,6,6,9,13,8,31,11,22,11,6,29,17,6,5,16],[5,5,6,9,13,24,38,8,6,9,25,1,20,7,4,5,64,5],[3,6,11,9,2,2,10,16,13,8,10,3,6,14,4,13,8,65],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,12,76,51,128,46,62,43,48],[44,27,7,9,45,67,27,26,121,8,58,114,62,8,18,21,1,1],[5,10,35,57,69,71,96,66,76,82,82,79,78,55,58,58,46,63],[72,73,82,63,75,83,567,25,3,15,6,6,6,18,18,8,4096,4096],[4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,23,6,13,12],[3,2,1,1,2,2,3,3,6,7,353,10,12,6,5,8,10,7],[7,5,8,18,93,6,2,6,6,9,9,8,13,6,6,8,10,10],[6,10,1,1,5,6,8,65,5,5,17,25,11,15,6,6,11,8],[7,6,234,148,10,7,6,6,12,4,33,3,5,15,11,11,8,6],[9,6,6,4,6,6,6,16,6,18,8,6,13,7,9,2,11,15],[19,16,1088,21]].all (fun c => c.all (fun n => (n == n) && !(n - 1 == n)))) ∧ ((([[17,6,13,6,6,9,13,8,31,11,22,11,6,29,17,6,5,16],[5,5,6,9,13,24,38,8,6,9,25,1,20,7,4,5,64,5],[3,6,11,9,2,2,10,16,13,8,10,3,6,14,4,13,8,65],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,12,76,51,128,46,62,43,48],[44,27,7,9,45,67,27,26,121,8,58,114,62,8,18,21,1,1],[5,10,35,57,69,71,96,66,76,82,82,79,78,55,58,58,46,63],[72,73,82,63,75,83,567,25,3,15,6,6,6,18,18,8,4096,4096],[4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,23,6,13,12],[3,2,1,1,2,2,3,3,6,7,353,10,12,6,5,8,10,7],[7,5,8,18,93,6,2,6,6,9,9,8,13,6,6,8,10,10],[6,10,1,1,5,6,8,65,5,5,17,25,11,15,6,6,11,8],[7,6,234,148,10,7,6,6,12,4,33,3,5,15,11,11,8,6],[9,6,6,4,6,6,6,16,6,18,8,6,13,7,9,2,11,15],[19,16,1088,21]].map (fun c => c.foldl (· + ·) 0)).foldl (· + ·) 0) = 72391)"
   },
   {
    "key": "receipt_costs_nothing",
@@ -4910,19 +4910,19 @@
    "key": "every_install_and_its_path_named_once",
    "wing": "Installs.lean",
    "verdict": "survived-widening",
-   "statement": "((List.range 25).all (fun i => (List.range i).all (fun j => nthS installNames i != nthS installNames j))) ∧ ((List.range 25).all (fun i => (List.range i).all (fun j => nthS installRoutes i != nthS installRoutes j))) ∧ (installRoutes.length = installNames.length)"
+   "statement": "((List.range 26).all (fun i => (List.range i).all (fun j => nthS installNames i != nthS installNames j))) ∧ ((List.range 26).all (fun i => (List.range i).all (fun j => nthS installRoutes i != nthS installRoutes j))) ∧ (installRoutes.length = installNames.length)"
   },
   {
    "key": "home_reaches_every_install",
    "wing": "Installs.lean",
    "verdict": "load-bearing",
-   "statement": "(bfsOrder.length = 25) ∧ bfsOrder.Nodup ∧ (nth bfsOrder 0 = 0) ∧ (bfsOrder.all (fun x => x < 25)) ∧ ((List.range 24).all (fun i => (List.range (i+1)).any (fun j => installEdges.contains (nth bfsOrder j, nth bfsOrder (i+1)))))"
+   "statement": "(bfsOrder.length = 26) ∧ bfsOrder.Nodup ∧ (nth bfsOrder 0 = 0) ∧ (bfsOrder.all (fun x => x < 26)) ∧ ((List.range 25).all (fun i => (List.range (i+1)).any (fun j => installEdges.contains (nth bfsOrder j, nth bfsOrder (i+1)))))"
   },
   {
    "key": "the_foundation_depends_on_nothing",
    "wing": "Installs.lean",
    "verdict": "survived-widening",
-   "statement": "(nthS installNames 19 = \"musl\") ∧ (nthS installRoutes 19 = \"/core\") ∧ (installEdges.all (fun e => e.1 != 19)) ∧ ((installEdges.filter (fun e => e.2 == 19)).length = 13) ∧ ((List.range 25).all (fun i => (installEdges.filter (fun e => e.2 == i)).length ≤ 13))"
+   "statement": "(nthS installNames 20 = \"musl\") ∧ (nthS installRoutes 20 = \"/core\") ∧ (installEdges.all (fun e => e.1 != 20)) ∧ ((installEdges.filter (fun e => e.2 == 20)).length = 13) ∧ ((List.range 26).all (fun i => (installEdges.filter (fun e => e.2 == i)).length ≤ 13))"
   },
   {
    "key": "xor_preserves_distance",

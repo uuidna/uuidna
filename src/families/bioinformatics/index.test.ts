@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BioinformaticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('bioinformatics: identity, gccontent, coverage, alignment, evalue, kmer, phylogeny, expression — crossing to genetics', async (t) => {
   assert.equal(BioinformaticsFormulas.identity(99, 100).value, 99, 'percent identity')

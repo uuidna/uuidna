@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NeuroscienceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('neuroscience: firing, potential, synapse, conduction, plasticity, refractory, connectivity, threshold — crossing to neurology', async (t) => {
   assert.equal(NeuroscienceFormulas.firing(1000, 10).value, 100, 'spikes per second')

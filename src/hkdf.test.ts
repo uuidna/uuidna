@@ -3,28 +3,32 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { hkdfSync } from 'node:crypto'
 import { hkdfSha256, hkdfExtract, hkdfExpand } from './index.js'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { ROOT } from './boundary.js'
+import { catalogFileOf } from './vector-catalog.js'
 
 const hx = (h: string): Uint8Array => new Uint8Array((h.match(/../g) || []).map((x) => parseInt(x, 16)))
 
-test('HKDF-SHA256 matches node:crypto.hkdfSync — case 1 shape', () => {
-  const ikm = new Uint8Array(22).fill(0x0b)
-  const salt = hx('000102030405060708090a0b0c0d0e0f')
-  const info = hx('f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f')
-  const want = new Uint8Array(hkdfSync('sha256', ikm, salt, info, 42))
-  assert.deepEqual([...hkdfSha256(ikm, salt, info, 42)], [...want])
-})
+// THE VECTORS ARE RFC 5869's (src/tests/vectors/hkdf-sha256.json — A.1, A.2, A.3, read from the RFC text; uuidna/uuidna#26),
+// proved by lean/vectors/HkdfSha256.lean. The published OKM is asserted, and node:crypto.hkdfSync is still the
+// cross-check on the same inputs. (The two tests this replaces ran "case 1/2 shapes" — RFC-like inputs, not the RFC's
+// — against node only, so no published output was ever asserted.)
+const HKDF = catalogFileOf('src/tests/vectors/hkdf-sha256.json', readFileSync(join(ROOT, 'src/tests/vectors/hkdf-sha256.json'), 'utf8'))
+const hexOf = (u: Uint8Array): string => Buffer.from(u).toString('hex')
 
-test('HKDF-SHA256 matches node:crypto.hkdfSync — case 2 shape', () => {
-  const ikm = hx('000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f')
-  const salt = hx('000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f')
-  const info = hx('b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecf')
-  const want = new Uint8Array(hkdfSync('sha256', ikm, salt, info, 82))
-  assert.deepEqual([...hkdfSha256(ikm, salt, info, 82)], [...want])
+test('HKDF-SHA256 conforms to RFC 5869 A.1–A.3 and matches node:crypto.hkdfSync on the same inputs', () => {
+  assert.equal(HKDF.variants.length, 3)
+  for (const v of HKDF.variants) {
+    const ikm = hx(v.input.ikm!), salt = hx(v.input.salt!), info = hx(v.input.info!), l = v.output.length / 2
+    assert.equal(hexOf(hkdfSha256(ikm, salt, info, l)), v.output, v.options.case)
+    assert.equal(hexOf(new Uint8Array(hkdfSync('sha256', ikm, salt, info, l))), v.output, `${v.options.case} (node:crypto)`)
+  }
 })
 
 test('extract and expand round-trip matches one-shot', () => {
-  const ikm = hx('0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b')
-  const salt = hx('000102030405060708090a0b0c')
+  const ikm = hx(HKDF.variants[0]!.input.ikm!)
+  const salt = hx(HKDF.variants[0]!.input.salt!)
   const info = new TextEncoder().encode('uuidna-test')
   const a = hkdfSha256(ikm, salt, info, 32)
   const prk = hkdfExtract(salt, ikm)

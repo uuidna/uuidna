@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ChurnFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('churn: rate, retention, lifetime, netrevenue, reactivation, tenure, cohortdecay, risk — crossing to analytics', async (t) => {
   assert.equal(ChurnFormulas.rate(5, 100).value, 5, 'five of a hundred lost')

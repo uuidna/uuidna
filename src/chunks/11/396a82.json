@@ -1,0 +1,12 @@
+{
+  "handle": "11396a82",
+  "address": "11396a82-0d26-83e5-901a-9d2a77b03f33",
+  "statement": "(((300 : Int) * (20 : Int)) = (6000 : Int)) ∧ ((((22 : Int) * (100 : Int)) / (100 : Int)) = (22 : Int)) ∧ (((300 : Int) * (5 : Int)) = (1500 : Int)) ∧ (((20 : Int) * (2 : Int)) = (40 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((fmax (0 : Int) ((6000 : Int) - (300 : Int))) = (5700 : Int)) ∧ ((((20 : Int) * (100 : Int)) / (100 : Int)) = (20 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_solarpower"
+  ],
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

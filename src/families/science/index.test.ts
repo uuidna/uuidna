@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ScienceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('science: hypotheses, experimentpairs, replications, confidence, variableorderings, effectsize, peerreviews, reproducibility — crossing to statistics', async (t) => {
   assert.equal(ScienceFormulas.hypotheses(3, 2).value, 5)

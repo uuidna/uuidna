@@ -1,0 +1,12 @@
+{
+  "handle": "570c1ba5",
+  "address": "570c1ba5-939f-8fb0-b768-b92c8b1fe527",
+  "statement": "(((4 : Int) + (2 : Int)) = (6 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ (((100 : Int) / (4 : Int)) = (25 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_printmaking"
+  ],
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

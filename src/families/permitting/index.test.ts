@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PermittingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('permitting: approval, backlog, cycletime, expiry, fee, inspections, queue, throughput — crossing to governance', async (t) => {
   assert.equal(PermittingFormulas.approval(900, 1000).value, 90, 'nine in ten approved')

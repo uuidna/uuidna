@@ -57,7 +57,10 @@ test('boot + browser self-test', async () => {
   const browser = await bootBrowser(true)
   assert.equal(browser.bootReceipt, b.receipt)
   assert.ok(browser.catalogue.count > 20_000)
-  assert.equal(browser.selfTest!.failed, 0)
+  // EVERY FAILURE IS ALPINE'S, NAMED: a row whose unresolved deps no Alpine repository publishes is an upstream gap
+  // (isUpstreamClosureGap; the owner, 2026-12-10, when the ocaml 4.14.5 rebuild left 10 rows needing unpublished
+  // builds). One failure that is uuidna's own, or one gap the count misses, still fails here.
+  assert.equal(browser.selfTest!.failed, browser.selfTest!.upstreamGaps)
 })
 
 test('uuid channel — same wire on every address class', () => {
@@ -97,7 +100,9 @@ test('ls / and /terminal', () => {
   assert.ok(root.count > 0)
   assert.equal(root.sealed, defaultInstalls().receipt)
   const term = ls('/terminal')
-  assert.deepEqual(term.entries.map((e) => e.name).sort(), ['devices', 'network', 'privileged', 'services', 'sh'])
+  // busybox's own subpackages that apk installs: busybox-ifupdown left when the resolver took provider_priority,
+  // because ifupdown-ng (900) wins ifupdown-any over it (200); its network route is /network now
+  assert.deepEqual(term.entries.map((e) => e.name).sort(), ['devices', 'privileged', 'services', 'sh'])
   assert.equal((exec('ls /terminal').data as { count: number }).count, term.count)
 })
 

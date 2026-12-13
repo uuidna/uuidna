@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ConservationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('conservation: protected, population, corridor, threatened, restoration, carrying, poaching, viability — crossing to ecology', async (t) => {
   assert.equal(ConservationFormulas.protected(30, 100).value, 30, 'thirty percent of habitat reserved')

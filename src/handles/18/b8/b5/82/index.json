@@ -1,0 +1,12 @@
+{
+  "handle": "18b8b582",
+  "address": "18b8b582-4a9e-8394-bca7-11ccc911f78a",
+  "kind": "chunk",
+  "keys": [
+    "the_foundation_depends_on_nothing"
+  ],
+  "statement": "(nthS installNames 20 = \"musl\") ∧ (nthS installRoutes 20 = \"/core\") ∧ (installEdges.all (fun e => e.1 != 20)) ∧ ((installEdges.filter (fun e => e.2 == 20)).length = 13) ∧ ((List.range 26).all (fun i => (installEdges.filter (fun e => e.2 == i)).length ≤ 13))",
+  "files": [
+    "Installs.lean"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "handle": "cce1824c",
+  "address": "cce1824c-d04e-81a2-8a1f-c37b3a5e2128",
+  "statement": "(((100 : Int) + (50 : Int)) = (150 : Int)) ∧ (((150 : Int) * (16 : Int)) = (2400 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (8 : Int)))) = (40320 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (150 : Int)) (Int.toNat (2 : Int)))) = (11175 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (10 : Int)))) / (Int.ofNat (ffact (Int.toNat ((10 : Int) - (2 : Int)))))) = (90 : Int)) ∧ (((4 : Int) * (3 : Int)) = (12 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_psalmody"
+  ],
+  "files": [
+    "FamiliesP.lean"
+  ]
+}

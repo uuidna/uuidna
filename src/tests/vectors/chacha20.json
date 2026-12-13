@@ -1,0 +1,44 @@
+{
+  "category": {
+    "slug": "cipher",
+    "title": "Stream cipher"
+  },
+  "product": {
+    "slug": "chacha20",
+    "title": "ChaCha20",
+    "enableVariants": true,
+    "variantTypes": [
+      "source",
+      "case"
+    ],
+    "lean": "ChaCha20"
+  },
+  "variants": [
+    {
+      "options": {
+        "source": "RFC 8439",
+        "case": "§2.4.2 keystream[0:16]"
+      },
+      "input": {
+        "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "counter": "00000001",
+        "nonce": "000000000000004a00000000",
+        "message": "4c616469657320616e642047656e746c656d656e206f662074686520636c617373206f66202739393a204966204920636f756c64206f6666657220796f75206f6e6c79206f6e652074697020666f7220746865206675747572652c2073756e73637265656e20776f756c642062652069742e"
+      },
+      "output": "6e2e359a2568f98041ba0728dd0d6981"
+    },
+    {
+      "options": {
+        "source": "RFC 8439",
+        "case": "A.1 vector 1 (all-zero)[0:16]"
+      },
+      "input": {
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "counter": "00000000",
+        "nonce": "000000000000000000000000",
+        "message": "00000000000000000000000000000000"
+      },
+      "output": "76b8e0ada0f13d90405d6ae55386bd28"
+    }
+  ]
+}

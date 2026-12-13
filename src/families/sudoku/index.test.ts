@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SudokuFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sudoku: cells, boxes, givens, candidatesubsets, rowperms, pairelims, difficultyindex, emptycells — crossing to combinatorics', async (t) => {
   assert.equal(SudokuFormulas.cells(9, 9).value, 81)

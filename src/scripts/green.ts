@@ -17,7 +17,8 @@
 // unforged, every test passes, a --push is not behind origin, and the index holds nothing this run did not put there.
 // Verify measures origin-ahead and continues; --push refuses it. Integrity.
 import { execSync, spawnSync } from 'node:child_process'
-import { ROOT, lastLines } from './api.js'
+import { ROOT } from './api.js'
+import { testRunCommand, failureTail } from '../green-said.js'
 import { shellOrExit } from '../os/host/index.js'
 import { planTestRun } from '../gate-receipt-index.js'
 import { testRunGlobs } from '../test-paths.js'
@@ -54,13 +55,12 @@ const sh = (cmd: string): Verdict => {
   const r = spawnSync(shell.file, shell.argv(cmd), {
     cwd: ROOT, env: shell.env(process.env), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
   })
-  const said = ((r.stdout ?? '') + (r.stderr ?? '')).trimEnd()
   // never RAN: no exit status to read. The distinction the old form could not make.
   if (r.error || r.status === null) {
     return { ok: false, unmeasured: true, why: `${cmd}\n  could not be run: ${r.error?.message ?? `killed by ${r.signal}`}` }
   }
   if (r.status === 0) return pass
-  return fail(`${cmd} exited ${r.status}\n${lastLines(said, 15)}`)
+  return fail(`${cmd} exited ${r.status}\n${failureTail(r.stdout ?? '', r.stderr ?? '', 15)}`)
 }
 /** git's own answer, or '' when it refuses. Kept boolean-shaped on purpose: these arms read git plumbing that
  *  is rigged to pass without git itself being absent, which the shell resolution above would already have named. */
@@ -71,7 +71,13 @@ const push = process.argv.includes('--push')      // push if — and only if —
 
 const ARMS: Arm[] = [
   { name: 'behind', why: 'origin must hold nothing we lack — a push over a divergence is a merge decided blind',
-    run: () => { execSync('git fetch origin --quiet', { cwd: ROOT })
+    run: () => {
+      // AN ORIGIN THAT CANNOT BE FETCHED IS UNMEASURED, NEVER A CRASH (found 2026-12-08 by a peer session): with
+      // github.com unreachable the fetch threw after 75 s, and the throw ended the whole gate before build, guard or
+      // tests ran — no verdict at all. How far behind origin this branch is cannot be measured without origin, so the
+      // arm says exactly that, through the same three-state runner every other arm uses.
+      const fetched = sh('git fetch origin --quiet')
+      if (!fetched.ok) return { ok: false, unmeasured: true, why: `origin could not be fetched, so how far behind it this branch is cannot be measured:\n  ${fetched.why}` }
       const n = out('git rev-list --count HEAD..origin/main')
       if (n === '0') return pass
       // measured: origin is ahead. A verify is not a push, so the seven arms may still close; --push refuses.
@@ -113,10 +119,10 @@ const ARMS: Arm[] = [
       }
       if (plan.mode === 'delta') {
         console.log(`  · tests — delta: ${plan.why}`)
-        return sh(`node --max-old-space-size=8192 --test --test-isolation=none ${plan.files.join(' ')}`)
+        return sh(testRunCommand(plan.files))
       }
       console.log(`  · tests — full suite: ${plan.why}`)
-      return sh(`node --max-old-space-size=8192 --test --test-isolation=none ${testRunGlobs().join(' ')}`)
+      return sh(testRunCommand(testRunGlobs()))
     } },
 
   ...(full ? [{ name: 'kernel', why: 'every wing re-proven sorry-free and every theorem kernel-only (UUIDNA_PROVE_ALL=1)',
@@ -154,5 +160,12 @@ if (!push) {
   console.log('  READY. Nothing pushed: pass --push to reconcile and publish, or run `npm run x -- green --push`.')
   process.exit(0)
 }
-console.log('  pushing via reconcile — it regenerates the derived layer, aborts on a ledger that does not reconcile, and signs the commit')
-execSync('npm run reconcile', { cwd: ROOT, stdio: 'inherit' })
+console.log('  publishing via reconcile — it regenerates the derived layer, aborts on a ledger that does not reconcile, signs the commit,')
+console.log('  and hands HEAD to the hook chain, which deploys, lands and publishes (issue #22)')
+// the last step answers too: a reconcile that refuses ends green with its own verdict and the next command, not a stack
+const published = sh('npm run reconcile')
+if (!published.ok) {
+  console.error(`\n✗ green — every arm passed, and reconcile did not publish:\n  ${published.why}\n  next: npm run reconcile`)
+  process.exit(1)
+}
+console.log('✓ green — reconciled; the hook chain\'s record under .uuidna/chain/ names the outcome and the next command')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ManifoldFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('manifold: dimension, genus, bettinumber, eulercharacteristic, chartcount, boundarycomponents, orientability, homologyrank — crossing to topology', async (t) => {
   assert.equal(ManifoldFormulas.dimension(5, 2).value, 3, 'a surface in 5-space, codimension 2')

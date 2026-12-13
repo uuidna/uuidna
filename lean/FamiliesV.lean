@@ -14,18 +14,18 @@ def fchoose (n : Nat) : Nat → Nat
     5) = 5000 -/
 theorem fam_vaccination : ((((950 : Int) * (100 : Int)) / (1000 : Int)) = (95 : Int)) ∧ (((((5 : Int) - (1 : Int)) * (100 : Int)) / (5 : Int)) = (80 : Int)) ∧ ((((fmax (0 : Int) ((100 : Int) - (5 : Int))) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ (((1000 : Int) * (2 : Int)) = (2000 : Int)) ∧ (((10 : Int) * ((2 : Int) ^ (3 : Nat))) = (80 : Int)) ∧ (((12 : Int) / (2 : Int)) = (6 : Int)) ∧ ((((990 : Int) * (100 : Int)) / (1000 : Int)) = (99 : Int)) ∧ ((((10 : Int) * (100 : Int)) * (5 : Int)) = (5000 : Int)) := by decide
 
-/-- vaccine: doses(2, 1) = 3; efficacy(95, 100) = 95; coverage(70, 100) = 70; antigens(4, 1) = 4; boosters(1, 0)
-    = 1; coldchain(8, 2) = 6; batches(100, 1000) = 100000; combos(6, 2) = 15 -/
-theorem fam_vaccine : (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ (((4 : Int) * (1 : Int)) = (4 : Int)) ∧ (((1 : Int) + (0 : Int)) = (1 : Int)) ∧ ((fmax (0 : Int) ((8 : Int) - (2 : Int))) = (6 : Int)) ∧ (((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
+/-- vaccine: doses(2, 1) = 3; efficacy(95, 100) = 95; coverage(70, 100) = 70; coldchain(8, 2) = 6; batches(100,
+    1000) = 100000; combos(6, 2) = 15 -/
+theorem fam_vaccine : (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ ((fmax (0 : Int) ((8 : Int) - (2 : Int))) = (6 : Int)) ∧ (((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) := by decide
 
 /-- valuation: pe(150, 10) = 15; pb(150, 50) = 300; ebitda(800, 200) = 1000; marketcap(1000, 150) = 150000;
     enterprise(10000, 3000, 1000) = 12000; bookvalue(5000, 2000) = 3000; bookvalue(2000, 5000) = 0;
     multiple(12000, 1000) = 12; fairvalue(10, 15) = 150 -/
 theorem fam_valuation : (((150 : Int) / (10 : Int)) = (15 : Int)) ∧ ((((150 : Int) * (100 : Int)) / (50 : Int)) = (300 : Int)) ∧ (((800 : Int) + (200 : Int)) = (1000 : Int)) ∧ (((1000 : Int) * (150 : Int)) = (150000 : Int)) ∧ ((fmax (0 : Int) (((10000 : Int) + (3000 : Int)) - (1000 : Int))) = (12000 : Int)) ∧ ((fmax (0 : Int) ((5000 : Int) - (2000 : Int))) = (3000 : Int)) ∧ ((fmax (0 : Int) ((2000 : Int) - (5000 : Int))) = (0 : Int)) ∧ (((12000 : Int) / (1000 : Int)) = (12 : Int)) ∧ (((10 : Int) * (15 : Int)) = (150 : Int)) := by decide
 
-/-- vector: dot(3, 4) = 12; magnitude(500, 10) = 50; dims(3, 0) = 3; scale(5, 3) = 15; components(3, 1) = 3;
-    crossprod(3, 4, 1) = 12; norm(100, 20) = 80; combos(6, 2) = 15; span(3, 5) = 3; anglecosnum(1, 2, 3, 4) = 11 -/
-theorem fam_vector : (((3 : Int) * (4 : Int)) = (12 : Int)) ∧ (((500 : Int) / (10 : Int)) = (50 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((5 : Int) * (3 : Int)) = (15 : Int)) ∧ (((3 : Int) * (1 : Int)) = (3 : Int)) ∧ ((((3 : Int) * (4 : Int)) * (1 : Int)) = (12 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ ((fmin (3 : Int) (5 : Int)) = (3 : Int)) ∧ ((((1 : Int) * (3 : Int)) + ((2 : Int) * (4 : Int))) = (11 : Int)) := by decide
+/-- vector: dot(3, 4) = 12; magnitude(500, 10) = 50; scale(5, 3) = 15; crossprod(3, 4, 1) = 12; norm(100, 20) =
+    80; combos(6, 2) = 15; span(3, 5) = 3; anglecosnum(1, 2, 3, 4) = 11 -/
+theorem fam_vector : (((3 : Int) * (4 : Int)) = (12 : Int)) ∧ (((500 : Int) / (10 : Int)) = (50 : Int)) ∧ (((5 : Int) * (3 : Int)) = (15 : Int)) ∧ ((((3 : Int) * (4 : Int)) * (1 : Int)) = (12 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ ((fmin (3 : Int) (5 : Int)) = (3 : Int)) ∧ ((((1 : Int) * (3 : Int)) + ((2 : Int) * (4 : Int))) = (11 : Int)) := by decide
 
 /-- ventilation: minutevolume(500, 12) = 6000; alveolarventilation(500, 150, 12) = 4200; deadspace(70, 2) = 140;
     respiratoryrate(6000, 500) = 12; compliance(500, 10) = 50; airwayresistance(20, 5) = 4; oxygendelivery(5,

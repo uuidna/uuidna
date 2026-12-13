@@ -39,6 +39,7 @@ import { forgedAgainstWings } from '../treason.js'
 import { theorems, statementCensus, pairsGaps } from '../index.js'
 import { HERE, ROOT, pool, type Gap, rd, has, judged } from './api.js'
 import { memoryHomeGuardGaps } from '../memory-home.js'
+import { hookChainGuardGaps } from '../hook-chain.js'
 import { latexCrosscheck } from '../latex-crosscheck.js'
 import { capacity } from '../os/host/index.js'
 // THE COST OF BEING CONNECTED — the tools/list payload every agent carries on every request, held to a sealed ceiling.
@@ -346,6 +347,8 @@ const FINDERS: { name: string; run: () => Gap[] | Promise<Gap[]>; needsBuiltSite
   // NO MEMORIES OUTSIDE THE PROJECT — the captain, 2026-09-14: AGENTS.md indexes the laws, the leads and the lessons,
   // CLAUDE.md only points at it, and the lessons are tracked; a missing piece is named, never assumed.
   { name: 'memory-home', run: () => memoryHomeGuardGaps((p) => (has(p) ? rd(p) : undefined)) },
+  // the push chain is whole: installed by prepare, deploy before commit, the commit starts it, no push by hand (issue #22)
+  { name: 'hook-chain', run: () => hookChainGuardGaps((p) => (has(p) ? rd(p) : undefined)) },
   // A CLAIM THAT SOMETHING IS OUT OF REACH NAMES ITS REASON — the captain's law. Six false walls were written and corrected in one
   // session, none caught by a test: a negation that dresses a CHOICE as an IMPOSSIBILITY reads as rigour, so
   // nobody re-examines it and the work behind it never gets done. The existing 622 are a declared debt that may

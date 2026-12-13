@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EpigeneticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('epigenetics: methylation, acetylation, expression, imprinting, chromatin, clock, inheritance, remodeling — crossing to genetics', async (t) => {
   assert.equal(EpigeneticsFormulas.methylation(30, 40).value, 75)

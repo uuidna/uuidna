@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BiochemistryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('biochemistry: bonds, concentration, efficiency, equilibrium, michaelis, molarity, ph, turnover — crossing to chemistry', async (t) => {
   assert.equal(BiochemistryFormulas.bonds(6).value, 5, 'a chain of six atoms has five bonds')

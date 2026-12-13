@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GastronomyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('gastronomy: portioncost, platecost, foodcostpercent, yield, menuprice, covers, waste, margin — crossing to cuisine', async (t) => {
   assert.equal(GastronomyFormulas.portioncost(2000, 8).value, 250, 'cost of one portion')

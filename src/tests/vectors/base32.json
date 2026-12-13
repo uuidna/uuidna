@@ -1,0 +1,88 @@
+{
+  "category": {
+    "slug": "codec",
+    "title": "Binary-to-text encoding"
+  },
+  "product": {
+    "slug": "base32",
+    "title": "Base32",
+    "enableVariants": true,
+    "variantTypes": [
+      "source",
+      "case"
+    ],
+    "lean": "Base32"
+  },
+  "variants": [
+    {
+      "options": {
+        "source": "RFC 4648 §10",
+        "case": "BASE32(\"\")"
+      },
+      "input": {
+        "message": ""
+      },
+      "output": ""
+    },
+    {
+      "options": {
+        "source": "RFC 4648 §10",
+        "case": "BASE32(\"f\")"
+      },
+      "input": {
+        "message": "66"
+      },
+      "output": "4d593d3d3d3d3d3d"
+    },
+    {
+      "options": {
+        "source": "RFC 4648 §10",
+        "case": "BASE32(\"fo\")"
+      },
+      "input": {
+        "message": "666f"
+      },
+      "output": "4d5a58513d3d3d3d"
+    },
+    {
+      "options": {
+        "source": "RFC 4648 §10",
+        "case": "BASE32(\"foo\")"
+      },
+      "input": {
+        "message": "666f6f"
+      },
+      "output": "4d5a5857363d3d3d"
+    },
+    {
+      "options": {
+        "source": "RFC 4648 §10",
+        "case": "BASE32(\"foob\")"
+      },
+      "input": {
+        "message": "666f6f62"
+      },
+      "output": "4d5a58573659513d"
+    },
+    {
+      "options": {
+        "source": "RFC 4648 §10",
+        "case": "BASE32(\"fooba\")"
+      },
+      "input": {
+        "message": "666f6f6261"
+      },
+      "output": "4d5a585736595442"
+    },
+    {
+      "options": {
+        "source": "RFC 4648 §10",
+        "case": "BASE32(\"foobar\")"
+      },
+      "input": {
+        "message": "666f6f626172"
+      },
+      "output": "4d5a5857365954424f493d3d3d3d3d3d"
+    }
+  ]
+}

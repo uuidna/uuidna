@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RocketryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('rocketry: thrust, impulse, twr, deltav, massratio, isp, payload, staging — crossing to aerospace', async (t) => {
   assert.equal(RocketryFormulas.thrust(300, 3000).value, 900000, 'mass flow at exhaust velocity')

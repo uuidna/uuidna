@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HydroponicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('hydroponics: ec, ph, nutrientratio, flowrate, density, reservoir, dosing, dwc — crossing to agriculture', async (t) => {
   assert.equal(HydroponicsFormulas.ec(1400, 2).value, 700, 'EC from ppm at the 500 scale')

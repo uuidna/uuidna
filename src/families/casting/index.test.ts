@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CastingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('casting: shrinkage, pouringtime, solidification, yield, risering, gatingratio, fluidity, coolingrate — crossing to manufacturing', async (t) => {
   assert.equal(CastingFormulas.shrinkage(1010, 1000).value, 10, 'the dimension lost from hot to cold')

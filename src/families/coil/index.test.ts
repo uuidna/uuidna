@@ -1,4 +1,4 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import { verifyHex } from '../verify.js'
 import { CoilFormulas } from './index.js'
 import assert from 'node:assert/strict'

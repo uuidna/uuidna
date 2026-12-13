@@ -1,0 +1,12 @@
+{
+  "handle": "a8c2c4c0",
+  "address": "a8c2c4c0-8927-82b1-8218-5fbf5439b5dd",
+  "kind": "chunk",
+  "keys": [
+    "fam_ceramic"
+  ],
+  "statement": "((fmax (0 : Int) ((1600 : Int) - (200 : Int))) = (1400 : Int)) ∧ ((((5 : Int) * (100 : Int)) / (100 : Int)) = (5 : Int)) ∧ (((100 : Int) * (20 : Int)) = (2000 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesC.lean"
+  ]
+}

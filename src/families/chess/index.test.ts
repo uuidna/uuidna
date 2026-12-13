@@ -1,10 +1,10 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { foldOf, hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, recognizeOf, uuidReceiptOf, latticeNamesOf, tenOf } from '../../quantum/processing/unit/index.js'
 import { ChessFormulas, chessCourtFoldOf, chessCourtPatternOf, chessCourtSeenOf, chessCourtStepOf, chessCourtWaveOf } from './index.js'
 import { KinFormulas } from '../kin/index.js'
 import { LawFormulas } from '../law/index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 const L = { ...latticeNamesOf(), tenOf }
 

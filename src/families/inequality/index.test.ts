@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { InequalityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('inequality: giniscaled, quintileratio, palmaratio, lorenzgap, percentilepairs, topshare, deciles, theilindex — crossing to statistics', async (t) => {
   assert.equal(InequalityFormulas.giniscaled(40, 1).value, 40)

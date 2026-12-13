@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { IchthyologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('ichthyology: condition, fecundity, schooling, growth, buoyancy, gillrate, mortality, trophic — crossing to zoology', async (t) => {
   assert.equal(IchthyologyFormulas.condition(1000, 10).value, 100000, "Fulton's K proxy")

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BankingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('banking: reserve, loan, capital, liquidity, spread, apr, credit, multiplier — crossing to accounting', async (t) => {
   assert.equal(BankingFormulas.reserve(1000000, 10).value, 100000, '10% reserve requirement')

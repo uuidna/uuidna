@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AlgebraFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('algebra: linear, quadratic, discriminant, slope, factorial, gcd, power, roots — crossing to code', async (t) => {
   assert.equal(AlgebraFormulas.linear(3, 7).value, 21, 'a line through the origin')

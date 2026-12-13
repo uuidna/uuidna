@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LimnologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('limnology: oxygen, clarity, trophic, residence, stratification, productivity, ph, turbidity — crossing to hydrology', async (t) => {
   assert.equal(LimnologyFormulas.oxygen(8, 10).value, 80, 'eighty percent of saturation')

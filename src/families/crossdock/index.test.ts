@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CrossdockFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('crossdock: throughput, dwelltime, doorsneeded, touchcount, flowrate, stagingarea, sortaccuracy, transferlag — crossing to supplychain', async (t) => {
   assert.equal(CrossdockFormulas.throughput(6000, 60).value, 100)

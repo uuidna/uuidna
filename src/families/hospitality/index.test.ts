@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HospitalityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('hospitality: occupancy, adr, revpar, satisfaction, stay, noshow, repeat, upsell — crossing to tourism', async (t) => {
   assert.equal(HospitalityFormulas.occupancy(85, 100).value, 85, 'occupancy percentage')

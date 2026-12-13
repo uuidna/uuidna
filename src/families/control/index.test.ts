@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ControlFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('control: error, settlingtime, overshoot, steadystate, risetime, damping, gainmargin, bandwidth — crossing to dynamics', async (t) => {
   assert.equal(ControlFormulas.error(100, 30).value, 70, 'the steady error')

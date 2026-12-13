@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NavigationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('navigation: bearing, distance, eta, crosstrack, dilution, waypoint, heading, accuracy — crossing to transport', async (t) => {
   assert.equal(NavigationFormulas.bearing(450).value, 90, 'bearing wraps the compass circle')

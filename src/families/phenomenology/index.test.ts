@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhenomenologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('phenomenology: intentionalacts, reductions, horizonlayers, noesisnoema, epochestages, experiencepairs, consciousnessmodes, givennessratio — crossing to philosophy', async (t) => {
   assert.equal(PhenomenologyFormulas.intentionalacts(5, 3).value, 8)

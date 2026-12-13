@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhotovoltaicFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('photovoltaic: power, efficiency, irradiance, yield, array, fillfactor, derate, payback — crossing to energy', async (t) => {
   assert.equal(PhotovoltaicFormulas.power(12, 8).value, 96, 'DC watts from V · I')

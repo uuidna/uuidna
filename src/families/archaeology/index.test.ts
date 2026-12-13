@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ArchaeologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('archaeology: carbon, stratum, age, artifacts, seriation, typology, excavation, dating — crossing to cern', async (t) => {
   assert.equal(ArchaeologyFormulas.carbon(3).value, 17190, 'three half-lives of carbon-14')

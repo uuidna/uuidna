@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DatacenterFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('datacenter: PUE, racks, density, availability and the facility picture — crossing to hardware', async (t) => {
   assert.equal(DatacenterFormulas.pue(1500, 1000).value, 150, 'PUE×100 = 1.50')

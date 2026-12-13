@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WeldingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('welding: heatinput, travelspeed, deposition, penetration, dilution, porosity, duty, strength — crossing to materials', async (t) => {
   assert.equal(WeldingFormulas.heatinput(24, 200).value, 4800, 'arc power in watts')

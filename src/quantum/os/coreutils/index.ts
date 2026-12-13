@@ -43,7 +43,7 @@ export const CORE_APPLETS = [
   'seq', 'factor', 'expr', 'basename', 'dirname', 'printf', 'base64', 'sha256sum', 'cksum',
   'test', 'true', 'false', 'yes', 'grep',
   // second wave — two-input, column and encoding applets
-  'comm', 'join', 'paste', 'expand', 'unexpand', 'fmt', 'base32', 'od', 'sum', 'tsort', 'numfmt', 'pathchk',
+  'comm', 'join', 'paste', 'expand', 'unexpand', 'fmt', 'base32', 'od', 'xxd', 'sum', 'tsort', 'numfmt', 'pathchk',
   // third wave — pure applets, plus the two whose refusal reason turned out to be false
   'basenc', 'ptx', 'pr', 'dircolors', 'realpath', 'split', 'tee', 'cp',
   // and the busybox multiplexer's own names, plus the ls spellings
@@ -445,6 +445,27 @@ export function od(text: string, mode: 'x1' | 'c' = 'x1'): AppletOut {
   }
   lines.push(bytes.length.toString(8).padStart(7, '0'))
   return ok(lines, { bytes: bytes.length, mode })
+}
+
+/** xxd(text, layout) → vim's xxd dump. 'grouped' is the default: an 8-digit hex offset, sixteen bytes in two-byte
+ *  groups padded to one width, then the bytes as text with '.' for anything outside printable ASCII. 'plain' is
+ *  `xxd -p`: bare hex, thirty bytes a line. The harness checks both against the host's /usr/bin/xxd. */
+export function xxd(text: string, layout: 'grouped' | 'plain' = 'grouped'): AppletOut {
+  const bytes = [...new TextEncoder().encode(text)]
+  const hex = (b: number): string => b.toString(16).padStart(2, '0')
+  const lines: string[] = []
+  if (layout === 'plain') {
+    for (let i = 0; i < bytes.length; i += 30) lines.push(bytes.slice(i, i + 30).map(hex).join(''))
+    return ok(lines, { bytes: bytes.length, layout })
+  }
+  for (let i = 0; i < bytes.length; i += 16) {
+    const chunk = bytes.slice(i, i + 16)
+    const groups: string[] = []
+    for (let g = 0; g < chunk.length; g += 2) groups.push(chunk.slice(g, g + 2).map(hex).join(''))
+    const shown = chunk.map((b) => (b >= 32 && b < 127 ? String.fromCharCode(b) : '.')).join('')
+    lines.push(`${i.toString(16).padStart(8, '0')}: ${groups.join(' ').padEnd(39, ' ')}  ${shown}`)
+  }
+  return ok(lines, { bytes: bytes.length, layout })
 }
 
 /** sum(text) → the BSD 16-bit checksum and the block count, the same two numbers `sum` prints. */

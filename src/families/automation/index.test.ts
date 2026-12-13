@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AutomationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('automation: throughput, uptime, cycletime, errorrate, savings, oee, payback, coverage — crossing to robotics', async (t) => {
   assert.equal(AutomationFormulas.throughput(600, 8).value, 75, 'tasks per hour')

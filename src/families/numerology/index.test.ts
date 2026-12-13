@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NumerologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('numerology: digitsum, numbercombos, cyclewheel, gematriatotal, masternumbers, repetitions, harmonicsum, permutationcount — crossing to statistics', async (t) => {
   assert.equal(NumerologyFormulas.digitsum(3, 6, 9).value, 18)

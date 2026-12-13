@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TimbreFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('timbre: attacktime, brightness, formant, harmonicratio, inharmonicity, oddevenratio, rolloff, spectralcentroid — crossing to acoustics', async (t) => {
   assert.equal(TimbreFormulas.attacktime(441, 44100).value, 10, 'ten milliseconds of onset')

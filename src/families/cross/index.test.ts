@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { verifyHex } from '../verify.js'
 import { CrossDomainFormulas as C } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** THE CROSS-DOMAIN BRIDGES, EXACT. Each formula carries a value from one domain to another: a medical keyspace is
  *  2^keyLen · patientCount, an enterprise risk is 1/(1 + proofCount) (falling as proofs accrue), a BB84 compression

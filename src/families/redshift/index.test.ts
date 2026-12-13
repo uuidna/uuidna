@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RedshiftFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('redshift: z, recessionvelocity, hubbledistance, wavelengthshift, lookbacktime, scalefactor, dopplerz, comovingdistance — crossing to cosmology', async (t) => {
   assert.equal(RedshiftFormulas.z(700, 500).value, 400, 'a line stretched four-tenths')

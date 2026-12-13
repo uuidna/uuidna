@@ -1,0 +1,12 @@
+{
+  "handle": "b484c3c5",
+  "address": "b484c3c5-fb1b-8ee2-b468-9af8e3e22d4d",
+  "statement": "((Int.ofNat (fchoose (Int.toNat (7 : Int)) (Int.toNat (2 : Int)))) = (21 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (7 : Int)))) = (5040 : Int)) ∧ (((15 : Int) * (15 : Int)) = (225 : Int)) ∧ (((3 : Int) * (3 : Int)) = (9 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_scrabble"
+  ],
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

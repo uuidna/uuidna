@@ -1,0 +1,12 @@
+{
+  "handle": "b5e5c26f",
+  "address": "b5e5c26f-fad2-895b-b88d-c968a322316a",
+  "kind": "chunk",
+  "keys": [
+    "fam_hieroglyphs"
+  ],
+  "statement": "((Int.ofNat (fchoose (Int.toNat (10 : Int)) (Int.toNat (2 : Int)))) = (45 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((80 : Int) + (20 : Int)) = (100 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int))",
+  "files": [
+    "FamiliesH.lean"
+  ]
+}

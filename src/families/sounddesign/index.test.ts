@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SounddesignFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sounddesign: layers, frequencybands, reverbms, mixpairs, dynamicrangedb, cuepoints, channelsubsets, loudnesslufs — crossing to acoustics', async (t) => {
   assert.equal(SounddesignFormulas.layers(12, 8).value, 20)

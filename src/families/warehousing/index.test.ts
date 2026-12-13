@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WarehousingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('warehousing: utilization, pickrate, accuracy, turnover, dock, slotting, throughput, cube — crossing to logistics', async (t) => {
   assert.equal(WarehousingFormulas.utilization(750, 1000).value, 75, 'three quarters of the racks full')

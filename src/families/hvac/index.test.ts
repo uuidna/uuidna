@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HvacFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('hvac: coolingload, airflow, tonnage, ducting, ventilation, sensibleheat, latentheat, setpoint — crossing to mechanical', async (t) => {
   assert.equal(HvacFormulas.coolingload(600, 25).value, 15000, 'cooling load of the space')

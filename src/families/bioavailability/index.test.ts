@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BioavailabilityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('bioavailability: absolute, relative, fraction, dosecorrected, aucratio, oralfactor, absorbed, retained — crossing to pharmacology', async (t) => {
   assert.equal(BioavailabilityFormulas.absolute(500, 1000).value, 50, 'half the IV exposure')

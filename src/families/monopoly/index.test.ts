@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MonopolyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('monopoly: marketshare, markup, deadweightloss, lernerindex, outputreduction, pricemargin, barriersubsets, profitmax — crossing to microeconomics', async (t) => {
   assert.equal(MonopolyFormulas.marketshare(90, 100).value, 90)

@@ -1,0 +1,12 @@
+{
+  "handle": "7e3b8264",
+  "address": "7e3b8264-8b77-80dc-838c-28d2c546d83b",
+  "kind": "chunk",
+  "keys": [
+    "fam_galaxy"
+  ],
+  "statement": "(((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ (((100 : Int) * (1000 : Int)) = (100000 : Int)) ∧ ((((70 : Int) * (1000 : Int)) / (1000 : Int)) = (70 : Int)) ∧ (((50 : Int) * (20 : Int)) = (1000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesG.lean"
+  ]
+}

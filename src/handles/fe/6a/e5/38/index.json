@@ -1,0 +1,12 @@
+{
+  "handle": "fe6ae538",
+  "address": "fe6ae538-b7e8-87c3-a321-dd58f9bbe43e",
+  "kind": "chunk",
+  "keys": [
+    "fam_apiology"
+  ],
+  "statement": "(((6000 : Int) * (8 : Int)) = (48000 : Int)) ∧ (((5 : Int) * (1000 : Int)) = (5000 : Int)) ∧ (((60000 : Int) / (100 : Int)) = (600 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (8 : Int)))) / (Int.ofNat (ffact (Int.toNat ((8 : Int) - (2 : Int)))))) = (56 : Int)) ∧ (((16 : Int) + (5 : Int)) = (21 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int))",
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

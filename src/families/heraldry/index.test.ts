@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HeraldryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('heraldry: tincturecount, chargecombos, quarterings, blazonorderings, fieldsubsets, marshallingpairs, ordinaries, differencingmarks — crossing to anthropology', async (t) => {
   assert.equal(HeraldryFormulas.tincturecount(5, 2).value, 7)

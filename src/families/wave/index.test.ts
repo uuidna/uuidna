@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { facesOf, hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WaveFormulas, waveFamiliesOf } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 import { maxOf, minOf } from '../../exact.js'
 
 /** One call launches a wave of agents and answers one receipt: the calls saved are the agents less the waves, the

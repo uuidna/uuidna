@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { KinshipFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('kinship: coefficientrelatedness, generationdistance, degreeremoval, consanguinity, descendants, ancestorcount, cousindegree, lineagedepth — crossing to sociology', async (t) => {
   assert.equal(KinshipFormulas.coefficientrelatedness(2).value, 250, 'grandparent relatedness per-mille')

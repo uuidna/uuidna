@@ -1,0 +1,12 @@
+{
+  "handle": "e381904c",
+  "address": "e381904c-d326-854c-98b1-a71fcb0d461f",
+  "kind": "chunk",
+  "keys": [
+    "fam_sedimentology"
+  ],
+  "statement": "((((500 : Int) + (100 : Int)) / (2 : Int)) = (300 : Int)) ∧ ((fmax (0 : Int) ((800 : Int) - (200 : Int))) = (600 : Int)) ∧ ((fmax (0 : Int) ((200 : Int) - (800 : Int))) = (0 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((((100 : Int) * (100 : Int)) / (20 : Int)) = (500 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (100 : Int)) = (30 : Int)) ∧ (((50 : Int) * (40 : Int)) = (2000 : Int)) ∧ (((120 : Int) / (4 : Int)) = (30 : Int)) ∧ ((((90 : Int) * (100 : Int)) / ((90 : Int) + (10 : Int))) = (90 : Int))",
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

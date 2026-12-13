@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TheatreFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('theatre: acts, scenecombos, castsize, cueorderings, runtime, blockingpaths, setsubsets, attendanceratio — crossing to statistics', async (t) => {
   assert.equal(TheatreFormulas.acts(3, 2).value, 5)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ColortheoryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('colortheory: complement, luminance, contrastratio, grayscale, blend, hueshift, saturation, tint — crossing to colorgrading', async (t) => {
   assert.equal(ColortheoryFormulas.complement(120).value, 240, 'the opposite hue on the wheel')
