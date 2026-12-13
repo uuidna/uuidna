@@ -2452,8 +2452,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.6-35b-a3b",
    "name": "Qwen: Qwen3.6 35B A3B",
    "contextTokens": 262144,
-   "promptPrice": "0.00000012",
-   "completionPrice": "0.0000009"
+   "promptPrice": "0.000000117",
+   "completionPrice": "0.000000878"
   },
   {
    "id": "qwen/qwen3.6-flash",

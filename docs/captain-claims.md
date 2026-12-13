@@ -7,7 +7,7 @@
 **Discovery claimed:** 71974 — the other 433 restate a fact a named source found first
 
 *The 433 is a FLOOR, not a count.* Three instruments that fail differently locate it (a name list, an eponym shape, a unit match); 348 of 382 are found by exactly one of them and 2 by all three, so they barely overlap. On the only rows whose answer this tree already knows the classifier scores 28/51 — it misses Eratosthenes, Landauer and Van de Graaf because those names are not on its list, and they were deliberately left off rather than added to flatter the score. The true figure is higher by an amount no instrument here can name.
-**Claim receipt:** `5c45c9aa-2cc9-867a-a53c-42705ca0e3fa`
+**Claim receipt:** `5b505ad2-a25f-8f25-8674-5530fdef5473`
 
 ### Facts the captain does not claim to have discovered
 
@@ -2414,7 +2414,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25
 
 - **Theorems:** 5
-- **Sample lineAddress:** `907a4760-9ac2-8b87-a22a-fd0f7ffd7e8d`
+- **Sample lineAddress:** `cf58e6c6-6b18-8777-8e81-33addcb07df5`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 

@@ -6,7 +6,7 @@
  "dependencySets": {
   "(none)": 72407
  },
- "asked": "4aa787b4-6446-84fa-baa4-73fe72d0f443",
+ "asked": "6cdeabf2-9df8-8a7c-b791-44a9aa760434",
  "toolchain": "leanprover/lean4:v4.33.0",
  "wings": {
   "45bcb8b0.lean": {
@@ -666,7 +666,7 @@
    }
   },
   "CrossFormulas.lean": {
-   "asked": "0905f8e7-b3fb-8b4d-8c12-9d5d0b981d3f",
+   "asked": "0deba803-d4c7-8f5a-be25-426d146d57d4",
    "verdict": {
     "the_generated_closure_partitions_into_three_kinds": [],
     "the_arithmetic_alphabet_partitions_by_its_own_algebra": [],
@@ -73882,10 +73882,10 @@
    }
   }
  },
- "receipt": "a64049ed-0953-8f0c-af8e-23e940b61694",
+ "receipt": "4e7aac1d-4943-8157-841d-62deb3326f29",
  "crossed": {
-  "sorted": "a64049ed-0953-8f0c-af8e-23e940b61694",
-  "reversed": "a64049ed-0953-8f0c-af8e-23e940b61694",
+  "sorted": "4e7aac1d-4943-8157-841d-62deb3326f29",
+  "reversed": "4e7aac1d-4943-8157-841d-62deb3326f29",
   "agrees": true
  }
 }

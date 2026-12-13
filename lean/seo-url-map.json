@@ -1,6 +1,6 @@
 {
   "frozen": true,
-  "generated": "323be422-e",
+  "generated": "7d43e613-c",
   "entries": [
     {
       "route": "/",
@@ -4399,9 +4399,9 @@
       "kind": "publication",
       "identity": "cross-formulas",
       "canonical": "https://uuidna.com/publications/cross-formulas",
-      "address": "9160961b-7630-8aa1-8980-01e05d9313cf",
-      "handle": "9160961b",
-      "hexbitDoor": "https://uuidna.com/9160961b"
+      "address": "2b8f5c62-36e0-8324-979c-4ba1a1e7b3e6",
+      "handle": "2b8f5c62",
+      "hexbitDoor": "https://uuidna.com/2b8f5c62"
     },
     {
       "route": "/publications/cross-proof",
@@ -46942,9 +46942,9 @@
       "kind": "theorem",
       "identity": "most_of_the_unstated_remainder_stays_inside_one_wing",
       "canonical": "https://uuidna.com/theorem/most_of_the_unstated_remainder_stays_inside_one_wing",
-      "address": "060a9f7a-5d51-830c-88ad-a98a88715975",
-      "handle": "060a9f7a",
-      "hexbitDoor": "https://uuidna.com/060a9f7a"
+      "address": "9f1d68e5-483c-8c2b-82db-a8d5036ab396",
+      "handle": "9f1d68e5",
+      "hexbitDoor": "https://uuidna.com/9f1d68e5"
     },
     {
       "route": "/theorem/most_subsets_are_not_subgroups",
@@ -59551,9 +59551,9 @@
       "kind": "theorem",
       "identity": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
       "canonical": "https://uuidna.com/theorem/the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "address": "16c47286-94d5-8548-8313-4c58f6f9efc3",
-      "handle": "16c47286",
-      "hexbitDoor": "https://uuidna.com/16c47286"
+      "address": "03441663-6799-8a8f-891d-1c11487bd483",
+      "handle": "03441663",
+      "hexbitDoor": "https://uuidna.com/03441663"
     },
     {
       "route": "/theorem/the_cross_tells_a_ratio_from_a_convention",
@@ -59767,9 +59767,9 @@
       "kind": "theorem",
       "identity": "the_generated_closure_partitions_into_three_kinds",
       "canonical": "https://uuidna.com/theorem/the_generated_closure_partitions_into_three_kinds",
-      "address": "884fa8e8-5052-89c7-aff4-839f7ea1c931",
-      "handle": "884fa8e8",
-      "hexbitDoor": "https://uuidna.com/884fa8e8"
+      "address": "33d72e7a-594e-87a2-9b8c-72fc40c53736",
+      "handle": "33d72e7a",
+      "hexbitDoor": "https://uuidna.com/33d72e7a"
     },
     {
       "route": "/theorem/the_gregorian_cycle_counted_in_weeks",
@@ -68835,6 +68835,6 @@
       "hexbitDoor": "https://uuidna.com/9ae4d228"
     }
   ],
-  "receipt": "323be422-eca9-8256-a90b-9c507a40a801",
+  "receipt": "7d43e613-c0f1-88ca-acca-af4699b73c39",
   "honest": "FINAL SEO FREEZE: editorial routes are sealed in lean/seo-url-map.json. Link permanence after freeze is solved ONLY via quantum hexbit doors (https://uuidna.com/<handle> = handleOf(content-address)). A route rename or identity move fails the audit; regenerate the map deliberately only when adding a NEW sealed subject, never to chase a slug edit."
 }

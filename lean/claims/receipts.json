@@ -915,8 +915,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "ba6a0c72-4c85-146f-9b9d-77d566686c4e",
-   "sha256": "b0618968846ca247a4878ba08d651fd8d2865ad88664676a24f908c56fb3875a"
+   "receipt": "9ce2054c-fbeb-59c9-80e0-d297a6b4decc",
+   "sha256": "825a001dc45132e40a738d562990f08f7c01f5f90fc8d3b4d0b0e5f19e7fedde"
   },
   {
    "wing": "CrossProof",

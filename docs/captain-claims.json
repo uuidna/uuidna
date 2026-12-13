@@ -501682,8 +501682,8 @@
     },
     {
       "key": "the_generated_closure_partitions_into_three_kinds",
-      "lineAddress": "907a4760-9ac2-8b87-a22a-fd0f7ffd7e8d",
-      "address": "884fa8e8-5052-89c7-aff4-839f7ea1c931",
+      "lineAddress": "cf58e6c6-6b18-8777-8e81-33addcb07df5",
+      "address": "33d72e7a-594e-87a2-9b8c-72fc40c53736",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501696,15 +501696,15 @@
     },
     {
       "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-      "lineAddress": "cea875be-71d3-84f5-86a7-b1f4b1b0c665",
-      "address": "060a9f7a-5d51-830c-88ad-a98a88715975",
+      "lineAddress": "12373b44-874e-85fb-a2d7-7444ff12d38e",
+      "address": "9f1d68e5-483c-8c2b-82db-a8d5036ab396",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "lineAddress": "71535bcd-cb94-8d52-a599-f1ebc1a12db5",
-      "address": "16c47286-94d5-8548-8313-4c58f6f9efc3",
+      "lineAddress": "2b36a337-b734-83f9-ad8a-dbc9a7f68df3",
+      "address": "03441663-6799-8a8f-891d-1c11487bd483",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -509846,7 +509846,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "5c45c9aa-2cc9-867a-a53c-42705ca0e3fa",
+  "claim_receipt": "5b505ad2-a25f-8f25-8674-5530fdef5473",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",

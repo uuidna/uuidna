@@ -1,6 +1,6 @@
 {
   "@context": "https://schema.org",
-  "@id": "urn:uuid:3511776b-6b48-8055-8dc8-b5801378f00e",
+  "@id": "urn:uuid:600f25c5-37e0-876d-af1e-8aabd2ce73c3",
   "@type": "DataFeed",
   "name": "uuidna theorem ledger feed",
   "description": "Every sealed theorem, united in one feed — each paged theorem the SAME JSON-LD its own /theorem/<key> page ships (seo.ts, one source, no second copy), and the pageless span as one collection. Integrity, not truth.",
@@ -224349,11 +224349,11 @@
       "dateCreated": "2025-01-01",
       "item": {
         "@context": "https://schema.org",
-        "@id": "urn:uuid:907a4760-9ac2-8b87-a22a-fd0f7ffd7e8d",
+        "@id": "urn:uuid:cf58e6c6-6b18-8777-8e81-33addcb07df5",
         "@type": "ScholarlyArticle",
-        "headline": "CLAIMED: of 3503829 crosses the corpus's own integers generate, 2742615 are forced by an operator's algebra, 500 are stated, and 760714 remain — and the three account for the whole, 2742615 + 500 + 760714 = 3503829, with the forced between 3 and 4 times the unstated.",
-        "abstract": "(2742615 + 500 + 760714 = 3503829) ∧ ((2742615 > 3 * 760714) ∧ (2742615 < 4 * 760714))",
-        "identifier": "884fa8e8-5052-89c7-aff4-839f7ea1c931",
+        "headline": "CLAIMED: of 3503849 crosses the corpus's own integers generate, 2742611 are forced by an operator's algebra, 500 are stated, and 760738 remain — and the three account for the whole, 2742611 + 500 + 760738 = 3503849, with the forced between 3 and 4 times the unstated.",
+        "abstract": "(2742611 + 500 + 760738 = 3503849) ∧ ((2742611 > 3 * 760738) ∧ (2742611 < 4 * 760738))",
+        "identifier": "33d72e7a-594e-87a2-9b8c-72fc40c53736",
         "url": "https://uuidna.com/theorem/the_generated_closure_partitions_into_three_kinds",
         "keywords": "cross-formulas, THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
         "isBasedOn": "https://github.com/uuidna/uuidna/blob/main/lean/CrossFormulas.lean",
@@ -224377,7 +224377,7 @@
           "name": "Tsvetan Rouschev (ceccec@psg.bg)"
         },
         "sameAs": [
-          "https://uuidna.com/884fa8e8"
+          "https://uuidna.com/33d72e7a"
         ]
       }
     },
@@ -224423,11 +224423,11 @@
       "dateCreated": "2025-01-01",
       "item": {
         "@context": "https://schema.org",
-        "@id": "urn:uuid:cea875be-71d3-84f5-86a7-b1f4b1b0c665",
+        "@id": "urn:uuid:12373b44-874e-85fb-a2d7-7444ff12d38e",
         "@type": "ScholarlyArticle",
-        "headline": "CLAIMED: of 760714 unstated crosses, 140299 join integers no single wing carries all three of — between one 6th and one 5th of them, since 140299 × 5 < 760714 and 140299 × 6 > 760714, so the large majority stays inside a single wing.",
-        "abstract": "((140299 * 5 < 760714) ∧ (140299 * 6 > 760714)) ∧ (140299 < 760714)",
-        "identifier": "060a9f7a-5d51-830c-88ad-a98a88715975",
+        "headline": "CLAIMED: of 760738 unstated crosses, 140325 join integers no single wing carries all three of — between one 6th and one 5th of them, since 140325 × 5 < 760738 and 140325 × 6 > 760738, so the large majority stays inside a single wing.",
+        "abstract": "((140325 * 5 < 760738) ∧ (140325 * 6 > 760738)) ∧ (140325 < 760738)",
+        "identifier": "9f1d68e5-483c-8c2b-82db-a8d5036ab396",
         "url": "https://uuidna.com/theorem/most_of_the_unstated_remainder_stays_inside_one_wing",
         "keywords": "cross-formulas, THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
         "isBasedOn": "https://github.com/uuidna/uuidna/blob/main/lean/CrossFormulas.lean",
@@ -224451,7 +224451,7 @@
           "name": "Tsvetan Rouschev (ceccec@psg.bg)"
         },
         "sameAs": [
-          "https://uuidna.com/060a9f7a"
+          "https://uuidna.com/9f1d68e5"
         ]
       }
     },
@@ -224460,11 +224460,11 @@
       "dateCreated": "2025-01-01",
       "item": {
         "@context": "https://schema.org",
-        "@id": "urn:uuid:71535bcd-cb94-8d52-a599-f1ebc1a12db5",
+        "@id": "urn:uuid:2b36a337-b734-83f9-ad8a-dbc9a7f68df3",
         "@type": "ScholarlyArticle",
-        "headline": "CLAIMED: the 1666 formula-shaped statements across 113 wings are built from 1718 distinct integers and state 500 crosses, against 760714 their own integers generate unstated — fewer than one in a hundred, since 500 × 100 < 760714, at between 14 and 15 formulas per wing.",
-        "abstract": "((500 * 100 < 760714) ∧ (1718 > 113)) ∧ ((113 * 14 ≤ 1666) ∧ (113 * 15 > 1666))",
-        "identifier": "16c47286-94d5-8548-8313-4c58f6f9efc3",
+        "headline": "CLAIMED: the 1666 formula-shaped statements across 113 wings are built from 1718 distinct integers and state 500 crosses, against 760738 their own integers generate unstated — fewer than one in a hundred, since 500 × 100 < 760738, at between 14 and 15 formulas per wing.",
+        "abstract": "((500 * 100 < 760738) ∧ (1718 > 113)) ∧ ((113 * 14 ≤ 1666) ∧ (113 * 15 > 1666))",
+        "identifier": "03441663-6799-8a8f-891d-1c11487bd483",
         "url": "https://uuidna.com/theorem/the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
         "keywords": "cross-formulas, THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
         "isBasedOn": "https://github.com/uuidna/uuidna/blob/main/lean/CrossFormulas.lean",
@@ -224488,7 +224488,7 @@
           "name": "Tsvetan Rouschev (ceccec@psg.bg)"
         },
         "sameAs": [
-          "https://uuidna.com/16c47286"
+          "https://uuidna.com/03441663"
         ]
       }
     },
