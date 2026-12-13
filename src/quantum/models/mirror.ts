@@ -65,8 +65,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "amazon/ergo-1.0:tee",
    "name": "Amazon Ergo (TEE)",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000765",
-   "completionPrice": "0.000002385"
+   "promptPrice": "0.0000006375",
+   "completionPrice": "0.0000019875"
   },
   {
    "id": "amazon/nova-2-lite-v1",
@@ -499,8 +499,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000040067",
-   "completionPrice": "0.000001558"
+   "promptPrice": "0.00000089",
+   "completionPrice": "0.0000015069"
   },
   {
    "id": "deepseek/deepseek-v4-pro-0813",
@@ -520,8 +520,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "deepseek/deepseek-v4.1-flash-1017",
    "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000045",
-   "completionPrice": "0.00000025"
+   "promptPrice": "0.00000015",
+   "completionPrice": "0.0000006"
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1017:batch",
@@ -1353,8 +1353,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "moonshotai/kimi-k3",
    "name": "MoonshotAI: Kimi K3",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000192",
-   "completionPrice": "0.0000159"
+   "promptPrice": "0.0000015",
+   "completionPrice": "0.0000075"
   },
   {
    "id": "moonshotai/kimi-k3.1-pro",
@@ -2354,8 +2354,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3-vl-235b-a22b-instruct",
    "name": "Qwen: Qwen3 VL 235B A22B Instruct",
    "contextTokens": 262144,
-   "promptPrice": "0.00000021",
-   "completionPrice": "0.0000019"
+   "promptPrice": "0.0000002",
+   "completionPrice": "0.00000088"
   },
   {
    "id": "qwen/qwen3-vl-30b-a3b-instruct",
@@ -2452,8 +2452,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.6-35b-a3b",
    "name": "Qwen: Qwen3.6 35B A3B",
    "contextTokens": 262144,
-   "promptPrice": "0.000000116",
-   "completionPrice": "0.000000872"
+   "promptPrice": "0.00000012",
+   "completionPrice": "0.0000009"
   },
   {
    "id": "qwen/qwen3.6-flash",
@@ -2508,8 +2508,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.8-27b",
    "name": "Qwen: Qwen3.8 27B",
    "contextTokens": 1024000,
-   "promptPrice": "0.00000004",
-   "completionPrice": "0.00000135"
+   "promptPrice": "0.00000006",
+   "completionPrice": "0.00000196"
   },
   {
    "id": "qwen/qwen3.8-27b:batch",
@@ -2571,8 +2571,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen4-35b-a3b:tee",
    "name": "Qwen: Qwen4 35B A3B (TEE)",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000039",
-   "completionPrice": "0.00000029"
+   "promptPrice": "0.000000029",
+   "completionPrice": "0.000000175"
   },
   {
    "id": "qwen/qwen4-max",
@@ -3019,8 +3019,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "z-ai/glm-5.2",
    "name": "Z.ai: GLM 5.2",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000007",
-   "completionPrice": "0.0000058"
+   "promptPrice": "0.00000062",
+   "completionPrice": "0.00000242"
   },
   {
    "id": "z-ai/glm-5.3",

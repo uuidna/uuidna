@@ -13,7 +13,7 @@ yet seal, is a **lead** the desk proposes. Only the kernel seals; only the capta
 ([`legal_only_the_proven_is_admitted`](/theorem/legal_only_the_proven_is_admitted),
 [`two_coins`](/theorem/two_coins)). Meaning is null.
 
-Fold receipt `7aadec07-ff12-8992-a578-06a37be772ea` · hexbit door [`7aadec07`](https://uuidna.com/7aadec07) ·
+Fold receipt `6601fc05-eec3-80aa-9f05-8381cb5b24f1` · hexbit door [`6601fc05`](https://uuidna.com/6601fc05) ·
 38 door(s) · 6 lead(s) · 5 silent
 .
 

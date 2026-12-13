@@ -915,8 +915,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "182b8975-4c77-2376-a13f-581b8057f420",
-   "sha256": "d927ff693ffc47280f83d30fe9eb3a1dcd0a2edfe694b7ebf4f90c0a3a922b5b"
+   "receipt": "f991df28-623a-7825-8ca1-fe5ec0056c5d",
+   "sha256": "a50ba74394e9b054fffa0d458539dab428f4ae41b468aa3a3364df4c1087b9e3"
   },
   {
    "wing": "CrossProof",
@@ -1006,8 +1006,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "a1a35715-ce09-37cc-9560-8bd02a6d685e",
-   "sha256": "693d118117e80ca9d8884f517dee3e1cb800a35651b3d803523f7f145fce4a8a"
+   "receipt": "a9e2f66b-2b02-319d-9f24-69ae8cbc54fa",
+   "sha256": "3ae3f61da1ccd846bfc06cfcd3bdd44dcaf68390b03179bb57c5ade06b6bca69"
   },
   {
    "wing": "Decipher",
@@ -76934,8 +76934,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "afeb1559-a952-3cfe-ae45-cd98e9a747c3",
-   "sha256": "e45323ce7f36b43bbf70cb93d2b32e306bbe246ddad286b74bb655f2df93f875"
+   "receipt": "d67d95ab-9320-33c6-8451-46b0d9b13474",
+   "sha256": "c4c2c1d9665462a568564e0345f1a3b1e8510f3cc011b8fc30e1333cd76b960c"
   },
   {
    "wing": "Software",
