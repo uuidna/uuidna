@@ -30,7 +30,7 @@ import { ROOT } from './api.js'
 import { deployReceiptPath, isTreeId, readDeployReceipt, type DeployReceipt } from '../deploy-receipt.js'
 import { EXIT_OUT } from '../exit-record.js'
 import {
-  CHAIN_ENV, carried, chainEnv, chainPlan, landExitOf, nextCommand, pendingSteps, pushedShas, readinessArg,
+  CHAIN_ENV, carried, chainEnv, chainPlan, landExitOf, nextCommand, pendingSteps, prCreateArgs, pushedShas, readinessArg,
   type ChainRecord, type ChainStep, type StepExit,
 } from '../hook-chain.js'
 
@@ -178,8 +178,9 @@ function landStep(sha: string, input: ReturnType<typeof carried>): StepExit {
  *  elsewhere. git reaches the forge through its own per-host config (http.<url>.proxy), which the chain inherits. */
 const ghEnv = (): NodeJS.ProcessEnv => (process.env.UUIDNA_GH_PROXY ? { ...process.env, HTTPS_PROXY: process.env.UUIDNA_GH_PROXY } : process.env)
 
-/** openPrStep(branch, input) → the branch's pull request: the open one, or one opened now from its first commit */
-function openPrStep(branch: string, input: ReturnType<typeof carried>): StepExit {
+/** openPrStep(branch, sha, input) → the branch's pull request: the open one, or one opened now, titled by the
+ *  commit that started this chain */
+function openPrStep(branch: string, sha: string, input: ReturnType<typeof carried>): StepExit {
   if (!input.pushed) return { step: 'open-pr', ok: false, at: now(), why: 'land handed on no pushed commit, so there is nothing to open a pull request for' }
   const open = spawnSync('gh', ['pr', 'view', branch, '--json', 'url,state', '--jq', 'select(.state == "OPEN") | .url'], { cwd: ROOT, encoding: 'utf8', env: ghEnv() })
   const url = (open.stdout ?? '').trim()
@@ -187,7 +188,8 @@ function openPrStep(branch: string, input: ReturnType<typeof carried>): StepExit
     console.log(`chain · open-pr — ${branch} already has its pull request: ${url} (now at ${input.pushed.slice(0, 8)})`)
     return { step: 'open-pr', ok: true, at: now(), pr: url }
   }
-  const made = spawnSync('gh', ['pr', 'create', '--base', 'main', '--head', branch, '--fill-first'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], env: ghEnv() })
+  const message = execFileSync('git', ['log', '-1', '--format=%B', sha], { cwd: ROOT, encoding: 'utf8' })
+  const made = spawnSync('gh', prCreateArgs(branch, message), { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], env: ghEnv() })
   process.stdout.write(made.stdout ?? '')
   const pr = (made.stdout ?? '').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('http')).at(-1)
   return made.status === 0 && pr
@@ -233,7 +235,7 @@ function step(s: ChainStep, rec: Omit<ChainRecord, 'next'>): StepExit {
   const input = carried(rec.exits)
   if (s === 'deploy-local') return deployStep(rec.sha)
   if (s === 'land') return landStep(rec.sha, input)
-  if (s === 'open-pr') return openPrStep(rec.branch, input)
+  if (s === 'open-pr') return openPrStep(rec.branch, rec.sha, input)
   return shipStep(input)
 }
 

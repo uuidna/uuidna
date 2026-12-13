@@ -103,6 +103,15 @@ export function carried(exits: readonly StepExit[]): Pick<StepExit, 'tree' | 're
   return out
 }
 
+/** prCreateArgs(branch, message) → the gh arguments that open the branch's pull request against main, titled and
+ *  described by the message of the commit that started the chain: its subject, then the rest. Never --fill-first,
+ *  which takes the oldest commit the branch holds outside main's history, and a squash merge leaves every commit of
+ *  a long-lived branch there. Pure. */
+export function prCreateArgs(branch: string, message: string): string[] {
+  const [subject = '', ...rest] = message.trim().split('\n')
+  return ['pr', 'create', '--base', 'main', '--head', branch, '--title', subject, '--body', rest.join('\n').trim()]
+}
+
 /** nextCommand(record) → the exact command that comes next: resume the chain where it stopped, open its pull
  *  request, or read the house's state once main is shipped. Pure. */
 export function nextCommand(r: Pick<ChainRecord, 'sha' | 'branch' | 'plan' | 'exits'>): string {

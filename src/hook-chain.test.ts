@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './scripts/api.js'
-import { CHAIN_ENV, carried, chainEnv, chainPlan, hookChainGaps, hookChainGuardGaps, landExitOf, nextCommand, pendingSteps, pushedShas, readinessArg, type StepExit } from './hook-chain.js'
+import { CHAIN_ENV, carried, chainEnv, chainPlan, hookChainGaps, hookChainGuardGaps, landExitOf, nextCommand, pendingSteps, prCreateArgs, pushedShas, readinessArg, type StepExit } from './hook-chain.js'
 
 const tree = (p: string): string | undefined => (existsSync(join(ROOT, p)) ? readFileSync(join(ROOT, p), 'utf8') : undefined)
 
@@ -171,6 +171,21 @@ test('nextCommand names the exact next command at every exit', () => {
   assert.equal(nextCommand({ sha: SHA, branch: 'hook-chain', plan, exits: [deployOk, landOk, { step: 'open-pr', ok: true, at, pr: 'https://x/pull/1' }] }), 'gh pr view https://x/pull/1')
   assert.equal(nextCommand({ sha: SHA, branch: 'main', plan: chainPlan('main'), exits: [deployOk, landOk, { step: 'ship', ok: true, at }] }), 'npm run state')
   assert.match(nextCommand({ sha: SHA, branch: 'HEAD', plan: [], exits: [] }), /^git switch -c /)
+})
+
+// THE PULL REQUEST IS TITLED BY THE CHAIN'S OWN COMMIT (2026-12-13). gh's --fill-first takes the oldest commit the branch
+// holds and main does not, and a squash merge leaves a long-lived branch's commits outside main's history: after #30
+// was squashed, hook-chain's next pull request would have opened as "Keep the ci-audit-fixes worktree's work on its
+// branch" (d960536c, 2026-12-09), sixteen commits deep in work main already has.
+test('the chain opens its pull request titled by the commit that started it, never by the branch\'s oldest commit', () => {
+  const message = 'Pull requests open against main\n\nThe base is read from git.\nNo Lean meaning: no theorem decides it.\n'
+  assert.deepEqual(prCreateArgs('hook-chain', message),
+    ['pr', 'create', '--base', 'main', '--head', 'hook-chain', '--title', 'Pull requests open against main', '--body', 'The base is read from git.\nNo Lean meaning: no theorem decides it.'])
+  assert.deepEqual(prCreateArgs('hook-chain', 'One line only\n'),
+    ['pr', 'create', '--base', 'main', '--head', 'hook-chain', '--title', 'One line only', '--body', ''], 'a subject alone opens with an empty body, never a filled one')
+  // CONTROL: the arguments carry the message they are given, and nothing gh would fill from the branch
+  assert.notDeepEqual(prCreateArgs('hook-chain', 'Another subject\n'), prCreateArgs('hook-chain', message))
+  assert.ok(!prCreateArgs('hook-chain', message).some((a) => a.startsWith('--fill')), 'nothing is filled from the branch')
 })
 
 test('landExitOf reads the record land leaves at every exit (exit-record kind land), and nothing else', () => {
