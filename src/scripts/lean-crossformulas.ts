@@ -17,9 +17,8 @@
 // WHY THE COUNTS ARE WORTH A THEOREM AND NOT JUST A REPORT. A count in prose drifts silently; a count in a `decide`
 // moves the wing's content-address the moment it stops being true, and the recompute test goes red. That is the only
 // difference between a measurement and a claim in this tree, and it is the whole reason this file exists.
-import { quantumCombinatorics, forcedArithmetic, corpusAlgebra, formulas } from '../formulas.js'
+import { quantumCombinatorics, forcedArithmetic, corpusAlgebra, corpusOf } from '../formulas.js'
 import { duplicationCensus } from '../formula-duplication.js'
-import { theorems } from '../theorems/index.js'
 import { emit } from './lean-gen.js'
 
 /**
@@ -50,9 +49,10 @@ const bracket = (a: number, b: number): number => (b === 0 ? 0 : idiv(a, b))
 // the handle store refused the derivation. Cyber leaves its own records out of the store it measures for the same
 // reason; leaving this wing's own formulas out of its census makes the census no function of what it states.
 const FILE = 'CrossFormulas.lean'
-const OWN = formulas().filter((r) => r.wing === FILE).length
-const A = corpusAlgebra(FILE)
-const C = quantumCombinatorics(FILE)
+const CORPUS = corpusOf([FILE])
+const OWN = corpusOf().formulas.length - CORPUS.formulas.length
+const A = corpusAlgebra([FILE])
+const C = quantumCombinatorics([FILE])
 const F = forcedArithmetic(A)
 /** how many times the forced crosses outnumber the unstated — measured, so the theorem's bound moves with the corpus */
 const FORCED_OVER = bracket(C.forced, C.unstated)
@@ -82,8 +82,8 @@ const NEITHER = A.arithmetic.filter((o) => !F.commutative.has(o) && !F.diagonal.
 // against what they replaced they agree exactly (* +, = ≠, <→> >→< ≤→≥ ≥→≤) and the census is byte-identical, which
 // is the outcome to want: the lists were right, and now an operator added to the grammar is classified rather than
 // silently un-canonicalised.
-const DUP = duplicationCensus(theorems().filter((t) => t.file !== FILE).map((t) => ({ key: t.key, statement: t.statement, file: t.file, skill: t.skill, name: t.name })))
-const DISTINCT_BYTES = new Set(formulas().filter((r) => r.wing !== FILE).map((r) => r.source)).size
+const DUP = duplicationCensus(CORPUS.theorems.map((t) => ({ key: t.key, statement: t.statement, file: t.file, skill: t.skill, name: t.name })))
+const DISTINCT_BYTES = new Set(CORPUS.formulas.map((r) => r.source)).size
 const DISTINCT_CONTENT = DUP.forms
 const BRIDGES = { length: DUP.crosses }
 const WIDEST = ((): number => {

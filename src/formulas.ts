@@ -89,8 +89,14 @@ const matches = (row: { wing: string; skill: string; principle: string; key: str
 
 /** Every sealed statement that is a formula, typeset, filterable. An omitted field filters nothing. */
 export function formulas(filter: FormulaFilter = {}): FormulaRow[] {
+  return rowsOf(theorems(), filter)
+}
+
+type Sealed = ReturnType<typeof theorems>[number]
+
+function rowsOf(sealed: readonly Sealed[], filter: FormulaFilter = {}): FormulaRow[] {
   const out: FormulaRow[] = []
-  for (const t of theorems()) {
+  for (const t of sealed) {
     if (classify(t.statement) === 'program') continue
     const source = formulaSource(t.statement)
     const parsed = parseFormula(source)
@@ -316,10 +322,9 @@ export interface CorpusAlgebra {
  * counts, so it is not an exception list and it moves when the wings do. 503 integers pass it — two orders of magnitude
  * below the flattering number, and every one of them a quantity some wing had a reason to reach.
  */
-function programQuantities(without?: string): { value: string; wings: string[] }[] {
+function programQuantities(corpus: Corpus): { value: string; wings: string[] }[] {
   const wingsOf = new Map<string, Set<string>>()
-  for (const t of theorems()) {
-    if (t.file === without) continue
+  for (const t of corpus.theorems) {
     const st = String(t.statement ?? '')
     if (classify(st) !== 'program') continue
     for (const v of characteristicNumerals(st)) {
@@ -338,24 +343,47 @@ function programQuantities(without?: string): { value: string; wings: string[] }
   return out.sort((x, y) => (BigInt(x.value) < BigInt(y.value) ? -1 : BigInt(x.value) > BigInt(y.value) ? 1 : 0))
 }
 
+/** the sealed statements a census reads, and the formula rows among them */
+export interface Corpus {
+  theorems: readonly Sealed[]
+  formulas: readonly FormulaRow[]
+}
+
+// "THE CORPUS WITHOUT W" HAS ONE DEFINITION (uuidna/uuidna#32). It was written seven times, four here and three in
+// lean-crossformulas, so a census could leave a wing out of its integers and keep it in its counts. Every census reads
+// its corpus here, and a wing is left out here alone. Read once per set of wings left out, in whatever order named.
+const CORPORA = new Map<string, Corpus>()
+
+/** corpusOf(without) → every sealed statement but those of the wings in `without`, and the formula rows among them */
+export function corpusOf(without: readonly string[] = []): Corpus {
+  const out = new Set(without)
+  const id = [...out].sort().join('\n')
+  const read = CORPORA.get(id)
+  if (read) return read
+  const sealed = theorems().filter((t) => !out.has(t.file))
+  const corpus: Corpus = { theorems: sealed, formulas: rowsOf(sealed) }
+  CORPORA.set(id, corpus)
+  return corpus
+}
+
 // THE ALGEBRA IS READ ONCE. Every question below needs the same walk over the 1,527 formulas, and asking it per
 // wing would be one measurement taken 114 times — which this repository prices as a crack rather than as
 // thoroughness (the captain, 2026-09-07: "Slow comes from quantum cracks").
-const ALGEBRAS = new Map<string, CorpusAlgebra>()
+const ALGEBRAS = new WeakMap<Corpus, CorpusAlgebra>()
 
-/** corpusAlgebra(without?) → the integers, the crosses and the operator alphabet the sealed formulas actually carry.
- *  A wing that STATES the census passes its own file as `without`: its statements carry integers, and counting them
+/** corpusAlgebra(without) → the integers, the crosses and the operator alphabet the sealed formulas actually carry.
+ *  A wing that STATES the census names its own file in `without`: its statements carry integers, and counting them
  *  moved the counts it states on every derivation, so it is left out of its own census (as Cyber leaves its own
- *  records out of the store it measures). Each census is read once. */
-export function corpusAlgebra(without?: string): CorpusAlgebra {
-  const read = ALGEBRAS.get(without ?? '')
+ *  records out of the store it measures). The corpus is corpusOf(without); each census is read once. */
+export function corpusAlgebra(without: readonly string[] = []): CorpusAlgebra {
+  const corpus = corpusOf(without)
+  const read = ALGEBRAS.get(corpus)
   if (read) return read
   const wingsOf = new Map<string, Set<string>>()
   const stated = new Map<string, string[]>()
   const arithmetic: BinOp[] = []
   const relation: BinOp[] = []
-  for (const row of formulas()) {
-    if (row.wing === without) continue
+  for (const row of corpus.formulas) {
     const parsed = parseFormula(row.source)
     if (!parsed.ok) continue
     for (const op of row.ops) {
@@ -377,7 +405,7 @@ export function corpusAlgebra(without?: string): CorpusAlgebra {
   // THE PROGRAMS' QUANTITIES JOIN THE FORMULAS', which is what lets a cross reach a window that has no formula form.
   // They are merged rather than appended so an integer both a formula and a program carry reports every wing carrying
   // it: the wing list is what `span` and `rarest` are computed from, and a split entry would understate both.
-  for (const { value, wings } of programQuantities(without)) {
+  for (const { value, wings } of programQuantities(corpus)) {
     const w = wingsOf.get(value) ?? new Set<string>()
     for (const wing of wings) w.add(wing)
     wingsOf.set(value, w)
@@ -392,7 +420,7 @@ export function corpusAlgebra(without?: string): CorpusAlgebra {
     relation: relation.sort(),
     ceiling: integers.length ? integers[integers.length - 1]!.value : '0',
   }
-  ALGEBRAS.set(without ?? '', algebra)
+  ALGEBRAS.set(corpus, algebra)
   return algebra
 }
 
@@ -497,7 +525,8 @@ export interface CombinatorialCensus {
  *  forced instances and the stated crosses subtracted rather than filtered out of sight. What it does NOT do is
  *  return the rows — 88 thousand of them is a download, so the rows come from `novelties` ranked, or from
  *  `crossesMissing(wing)` one wing at a time. The ledger's own numbers, not a sample of them. */
-export function quantumCombinatorics(without?: string): CombinatorialCensus {
+export function quantumCombinatorics(without: readonly string[] = []): CombinatorialCensus {
+  const corpus = corpusOf(without)
   const alg = corpusAlgebra(without)
   const forced = forcedArithmetic(alg)
   const ceiling = BigInt(alg.ceiling)
@@ -525,8 +554,8 @@ export function quantumCombinatorics(without?: string): CombinatorialCensus {
     if (spanOf(present, String(a), String(b), c) > 1) crossing++
   }
   return {
-    formulas: formulas().filter((r) => r.wing !== without).length,
-    wings: formulaAxes().wings.filter((w) => w !== without).length,
+    formulas: corpus.formulas.length,
+    wings: new Set(corpus.formulas.map((r) => r.wing)).size,
     integers: alg.integers.length,
     landing,
     forced: forcedCount,
