@@ -10641,19 +10641,19 @@ community	netatalk-doc	4.6.1-r0	Q1xptFNXtrZTvmjb0AbHU7rm+eTZw=	Open Source AFP f
 community	netatalk-openrc	4.6.1-r0	Q1bShR7QdcCpb1yc63z3XaF9DxswU=	Open Source AFP fileserver (OpenRC init scripts)		
 community	netavark	2.1.0-r1	Q10lfVvTfrpTPsVG7mM3UqES5pK5M=	Container network stack	so:libc.musl-x86_64.so.1 so:libgcc_s.so.1	
 community	netavark-doc	2.1.0-r1	Q1cDAeT6F6Jo7/s9AJMIwGFwaOY4g=	Container network stack (documentation)		
-community	netbird	0.85.0-r0	Q1ouEHVXB/3EXyN6fSbrwL1TqkfH8=	WireGuard-based overlay network and mesh VPN	openresolv /bin/sh so:libc.musl-x86_64.so.1	cmd:netbird=0.85.0-r0
-community	netbird-bash-completion	0.85.0-r0	Q1SOKCBTAvXxwaiyJXklX9JrBTdAY=	Bash completions for netbird		
-community	netbird-doc	0.85.0-r0	Q1f0nxxfgtRJY1zWUIsXB8wjA7rFI=	WireGuard-based overlay network and mesh VPN (documentation)		
-community	netbird-fish-completion	0.85.0-r0	Q1/tFhgZy8uWIsn9GIpZPKjAHjsf8=	Fish completions for netbird		
-community	netbird-mgmt	0.85.0-r0	Q1o6ANi8Wg9f8Ant8/2fGNMhirKLo=	WireGuard-based overlay network and mesh VPN	/bin/sh so:libc.musl-x86_64.so.1	cmd:netbird-mgmt=0.85.0-r0
-community	netbird-mgmt-openrc	0.85.0-r0	Q16vgQp3UWdXrrjX9GEYydkPdKuv4=	WireGuard-based overlay network and mesh VPN		
-community	netbird-openrc	0.85.0-r0	Q1LlAnpKbkhUHurY5vVZhBIs9EOtA=	WireGuard-based overlay network and mesh VPN		
-community	netbird-relay	0.85.0-r0	Q1Q/7QhRUI9gVyW6fxG4Ai8+DGKmE=	WireGuard-based overlay network and mesh VPN	/bin/sh so:libc.musl-x86_64.so.1	cmd:netbird-relay=0.85.0-r0
-community	netbird-relay-openrc	0.85.0-r0	Q1aO08e6mGgGkeb4GfdRMppCTll0A=	WireGuard-based overlay network and mesh VPN		
-community	netbird-signal	0.85.0-r0	Q1Y8cIj2rgG/CzGX2NgN8+rXWnyks=	WireGuard-based overlay network and mesh VPN	/bin/sh so:libc.musl-x86_64.so.1	cmd:netbird-signal=0.85.0-r0
-community	netbird-signal-openrc	0.85.0-r0	Q1C+M8HtBw/O80W+lHVu1t42zF2Ww=	WireGuard-based overlay network and mesh VPN		
-community	netbird-ui	0.85.0-r0	Q1pOYkdv1MbvLuYJrbKIKkYgchoCM=	Graphical user interface for NetBird	openresolv so:libX11.so.6 so:libc.musl-x86_64.so.1 so:libcairo.so.2 so:libgio-2.0.so.0 so:libglib-2.0.so.0 so:libgobject-2.0.so.0 so:libgtk-4.so.1 so:libjavascriptcoregtk-6.0.so.1 so:libsoup-3.0.so.0 so:libwebkitgtk-6.0.so.4	cmd:netbird-ui=0.85.0-r0
-community	netbird-zsh-completion	0.85.0-r0	Q1jd5Kr84wpzL66+B8FVrgNjWITDk=	Zsh completions for netbird		
+community	netbird	0.85.1-r0	Q11KmxgYSXQyE0TGSaahlJPwRGRyg=	WireGuard-based overlay network and mesh VPN	openresolv /bin/sh so:libc.musl-x86_64.so.1	cmd:netbird=0.85.1-r0
+community	netbird-bash-completion	0.85.1-r0	Q1TWrgvP+tkd4gSZTVfz6/a2YxEeE=	Bash completions for netbird		
+community	netbird-doc	0.85.1-r0	Q1tMcCWKAH58HFeRKQOiIg9X92Iz8=	WireGuard-based overlay network and mesh VPN (documentation)		
+community	netbird-fish-completion	0.85.1-r0	Q1YQTm4PQkpRqaaFz7UMBB7/Cb5MQ=	Fish completions for netbird		
+community	netbird-mgmt	0.85.1-r0	Q18CxYFbEb9DKzGIXQ+e3aVKvjytE=	WireGuard-based overlay network and mesh VPN	/bin/sh so:libc.musl-x86_64.so.1	cmd:netbird-mgmt=0.85.1-r0
+community	netbird-mgmt-openrc	0.85.1-r0	Q1K9ZAd2kmUjst3TT8t1jeJchMahs=	WireGuard-based overlay network and mesh VPN		
+community	netbird-openrc	0.85.1-r0	Q1xdIL/Pg0wbzmqWMnGa5JTE356FE=	WireGuard-based overlay network and mesh VPN		
+community	netbird-relay	0.85.1-r0	Q108eEVzBGAHMk8HhhsWk4mCk3LY8=	WireGuard-based overlay network and mesh VPN	/bin/sh so:libc.musl-x86_64.so.1	cmd:netbird-relay=0.85.1-r0
+community	netbird-relay-openrc	0.85.1-r0	Q1WcQY2SBhHuic01gohkMLMHUOZe8=	WireGuard-based overlay network and mesh VPN		
+community	netbird-signal	0.85.1-r0	Q1CF7K7azrzFvzwRXAZQotTpXsBbo=	WireGuard-based overlay network and mesh VPN	/bin/sh so:libc.musl-x86_64.so.1	cmd:netbird-signal=0.85.1-r0
+community	netbird-signal-openrc	0.85.1-r0	Q1OmPEKD+DsyML0Yu2alQlNf1Fejc=	WireGuard-based overlay network and mesh VPN		
+community	netbird-ui	0.85.1-r0	Q1aKvDda9PsJcsldPi5MpNmIvMkYU=	Graphical user interface for NetBird	openresolv so:libX11.so.6 so:libc.musl-x86_64.so.1 so:libcairo.so.2 so:libgio-2.0.so.0 so:libglib-2.0.so.0 so:libgobject-2.0.so.0 so:libgtk-4.so.1 so:libjavascriptcoregtk-6.0.so.1 so:libsoup-3.0.so.0 so:libwebkitgtk-6.0.so.4	cmd:netbird-ui=0.85.1-r0
+community	netbird-zsh-completion	0.85.1-r0	Q1Su4MWhsOINxJItpKenI2Sgp/bOQ=	Zsh completions for netbird		
 community	netcdf	4.10.1-r2	Q1wDtSTyPw3hrpoi/EQMGYJ8lx9zw=	Libraries for the Unidata network Common Data Format	so:libc.musl-x86_64.so.1 so:libcurl.so.4 so:libhdf5.so.320 so:libhdf5_hl.so.320 so:libxml2.so.2	so:libnetcdf.so.22=22
 community	netcdf-cxx4	4.3.1-r3	Q1mve+Vb79ib4mpFUSdJCQGZy9EHw=	NetCDF C++ bindings	so:libc.musl-x86_64.so.1 so:libgcc_s.so.1 so:libstdc++.so.6	so:libh5bzip2.so=0 so:libnetcdf_c++4.so.1=1.1.0
 community	netcdf-cxx4-dev	4.3.1-r3	Q1RttGXZ9fyHFGYKg/VONoGTI4aWA=	NetCDF C++ bindings (development files)	netcdf-dev netcdf-cxx4=4.3.1-r3 pc:netcdf pkgconfig	cmd:ncxx4-config=4.3.1-r3 pc:netcdf-cxx4=4.3.1

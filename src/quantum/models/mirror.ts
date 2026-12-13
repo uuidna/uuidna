@@ -2403,8 +2403,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.5-397b-a17b",
    "name": "Qwen: Qwen3.5 397B A17B",
    "contextTokens": 262144,
-   "promptPrice": "0.00000045",
-   "completionPrice": "0.000003"
+   "promptPrice": "0.0000006",
+   "completionPrice": "0.0000036"
   },
   {
    "id": "qwen/qwen3.5-9b",
@@ -2452,8 +2452,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.6-35b-a3b",
    "name": "Qwen: Qwen3.6 35B A3B",
    "contextTokens": 262144,
-   "promptPrice": "0.000000117",
-   "completionPrice": "0.000000878"
+   "promptPrice": "0.00000012",
+   "completionPrice": "0.0000009"
   },
   {
    "id": "qwen/qwen3.6-flash",
@@ -2508,8 +2508,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "qwen/qwen3.8-27b",
    "name": "Qwen: Qwen3.8 27B",
    "contextTokens": 1024000,
-   "promptPrice": "0.00000006",
-   "completionPrice": "0.00000196"
+   "promptPrice": "0.00000004",
+   "completionPrice": "0.00000135"
   },
   {
    "id": "qwen/qwen3.8-27b:batch",
@@ -3258,7 +3258,7 @@ export const MODELS_MIRROR: ModelsMirror = {
    "name": "Z.ai: GLM Flash Latest",
    "contextTokens": 1048576,
    "promptPrice": "0.0000000356",
-   "completionPrice": "0.0000000784"
+   "completionPrice": "0.000000093"
   },
   {
    "id": "~z-ai/glm-flash-latest:tee",
