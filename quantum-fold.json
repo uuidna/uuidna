@@ -2,7 +2,7 @@
   "timestamp": "2026-08-15T00:00:00Z",
   "trinities": {
     "sealed": {
-      "theorems": "de6bd8fd55c08e37",
+      "theorems": "3cb628440f3df618",
       "principles": "12966736edb2c39e",
       "monographs": "728deedc428b4c73"
     },
@@ -28,31 +28,31 @@
     }
   },
   "trinity_folds": {
-    "sealed": "c42ad3f2d2896bfcf271fee131bd3bf3",
+    "sealed": "00d5fc25ab969649d1218559debd87a2",
     "served": "f033dc804921b47a317c4fe6123e4df1",
     "proven": "65b94142221a0948f87ca3002d3d9f06",
     "record": "54a3f35738bde7db9fde0ba4ab9761c2",
     "walks": "c336492a01d0e89bc87de8516021e3d3"
   },
-  "unified_fold": "b3fc3450dd1a63ed",
-  "receipt": "7183a302aae89810",
+  "unified_fold": "f2f5eac27c951b66",
+  "receipt": "35b207cd35de06a4",
   "rosette_receipt": {
     "rays": [
       "26e998d2cd2777d6",
       "bf0a979de9af126f",
-      "b86892eead296d83",
+      "a1c55952fe8c4d09",
       "a20454282e566346",
       "63631c8fb3d6b5da",
       "a761502744407dcd",
       "ad6307f42bc7564c"
     ],
-    "concurrence": "1752091242737a4308b90841918c7687"
+    "concurrence": "1574b54e5a47935a56eb7da9a69a9b15"
   },
   "aura": {
-    "rgb": "#5a49df",
-    "hsl": "hsl(247, 70%, 58%)",
+    "rgb": "#58da69",
+    "hsl": "hsl(128, 64%, 60%)",
     "alphabet": "4c12110e5c171d38",
-    "movie": "8439bd29d274fbc9",
+    "movie": "4b589ae1176f3610",
     "lessons": "73be39e81d9834a9",
     "report": "940001b6ff9bd2fc",
     "session": "85a3937ac29bd204",
@@ -71,13 +71,13 @@
       "md-dimension-ray-4": "VACANT by recomputation — the open seat verified empty via quantumAura over the fifteen dimension names"
     },
     "dimensions": {
-      "residue": 1,
-      "ray": 4,
-      "wave": 7,
-      "hue": 247,
-      "sat": 70,
-      "light": 58,
-      "period": 20,
+      "residue": 2,
+      "ray": 1,
+      "wave": 5,
+      "hue": 128,
+      "sat": 64,
+      "light": 60,
+      "period": 14,
       "rotation": 360,
       "glow_inner": 24,
       "glow_outer": 64

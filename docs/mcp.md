@@ -1579,7 +1579,7 @@ Call `get_theorem_message` — the old name `uuidna_theorem_message` still answe
 // arguments
 {}
 // answer (excerpt)
-{"count":72407,"total":true,"failures":[],"receipt":"b6f87f02-28a1-8fa8-af70-03728cf29624","honest":"THE TOTALITY SEAL: secure messaging is a TOTAL function on…
+{"count":72407,"total":true,"failures":[],"receipt":"7710ddca-efc1-8497-ab0d-d551e35aa7b8","honest":"THE TOTALITY SEAL: secure messaging is a TOTAL function on…
 ```
 
 **Parameters**
@@ -1602,7 +1602,7 @@ Call `get_dictionary` — the old name `uuidna_dictionary` still answers · read
 // arguments
 {}
 // answer (excerpt)
-{"terms":72407,"skills":133,"principles":293,"receipt":"609c79d4-a2da-85d8-9138-4606d0010c8d","honest":"the lexicon is the ledger — every term sealed, every de…
+{"terms":72407,"skills":133,"principles":293,"receipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9","honest":"the lexicon is the ledger — every term sealed, every de…
 ```
 
 **Parameters**
@@ -2281,7 +2281,7 @@ Call `get_due_process` — the old name `uuidna_due_process` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"verifiedAll":{"theorems":72407,"verified":72407,"unverified":0,"receipt":"609c79d4-a2da-85d8-9138-4606d0010c8d"},"guarantees":[{"key":"legal_verdict_is_exact…
+{"verifiedAll":{"theorems":72407,"verified":72407,"unverified":0,"receipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9"},"guarantees":[{"key":"legal_verdict_is_exact…
 ```
 
 **Parameters**
@@ -2860,7 +2860,7 @@ Call `audit_ledger_fingerprint` — the old name `uuidna_audit_ledger_fingerprin
 // arguments
 {}
 // answer (excerpt)
-{"fingerprint":{"count":72407,"fnvReceipt":"609c79d4-a2da-85d8-9138-4606d0010c8d","sha256":"d0212ff0860aba454cd56f6edf848d6f2e65914939fbbaa8ed1a9009bd7f609a","…
+{"fingerprint":{"count":72407,"fnvReceipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9","sha256":"2b1c6717ddfb18c197ab9697417cf59290b600e2d382358f2d10fb92df06adfc","…
 ```
 
 **Parameters**
@@ -3716,7 +3716,7 @@ Call `get_fingerprint` — the old name `uuidna_fingerprint` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"count":72407,"fnvReceipt":"609c79d4-a2da-85d8-9138-4606d0010c8d","sha256":"d0212ff0860aba454cd56f6edf848d6f2e65914939fbbaa8ed1a9009bd7f609a","tamperCost":"A …
+{"count":72407,"fnvReceipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9","sha256":"2b1c6717ddfb18c197ab9697417cf59290b600e2d382358f2d10fb92df06adfc","tamperCost":"A …
 ```
 
 _No parameters._
@@ -3733,7 +3733,7 @@ Call `run_trial` — the old name `uuidna_trial` still answers · read-only · i
 // arguments
 {}
 // answer (excerpt)
-{"count":72407,"verified":72407,"unverified":0,"leanBacked":72407,"receipt":"609c79d4-a2da-85d8-9138-4606d0010c8d","verdicts":[{"key":"mul9_1_1","name":"1·1 ≡ …
+{"count":72407,"verified":72407,"unverified":0,"leanBacked":72407,"receipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9","verdicts":[{"key":"mul9_1_1","name":"1·1 ≡ …
 ```
 
 _No parameters._
@@ -4161,7 +4161,7 @@ Call `get_cost` — the old name `uuidna_cost` still answers · read-only · ide
 // arguments
 {}
 // answer (excerpt)
-{"count":72407,"formalBytes":8241839,"bytesPerTheorem":113.82654991920671,"verifyOps":72407,"produceOverVerify":113.82654991920671,"largest":{"key":"a_template…
+{"count":72407,"formalBytes":8241837,"bytesPerTheorem":113.82652229756792,"verifyOps":72407,"produceOverVerify":113.82652229756792,"largest":{"key":"a_template…
 ```
 
 _No parameters._
@@ -5435,7 +5435,7 @@ Call `decode_theorem` — the old name `uuidna_decode` still answers · read-onl
 // arguments
 {}
 // answer (excerpt)
-{"polarities":{"minus":29048,"neutral":14414,"plus":28945,"capacity":{"minus":4,"neutral":2,"plus":4},"byRay":[{"ray":0,"minus":4189,"neutral":2036,"plus":4139…
+{"polarities":{"minus":29048,"neutral":14415,"plus":28944,"capacity":{"minus":4,"neutral":2,"plus":4},"byRay":[{"ray":0,"minus":4189,"neutral":2036,"plus":4139…
 ```
 
 **Parameters**
@@ -5737,7 +5737,7 @@ Call `get_receipt` — the old name `uuidna_unify` still answers · read-only ·
 // arguments
 {}
 // answer (excerpt)
-{"handle":"15d81397","theorems":{"count":72407,"verified":72407,"receipt":"609c79d4-a2da-85d8-9138-4606d0010c8d"},"domains":{"count":133,"verdict":"VERIFIED","…
+{"handle":"2a765ef7","theorems":{"count":72407,"verified":72407,"receipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9"},"domains":{"count":133,"verdict":"VERIFIED","…
 ```
 
 _No parameters._
@@ -5758,7 +5758,7 @@ Call `get_quantum_profile` — the old name `uuidna_quantum_profile` still answe
 // arguments
 {}
 // answer (excerpt)
-{"handle":"88af8faa","identity":{"name":"uuidna","address":"fc511532-6e8a-8418-a522-a51b1d46a70c","aura":{"ray":2,"hue":34,"hsl":"hsl(34, 66%, 54%)","rgb":"#d7…
+{"handle":"c2bb5670","identity":{"name":"uuidna","address":"fc511532-6e8a-8418-a522-a51b1d46a70c","aura":{"ray":2,"hue":34,"hsl":"hsl(34, 66%, 54%)","rgb":"#d7…
 ```
 
 _No parameters._

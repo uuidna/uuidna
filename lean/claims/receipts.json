@@ -1006,8 +1006,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "691edb21-b7bf-8795-aa4b-175d33572e50",
-   "sha256": "7ba0f575942c648907b217078c7e009975ada2fa0d1dead4de28dfc021ec098e"
+   "receipt": "28557077-6590-7788-bf44-1a48a57e104d",
+   "sha256": "a339c73cc591436ed64fb3066d915c52ab51169ba18b09283d0ef289c54c0623"
   },
   {
    "wing": "Decipher",

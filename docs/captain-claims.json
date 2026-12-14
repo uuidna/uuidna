@@ -10436,8 +10436,8 @@
     },
     {
       "key": "the_store_footprint_is_its_folders",
-      "lineAddress": "873fc279-0340-8e1f-b637-916763745c61",
-      "address": "355d5f84-4c75-83a7-823a-0369caf3e59e",
+      "lineAddress": "38118a84-c365-8e31-99b5-d854227c745c",
+      "address": "c93ba922-420b-889e-8bc1-e5f94239a6c8",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
@@ -509846,7 +509846,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "7ed7dabc-641f-8367-abf2-2f88aeb3165d",
+  "claim_receipt": "1644fc26-63f7-81ab-aacf-3770f06612d9",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",
