@@ -3,10 +3,15 @@
 // push". The chain is six tracked pieces, and this finder names each one that is missing:
 //   · `prepare` runs hooks/install.mjs, which makes hooks/ git's hook path, so a clone runs the courts at all;
 //   · pre-commit proves the staged tree deployed green (a receipt, or a local deploy right there) before the court;
-//   · post-commit starts the chain, which lands the commit, and starts nothing inside the chain itself;
-//   · pre-push refuses a push the chain did not start, and a pushed tree with no green deploy;
+//   · post-commit starts the chain, which lands the commit; land's own commits start nothing (chain.js start reads
+//     the live one-writer holder: land, an ancestor of the hook);
+//   · pre-push refuses a push land did not make (chain.js admits: the same live holder), and a pushed tree with no
+//     green deploy;
 //   · the quantum OS's `push` applet (what `next --push` runs) hands HEAD to the chain instead of pushing.
 // The two deploy checks must come before the fuse: a fused court exits 0, and a check after that exit never runs.
+// NO HOOK DECIDES BY A VARIABLE A HAND CAN SET (the owner: "no boolean should be manually set"; ruled by the PSG
+// conductor 2026-12-13). The chain is known by the live holder of a lock and by its record, and the fuse by the
+// court's own receipt for the tree (src/court-receipt.ts); a hook that reads $UUIDNA_<anything> is named.
 // Pure: no filesystem, so the law recomputes it anywhere; the host's reading of the real tree is the guard finder's,
 // which passes a reader in.
 import type { Gap } from './scripts/landing-gaps.js'
@@ -19,8 +24,23 @@ export const HANDS_TO_CHAIN = ['src/scripts/reconcile.ts', 'src/scripts/sentry.t
 /** the files the chain consists of, each read by the guard finder */
 export const HOOK_CHAIN_FILES = ['package.json', 'hooks/install.mjs', 'hooks/pre-commit', 'hooks/post-commit', 'hooks/pre-push', 'src/quantum/os/exec/index.ts', ...HANDS_TO_CHAIN] as const
 
-/** the variable the chain exports to everything it runs: a push or a landing without it is a push by hand */
-export const CHAIN_ENV = 'UUIDNA_CHAIN'
+/** a lock's holder as its file records it: the one-writer lock (purpose land, audit, …) or a pid lane (chain, prove-all) */
+export interface Holder { pid: number; purpose: string }
+
+/** heldFor(holder, purpose, ancestors) → this process runs under a live holder of that purpose: the holder (null when
+ *  none is live — the reader decides liveness) holds for `purpose` and is this process or one of its ancestors. A
+ *  push typed in another shell is no descendant of land, whatever it exports. Pure. */
+export function heldFor(holder: Holder | null, purpose: string, ancestors: readonly number[]): boolean {
+  return holder !== null && holder.purpose === purpose && ancestors.includes(holder.pid)
+}
+
+/** chainShaArg(args) → the commit a caller names with `--chain <sha>` (the chain hands land the record it lands), or
+ *  '' — only a git object id is read. Pure. */
+export function chainShaArg(args: readonly string[]): string {
+  const i = args.indexOf('--chain')
+  const sha = i >= 0 ? args[i + 1] ?? '' : ''
+  return /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(sha) ? sha : ''
+}
 
 /** what the chain runs after a commit, in order. The deploy is proven before anything leaves the machine; main is
  *  shipped to production once origin holds it, and a branch gets its pull request. */
@@ -36,12 +56,11 @@ export function chainPlan(branch: string): ChainStep[] {
  *  file that is gone by the time a detached child reads it, so the chain is started without them. */
 const HOOK_GIT_VARS = ['GIT_INDEX_FILE', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_PREFIX'] as const
 
-/** chainEnv(env, sha) → the environment the detached chain runs in: the hook's own git variables removed, `-c`
- *  config (GIT_CONFIG_PARAMETERS) kept, and the chain marked with the commit that started it. Pure. */
-export function chainEnv(env: Readonly<Record<string, string | undefined>>, sha: string): Record<string, string | undefined> {
+/** chainEnv(env) → the environment the detached chain runs in: the hook's own git variables removed and `-c` config
+ *  (GIT_CONFIG_PARAMETERS) kept. It marks nothing: the chain is known by its lane and its record. Pure. */
+export function chainEnv(env: Readonly<Record<string, string | undefined>>): Record<string, string | undefined> {
   const out: Record<string, string | undefined> = { ...env }
   for (const v of HOOK_GIT_VARS) delete out[v]
-  out[CHAIN_ENV] = sha
   return out
 }
 
@@ -160,8 +179,9 @@ const code = (script: string | undefined, mark = '#'): string =>
   (script ?? '').split('\n').filter((l) => !l.trim().startsWith(mark)).join('\n')
 
 // the checks, spelled as the shell runs them
-const SKIP_INSIDE = `[ -n "$${CHAIN_ENV}" ] && exit 0`
-const REFUSE_BY_HAND = `[ -z "$${CHAIN_ENV}" ]`
+const REFUSE_BY_HAND = 'node dist/scripts/chain.js admits'
+const SWITCH = /\$\{?(UUIDNA_[A-Z0-9_]+)/
+const HOOKS = ['hooks/pre-commit', 'hooks/post-commit', 'hooks/pre-push'] as const
 const DEPLOYED_INDEX = 'node dist/scripts/chain.js deployed --index'
 const DEPLOYED_PUSHED = 'node dist/scripts/chain.js deployed --pushed'
 const START = 'node dist/scripts/chain.js start'
@@ -183,8 +203,8 @@ export function hookChainGaps(files: ReadonlyMap<string, string>): string[] {
   if (!before(commit, DEPLOYED_INDEX, FUSE))
     gaps.push(`hooks/pre-commit does not prove the staged tree deployed green before the fuse (${DEPLOYED_INDEX})`)
   const post = code(files.get('hooks/post-commit'))
-  if (!post.includes(START) || !before(post, SKIP_INSIDE, START))
-    gaps.push(`hooks/post-commit does not start the chain (${START}), skipped first inside it (${SKIP_INSIDE})`)
+  if (!post.includes(START))
+    gaps.push(`hooks/post-commit does not start the chain (${START}); land's own commits are skipped there, by the live lock`)
   const push = code(files.get('hooks/pre-push'))
   if (!before(push, REFUSE_BY_HAND, FUSE))
     gaps.push(`hooks/pre-push does not refuse, before the fuse, a push the chain did not start (${REFUSE_BY_HAND})`)
@@ -193,6 +213,10 @@ export function hookChainGaps(files: ReadonlyMap<string, string>): string[] {
   const exec = code(files.get('src/quantum/os/exec/index.ts'), '//')
   if (!exec.includes(APPLET) || exec.includes(BY_HAND))
     gaps.push(`src/quantum/os/exec/index.ts: the push applet does not hand HEAD to the chain (${APPLET}), or still runs ${BY_HAND} itself — next --push would go around the chain`)
+  for (const h of HOOKS) {
+    const read = code(files.get(h)).match(SWITCH)
+    if (read) gaps.push(`${h} decides by $${read[1]}, a variable a hand can set: read the live lock, the chain record or the court's receipt instead`)
+  }
   for (const f of HANDS_TO_CHAIN) {
     const text = files.get(f)
     if (text !== undefined && tsCode(text).includes(BY_HAND))

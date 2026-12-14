@@ -5,16 +5,17 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './scripts/api.js'
-import { CHAIN_ENV, carried, chainEnv, chainPlan, hookChainGaps, hookChainGuardGaps, landExitOf, nextCommand, pendingSteps, prCreateArgs, pushedShas, readinessArg, type StepExit } from './hook-chain.js'
+import { carried, chainEnv, chainPlan, chainShaArg, heldFor, hookChainGaps, hookChainGuardGaps, landExitOf, nextCommand, pendingSteps, prCreateArgs, pushedShas, readinessArg, type StepExit } from './hook-chain.js'
+import { courtReceiptOf, courtReceiptPath, courtTreeOf } from './court-receipt.js'
 
 const tree = (p: string): string | undefined => (existsSync(join(ROOT, p)) ? readFileSync(join(ROOT, p), 'utf8') : undefined)
 
 const whole = (): Map<string, string> => new Map([
   ['package.json', JSON.stringify({ scripts: { prepare: 'node hooks/install.mjs' } })],
   ['hooks/install.mjs', "execFileSync('git', ['config', 'core.hooksPath', 'hooks'], { stdio: 'inherit' })"],
-  ['hooks/pre-commit', 'node dist/scripts/chain.js deployed --index || exit 1\nif [ -n "$UUIDNA_OS_MCP" ]; then echo "pre-commit: fused — court"; exit 0; fi'],
-  ['hooks/post-commit', 'git lfs post-commit "$@" || exit $?\n[ -n "$UUIDNA_CHAIN" ] && exit 0\nnode dist/scripts/chain.js start'],
-  ['hooks/pre-push', 'if [ -z "$UUIDNA_CHAIN" ]; then exit 1; fi\nprintf x | node dist/scripts/chain.js deployed --pushed || exit 1\nif [ -n "$UUIDNA_OS_MCP" ]; then echo "pre-push: fused — court"; exit 0; fi'],
+  ['hooks/pre-commit', 'node dist/scripts/chain.js deployed --index || exit 1\nif node dist/scripts/chain.js courted --index; then echo "pre-commit: fused — court"; exit 0; fi'],
+  ['hooks/post-commit', 'git lfs post-commit "$@" || exit $?\nnode dist/scripts/chain.js start'],
+  ['hooks/pre-push', 'printf x | node dist/scripts/chain.js admits || exit 1\nprintf x | node dist/scripts/chain.js deployed --pushed || exit 1\nif printf x | node dist/scripts/chain.js courted --pushed; then echo "pre-push: fused — court"; exit 0; fi'],
   ['src/quantum/os/exec/index.ts', "    'gate-all': 'node dist/scripts/gate-all.js',\n    push: 'node dist/scripts/chain.js start',"],
 ])
 
@@ -81,10 +82,12 @@ test('an installer that does not point git at hooks/ is named', () => {
   assert.equal(hookChainGaps(files).length, 1)
 })
 
-test('a post-commit that starts the chain without skipping inside it is named: the chain would restart on its own commits', () => {
+test('a post-commit that skips by a variable a hand can set is named: chain.js start skips land\'s own commits by the live lock', () => {
   const files = whole()
-  files.set('hooks/post-commit', 'node dist/scripts/chain.js start')
-  assert.equal(hookChainGaps(files).length, 1)
+  files.set('hooks/post-commit', '[ -n "$UUIDNA_CHAIN" ] && exit 0\nnode dist/scripts/chain.js start')
+  const gaps = hookChainGaps(files)
+  assert.equal(gaps.length, 1)
+  assert.match(gaps[0]!, /hooks\/post-commit.*UUIDNA_CHAIN.*a hand can set/)
 })
 
 test('a pre-push that lets a push by hand through is named', () => {
@@ -92,19 +95,19 @@ test('a pre-push that lets a push by hand through is named', () => {
   files.set('hooks/pre-push', 'node dist/scripts/chain.js deployed --pushed')
   const gaps = hookChainGaps(files)
   assert.equal(gaps.length, 1)
-  assert.match(gaps[0]!, new RegExp(CHAIN_ENV))
+  assert.match(gaps[0]!, /chain\.js admits/)
 })
 
 test('a deploy check placed after the fuse is named: the fuse would exit before it runs', () => {
   const files = whole()
-  files.set('hooks/pre-push', 'if [ -z "$UUIDNA_CHAIN" ]; then exit 1; fi\nif [ -n "$UUIDNA_OS_MCP" ]; then echo "pre-push: fused — court"; exit 0; fi\nnode dist/scripts/chain.js deployed --pushed')
-  files.set('hooks/pre-commit', 'if [ -n "$UUIDNA_OS_MCP" ]; then echo "pre-commit: fused — court"; exit 0; fi\nnode dist/scripts/chain.js deployed --index')
+  files.set('hooks/pre-push', 'node dist/scripts/chain.js admits || exit 1\nif node dist/scripts/chain.js courted --pushed; then echo "pre-push: fused — court"; exit 0; fi\nnode dist/scripts/chain.js deployed --pushed')
+  files.set('hooks/pre-commit', 'if node dist/scripts/chain.js courted --index; then echo "pre-commit: fused — court"; exit 0; fi\nnode dist/scripts/chain.js deployed --index')
   assert.equal(hookChainGaps(files).length, 2)
 })
 
 test('a comment that names a check is not the check', () => {
   const files = whole()
-  files.set('hooks/pre-push', '# if [ -z "$UUIDNA_CHAIN" ]; then exit 1; fi\nnode dist/scripts/chain.js deployed --pushed')
+  files.set('hooks/pre-push', '# node dist/scripts/chain.js admits || exit 1\nnode dist/scripts/chain.js deployed --pushed')
   assert.equal(hookChainGaps(files).length, 1)
 })
 
@@ -118,18 +121,18 @@ test('chainPlan names no step for a detached HEAD: there is no branch to push', 
   assert.deepEqual(chainPlan(''), [])
 })
 
-test('chainEnv strips the index and directory a hook was handed, keeps -c config, and marks the chain', () => {
+test('chainEnv strips the index and directory a hook was handed, keeps -c config, and sets no switch', () => {
   const env = chainEnv({
     PATH: '/bin', GIT_INDEX_FILE: '/repo/.git/next-index-1.lock', GIT_DIR: '/repo/.git', GIT_WORK_TREE: '/repo',
     GIT_PREFIX: 'src/', GIT_CONFIG_PARAMETERS: "'core.hookspath'='hooks'",
-  }, 'abc123')
+  })
   assert.equal(env.GIT_INDEX_FILE, undefined)
   assert.equal(env.GIT_DIR, undefined)
   assert.equal(env.GIT_WORK_TREE, undefined)
   assert.equal(env.GIT_PREFIX, undefined)
   assert.equal(env.GIT_CONFIG_PARAMETERS, "'core.hookspath'='hooks'")
   assert.equal(env.PATH, '/bin')
-  assert.equal(env[CHAIN_ENV], 'abc123')
+  assert.deepEqual(Object.keys(env).filter((k) => k.startsWith('UUIDNA_')), [], 'the chain is known by its lane and its record, not by a variable')
 })
 
 test('pushedShas reads the commits a push sends and skips a deleted ref', () => {
@@ -209,4 +212,72 @@ test('readinessArg hands the chain next\'s readiness receipt and nothing else a 
   assert.equal(readinessArg(['x', '--readiness=$(rm -rf ~)', '--readiness=abc;ls']), '', 'a value with shell syntax is not a receipt')
   assert.equal(readinessArg(['--force', 'main']), '')
   assert.equal(readinessArg([]), '')
+})
+
+// ── NO SWITCH A HAND CAN SET (the PSG conductor's ruling, 2026-12-13, on the owner's "no boolean should be manually
+// set"): the refs git hands the hook, the chain record and the live holder of a lock replace UUIDNA_CHAIN; the court's
+// own receipt replaces the UUIDNA_OS_MCP fuse; the prove-all lane replaces UUIDNA_PROVE_ALL.
+
+test('heldFor admits a process under a live holder of that purpose, and nothing else', () => {
+  const land = { pid: 40, purpose: 'land' }
+  assert.equal(heldFor(land, 'land', [77, 60, 40, 1]), true, 'the hook runs under land')
+  assert.equal(heldFor(land, 'land', [40, 1]), true, 'land itself')
+  assert.equal(heldFor(land, 'land', [77, 60, 1]), false, 'a push typed in another shell')
+  assert.equal(heldFor(land, 'audit', [77, 40, 1]), false, 'held, but for another purpose')
+  assert.equal(heldFor(null, 'land', [77, 40, 1]), false, 'no live holder: a reader returns null for a dead one')
+})
+
+test('chainShaArg reads the one commit a caller names with --chain, and nothing a shell could carry', () => {
+  const sha = 'c'.repeat(40)
+  assert.equal(chainShaArg(['--chain', sha]), sha)
+  assert.equal(chainShaArg(['--no-wait', '--chain', sha]), sha)
+  assert.equal(chainShaArg(['--chain', 'HEAD; rm -rf /']), '')
+  assert.equal(chainShaArg(['--chain']), '')
+  assert.equal(chainShaArg([]), '')
+})
+
+test('a court receipt fuses a hook only for the tree and the mode it judged', () => {
+  const t = 'a'.repeat(40)
+  const text = JSON.stringify({ tree: t, mode: 'publish', receipt: '0b593ef1-900e-4367-9f6e-1b85a6d68d93', at: '2026-12-13T00:00:00.000Z' })
+  assert.equal(courtReceiptOf(text, t, 'publish')?.receipt, '0b593ef1-900e-4367-9f6e-1b85a6d68d93')
+  assert.equal(courtReceiptOf(text, 'b'.repeat(40), 'publish'), null, 'another tree')
+  assert.equal(courtReceiptOf(text, t, 'daily'), null, 'the publish court does not run the daily QA playbook')
+  assert.equal(courtReceiptOf(JSON.stringify({ tree: t, mode: 'daily', receipt: '' }), t, 'daily'), null, 'a court with no receipt fuses nothing')
+  assert.equal(courtReceiptOf('{', t, 'daily'), null)
+  assert.match(courtReceiptPath('/r', t).replace(/\\/g, '/'), /\/r\/\.uuidna\/court\/a{40}\.json$/)
+})
+
+test('a court files its receipt only under a tree it judged: the working tree must be that tree', () => {
+  // the court judges this directory (dist and the files it was built from), so its verdict is a tree's only when the
+  // directory holds exactly that tree: found 2026-12-13, when a test's daily court filed a receipt for the index tree
+  // over a directory with open edits
+  const t = { index: 'a'.repeat(40), head: 'b'.repeat(40) }
+  assert.equal(courtTreeOf('daily', { ...t, worktreeIsIndex: true, indexIsHead: false }), t.index, 'the staged tree, as pre-commit commits it')
+  assert.equal(courtTreeOf('daily', { ...t, worktreeIsIndex: false, indexIsHead: true }), '', 'open edits were judged, not the staged tree')
+  assert.equal(courtTreeOf('publish', { ...t, worktreeIsIndex: true, indexIsHead: true }), t.head, 'HEAD\'s tree, as a push sends it')
+  assert.equal(courtTreeOf('publish', { ...t, worktreeIsIndex: true, indexIsHead: false }), '', 'staged work beside HEAD was judged')
+  assert.equal(courtTreeOf('publish', { ...t, worktreeIsIndex: false, indexIsHead: true }), '', 'open edits beside HEAD were judged')
+})
+
+test('a hook that decides by a variable a hand can set is named, whatever the variable', () => {
+  for (const [hook, line] of [
+    ['hooks/pre-commit', 'if [ -n "$UUIDNA_OS_MCP" ]; then exit 0; fi'],
+    ['hooks/pre-push', '[ -n "${UUIDNA_PROVE_ALL}" ] && exit 0'],
+  ] as const) {
+    const files = whole()
+    files.set(hook, files.get(hook)! + '\n' + line)
+    const gaps = hookChainGaps(files)
+    assert.equal(gaps.length, 1, hook)
+    assert.match(gaps[0]!, new RegExp(`${hook}.*a hand can set`))
+  }
+})
+
+test('the committed hooks, chain, land, court and lean chain read no switch a hand can set', () => {
+  const switches = /\$\{?UUIDNA_(?:CHAIN|OS_MCP|PROVE_ALL)\b|process\.env(?:\.|\[['"])UUIDNA_(?:CHAIN|OS_MCP|PROVE_ALL)|process\.env\[(?:CHAIN_ENV|PROVE_ALL)\]|export UUIDNA_OS_MCP/
+  const files = ['hooks/pre-commit', 'hooks/post-commit', 'hooks/pre-push', 'src/scripts/chain.ts', 'src/scripts/land.ts',
+    'src/quantum/os/court/index.ts', 'src/quantum/os/browser/court/index.ts', 'src/scripts/prove-all.ts', 'src/scripts/lean-all.ts',
+    'src/scripts/lean-axioms.ts', 'src/scripts/lean-gen.ts', 'src/scripts/lean-installs.ts', 'src/scripts/lean-models.ts', 'src/scripts/green.ts']
+  const read = files.flatMap((f) => (tree(f) ?? '').split('\n').map((l, i) => ({ at: `${f}:${i + 1}`, l })))
+    .filter(({ l }) => !/^\s*(#|\/\/|\*|\/\*)/.test(l) && switches.test(l))
+  assert.deepEqual(read.map((r) => r.at), [])
 })

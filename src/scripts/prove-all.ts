@@ -25,37 +25,35 @@
 // lines would have made it inject the variable too — and that is uuidna absorbing the cost of the offence, which
 // widens the gap between the two chains rather than closing it. The gap IS the finding.
 //
-// So the decision moves out of the shell and into the program. The flag is consumed six times as
-// process.env.UUIDNA_PROVE_ALL, three layers below the chain (lean-all, lean-axioms, lean-gen, lean-installs,
-// lean-models), so it must reach a whole subtree — an environment, not an argument. This builds that environment
-// explicitly and hands it to a child spawned through the host's own shell. Every host reaches the same state,
-// and no manifest line depends on which interpreter npm chose.
+// So the decision moves out of the shell and into the program, and then out of the environment too (the owner: "no
+// boolean should be manually set"; ruled by the PSG conductor 2026-12-13). The flag was UUIDNA_PROVE_ALL, read six
+// times three layers down, and any shell could export it. Now the runner takes a lane (.uuidna/prove-all.pid,
+// src/scripts/lane.ts) for the length of the lean chain, and a consumer is forced exactly when that lane's live holder
+// is one of its ancestors (provingAll). No variable is set, so none can be set by hand; to force a re-prove, run this.
 import { spawnSync } from 'node:child_process'
+import { relative } from 'node:path'
 import { ROOT } from './api.js'
 import { shellOrExit } from '../os/host/index.js'
+import { PROVE_ALL_LANE, freeLane, laneHolder, takeLane } from './lane.js'
 
-/** THE FLAG THIS RUNNER EXISTS TO SET. One declaration, so the test asserts the same name the consumers read. */
-export const PROVE_ALL = 'UUIDNA_PROVE_ALL'
-
-/** The environment the lean chain is proved under — PURE, so the law is testable without spawning anything.
- *
- *  This is what the release gate's proof-forcing actually IS, now that it is not a prefix in a string: a base
- *  environment plus one variable. proof-cache.test.ts asserts THIS rather than a shell form, so the law survives
- *  a host that spells environments differently. */
-export const proveAllEnv = (base: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv =>
-  ({ ...base, [PROVE_ALL]: '1' })
+/** the lane this runner holds while the lean chain runs; the consumers read its holder, never a variable */
+export { PROVE_ALL_LANE }
 
 /** the chain this forces — npm's own `lean` script, unchanged and undivided. It is spawned rather than inlined
- *  so there is exactly ONE definition of what proving the ledger means; a second copy carrying the flag would be
+ *  so there is exactly ONE definition of what proving the ledger means; a second copy carrying the force would be
  *  the duplication `one-receipt dry` refuses, and would drift the day the lean chain grows a step. */
 export const PROVED_CHAIN = 'npm run lean'
 
 if (process.argv[1]?.endsWith('prove-all.js')) {
   const shell = shellOrExit('prove-all')
-  console.log(`prove-all — forcing ${PROVE_ALL}=1 for: ${PROVED_CHAIN}`)
-  const r = spawnSync(shell.file, shell.argv(PROVED_CHAIN), {
-    cwd: ROOT, env: shell.env(proveAllEnv()), stdio: 'inherit',
-  })
+  if (!takeLane(PROVE_ALL_LANE)) {
+    console.error(`✗ prove-all — pid ${laneHolder(PROVE_ALL_LANE)} is re-proving the ledger now; one forced re-prove at a time`)
+    process.exit(1)
+  }
+  console.log(`prove-all — every kernel spawn under pid ${process.pid} is forced (${relative(ROOT, PROVE_ALL_LANE)}): ${PROVED_CHAIN}`)
+  let r: ReturnType<typeof spawnSync>
+  try { r = spawnSync(shell.file, shell.argv(PROVED_CHAIN), { cwd: ROOT, env: shell.env(process.env), stdio: 'inherit' }) }
+  finally { freeLane(PROVE_ALL_LANE) }
   // THREE OUTCOMES, the same distinction the arc receipt and the shell throwers now carry: `status` is null when
   // the command never STARTED, and reporting that as a failed proof would send a reader hunting a kernel error
   // that never happened. The release gate must not proceed on either, but it must SAY which.
@@ -65,8 +63,8 @@ if (process.argv[1]?.endsWith('prove-all.js')) {
     process.exit(1)
   }
   if (r.status !== 0) {
-    console.error(`✗ prove-all — the lean chain exited ${r.status} with ${PROVE_ALL}=1: the ledger did not re-prove from the kernel`)
+    console.error(`✗ prove-all — the lean chain exited ${r.status} with every spawn forced: the ledger did not re-prove from the kernel`)
     process.exit(r.status)
   }
-  console.log(`✓ prove-all — the ledger re-proved from the kernel with ${PROVE_ALL}=1, every spawn forced`)
+  console.log('✓ prove-all — the ledger re-proved from the kernel, every spawn forced')
 }

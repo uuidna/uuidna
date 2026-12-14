@@ -1,11 +1,12 @@
-// browser/court — run uuidnaOS court on the hosted MCP wire (same door as hooks; fuse export for git).
+// browser/court — run uuidnaOS court on the hosted MCP wire (same door as hooks). It printed `export UUIDNA_OS_MCP=…`
+// for a human to paste, which skipped this machine's hooks on the word of a court that judged the hosted tree. The
+// hooks now fuse only on a court receipt filed for their own tree (src/court-receipt.ts), so a hosted court fuses nothing.
 import { advantageCall, resultText, toolsCall, hostedMcpUrl } from '../../../advantage/mcp/wire/index.js'
 import { handleOf } from '../../../../handle.js'
 
 export interface McpCourtResult {
   ok: boolean
   receipt: string | null
-  fuseExport: string | null
   detail: string
 }
 
@@ -21,8 +22,7 @@ export async function runCourtViaMcp(mode: 'daily' | 'publish' = 'daily'): Promi
   const text = Array.isArray(p.output) ? p.output.join('\n') : resultText({ result: { content: [{ type: 'text', text: JSON.stringify(raw) }] } })
   const ok = p.ok === true
   const receipt = typeof p.receipt === 'string' ? p.receipt : null
-  const fuseExport = ok && receipt && mode === 'daily' ? `export UUIDNA_OS_MCP=${handleOf(receipt)}` : null
-  return { ok, receipt, fuseExport, detail: text }
+  return { ok, receipt, detail: text }
 }
 
 /** formatCourtFuseHint — one line for the terminal after court green. */
@@ -31,7 +31,7 @@ export function formatCourtFuseHint(r: McpCourtResult): string {
   const tag = r.receipt ? handleOf(r.receipt) : 'green'
   return [
     `✓ court green · receipt \`${tag}\``,
-    r.fuseExport ? `fuse git hooks: ${r.fuseExport}` : 'publish court — hooks still run their own pass',
+    'a hosted court judged the hosted tree: the git hooks sit their own court here, fused only by a receipt for this tree',
   ].join('\n')
 }
 

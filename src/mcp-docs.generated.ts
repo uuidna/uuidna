@@ -18464,6 +18464,9 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
     "fold": {
      "type": "string"
     },
+    "declared": {
+     "type": "null"
+    },
     "reason": {
      "type": "string"
     },

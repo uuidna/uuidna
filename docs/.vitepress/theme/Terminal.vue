@@ -36,8 +36,7 @@ const execLine = async (line: string) => {
   if (Array.isArray(p.output) && p.output.length) await print(p.output.join('\n'))
   else await print(resultText({ result: { content: [{ type: 'text', text: JSON.stringify(raw, null, 2) }] } }))
   if (line.trim().startsWith('court') && p.ok === true) {
-    const tag = typeof p.receipt === 'string' ? p.receipt.slice(0, 8) : 'green'
-    await print(formatCourtFuseHint({ ok: true, receipt: p.receipt ?? null, fuseExport: `export UUIDNA_OS_MCP=${tag}`, detail: '' }))
+    await print(formatCourtFuseHint({ ok: true, receipt: p.receipt ?? null, detail: '' }))
   }
 }
 

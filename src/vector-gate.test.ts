@@ -371,7 +371,7 @@ test('both hooks run vector-gate and claim-gate, refusing on red, before the dep
     for (const gate of ['node dist/scripts/vector-gate.js ||', 'node dist/scripts/claim-gate.js ||']) {
       assert.ok(at(gate) >= 0, `${hook} does not run ${gate}`)
       assert.ok(at(gate) < at(deploy), `${hook} runs ${gate} after the deploy check`)
-      assert.ok(at(gate) < at('UUIDNA_OS_MCP'), `${hook} runs ${gate} after the fuse`)
+      assert.ok(at(gate) < at('fused —'), `${hook} runs ${gate} after the fuse`)
     }
   }
 })

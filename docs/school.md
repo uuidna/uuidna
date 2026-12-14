@@ -1502,8 +1502,8 @@ spends to learn what the tree already knows. Each row prices one opening questio
 | --- | ---: | ---: | ---: | --- |
 | how many theorems are sealed? | 6,138,334 | 6 | 1,023,055× | `theorems().length` |
 | what does the tree hold right now? | 6,166,068 | 225 | 27,404× | `npm run state` |
-| which Alpine domains are ported? | 1,742,962 | 350 | 4,979× | `portsCensus()` |
-| is the tree green to release? | 1,226,538 | 65 | 18,869× | `leads-gate + gate-receipt --verify` |
+| which Alpine domains are ported? | 1,742,959 | 350 | 4,979× | `portsCensus()` |
+| is the tree green to release? | 1,226,583 | 65 | 18,870× | `leads-gate + gate-receipt --verify` |
 
 Median ratio **27,404×**. Tokens are estimated at four bytes each — an approximation, and
 applied identically to both sides, so the RATIO survives it even where the absolute figure would not.
@@ -1518,7 +1518,7 @@ fetched only if someone actually wants it.
 
 | The message is about | Payload (bytes) | Address (bytes) | Not sent |
 | --- | ---: | ---: | ---: |
-| the whole Alpine catalogue | 6,971,851 | 16 | 435,740× |
+| the whole Alpine catalogue | 6,971,837 | 16 | 435,739× |
 | the sealed ledger | 24,553,338 | 16 | 1,534,583× |
 | the leads record | 98,670 | 16 | 6,166× |
 
@@ -1589,7 +1589,7 @@ one that does not hold is shown here as not holding, never left out. Only a Lean
   <br><small>enforced by: leads-conservation leadsMissingFrom + the leads guard finder (leads-conserved) + leads-gate --settle (a settled lead moves, the count never drops) — a lead that moves between lists is conserved, one that vanishes is named, and an unreadable record names every lead at HEAD; whether a passage blocks the Lean stream (leads → kernel → ledger → seals) is a judgement no function decides, so the law recomputes its checkable half: nothing leaves the record unseen</small>
 - **holds** · A push comes from the hook chain after a green local deploy, never by hand: pre-commit deploys the staged tree, post-commit starts the chain, the chain lands the branch by SHA, the push applet (next --push) hands HEAD to the chain, and pre-push refuses a push from outside the chain or of a tree with no green deploy receipt.
   <br><small>said: the captain, 2026-12-08: "push comes after deploy via hook and not manually" · "always deploy green before commit and push. always!!!"</small>
-  <br><small>enforced by: hook-chain hookChainGaps + its guard finder (hook-chain) + the deploy receipts keyed by git tree id (deploy-receipt, scripts/chain.ts) — a whole chain reads clean; an empty tree names all seven pieces, and a pre-push that lets a hand through, a post-commit that would restart on its own commits, or a push applet that pushes by itself is named; the plan deploys before it lands on main and on a branch, and a detached HEAD plans nothing; the tree's own hooks are read by the guard finder on the host</small>
+  <br><small>enforced by: hook-chain hookChainGaps + its guard finder (hook-chain) + the deploy receipts keyed by git tree id (deploy-receipt, scripts/chain.ts) — a whole chain reads clean; an empty tree names all seven pieces, and a pre-push that lets a hand through, a hook that decides by a variable a hand can set, or a push applet that pushes by itself is named; the plan deploys before it lands on main and on a branch, and a detached HEAD plans nothing; the tree's own hooks are read by the guard finder on the host</small>
 - **holds** · Every exit of the push chain passes its metadata to the next command: each step writes what it established to the chain record, the next step reads it instead of asking git again, open-pr and ship act on the commit land pushed and never on HEAD, and every exit, green or red, names the exact next command.
   <br><small>said: the captain, 2026-12-08: "continue autonomously fixing every exit to pass metadata to next command"</small>
   <br><small>enforced by: exit-record exitRecordOf (one record per exit, its verdict agreeing with its code; the host half scripts/exit-out recordExit) + hook-chain StepExit · carried · pendingSteps · nextCommand · landExitOf + the record .uuidna/chain/&amp;lt;sha&amp;gt;.json rewritten at every exit (scripts/chain.ts) — a red step is resumed from itself with what the green steps before it established, a red exit hands nothing on, the next command is named at every exit, and a green land that does not name the commit and tree it pushed is no record; the records the host writes under .uuidna/chain are read by the chain itself, not recomputed here</small>

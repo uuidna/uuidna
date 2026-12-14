@@ -58,5 +58,5 @@ for (const key of lonely) {
   connected++
   console.log(`  ${write ? 'CONNECT' : 'would '} ${key} — root ${root}, in ${t.file}`)
 }
-if (!write) console.log('\n(dry run — pass --write to apply, then re-emit with UUIDNA_PROVE_ALL=1)')
+if (!write) console.log('\n(dry run — pass --write to apply, then re-emit with node dist/scripts/prove-all.js)')
 console.log(`\n✓ connect-lonely — ${connected} connectable, ${read} need a reader`)

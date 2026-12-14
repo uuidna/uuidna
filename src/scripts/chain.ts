@@ -4,7 +4,7 @@
 //
 // chain — THE PUSH, STARTED BY THE COMMIT (the captain, 2026-12-08: "push comes after deploy via hook and not
 // manually", beside "always deploy green before commit and push"; issue #22). post-commit runs `chain start`, which
-// detaches `chain run` with UUIDNA_CHAIN set and returns at once, so a commit never waits on a push. The run proves
+// records the commit and detaches `chain run` for it, returning at once, so a commit never waits on a push. The run proves
 // HEAD's tree deployed green (the receipt pre-commit left, or a local deploy now), runs land (heal, certify, push the
 // branch by SHA, read the remote back), and then a branch gets its pull request and main gets the production ship,
 // which deploy-run allows once origin holds the commit. A commit made while the chain runs is landed by the same chain.
@@ -18,25 +18,29 @@
 //   chain start [--readiness=<receipt>]  post-commit and the push applet: detach the run; log .uuidna/chain/<sha>.log,
 //                               record <sha>.json (next's readiness receipt goes into the record)
 //   chain resume <sha>          detach the run again from the first step of <sha>'s record that is not green
-//   chain run [--resume <sha>]  the chain itself (only inside UUIDNA_CHAIN)
+//   chain run [--resume <sha>]  the chain itself, for a commit `chain start` recorded
+//   chain admits                pre-push: the push is land's (the live one-writer holder, purpose land, above it)
+//   chain courted --index       pre-commit's fuse: the daily court's receipt covers the staged tree
+//   chain courted --pushed      pre-push's fuse: the publish court's receipt covers every pushed tree
 //   chain deployed --index      pre-commit: the staged tree holds a green deploy receipt, deployed here if not
 //   chain deployed --tree <id>  the same for one tree (land, before its push)
 //   chain deployed --pushed     pre-push: the tip tree of every pushed ref holds a green receipt (git's ref lines on stdin)
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
-import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, symlinkSync, writeFileSync, writeSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { prBaseOf } from '../pr-base.js'
+import { courtReceiptOf, courtReceiptPath, type CourtMode } from '../court-receipt.js'
+import { CHAIN_LANE, chainRecordPath, freeLane, laneHolder, readChainRecord, takeLane, underWriter } from './lane.js'
 import { join, relative } from 'node:path'
 import { ROOT } from './api.js'
 import { deployReceiptPath, isTreeId, readDeployReceipt, type DeployReceipt } from '../deploy-receipt.js'
 import { EXIT_OUT } from '../exit-record.js'
 import {
-  CHAIN_ENV, carried, chainEnv, chainPlan, landExitOf, nextCommand, pendingSteps, prCreateArgs, pushedShas, readinessArg,
+  carried, chainEnv, chainPlan, chainShaArg, landExitOf, nextCommand, pendingSteps, prCreateArgs, pushedShas, readinessArg,
   type ChainRecord, type ChainStep, type StepExit,
 } from '../hook-chain.js'
 
 const CHAIN_DIR = join(ROOT, '.uuidna', 'chain')
-const PID = join(CHAIN_DIR, 'pid')
 const ROUNDS = 3   // bounded: a commit made while the chain runs is landed by it, and nothing loops without end
 const SCRIPT = join(ROOT, 'dist', 'scripts', 'chain.js')
 
@@ -55,7 +59,7 @@ const npmOut = (script: string, cwd: string): { status: number; out: string } =>
 }
 
 // ── THE RECORD, REWRITTEN AT EVERY EXIT ──────────────────────────────────────────────────────────────────────────
-const recordPath = (sha: string): string => join(CHAIN_DIR, `${sha}.json`)
+const recordPath = chainRecordPath
 const logPath = (sha: string): string => join(CHAIN_DIR, `${sha}.log`)
 
 function writeRecord(r: Omit<ChainRecord, 'next'>): ChainRecord {
@@ -65,14 +69,7 @@ function writeRecord(r: Omit<ChainRecord, 'next'>): ChainRecord {
   return rec
 }
 
-function readRecord(sha: string): Omit<ChainRecord, 'next'> | null {
-  if (!isTreeId(sha) || !existsSync(recordPath(sha))) return null   // a commit id has a tree id's shape
-  try {
-    const r = JSON.parse(readFileSync(recordPath(sha), 'utf8')) as ChainRecord
-    if (r.sha !== sha || typeof r.branch !== 'string' || !Array.isArray(r.plan) || !Array.isArray(r.exits)) return null
-    return { sha: r.sha, branch: r.branch, plan: r.plan, exits: r.exits, log: r.log, ...(r.readiness ? { readiness: r.readiness } : {}) }
-  } catch { return null }
-}
+const readRecord = readChainRecord
 
 // ── THE LOCAL DEPLOY, READ BY ITS RECEIPT ────────────────────────────────────────────────────────────────────────
 // A deploy that does not know --local would take the flag for noise and run the real one, so the capability is read
@@ -99,19 +96,9 @@ function deployed(tree: string, deploy: boolean): DeployReceipt | null {
   return null
 }
 
-// ── ONE CHAIN AT A TIME ──────────────────────────────────────────────────────────────────────────────────────────
-const alive = (pid: number): boolean => { try { process.kill(pid, 0); return true } catch { return false } }
-function holder(): number | null {
-  if (!existsSync(PID)) return null
-  const pid = Number(readFileSync(PID, 'utf8').trim())
-  return Number.isInteger(pid) && pid > 0 && alive(pid) ? pid : null
-}
-function takeLock(): boolean {
-  mkdirSync(CHAIN_DIR, { recursive: true })
-  if (holder() !== null) return false
-  rmSync(PID, { force: true })   // a dead holder's lock
-  try { const fd = openSync(PID, 'wx'); writeSync(fd, String(process.pid)); closeSync(fd); return true } catch { return false }
-}
+// ── ONE CHAIN AT A TIME (src/scripts/lane.ts: a pid file, read by liveness) ──────────────────────────────────────
+const holder = (): number | null => laneHolder(CHAIN_LANE)
+const takeLock = (): boolean => takeLane(CHAIN_LANE)
 
 /** detach(sha, resume, readiness) → the chain runs on without the shell that started it; its output goes to <sha>.log,
  *  and a readiness receipt handed by next rides as an argument into the record, never as an ambient variable */
@@ -119,20 +106,23 @@ function detach(sha: string, resume: boolean, readiness = ''): number | undefine
   mkdirSync(CHAIN_DIR, { recursive: true })
   const out = openSync(logPath(sha), 'a')
   const args = [SCRIPT, 'run', ...(resume ? ['--resume', sha] : []), ...(readiness ? [readiness.trim()] : [])]
-  const child = spawn(process.execPath, args, { cwd: ROOT, detached: true, stdio: ['ignore', out, out], env: chainEnv(process.env, sha) })
+  const child = spawn(process.execPath, args, { cwd: ROOT, detached: true, stdio: ['ignore', out, out], env: chainEnv(process.env) })
   child.unref()
   return child.pid
 }
 
-/** start() → post-commit (and the push applet): detach the chain for HEAD and return. Inside the chain, its own
- *  commits start nothing. */
+/** start() → post-commit (and the push applet): record HEAD and detach the chain for it. Land's own commits (its
+ *  drain and its receipt) start nothing: land holds the one-writer lock and is an ancestor of this hook. */
 function start(args: readonly string[]): void {
-  if (process.env[CHAIN_ENV]) return
   const sha = git('rev-parse', 'HEAD')
+  if (underWriter('land')) { console.log(`post-commit: ${sha.slice(0, 8)} is land's own commit; the landing that made it carries it`); return }
   const running = holder()
   if (running !== null) { console.log(`post-commit: a chain is running (pid ${running}); it lands HEAD ${sha.slice(0, 8)} before it ends`); return }
-  const pid = detach(sha, false, readinessArg(args))
   const plan = chainPlan(git('rev-parse', '--abbrev-ref', 'HEAD'))
+  const readiness = readinessArg(args).trim().slice('--readiness='.length)
+  // the run is for a commit start recorded: the record, not a variable, is what lets `chain run` begin
+  if (!readRecord(sha)) writeRecord({ sha, branch: git('rev-parse', '--abbrev-ref', 'HEAD'), plan, exits: [], log: relative(ROOT, logPath(sha)), ...(readiness ? { readiness } : {}) })
+  const pid = detach(sha, false, readinessArg(args))
   console.log(`post-commit: the chain started for ${sha.slice(0, 8)} (pid ${pid}): ${plan.join(' → ') || 'nothing (detached HEAD)'}`)
   console.log(`  log ${relative(ROOT, logPath(sha))} · record ${relative(ROOT, recordPath(sha))} (every exit writes the next command there)`)
 }
@@ -165,9 +155,10 @@ function landStep(sha: string, input: ReturnType<typeof carried>): StepExit {
   const out = join(CHAIN_DIR, `${sha}.land.json`)
   rmSync(out, { force: true })
   const env: NodeJS.ProcessEnv = { ...process.env, [EXIT_OUT]: out }
-  if (input.tree) env.UUIDNA_CHAIN_TREE = input.tree
-  if (input.receipt) env.UUIDNA_CHAIN_RECEIPT = input.receipt
-  const status = npm('land', ROOT, env)
+  // land reads the tree and receipt the deploy proved from this commit's record, named as an argument
+  if (!chainShaArg(['--chain', sha])) return { step: 'land', ok: false, at: now(), why: `${sha} is not a commit id` }
+  if (!input.tree) return { step: 'land', ok: false, at: now(), why: 'the deploy handed on no tree, so land has nothing proven to push' }
+  const status = npm(`land -- --chain ${sha}`, ROOT, env)
   const le = existsSync(out) ? landExitOf(readFileSync(out, 'utf8')) : null
   if (!le) return { step: 'land', ok: false, at: now(), why: `land left no exit record at ${relative(ROOT, out)} (exit ${status})` }
   if (status !== 0 || !le.ok) return { step: 'land', ok: false, at: now(), ...(le.tree ? { tree: le.tree } : {}), why: `land stopped at ${le.stage} (exit ${status})` }
@@ -245,15 +236,16 @@ function step(s: ChainStep, rec: Omit<ChainRecord, 'next'>): StepExit {
 /** run(resumeSha) → the chain: every pending step of the plan, in order, each handed what the steps before it
  *  established; again for HEAD if HEAD moved past what the round landed */
 function run(resumeSha?: string, readiness?: string): void {
-  if (!process.env[CHAIN_ENV]) { console.error('✗ chain run — runs only inside the chain that post-commit starts\n  next: node dist/scripts/chain.js start'); process.exit(1) }
+  const first = resumeSha ?? git('rev-parse', 'HEAD')
+  if (!readRecord(first)) {
+    console.error(`✗ chain run — no chain record for ${first.slice(0, 8)}: the chain runs for a commit \`chain start\` recorded\n  next: node dist/scripts/chain.js start`)
+    process.exit(1)
+  }
   if (!takeLock()) { console.log(`chain — another chain holds the lane (pid ${holder()}); it lands HEAD before it ends`); return }
   let ok = true
   try {
-    let rec: Omit<ChainRecord, 'next'> | null = null
-    if (resumeSha) {
-      rec = readRecord(resumeSha)
-      if (!rec) { console.error(`✗ chain — no chain record for ${resumeSha} to resume`); ok = false }
-    }
+    let rec: Omit<ChainRecord, 'next'> | null = readRecord(first)
+    if (!rec) { console.error(`✗ chain — no chain record for ${first} to run`); ok = false }
     for (let round = 1; ok && round <= ROUNDS; round++) {
       if (!rec) {
         const sha = git('rev-parse', 'HEAD')
@@ -287,13 +279,38 @@ function run(resumeSha?: string, readiness?: string): void {
       rec = null
     }
   } finally {
-    if (holder() === process.pid) rmSync(PID, { force: true })
+    freeLane(CHAIN_LANE)
   }
   process.exit(ok ? 0 : 1)
 }
 
+/** courtHeld(tree, mode) → the court of that mode left a green receipt for exactly that tree (src/court-receipt.ts) */
+function courtHeld(tree: string, mode: CourtMode): boolean {
+  const path = courtReceiptPath(ROOT, tree)
+  const r = existsSync(path) ? courtReceiptOf(readFileSync(path, 'utf8'), tree, mode) : null
+  if (r) console.log(`chain · courted — the ${mode} court's receipt ${r.receipt.slice(0, 8)}… covers tree ${tree.slice(0, 12)} (${relative(ROOT, path)})`)
+  return r !== null
+}
+
 const [cmd, ...rest] = process.argv.slice(2)
 if (cmd === 'start') start(rest)
+else if (cmd === 'admits') {
+  // git hands pre-push the refs it sends; read them so the pipe closes, and name them in a refusal
+  const shas = pushedShas(readFileSync(0, 'utf8'))
+  if (underWriter('land')) process.exit(0)
+  console.error(`✗ pre-push: ${shas.length} commit(s) pushed from outside the chain: no live land holds the one-writer lock above this push.`)
+  console.error('  A push comes from the hook chain after a green deploy, never by hand (the captain, 2026-12-08: "push comes after deploy via hook and not manually").')
+  console.error('  next: node dist/scripts/chain.js start   # what post-commit runs: deploy → land → pull request')
+  process.exit(1)
+} else if (cmd === 'courted') {
+  if (rest[0] === '--index') process.exit(courtHeld(git('write-tree'), 'daily') ? 0 : 1)
+  if (rest[0] === '--pushed') {
+    const trees = pushedShas(readFileSync(0, 'utf8')).map((sha) => git('rev-parse', `${sha}^{tree}`))
+    process.exit(trees.length > 0 && trees.every((t) => courtHeld(t, 'publish')) ? 0 : 1)
+  }
+  console.error('chain courted --index | --pushed')
+  process.exit(2)
+}
 else if (cmd === 'resume') resume(rest[0] ?? '')
 else if (cmd === 'run') run(rest[0] === '--resume' ? rest[1] : undefined, readinessArg(rest).trim().slice('--readiness='.length) || undefined)
 else if (cmd === 'deployed') {
@@ -315,6 +332,6 @@ else if (cmd === 'deployed') {
   console.error('chain deployed --index | --tree <tree id> | --pushed')
   process.exit(2)
 } else {
-  console.error('chain start | resume <sha> | run [--resume <sha>] | deployed --index | --tree <tree id> | --pushed')
+  console.error('chain start | resume <sha> | run [--resume <sha>] | admits | courted --index | --pushed | deployed --index | --tree <tree id> | --pushed')
   process.exit(2)
 }

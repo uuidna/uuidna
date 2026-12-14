@@ -9,7 +9,7 @@
     "served": {
       "packages": "068aa5b6c7f3b962",
       "exports": "8ff8e334497362de",
-      "mcp": "ba4f6c4590c73e72"
+      "mcp": "6fa9b22cae0b4bb1"
     },
     "proven": {
       "tests": "c9527d4896a07019",
@@ -29,13 +29,13 @@
   },
   "trinity_folds": {
     "sealed": "b59151516b59d6a4e7bd94333c8a4cce",
-    "served": "2b2c04536d5130c43e564d1356d8cc56",
+    "served": "f033dc804921b47a317c4fe6123e4df1",
     "proven": "65b94142221a0948f87ca3002d3d9f06",
     "record": "54a3f35738bde7db9fde0ba4ab9761c2",
     "walks": "c336492a01d0e89bc87de8516021e3d3"
   },
-  "unified_fold": "e16362582d6d3e4e",
-  "receipt": "4cbe875def6236c6",
+  "unified_fold": "e5db63242c108de4",
+  "receipt": "6ea2f98b33e93093",
   "rosette_receipt": {
     "rays": [
       "26e998d2cd2777d6",
@@ -44,13 +44,13 @@
       "a20454282e566346",
       "63631c8fb3d6b5da",
       "a761502744407dcd",
-      "d30b9876b16ab69e"
+      "ad6307f42bc7564c"
     ],
-    "concurrence": "6c6db59ebe324c5e115e07dca5df8eeb"
+    "concurrence": "502b41502ac84ce00aaa6b30f9146e45"
   },
   "aura": {
-    "rgb": "#de5487",
-    "hsl": "hsl(338, 68%, 60%)",
+    "rgb": "#4bb6dd",
+    "hsl": "hsl(196, 68%, 58%)",
     "alphabet": "4c12110e5c171d38",
     "movie": "f3acbe207ad51d7c",
     "lessons": "73be39e81d9834a9",
@@ -71,12 +71,12 @@
       "md-dimension-ray-4": "VACANT by recomputation — the open seat verified empty via quantumAura over the fifteen dimension names"
     },
     "dimensions": {
-      "residue": 5,
+      "residue": 1,
       "ray": 3,
-      "wave": 5,
-      "hue": 338,
+      "wave": 7,
+      "hue": 196,
       "sat": 68,
-      "light": 60,
+      "light": 58,
       "period": 18,
       "rotation": 360,
       "glow_inner": 24,

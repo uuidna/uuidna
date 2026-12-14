@@ -258,8 +258,9 @@ function receiptWant(): Record<string, string> | undefined {
   } catch { return undefined }
 }
 
-/** runCourtCli — uuidnaOS CLI door. Returns exit code. */
-export function runCourtCli(argv: readonly string[]): number {
+/** runCourtCli — uuidnaOS CLI door. Returns exit code; a green court hands its receipt to `onGreen`, which the CLI
+ *  files under the tree it judged (src/court-receipt.ts) — the hooks read that file, never a variable. */
+export function runCourtCli(argv: readonly string[], onGreen?: (receipt: string) => void): number {
   const { msgFile, ...plan } = parseCourtPlan(argv)
   if (msgFile) {
     const raw = fsModule().readFileSync(msgFile, 'utf8')
@@ -336,7 +337,7 @@ export function runCourtCli(argv: readonly string[]): number {
       return 1
     }
   }
-  if (!courtOnly) process.env.UUIDNA_OS_MCP = r.receipt ? handleOf(r.receipt) : 'green'
+  if (r.receipt && onGreen) onGreen(r.receipt)
   console.log('\n✓ court — uuidnaOS green' + (courtOnly ? ' (publish)' : ' (daily hex)'))
   return 0
 }

@@ -11,6 +11,7 @@ import { testQuantumAlpineCoverage, renderQuantumAlpineCoverage } from '../alpin
 import { changedFiles, fileManifest, treeCovers, committedTree } from '../../../gate-receipt-index.js'
 import { primeTreeCovers } from '../../../gate.js'
 import { ROOT } from '../../../boundary.js'
+import { courtReceiptPath, courtTreeOf, type CourtMode } from '../../../court-receipt.js'
 
 // node builtins reached LAZILY — this module is in the worker's import graph, and a module-scope `node:fs`
 // import is what Cloudflare refuses with code 10021 (worker.test.ts holds that boundary).
@@ -18,6 +19,27 @@ const rdf = (p: string, enc: 'utf8'): string =>
   ((process as unknown as { getBuiltinModule(id: string): typeof import('node:fs') }).getBuiltinModule('node:fs')).readFileSync(p, enc)
 const join = (...xs: string[]): string =>
   ((process as unknown as { getBuiltinModule(id: string): typeof import('node:path') }).getBuiltinModule('node:path')).join(...xs)
+const fsx = (): typeof import('node:fs') =>
+  (process as unknown as { getBuiltinModule(id: string): typeof import('node:fs') }).getBuiltinModule('node:fs')
+const git = (...args: string[]): string =>
+  ((process as unknown as { getBuiltinModule(id: string): typeof import('node:child_process') }).getBuiltinModule('node:child_process'))
+    .execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+
+/** fileCourtReceipt(mode, receipt) → the green court's receipt, filed under the tree it judged: the daily court under
+ *  the staged tree (what pre-commit commits), the publish court under HEAD's tree (what --proven primed and a push
+ *  sends). The hooks fuse on it (chain.js courted), never on a variable a hand can set. No tree, nothing filed. */
+function fileCourtReceipt(mode: CourtMode, receipt: string): void {
+  // `git diff --quiet` exits 1 on a difference, which execFileSync throws: a throw is "not the same bytes"
+  const same = (...args: string[]): boolean => { try { git('diff', '--quiet', ...args); return true } catch { return false } }
+  let tree = ''
+  try {
+    tree = courtTreeOf(mode, { index: git('write-tree'), head: git('rev-parse', 'HEAD^{tree}'), worktreeIsIndex: same(), indexIsHead: same('--cached', 'HEAD') })
+  } catch { return }
+  if (!tree) return
+  const path = courtReceiptPath(ROOT, tree)
+  fsx().mkdirSync(path.slice(0, path.lastIndexOf('/')), { recursive: true })
+  fsx().writeFileSync(path, JSON.stringify({ tree, mode, receipt, at: new Date().toISOString() }) + '\n')
+}
 
 /** runUuidnaOsCli(argv) → exit code; importable from scripts/tests so support audit reaches this door. */
 export function runUuidnaOsCli(argv: readonly string[]): number {
@@ -32,7 +54,9 @@ export function runUuidnaOsCli(argv: readonly string[]): number {
   // and still carry the arm. Only the push door (--proven) reads the result; priming always is harmless.
   // LEAD 235: the court judges the COMMITTED tree — what a push sends — not this directory's open edits
   if (argv.includes('--proven')) primeTreeCovers(treeCovers(committedTree()))
-  const code = runCourtCli(argv)
+  // a plain --court (the wave, mid-arc) does not ask --proven's question, so it files nothing a push could fuse on
+  const mode: CourtMode | null = argv.includes('--msg') ? null : !argv.includes('--court') ? 'daily' : argv.includes('--proven') ? 'publish' : null
+  const code = runCourtCli(argv, (receipt) => { if (mode) fileCourtReceipt(mode, receipt) })
   // ── AND WHEN THE PUSH DOOR BLOCKS, THE FILES ARE NAMED HERE. The court is deliberately filesystem-free so it
   // can run in a tab, so all it can say is which COVERED DIRECTORY moved — `(src)`. Measured 2026-09-03: two
   // landings in one run were blocked with exactly that, after a fresh receipt had just been minted, and the
