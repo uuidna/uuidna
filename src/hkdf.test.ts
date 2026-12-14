@@ -3,10 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { hkdfSync } from 'node:crypto'
 import { hkdfSha256, hkdfExtract, hkdfExpand } from './index.js'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { ROOT } from './boundary.js'
-import { catalogFileOf } from './vector-catalog.js'
+import { catalogProduct } from './scripts/vector-host.js'
 
 const hx = (h: string): Uint8Array => new Uint8Array((h.match(/../g) || []).map((x) => parseInt(x, 16)))
 
@@ -14,7 +11,7 @@ const hx = (h: string): Uint8Array => new Uint8Array((h.match(/../g) || []).map(
 // proved by lean/vectors/HkdfSha256.lean. The published OKM is asserted, and node:crypto.hkdfSync is still the
 // cross-check on the same inputs. (The two tests this replaces ran "case 1/2 shapes" — RFC-like inputs, not the RFC's
 // — against node only, so no published output was ever asserted.)
-const HKDF = catalogFileOf('src/tests/vectors/hkdf-sha256.json', readFileSync(join(ROOT, 'src/tests/vectors/hkdf-sha256.json'), 'utf8'))
+const HKDF = catalogProduct('hkdf-sha256')
 const hexOf = (u: Uint8Array): string => Buffer.from(u).toString('hex')
 
 test('HKDF-SHA256 conforms to RFC 5869 A.1–A.3 and matches node:crypto.hkdfSync on the same inputs', () => {

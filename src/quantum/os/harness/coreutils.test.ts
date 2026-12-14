@@ -3,10 +3,7 @@ import assert from 'node:assert/strict'
 import * as CU from '../coreutils/index.js'
 import { uuidnaExec, uuidnaExecAsync, APPLETS, CODEC_APPLETS } from '../exec/index.js'
 import { sessionWrite } from '../session/index.js'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { ROOT } from '../../../boundary.js'
-import { catalogFileOf } from '../../../vector-catalog.js'
+import { catalogProduct } from '../../../scripts/vector-host.js'
 
 // ── THE PORTED BUSYBOX FAMILY. These applets EXECUTE — an argument changes the answer — which is the line drawn
 // earlier: uuidnaOS attests the Alpine catalogue and executes what it has ported, and the surface says which.
@@ -233,7 +230,7 @@ test('base32 round-trips exactly — decode(encode(x)) is x, and the vector matc
   }
   // the standard's own answers, not ours: RFC 4648 §10's BASE32 set, read from the catalog
   // (src/tests/vectors/base32.json; uuidna/uuidna#26) and proved by lean/vectors/Base32.lean
-  const B32 = catalogFileOf('src/tests/vectors/base32.json', readFileSync(join(ROOT, 'src/tests/vectors/base32.json'), 'utf8'))
+  const B32 = catalogProduct('base32')
   for (const v of B32.variants.filter((x) => x.input.message)) {
     assert.equal(CU.base32(Buffer.from(v.input.message!, 'hex').toString('latin1')).lines[0], Buffer.from(v.output, 'hex').toString('latin1'), v.options.case)
   }

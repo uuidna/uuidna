@@ -13,12 +13,21 @@ import { DoorError, callOnce, transportOf } from './mcp-call.js'
 export const QPU = process.env.UUIDNA_QPU_URL || 'https://qpu.uuidna.com/mcp'
 export const STORE = 'lean/vectors/receipts.json'
 
-/** the catalog: every product file under src/tests/vectors, by name */
+/** catalogProduct(slug) → one product's catalog file, src/tests/vectors/<slug>.json. THE ONE OPENER (uuidna/uuidna#34):
+ *  the tests read a product through it, readCatalog is it over every file, and the security audit counts a catalog
+ *  file as opened when a test calls it (OPENER). A file is named by its product's slug; one that is not is refused. */
+export function catalogProduct(slug: string): CatalogFile {
+  const file = `${CATALOG_DIR}/${slug}.json`
+  const c = catalogFileOf(file, readFileSync(join(ROOT, file), 'utf8'))
+  if (c.product.slug !== slug) throw new Error(`${file}: holds product "${c.product.slug}" — a catalog file is named by its product's slug`)
+  return c
+}
+
+/** the catalog: every product file under src/tests/vectors, by name, each through the one opener */
 export function readCatalog(): CatalogFile[] {
   const dir = join(ROOT, CATALOG_DIR)
   if (!existsSync(dir)) return []
-  return readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
-    .map((f) => catalogFileOf(`${CATALOG_DIR}/${f}`, readFileSync(join(dir, f), 'utf8')))
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => catalogProduct(f.slice(0, -'.json'.length)))
 }
 
 const walk = (dir: string, out: string[] = []): string[] => {

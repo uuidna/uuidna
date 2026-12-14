@@ -1,10 +1,7 @@
 // pqc-hybrid — hybrid derivation, v4 envelope, auto-KEM, noble hybrid presets.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { ROOT } from './boundary.js'
-import { catalogFileOf } from './vector-catalog.js'
+import { catalogProduct } from './scripts/vector-host.js'
 import { hex } from './test-api.js'
 import {
   hybridDerive, sealHybrid, openHybrid, sealHybridAuto, openHybridAuto,
@@ -16,7 +13,7 @@ import {
 
 // the X-Wing (ML-KEM-768 + X25519) vectors live in the catalog, the single source the Lean theorems are generated from
 // (uuidna/uuidna#26); this test reads them from there, never a copy
-const XWING = catalogFileOf('src/tests/vectors/x-wing.json', readFileSync(join(ROOT, 'src/tests/vectors/x-wing.json'), 'utf8'))
+const XWING = catalogProduct('x-wing')
 
 const secrets = {
   classical: new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]),

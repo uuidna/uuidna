@@ -83,12 +83,16 @@ export function cataloguedHex(files: readonly CatalogFile[]): Set<string> {
   return out
 }
 
-/** opens(test, file) → whether a test's source opens a catalog file the way the tests do: by quoting its path
- *  ('src/tests/vectors/pbkdf2-hmac-sha256.json') or its bare name (product('hmac-sha256')). A comment that only names
- *  the path opens nothing. */
+/** the one opener's name: catalogProduct in src/scripts/vector-host.ts, which reads src/tests/vectors/<slug>.json. This
+ *  module is pure, so it names the host's opener rather than importing it; vector-host.test pins the two together
+ *  (uuidna/uuidna#34). */
+export const OPENER = 'catalogProduct'
+
+/** opens(test, file) → whether a test's source opens a catalog file: by calling the one opener on the file's slug, in any
+ *  quote. An opener a test defines for itself, or a comment that only names the path, opens nothing. */
 const opens = (test: string, file: string): boolean => {
-  const name = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, '')
-  return ["'", '"', '`'].some((q) => test.includes(q + file + q) || test.includes(q + name + q))
+  const slug = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, '')
+  return ["'", '"', '`'].some((q) => test.includes(`${OPENER}(${q}${slug}${q})`))
 }
 
 /** katMissingOf(anchors, tests, catalog) → the label of every standard anchor no test asserts. A test asserts a vector

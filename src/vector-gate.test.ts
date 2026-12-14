@@ -8,13 +8,14 @@
 // test reaches the network. The positive controls come first: a gate that refuses nothing proves nothing.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './boundary.js'
-import { variantTypesOf, inlineVectorsOf, theoremOf, catalogFileOf, katMissingOf, type CatalogFile, type Variant } from './vector-catalog.js'
+import { variantTypesOf, inlineVectorsOf, theoremOf, catalogFileOf, katMissingOf, OPENER, type CatalogFile, type Variant } from './vector-catalog.js'
 import { KERNEL_BUDGET, sourceOf, partsOf, proofOf, stepFileOf, stepPartsOf, stepTheoremOf, PORTS, type Port, type Step } from './vector-lean.js'
 import { judgeVectors, receiptContentOf, type ReceiptStore, type SealItem } from './vector-gate.js'
 import { sha256Hex } from './core/crypt/index.js'
+import { catalogProduct, readCatalog } from './scripts/vector-host.js'
 
 const SHA: CatalogFile = {
   file: 'src/tests/vectors/sha-256.json',
@@ -133,12 +134,13 @@ test('a standard anchor is asserted when a test types it or opens the catalog fi
   const anchors: [string, string][] = [[label, abc]]
   // typed in a test: the route before uuidna/uuidna#26 moved the vectors into the catalog
   assert.deepEqual(katMissingOf(anchors, [`assert.equal(h('abc'), '${abc}')`], []), [])
-  // held by a catalog file a test opens, by its quoted name or its quoted path: the two ways the tests open one
-  assert.deepEqual(katMissingOf(anchors, ["const SHA256 = product('sha-256')"], [SHA]), [])
-  assert.deepEqual(katMissingOf(anchors, ["catalogFileOf('src/tests/vectors/sha-256.json', text)"], [SHA]), [])
-  // negative controls: a catalog file no test opens asserts nothing, a comment naming its path does not open it,
-  // and an anchor held nowhere is missing
-  assert.deepEqual(katMissingOf(anchors, ["const other = product('sha-512')"], [SHA]), [label])
+  // held by a catalog file a test opens through the one opener (uuidna/uuidna#34), in any quote
+  for (const q of ["'", '"', '`']) assert.deepEqual(katMissingOf(anchors, [`const SHA256 = ${OPENER}(${q}sha-256${q})`], [SHA]), [])
+  // negative controls: a catalog file no test opens asserts nothing, an opener a test defines for itself opens
+  // nothing, a comment naming its path does not open it, and an anchor held nowhere is missing
+  assert.deepEqual(katMissingOf(anchors, [`const other = ${OPENER}('sha-512')`], [SHA]), [label])
+  assert.deepEqual(katMissingOf(anchors, ["const SHA256 = product('sha-256')"], [SHA]), [label])
+  assert.deepEqual(katMissingOf(anchors, ["catalogFileOf('src/tests/vectors/sha-256.json', text)"], [SHA]), [label])
   assert.deepEqual(katMissingOf(anchors, ['// the vectors: src/tests/vectors/sha-256.json'], [SHA]), [label])
   assert.deepEqual(katMissingOf(anchors, [], []), [label])
 })
@@ -200,8 +202,7 @@ test('variant types and options are derived from the variants, in the template s
 test('X-Wing is a product: every vector\'s public key, secret key, ciphertext and shared secret is a theorem of one port', () => {
   // the last vector file the gate named (2026-12-08): src/tests/vectors-mlkem768-x25519.json, ten vectors of noble's
   // ml_kem768_x25519 (X-Wing: ML-KEM-768 + X25519), outside the catalog shape and typed again inline in pqc-hybrid.test
-  const file = 'src/tests/vectors/x-wing.json'
-  const xw = catalogFileOf(file, readFileSync(join(ROOT, file), 'utf8'))
+  const xw = catalogProduct('x-wing')
   assert.ok(PORTS[xw.product.lean], `no Lean port named ${xw.product.lean}`)
   assert.deepEqual([...new Set(xw.variants.map((v) => v.options.part))].sort(), ['ciphertext', 'public-key', 'secret-key', 'shared-secret'])
   assert.equal(xw.variants.length, 40, 'ten vectors, four parts each')
@@ -386,8 +387,7 @@ const nonAscii = (source: string): string[] => source.split('\n').flatMap((l, i)
 
 test('every vector source, single or step, is ASCII: the prover misreads a multi-byte character split across chunks', () => {
   assert.deepEqual(nonAscii('-- fine\ndef f : Nat -> Nat := fun x => x\n/-- a \u00b7 b -/'), ['3: \u00b7'], 'CONTROL: the finder fires')
-  for (const file of readdirSync(join(ROOT, 'src/tests/vectors')).filter((f) => f.endsWith('.json'))) {
-    const c = catalogFileOf(`src/tests/vectors/${file}`, readFileSync(join(ROOT, 'src/tests/vectors', file), 'utf8'))
+  for (const c of readCatalog()) {
     if (!PORTS[c.product.lean]) continue
     for (const part of [...partsOf(c), ...stepPartsOf(c)]) assert.deepEqual(nonAscii(sourceOf(c, part, 'genesis')).slice(0, 5), [], part.file)
   }
