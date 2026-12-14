@@ -1,8 +1,8 @@
 // crypto-primitives — THE STANDARDS' OWN VECTORS, one test per primitive, every vector kept as DATA. Folded from
 // kat.test.ts + pq.test.ts (33 declarations → 7) by table, never by deletion: a round-trip proves invertibility, only
 // a published vector proves CONFORMANCE, so each vector below is still asserted — it simply no longer needs its own
-// test declaration. Sources: FIPS 180-4, RFC 4231, RFC 8018, RFC 8439. These carry no PBKDF2 work factor (the KAT
-// counts are the standards' own c=1..4096), so this whole file is milliseconds — it parallelises against the two
+// test declaration. Sources: RFC 6234 §8.5, RFC 4231, RFC 7914 §11, RFC 8439. The one PBKDF2 count is RFC 7914 §11's
+// c=1; its c=80000 is owed to Lean and not in the catalog (#35), so this whole file is milliseconds — it parallelises against the two
 // heavy crypto files as its own process. Integrity, not truth.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -30,8 +30,9 @@ const vectors = (table: [string, Uint8Array, string][]): void => {
 // assert and the bytes Lean decides cannot drift apart: both are read from that one file, by construction.
 const SHA256 = catalogProduct('sha-256'), HMAC = catalogProduct('hmac-sha256'), PBKDF2 = catalogProduct('pbkdf2-hmac-sha256')
 const CHACHA = catalogProduct('chacha20'), POLY = catalogProduct('poly1305'), AEAD = catalogProduct('chacha20-poly1305')
-test('SHA-256 conforms to its published vectors (FIPS 180-4 and the widely-published set)', () => {
-  assert.equal(SHA256.variants.length, 11)
+test('SHA-256 conforms to RFC 6234 §8.5 — its two one-pass vectors, "abc" and the 448-bit message', () => {
+  // uuidna/uuidna#35: a vector enters only with the document that publishes it; FIPS 180-4 publishes none
+  assert.deepEqual(SHA256.variants.map((v) => [v.options.source, v.options.case]), [['RFC 6234 §8.5', '"abc"'], ['RFC 6234 §8.5', '448-bit multi-block']])
   vectors(SHA256.variants.map((v): [string, Uint8Array, string] => [v.options.case!, sha256(hx(v.input.message!)), v.output]))
 })
 
@@ -40,8 +41,11 @@ test('HMAC-SHA256 conforms to RFC 4231 — all seven cases, truncation included'
   vectors(HMAC.variants.map((v): [string, Uint8Array, string] => [v.options.case!, hmacSha256(hx(v.input.key!), hx(v.input.message!)).slice(0, v.output.length / 2), v.output]))
 })
 
-test('PBKDF2-HMAC-SHA256 conforms to RFC 8018 and is prefix-consistent across dkLen', () => {
-  // RFC 8018's vectors: src/tests/vectors/pbkdf2-hmac-sha256.json (iterations as big-endian hex)
+test('PBKDF2-HMAC-SHA256 conforms to RFC 7914 §11 and is prefix-consistent across dkLen', () => {
+  // RFC 7914 §11's c=1 vector: src/tests/vectors/pbkdf2-hmac-sha256.json (iterations as big-endian hex). RFC 8018
+  // defines PBKDF2 and publishes no vector for it. §11's c=80000 costs more kernel time than the vector job has, so
+  // it is owed to Lean and not entered (#35)
+  assert.deepEqual(PBKDF2.variants.map((v) => [v.options.source, v.options.case]), [['RFC 7914 §11', 'c=1 dk=64']])
   vectors(PBKDF2.variants.map((v): [string, Uint8Array, string] => [v.options.case!, pbkdf2Sha256(hx(v.input.password!), hx(v.input.salt!), parseInt(v.input.iterations!, 16), v.output.length / 2), v.output]))
   assert.equal(toh(pbkdf2Sha256(en('password'), en('salt'), 1, 16)), toh(pbkdf2Sha256(en('password'), en('salt'), 1, 32)).slice(0, 32))
   assert.equal(KEY_BITS, UUID_BITS * COINS)

@@ -13,6 +13,21 @@ import { DoorError, callOnce, transportOf } from './mcp-call.js'
 export const QPU = process.env.UUIDNA_QPU_URL || 'https://qpu.uuidna.com/mcp'
 export const STORE = 'lean/vectors/receipts.json'
 
+/** leanSources() → every Lean source under lean/vectors, by path from the root: the ones the store names and any it
+ *  does not (a stray the gate refuses and vector-receipts removes) */
+export function leanSources(): string[] {
+  const out: string[] = []
+  const go = (dir: string): void => {
+    if (!existsSync(join(ROOT, dir))) return
+    for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+      if (e.isDirectory()) go(`${dir}/${e.name}`)
+      else if (e.name.endsWith('.lean')) out.push(`${dir}/${e.name}`)
+    }
+  }
+  go('lean/vectors')
+  return out.sort()
+}
+
 /** catalogProduct(slug) → one product's catalog file, src/tests/vectors/<slug>.json. THE ONE OPENER (uuidna/uuidna#34):
  *  the tests read a product through it, readCatalog is it over every file, and the security audit counts a catalog
  *  file as opened when a test calls it (OPENER). A file is named by its product's slug; one that is not is refused. */

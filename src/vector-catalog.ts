@@ -106,6 +106,26 @@ export function katMissingOf(anchors: readonly (readonly [string, string])[], te
   return anchors.filter(([, vector]) => !asserted(vector)).map(([label]) => label)
 }
 
+/** the standards' anchors the security audit counts (scripts/security-audit.ts): each a published vector no
+ *  implementation can produce without conforming, its label opening with the source of the catalog vector that holds it */
+export const KAT_ANCHORS: readonly (readonly [string, string])[] = [
+  ['RFC 6234 §8.5 SHA-256 "abc"', 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'],
+  ['RFC 4231 HMAC case 2 (Jefe)', '5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843'],
+  ['RFC 4231 HMAC case 7 (key and data > block)', '9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2'],
+  ['RFC 7914 §11 PBKDF2-HMAC-SHA-256 c=1 dkLen=64', '55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783'],
+  ['RFC 8439 ChaCha20 §2.4.2', '6e2e359a2568f98041ba0728dd0d6981'],
+  ['RFC 8439 Poly1305 §2.5.2', 'a8061dc1305136c6c22b8baf0c0127a9'],
+  ['RFC 8439 AEAD §2.8.2 tag', '1ae10b594f09e26a7e902ecbd0600691'],
+]
+
+/** unsourcedAnchorsOf(anchors, catalog) → the label of every anchor no catalog vector holds under the source its label
+ *  opens with: a label is a citation, and the citation is the source of the vector that holds it, never typed apart */
+export function unsourcedAnchorsOf(anchors: readonly (readonly [string, string])[], catalog: readonly CatalogFile[]): string[] {
+  const held = (label: string, vector: string): boolean => catalog.some((f) => f.variants.some((v) =>
+    v.output.includes(vector) && label.startsWith(`${v.options.source} `)))
+  return anchors.filter(([label, vector]) => !held(label, vector)).map(([label]) => label)
+}
+
 /** a standard a test cites, or its own words that a table is published vectors — what makes a literal inside it a
  *  PUBLISHED vector rather than a pinned value */
 export const CITES = /\b(FIPS|RFC\s?\d{3,5}|NIST|ACVP|CAVP|SP\s?800)|\bpublished\b[^\n]*\bvectors?\b/i

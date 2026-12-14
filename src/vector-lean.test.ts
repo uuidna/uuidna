@@ -9,9 +9,26 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { type CatalogFile, type Variant } from './vector-catalog.js'
 import { catalogProduct, readCatalog } from './scripts/vector-host.js'
-import { KERNEL_BUDGET, PB_UNITS, PORTS, STEP_SECONDS, partsOf, proofOf, sourceOf, stepFileOf, stepPartsOf, stepsOf } from './vector-lean.js'
+import { CHAIN_BUDGET, KERNEL_BUDGET, PB_UNITS, PORTS, STEP_SECONDS, overBudgetOf, partsOf, proofOf, sourceOf, stepFileOf, stepPartsOf,
+  stepsOf } from './vector-lean.js'
+import { VECTOR_JOB } from './vector-job.js'
+import { pbkdf2Sha256 } from './sha256.js'
 
 const variant = (c: CatalogFile, cased: string): Variant => c.variants.find((v) => v.options.case === cased)!
+/** the catalog's PBKDF2 file and two variants over the kernel budget, built here: since uuidna/uuidna#35 the catalog
+ *  holds only RFC 7914 §11's c=1, and §11's c=80000 is owed to Lean, not entered. So the chain is checked on
+ *  c=4096 over ('password', 'salt') and on a two-block twin, their outputs computed by ./sha256, not published. */
+const pbOver = (): CatalogFile => {
+  const c = catalogProduct('pbkdf2-hmac-sha256')
+  const hexOf = (b: Uint8Array): string => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')
+  const over = (cased: string, p: string, s: string, n: number, dk: number): Variant => {
+    const [P, S] = [new TextEncoder().encode(p), new TextEncoder().encode(s)]
+    return { options: { source: 'computed', case: cased }, input: { password: hexOf(P), salt: hexOf(S), iterations: n.toString(16).padStart(8, '0') },
+      output: hexOf(pbkdf2Sha256(P, S, n, dk)) }
+  }
+  return { ...c, variants: [...c.variants, over('c=4096 dk=32', 'password', 'salt', 4096, 32),
+    over('c=4096 dk=40 multi-block', 'passwordPASSWORDpassword', 'saltSALTsaltSALTsaltSALTsaltSALTsalt', 4096, 40)] }
+}
 const stepSource = (c: CatalogFile, v: Variant, i: number): string => sourceOf(c, { file: stepFileOf(c, v, i), variants: [v], step: stepsOf(c, v)[i]! }, 'genesis')
 
 test('kernel only: every published vector is kernel-sized or split into kernel-sized steps', () => {
@@ -46,11 +63,32 @@ test('a chained variant\'s steps run from its start to its published output, eac
       assert.ok(port.stepSeconds!(v) <= STEP_SECONDS, `${c.product.slug}: ${v.options.case}: a step must keep a step's margin`)
     }
   }
-  assert.equal(chained, 3, 'PBKDF2 c=4096 (two vectors) and SHA-512 of a million "a"')
+  assert.equal(chained, 1, 'SHA-512 of a million "a"; RFC 7914 §11\'s c=80000 is owed to Lean, not entered (#35)')
+})
+
+test('a vector its job cannot prove in one run is owed to Lean, never entered: no source, no step (#35)', () => {
+  // the budget is the limit the kernel chain's job runs under, read from that job's one declaration
+  assert.equal(CHAIN_BUDGET, VECTOR_JOB.minutes * 60)
+  const c = catalogProduct('pbkdf2-hmac-sha256'), port = PORTS.Pbkdf2HmacSha256!
+  // RFC 7914 §11's c=80000 dkLen=64 shape. Its output is no literal here: the vector is owed, not entered (the PSG
+  // conductor, 2026-12-13: "a vector the kernel has not decided is never counted as verified")
+  const over: Variant = { options: { source: 'RFC 7914 §11', case: 'c=80000 dk=64' },
+    input: { password: '50617373776f7264', salt: '4e61436c', iterations: (80000).toString(16).padStart(8, '0') }, output: '00'.repeat(64) }
+  assert.ok(port.cost(over) > CHAIN_BUDGET, 'c=80000 costs more kernel time than its job has')
+  assert.equal(overBudgetOf(port, over), true)
+  const owed = { ...c, variants: [...c.variants, over] }
+  assert.deepEqual(stepsOf(owed, over), [], 'no step of it is asked of Lean')
+  assert.ok(partsOf(owed).every((p) => !p.variants.includes(over)) && stepPartsOf(owed).every((p) => !p.variants.includes(over)), 'nor any source')
+  // a chain that fits its job stays a chain, and a vector that fits one theorem stays one
+  assert.equal(overBudgetOf(port, variant(pbOver(), 'c=4096 dk=32')), false)
+  assert.equal(overBudgetOf(port, variant(c, 'c=1 dk=64')), false)
+  // and the catalog holds none: a cost change that moved a vector out of the kernel's reach fails here, never silently
+  const owedInCatalog = readCatalog().flatMap((f) => f.variants.filter((x) => overBudgetOf(PORTS[f.product.lean]!, x)).map((x) => `${f.product.slug} ${x.options.case}`))
+  assert.deepEqual(owedInCatalog, [])
 })
 
 test('PBKDF2 c=4096 is chained by iterations from U1, each step by the kernel, the last cut to dk bytes', () => {
-  const c = catalogProduct('pbkdf2-hmac-sha256')
+  const c = pbOver()
   const v = variant(c, 'c=4096 dk=32')
   const P = '(bytesOf 8 0x70617373776f7264)', S = '(bytesOf 4 0x73616c74)'
   const chain = PORTS.Pbkdf2HmacSha256!.chain!(v)!
@@ -65,7 +103,7 @@ test('PBKDF2 c=4096 is chained by iterations from U1, each step by the kernel, t
   assert.ok(m, last.slice(-600))
   // the last step's units are what is left of the one block: its iterations, then the unit that closes T1
   assert.equal(Number(m[1]), Number(m[2]) + 1)
-  assert.equal(PORTS.Pbkdf2HmacSha256!.chain!(variant(c, 'c=2 dk=32')), null, 'the small cases stay one theorem each')
+  assert.equal(PORTS.Pbkdf2HmacSha256!.chain!(variant(c, 'c=1 dk=64')), null, 'the small cases stay one theorem each')
   // two blocks: T1 is carried into the second block's steps
   const dk40 = variant(c, 'c=4096 dk=40 multi-block')
   assert.ok(stepsOf(c, dk40).some((s) => s.from.startsWith('([0x') && s.from.includes(', 2, ')), 'a step of block 2 starts with T1 done')
@@ -87,7 +125,7 @@ test('SHA-512 of "a" x 1,000,000 is chained over its 7,812 full blocks, all the 
 })
 
 test('the receipts script checks a chained variant step by step, each step a source of its own, in step order', () => {
-  const c = catalogProduct('pbkdf2-hmac-sha256')
+  const c = pbOver()
   const [a, b] = [variant(c, 'c=4096 dk=32'), variant(c, 'c=4096 dk=40 multi-block')]
   const parts = stepPartsOf(c)
   assert.equal(parts.length, stepsOf(c, a).length + stepsOf(c, b).length)

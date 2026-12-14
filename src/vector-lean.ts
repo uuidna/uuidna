@@ -21,6 +21,7 @@
 // is in seconds of kernel time, measured. Pure: the chained ports' walks compute midstates, which Lean checks.
 import { createHmac } from 'node:crypto'
 import { theoremOf, type CatalogFile, type Variant } from './vector-catalog.js'
+import { VECTOR_JOB } from './vector-job.js'
 
 /** the most source text qpu's `lean` tool accepts in one call (qpu PROVER_LIMITS.source) */
 export const SOURCE_LIMIT = 65536
@@ -34,6 +35,11 @@ export const KERNEL_BUDGET = SOURCE_SECONDS
  *  size is the generator's choice, so a step takes the margin a whole vector cannot (MEASURED 2026-12-09 on the shared
  *  prover: a PBKDF2 step estimated at 49 s took 165 s and 268 s, and one was SIGKILLed at about 115 s) */
 export const STEP_SECONDS = SOURCE_SECONDS / 4
+/** the most kernel seconds one variant may cost in all, its chain included: the limit the kernel chain's job runs
+ *  under (src/vector-job.ts), read and never typed again. A variant above it could not be proved within one run of
+ *  that job, so it is owed to Lean as a lead and never entered: no source and no step of it is generated, and the
+ *  gate refuses it in the catalog (uuidna/uuidna#35) */
+export const CHAIN_BUDGET = VECTOR_JOB.minutes * 60
 /** a cost is in kernel seconds already; native evaluation is MEASURED 2026-12-08 at about 1/2000 of the kernel's (PBKDF2
  *  c=4096 dk=32 and dk=40 together in 42,033 ms) */
 const SECONDS_PER = { kernel: 1, native: 0.0005 } as const
@@ -845,6 +851,10 @@ export type Proof = 'kernel' | 'native'
 /** proofOf(port, variant) -> kernel where the cost fits KERNEL_BUDGET, else native */
 export const proofOf = (port: Port, v: Variant): Proof => (port.cost(v) <= KERNEL_BUDGET ? 'kernel' : 'native')
 
+/** overBudgetOf(port, variant) -> whether the variant costs more kernel time than CHAIN_BUDGET. Such a vector is owed to
+ *  Lean, not verified: a vector the kernel has not decided is never counted as verified (the PSG conductor, 2026-12-13) */
+export const overBudgetOf = (port: Port, v: Variant): boolean => port.cost(v) > CHAIN_BUDGET
+
 /** one source of a product: its file and the variants it proves, or the one step of a chained variant it proves */
 export interface Part { file: string; variants: Variant[]; step?: Step }
 
@@ -859,11 +869,12 @@ export const stepTheoremOf = (v: Variant, s: Step): string => `${theoremOf(v)}_s
 export const stepFileOf = (c: CatalogFile, v: Variant, index: number): string => `lean/vectors/${c.product.lean}/${theoremOf(v)}/step-${index + 1}.lean`
 
 /** stepsOf(catalog, variant, ports) -> a chained variant's steps, each from the state the one before it reached (the port's
- *  walk proposes the states; each step's theorem is what checks one), or [] for a variant that fits one theorem */
+ *  walk proposes the states; each step's theorem is what checks one), or [] for a variant that fits one theorem or is
+ *  over its job's budget */
 export function stepsOf(c: CatalogFile, v: Variant, ports: Readonly<Record<string, Port>> = PORTS): Step[] {
   const port = ports[c.product.lean]
   const chain = port?.chain?.(v)
-  if (!port || !chain) return []
+  if (!port || !chain || overBudgetOf(port, v)) return []
   const states = port.walk?.(v) ?? []
   if (states.length !== chain.steps + 1 || states[0] !== chain.start || states.at(-1) !== chain.end) {
     throw new Error(`${c.product.slug}: ${theoremOf(v)}: the port's walk does not run from the chain's start to its end in ${chain.steps} steps`)
@@ -879,7 +890,8 @@ export function sourceOf(c: CatalogFile, part: Part, after: string, ports: Reado
   const port = ports[c.product.lean]
   if (!port) throw new Error(`${c.product.slug}: no Lean port named ${c.product.lean} in src/vector-lean.ts`)
   const ns = `Vectors.${c.product.lean}`
-  const sources = [...new Set(c.variants.map((v) => v.options.source).filter(Boolean))].join(', ')
+  // the documents of the vectors Lean proves here: a vector over its job's budget is not one of them
+  const sources = [...new Set(c.variants.filter((v) => !overBudgetOf(port, v)).map((v) => v.options.source).filter(Boolean))].join(', ')
   const { step } = part
   if (step && !port.step) throw new Error(`${c.product.slug}: the port ${c.product.lean} has no step statement`)
   // a step is proved by the kernel: it exists to cut a variant too large for one kernel check into checks that fit, and
@@ -935,7 +947,7 @@ export function partsOf(c: CatalogFile, ports: Readonly<Record<string, Port>> = 
   const port = ports[c.product.lean]!
   const parts: Part[] = []
   let cur: Variant[] = []
-  for (const v of c.variants.filter((x) => !port.chain?.(x))) {
+  for (const v of c.variants.filter((x) => !port.chain?.(x) && !overBudgetOf(port, x))) {
     const next = [...cur, v]
     const seconds = next.reduce((t, x) => t + secondsOf(port, x), 0)
     if (cur.length && (sourceOf(c, { file: '', variants: next }, AFTER, ports).length > SOURCE_LIMIT || seconds > SOURCE_SECONDS)) {

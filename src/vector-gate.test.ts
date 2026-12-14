@@ -11,9 +11,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './boundary.js'
-import { variantTypesOf, inlineVectorsOf, theoremOf, catalogFileOf, katMissingOf, OPENER, type CatalogFile, type Variant } from './vector-catalog.js'
-import { KERNEL_BUDGET, sourceOf, partsOf, proofOf, stepFileOf, stepPartsOf, stepTheoremOf, PORTS, type Port, type Step } from './vector-lean.js'
-import { judgeVectors, receiptContentOf, type ReceiptStore, type SealItem } from './vector-gate.js'
+import { variantTypesOf, inlineVectorsOf, theoremOf, catalogFileOf, katMissingOf, OPENER, KAT_ANCHORS, unsourcedAnchorsOf,
+  type CatalogFile, type Variant } from './vector-catalog.js'
+import { CHAIN_BUDGET, KERNEL_BUDGET, sourceOf, partsOf, proofOf, stepFileOf, stepPartsOf, stepTheoremOf, PORTS, type Port, type Step } from './vector-lean.js'
+import { NEXT, judgeVectors, receiptContentOf, type ReceiptStore, type SealItem } from './vector-gate.js'
 import { sha256Hex } from './core/crypt/index.js'
 import { catalogProduct, readCatalog } from './scripts/vector-host.js'
 
@@ -23,7 +24,7 @@ const SHA: CatalogFile = {
   product: { slug: 'sha-256', title: 'SHA-256', enableVariants: true, variantTypes: ['source', 'case'], lean: 'Sha256' },
   variants: [
     { options: { source: 'FIPS 180-4', case: '"abc"' }, input: { message: '616263' }, output: 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' },
-    { options: { source: 'FIPS 180-4', case: '"" (empty)' }, input: { message: '' }, output: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' },
+    { options: { source: 'FIPS 180-4', case: '448-bit multi-block' }, input: { message: '6162636462636465636465666465666765666768666768696768696a68696a6b696a6b6c6a6b6c6d6b6c6d6e6c6d6e6f6d6e6f706e6f7071' }, output: '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1' },
   ],
 }
 const TOOLCHAIN = 'leanprover/lean4:v4.33.0'
@@ -57,13 +58,36 @@ test('positive control: a world whose every variant has a sealed Lean receipt is
   assert.equal(v.verified, 2)
 })
 
+test('a vector over its job\'s budget refuses as owed to Lean, and is never counted as verified (#35)', () => {
+  const w = verifiedWorld()
+  const over = { options: { source: 'RFC 7914 §11', case: 'over the job' }, input: { message: '61' }, output: sha256Hex('a') }
+  const ports = { ...PORTS, Sha256: { ...PORTS.Sha256!, cost: (v: Variant) => (v === over ? CHAIN_BUDGET + 1 : PORTS.Sha256!.cost(v)) } }
+  const v = judgeVectors([{ ...SHA, variants: [...SHA.variants, over] }], w.inline, w.store, w.files, w.seal, ports)
+  assert.equal(v.ok, false)
+  assert.equal(v.verified, 2)
+  assert.equal(v.census, 3)
+  assert.deepEqual(v.refusals.map((r) => [r.kind, r.subject]), [['over-budget', `${SHA.product.slug}/${theoremOf(over)}`]])
+  assert.match(v.refusals[0]!.detail, new RegExp(`exceeds the ${CHAIN_BUDGET} s`))
+  assert.equal(v.next, NEXT['over-budget'])
+})
+
 test('a variant with no receipt refuses — one unverified vector is enough', () => {
   const w = verifiedWorld()
-  const extra = { options: { source: 'FIPS 180-4', case: '"a"' }, input: { message: '61' }, output: 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb' }
+  const extra = { options: { source: 'FIPS 180-4', case: '"a"' }, input: { message: '61' }, output: sha256Hex('a') }
   const catalog = [{ ...SHA, variants: [...SHA.variants, extra] }]
   const v = judgeVectors(catalog, w.inline, w.store, w.files, w.seal)
   assert.equal(v.ok, false)
   assert.ok(v.refusals.some((r) => r.kind === 'unverified' && r.subject.endsWith(theoremOf(extra))), JSON.stringify(v.refusals))
+})
+
+test('a Lean source no receipt names refuses as stray: a vector that leaves the catalog leaves no Lean behind (#35)', () => {
+  const w = verifiedWorld()
+  const stray = 'lean/vectors/Sha256/v_gone/step-1.lean'
+  w.files.set(stray, '-- after genesis\n')
+  const v = judgeVectors(w.catalog, w.inline, w.store, w.files, w.seal)
+  assert.equal(v.ok, false)
+  assert.deepEqual(v.refusals.map((r) => [r.kind, r.subject]), [['stray', stray]])
+  assert.match(v.next, /vector-receipts/)
 })
 
 test('a Lean source edited after its receipt refuses as drift', () => {
@@ -109,7 +133,7 @@ test('a product with no Lean port refuses as unported', () => {
 
 test('an inline vector left in a test refuses until it moves into the catalog', () => {
   const w = verifiedWorld()
-  const hits = [{ file: 'src/x.test.ts', line: 3, literal: 'cf5b16a778af8380036ce59e7b0492370b249b11e8f07a51afac45037afee9d1' }]
+  const hits = [{ file: 'src/x.test.ts', line: 3, literal: sha256Hex('a') }]
   const v = judgeVectors(w.catalog, hits, w.store, w.files, w.seal)
   assert.ok(v.refusals.some((r) => r.kind === 'inline'), JSON.stringify(v.refusals))
 })
@@ -126,6 +150,15 @@ test('the finder flags a published vector inline in a test (positive control) an
   // a file that cites no standard pins values, not published vectors
   const pinned = ["test('a pinned address', () => {", `  assert.equal(addr, '${'0123456789abcdef'.repeat(2)}')`, '})'].join('\n')
   assert.deepEqual(inlineVectorsOf('src/y.test.ts', pinned, new Set()), [])
+})
+
+test('every KAT anchor cites the source of the catalog vector that holds it (uuidna/uuidna#35)', () => {
+  const real = readCatalog()
+  assert.deepEqual(unsourcedAnchorsOf(KAT_ANCHORS, real), [])
+  // negative controls: a label citing another document, and a vector no catalog file holds
+  assert.deepEqual(unsourcedAnchorsOf([['FIPS 180-4 SHA-256 "abc"', SHA.variants[0]!.output]], [{ ...SHA, variants: [{ ...SHA.variants[0]!, options: { source: 'RFC 6234 §8.5', case: '"abc"' } }] }]),
+    ['FIPS 180-4 SHA-256 "abc"'])
+  assert.deepEqual(unsourcedAnchorsOf([['RFC 6234 §8.5 SHA-256 "abc"', '00'.repeat(32)]], real), ['RFC 6234 §8.5 SHA-256 "abc"'])
 })
 
 test('a standard anchor is asserted when a test types it or opens the catalog file holding it, and missing otherwise', () => {
@@ -151,7 +184,7 @@ test('the finder reads a citation anywhere in the file, a table outside any test
   // §10 vectors are base64 strings asserted after a comment that names them
   const header = [
     '// hkdf — RFC 5869 HKDF-SHA256',
-    "const TABLE = [['password', 'salt', 1, 32, '120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b']]",
+    "const TABLE = [['passwd', 'salt', 1, 64, '55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783']]",
     "test('derives', () => {",
     "  assert.equal(okm, '3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf')",
     '})',
@@ -159,7 +192,7 @@ test('the finder reads a citation anywhere in the file, a table outside any test
   assert.deepEqual(inlineVectorsOf('a.test.ts', header, new Set()).map((h) => h.line), [2, 4])
   // crypto-kdf-parity names no RFC: its table is introduced as "PUBLISHED PBKDF2-HMAC-SHA256 test vectors"
   const published = ['// PUBLISHED PBKDF2-HMAC-SHA256 test vectors — ground truth this repository did not write.',
-    "const VECTORS = [['password', 'salt', 2, 32, 'ae4d0c95af6b46d32d0adff928f06dd02a303f8ef3c251dfd6e2d85a95474c43']]"].join('\n')
+    "const VECTORS = [['passwd', 'salt', 1, 64, '55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783']]"].join('\n')
   assert.deepEqual(inlineVectorsOf('c.test.ts', published, new Set()).map((h) => h.line), [2])
   const codec = [
     "test('base64', () => {",
