@@ -1503,7 +1503,7 @@ spends to learn what the tree already knows. Each row prices one opening questio
 | how many theorems are sealed? | 6,138,334 | 6 | 1,023,055× | `theorems().length` |
 | what does the tree hold right now? | 6,166,068 | 225 | 27,404× | `npm run state` |
 | which Alpine domains are ported? | 1,742,959 | 350 | 4,979× | `portsCensus()` |
-| is the tree green to release? | 1,226,583 | 65 | 18,870× | `leads-gate + gate-receipt --verify` |
+| is the tree green to release? | 1,226,607 | 65 | 18,870× | `leads-gate + gate-receipt --verify` |
 
 Median ratio **27,404×**. Tokens are estimated at four bytes each — an approximation, and
 applied identically to both sides, so the RATIO survives it even where the absolute figure would not.
