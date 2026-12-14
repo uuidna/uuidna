@@ -25,6 +25,7 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, symlinkSync, writeFileSync, writeSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { prBaseOf } from '../pr-base.js'
 import { join, relative } from 'node:path'
 import { ROOT } from './api.js'
 import { deployReceiptPath, isTreeId, readDeployReceipt, type DeployReceipt } from '../deploy-receipt.js'
@@ -188,8 +189,10 @@ function openPrStep(branch: string, sha: string, input: ReturnType<typeof carrie
     console.log(`chain · open-pr — ${branch} already has its pull request: ${url} (now at ${input.pushed.slice(0, 8)})`)
     return { step: 'open-pr', ok: true, at: now(), pr: url }
   }
+  // stacked on the branch it was cut from (src/pr-base.ts): its pull request carries its own commits and no others
+  const base = prBaseOf(spawnSync('git', ['config', '--get', `branch.${branch}.merge`], { cwd: ROOT, encoding: 'utf8' }).stdout ?? '', branch)
   const message = execFileSync('git', ['log', '-1', '--format=%B', sha], { cwd: ROOT, encoding: 'utf8' })
-  const made = spawnSync('gh', prCreateArgs(branch, message), { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], env: ghEnv() })
+  const made = spawnSync('gh', prCreateArgs(branch, base, message), { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], env: ghEnv() })
   process.stdout.write(made.stdout ?? '')
   const pr = (made.stdout ?? '').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('http')).at(-1)
   return made.status === 0 && pr
