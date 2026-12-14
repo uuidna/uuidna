@@ -6,15 +6,15 @@
     "lean/axioms.json": "22f54f82aa588c0d",
     "docs/mcp.md": "aa509b4022418ded",
     "audit-citations.json": "2d60fe20b3f28de1",
-    "support-audit.json": "57b03112209e8cb6",
-    "research-leads.json": "12043355bf3f87f0",
+    "support-audit.json": "95c61a7f033f81f8",
+    "research-leads.json": "03b637eb91548ff5",
     ".zenodo.json": "71d6f2d9f3828f62",
-    "reports.json": "207230006acd8c96",
+    "reports.json": "82a1ecb47c758f93",
     "lean/statement-index.json": "c3ee584d4f8d8a21",
     "README.md": "dfed8e5de5e08bc6",
     "llm.txt": "1ca00d0277bc8a97",
     "src/chunks": "5ee9c400b4c18830",
-    "lean": "dd61b8916cb58792"
+    "lean": "6f5bc75846fc880b"
   },
-  "receipt": "d9fd4cc5-4ea2-8b40-a691-ea5e3a5d9d43"
+  "receipt": "9cc19e7a-7ab5-80af-8d7d-ba5794cff7e7"
 }

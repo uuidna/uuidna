@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from '../boundary.js'
 import { CATALOG_DIR, OPENER } from '../vector-catalog.js'
-import { catalogProduct, readCatalog } from './vector-host.js'
+import { catalogProduct, inlineHits, readCatalog } from './vector-host.js'
 
 /**
  * ONE OPENER, AND ITS OWN WITNESS (uuidna/uuidna#34). The tests opened the catalog ten ways of their own, and the
@@ -35,4 +35,12 @@ test('no test opens the catalog but through the opener', () => {
   assert.ok(tests.length > 0, 'positive control: the tests are found')
   const own = tests.filter((f) => /catalogFileOf\([^)]*readFileSync/.test(readFileSync(join(ROOT, 'src', f), 'utf8')))
   assert.deepEqual(own, [], 'a test that reads a catalog file and parses it itself is a second opener')
+})
+
+// THE GATE'S INLINE CHECK, ON THE LIVE TREE, IN THE SUITE. A vector that leaves the catalog leaves every test that
+// typed it as a literal holding a published vector no catalog file holds, and the pre-commit vector gate refuses the
+// commit. #35 took nine SHA-256 vectors and four RFC 8018 ones out, and vector-gate.test's fixtures still typed six of
+// them: the suite was green and the gate red. Now the suite asks what the gate asks.
+test('no test types a published vector the catalog does not hold', () => {
+  assert.deepEqual(inlineHits(readCatalog()).map((h) => `${h.file}:${h.line} ${h.literal.slice(0, 16)}…`), [])
 })

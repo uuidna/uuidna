@@ -36,11 +36,19 @@ const conforms = (slug: string, fn: (m: Uint8Array) => Uint8Array): void => {
 }
 
 test('SHA-512 matches the standard test vectors, including the million-character one', () => {
-  assert.equal(catalogProduct('sha-512').variants.length, 4)
+  // uuidna/uuidna#35: each vector cites the pinned document that publishes it. FIPS 180-4 publishes none; RFC 6234
+  // §8.5 prints TEST1, TEST2_2 and TEST3, and NIST's ACVP SHA2-512-1.0 (pinned by qpu's attest) its AFT messages,
+  // of which the shortest byte-aligned one enters. The empty message is in neither, so it left.
+  assert.deepEqual(catalogProduct('sha-512').variants.map((v) => [v.options.source, v.options.case]), [
+    ['RFC 6234 §8.5', '"abc"'], ['RFC 6234 §8.5', '896-bit message'], ['RFC 6234 §8.5', '"a" × 1,000,000'],
+    ['ACVP SHA2-512-1.0 tcId 114', '1720-bit message']])
   conforms('sha-512', sha512)
 })
 
 test('SHA-384 and SHA-224 match their vectors, and are truncations of the right compression', () => {
+  // RFC 6234 §8.5's TEST1, and the empty message as ACVP SHA2-384-1.0 publishes it (AFT, tcId 134, 0 bits)
+  assert.deepEqual(catalogProduct('sha-384').variants.map((v) => [v.options.source, v.options.case]),
+    [['RFC 6234 §8.5', '"abc"'], ['ACVP SHA2-384-1.0 tcId 134', '"" (empty)']])
   conforms('sha-384', sha384)
   conforms('sha-224', sha224)
   assert.equal(sha384(e('x')).length, 48)

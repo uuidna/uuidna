@@ -15,19 +15,21 @@ const enc = (s: string): Uint8Array => new TextEncoder().encode(s)
 const hex = (u: Uint8Array): string => [...u].map((b) => b.toString(16).padStart(2, '0')).join('')
 
 // PUBLISHED PBKDF2-HMAC-SHA256 test vectors — ground truth this repository did not write. They are the catalog's
-// (src/tests/vectors/pbkdf2-hmac-sha256.json, uuidna/uuidna#26), proved by lean/vectors/Pbkdf2HmacSha256.lean; the
-// rows here are the 32-byte ones over ('password', 'salt').
+// (src/tests/vectors/pbkdf2-hmac-sha256.json, uuidna/uuidna#26), proved by lean/vectors/Pbkdf2HmacSha256.lean; every
+// row is read, its inputs as bytes.
 const PBKDF2 = catalogProduct('pbkdf2-hmac-sha256')
-const VECTORS: Array<[string, string, number, number, string]> = PBKDF2.variants
-  .filter((v) => v.output.length === 64 && v.input.password === '70617373776f7264' && v.input.salt === '73616c74')
-  .map((v) => ['password', 'salt', parseInt(v.input.iterations!, 16), 32, v.output])
+const bytesOf = (h: string): Uint8Array => new Uint8Array((h.match(/../g) ?? []).map((x) => parseInt(x, 16)))
+const VECTORS: Array<[Uint8Array, Uint8Array, number, number, string]> = PBKDF2.variants
+  .map((v) => [bytesOf(v.input.password!), bytesOf(v.input.salt!), parseInt(v.input.iterations!, 16), v.output.length / 2, v.output])
 
 test('the pure KDF matches the published PBKDF2-HMAC-SHA256 vectors', () => {
+  assert.ok(VECTORS.length > 0, 'the catalog holds a published vector')
   for (const [p, s, c, dk, want] of VECTORS) {
-    assert.equal(hex(deriveKeyPure(enc(p), enc(s), c, dk)), want, `vector c=${c} must match the published answer`)
+    assert.equal(hex(deriveKeyPure(p, s, c, dk)), want, `vector c=${c} must match the published answer`)
   }
   // the control: a WRONG iteration count must NOT produce the published answer, or this test is rigged to pass
-  assert.notEqual(hex(deriveKeyPure(enc('password'), enc('salt'), 3, 32)), VECTORS[0]![4])
+  const [p0, s0, c0, dk0, want0] = VECTORS[0]!
+  assert.notEqual(hex(deriveKeyPure(p0, s0, c0 + 2, dk0)), want0)
 })
 
 test('the host KDF and the pure KDF agree bit-for-bit — the same function, two instruments', () => {
@@ -40,7 +42,7 @@ test('the host KDF and the pure KDF agree bit-for-bit — the same function, two
   assert.equal(kdfInstrument(), 'host', 'a runtime with node:crypto must take the fast lawful path')
   const hostKdf: (p: Uint8Array, s: Uint8Array, i: number, l: number, d: string) => Uint8Array = mod.pbkdf2Sync
   for (const [p, s, c, dk] of VECTORS) {
-    assert.equal(hex(new Uint8Array(hostKdf(enc(p), enc(s), c, dk, 'sha256'))), hex(deriveKeyPure(enc(p), enc(s), c, dk)),
+    assert.equal(hex(new Uint8Array(hostKdf(p, s, c, dk, 'sha256'))), hex(deriveKeyPure(p, s, c, dk)),
       `the two paths diverged at c=${c}`)
   }
   // and across shapes the vectors do not cover: varied passphrases, salts and output widths

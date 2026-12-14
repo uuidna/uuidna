@@ -6,19 +6,20 @@
 // source whose bytes and predecessor are unchanged keeps its receipt without a new call; the first one that changes
 // re-chains every source after it. A chained variant (too large for one kernel check) follows its product's single
 // sources, one source per step, in step order (src/vector-lean.ts stepPartsOf). It stops at the first source the
-// prover rejects and prints the prover's messages.
+// prover rejects and prints the prover's messages. A source the catalog no longer generates is removed (#35).
 // Each answer is sealed on the spot (vector-host verdictOf): a rejection the door throws is recorded as the verdict it
 // is, and an answer qpu does not seal to THIS source's content was given for another text and is asked again.
 // Then one `seal {texts, brief}` records each receipt content's SHA-256 beside its address (qpu's fold separates
 // content but is not collision-resistant; the digest is). Its record goes to UUIDNA_EXIT_OUT.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { ROOT } from '../boundary.js'
 import { theoremOf } from '../vector-catalog.js'
 import { PORTS, partsOf, sourceOf, stepPartsOf, stepTheoremOf, type Part } from '../vector-lean.js'
 import { receiptContentOf, type ReceiptEntry } from '../vector-gate.js'
 import { recordExit } from './exit-out.js'
-import { STORE, noVerdictOf, readCatalog, readStore, sealBrief, verdictOf } from './vector-host.js'
+import { STORE, leanSources, noVerdictOf, readCatalog, readStore, sealBrief, verdictOf } from './vector-host.js'
+import { VECTOR_JOB } from '../vector-job.js'
 
 /** the receipts store, written whole: the entries in chain order */
 function saveStore(es: readonly ReceiptEntry[]): void {
@@ -26,10 +27,11 @@ function saveStore(es: readonly ReceiptEntry[]): void {
   writeFileSync(join(ROOT, STORE), JSON.stringify({ entries: es }, null, 2) + '\n')
 }
 
-const meta = recordExit('vector-receipts', { sources: 0, checked: 0, kept: 0, rejected: '' as string, noVerdict: '' as string, next: '' as string })
+const meta = recordExit('vector-receipts', { sources: 0, checked: 0, kept: 0, removed: 0, rejected: '' as string, noVerdict: '' as string, next: '' as string })
 const prior = new Map(readStore().entries.map((e) => [e.file, e]))
 const entries: ReceiptEntry[] = []
 let after = 'genesis'
+const started = Date.now()
 
 const catalog = readCatalog().filter((c) => PORTS[c.product.lean]).sort((a, b) => (a.product.slug < b.product.slug ? -1 : 1))
 /** a product's sources in chain order: its single-check sources, then each chained variant's steps (walked once) */
@@ -53,6 +55,14 @@ outer: for (const c of catalog) {
       e = old
       meta.kept++
     } else {
+      // THE JOB'S LIMIT (src/vector-job.ts), the same number vector-lean reads as the chain budget: no new check
+      // starts once it has passed; the store keeps every receipt so far, and the next run continues from here
+      if (Date.now() - started >= VECTOR_JOB.minutes * 60_000) {
+        meta.noVerdict = `${part.file}: the job's ${VECTOR_JOB.minutes}-minute limit passed`
+        meta.next = 'npm run x -- vector-receipts   # continues the chain where this run stopped'
+        process.stdout.write(`STOPPED before ${part.file}: the job's ${VECTOR_JOB.minutes}-minute limit (src/vector-job.ts) passed\n`)
+        break outer
+      }
       const t0 = Date.now()
       let a: Awaited<ReturnType<typeof verdictOf>>
       try { a = await verdictOf(source) } catch (err) {
@@ -85,6 +95,17 @@ outer: for (const c of catalog) {
   }
 }
 
+// a source the catalog no longer generates (its vector left the catalog, uuidna/uuidna#35) is removed, with the
+// directories it leaves empty: the gate refuses a Lean source no receipt names (src/vector-gate.ts, stray)
+const generated = new Set(catalog.flatMap((c) => partsIn(c).map((p) => p.file)))
+for (const f of leanSources()) {
+  if (generated.has(f)) continue
+  rmSync(join(ROOT, f))
+  meta.removed++
+  process.stdout.write(`removed ${f} — the catalog no longer generates it\n`)
+  for (let d = dirname(f); d.startsWith('lean/vectors/') && readdirSync(join(ROOT, d)).length === 0; d = dirname(d)) rmdirSync(join(ROOT, d))
+}
+
 const seal = await sealBrief(entries.map((e) => receiptContentOf({ ...e, source: sourceOfEntry(e) })))
 function sourceOfEntry(e: ReceiptEntry): string {
   const c = catalog.find((x) => x.product.slug === e.product)!
@@ -96,5 +117,5 @@ seal.forEach((s, i) => {
 })
 saveStore(entries)
 if (!meta.noVerdict) meta.next = meta.rejected ? `fix ${meta.rejected} (messages above), then npm run x -- vector-receipts` : 'npm run x -- vector-gate'
-process.stdout.write(`vector-receipts: ${entries.length} source(s), ${meta.checked} checked by qpu, ${meta.kept} kept — next: ${meta.next}\n`)
+process.stdout.write(`vector-receipts: ${entries.length} source(s), ${meta.checked} checked by qpu, ${meta.kept} kept, ${meta.removed} removed — next: ${meta.next}\n`)
 process.exitCode = meta.rejected || meta.noVerdict ? 1 : 0
