@@ -12,14 +12,22 @@
 import { ROOT, hostFs, type HostFs } from './boundary.js'
 import { toUuid } from './address.js'
 import { THEOREMS, edgeFacts } from './theorems/index.js'
+import type { LeanTheorem } from './theorems/generated.js'
 import { EDGE_SLICES } from './edge-slices/generated.js'
 
+/** ledgerDigestOf(rows) → the receipts' key: every field of every row, each row one JSON object with its fields in
+ *  name order, so no two fields run together and a field added to the row is folded without a change here. A minted
+ *  value may read any field (a monograph prints each docstring); keyed on key, statement and file alone, a drain that
+ *  moved only a docstring kept the key, and the publications receipt served a note's old address as current. */
+export const ledgerDigestOf = (rows: readonly LeanTheorem[]): string =>
+  toUuid(rows.map((t) => JSON.stringify(t, Object.keys(t).sort())).join('\n'))
+
 let _digest: string | null = null
-/** the ledger's identity for receipts: every key, statement and wing, folded once per process (119 ms) */
+/** the ledger's identity for receipts: every field of every row, folded once per process */
 // At the edge the rows are not resident, so the digest is the one the bake folded on the host from the same ledger —
 // the same identity every baked receipt is keyed by (edgeFacts().digest); folding at the edge refused every door that
 // reads a receipt, uuidna_pentagram_monographs among them (2026-11-08).
-export const ledgerDigest = (): string => (_digest ??= edgeFacts()?.digest ?? toUuid(THEOREMS.map((t) => t.key + t.statement + t.file).join(' ')))
+export const ledgerDigest = (): string => (_digest ??= edgeFacts()?.digest ?? ledgerDigestOf(THEOREMS))
 
 export const receiptPath = (name: string, root: string = ROOT, fs: HostFs | null = hostFs): string =>
   fs ? fs.path.join(root, 'lean', `${name}-receipt.json`) : `${root}/lean/${name}-receipt.json`
