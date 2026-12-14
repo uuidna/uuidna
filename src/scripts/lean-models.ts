@@ -20,7 +20,7 @@ import { modelComparison, foldLlm, TOKEN_BYTES, HEXBITS_PER_TOKEN, UUID_TEXT_CHA
 import { MODELS_MIRROR, type ModelsMirror } from '../quantum/models/mirror.js'
 
 // ── always live: refresh the mirror at the boundary, best-effort, then seal from the SAME data ───────────────
-// EXCEPT under UUIDNA_PROVE_ALL: the gate's re-prove verifies the COMMITTED world, and the public feed moves
+// ONLY when asked to track upstream (UUIDNA_TRACK_LATEST), never in the gate: the gate's re-prove verifies the COMMITTED world, and the public feed moves
 // constantly — a fetch inside the gate rewrote the mirror mid-walk and broke spin's seal every time (found
 // 2026-08-22, five blocked pushes deep). Tracking upstream is the deliberate reconcile's act; verification
 // proves what is, not what just changed.

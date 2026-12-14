@@ -36,8 +36,11 @@ node dist/scripts/chain.js deployed --index || {
   echo "pre-commit: the staged tree has no green local deploy — commit BLOCKED (always deploy green before commit and push). next: the command chain.js named above"
   exit 1
 }
-if [ -n "$UUIDNA_OS_MCP" ]; then
-  echo "pre-commit: fused — uuidnaOS court already ran ($UUIDNA_OS_MCP)"
+# THE FUSE IS THE COURT'S OWN RECEIPT: a green daily court files one under the staged tree it judged
+# (.uuidna/court/<tree>.json, src/court-receipt.ts), and the same staged tree is not judged twice. It was a variable
+# any shell could export, and the browser court printed that export for a human to paste.
+if node dist/scripts/chain.js courted --index; then
+  echo "pre-commit: fused — the daily court's receipt covers the staged tree"
   exit 0
 fi
 if [ ! -f dist/quantum/os/cli/index.js ]; then

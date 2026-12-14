@@ -125,8 +125,8 @@ const ARMS: Arm[] = [
       return sh(testRunCommand(testRunGlobs()))
     } },
 
-  ...(full ? [{ name: 'kernel', why: 'every wing re-proven sorry-free and every theorem kernel-only (UUIDNA_PROVE_ALL=1)',
-    run: () => sh('UUIDNA_PROVE_ALL=1 npm run lean && node dist/scripts/lean-axioms.js') }] : []),
+  ...(full ? [{ name: 'kernel', why: 'every wing re-proven sorry-free and every theorem kernel-only (prove-all)',
+    run: () => sh('node dist/scripts/prove-all.js && node dist/scripts/lean-axioms.js') }] : []),
 ]
 
 const failed: string[] = []

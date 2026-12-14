@@ -6,8 +6,8 @@
 // metadata, not the run order). Integrity.
 // THE DELTA GATE: generators execute by dynamic import in ONE process (a spawn per generator would pay node
 // startup each), and the hand-written proofs ride the same receipt cache as the generated wings — a
-// byte-identical file's prior kernel signature stands, a changed file always re-proves, and UUIDNA_PROVE_ALL=1
-// forces every spawn.
+// byte-identical file's prior kernel signature stands, a changed file always re-proves, and under prove-all (its
+// lane, src/scripts/lane.ts) every spawn is forced.
 //
 // WHAT THE CACHE CAN AND CANNOT PROMISE. A STALE entry is safe: the text moved, its address moved, the file
 // re-proves. A FORGED entry was not — proof-cache.json is committed, and before the signed cache nothing
@@ -15,7 +15,7 @@
 // text the kernel never signed. NOW (queue captain-item 4, the mechanism half): a host holding
 // UUIDNA_PROOF_KEY mints `address|hmac` entries and DISTRUSTS any entry unsigned or mis-signed — the forgery
 // is caught locally on keyed hosts. A keyless host keeps the weaker address-match floor, named; and the
-// RELEASE still consults no cache: `npm run audit` sets UUIDNA_PROVE_ALL=1, so everything shipped is
+// RELEASE still consults no cache: `npm run audit` runs the lean chain under prove-all, so everything shipped is
 // kernel-signed in that run regardless of any key.
 import { readdirSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -23,6 +23,7 @@ import { pathToFileURL } from 'node:url'
 import { readProofCache, proofEntryValid, pendingProofs, provePending, queueProof } from './lean-gen.js'
 import { toUuid } from '../address.js'
 import { ROOT } from './api.js'
+import { provingAll } from './lane.js'
 import { laneBudget, LEAN_JOB_BYTES } from '../os/host/index.js'
 import { handleOf } from '../handle.js'   // THE one derivation — see handle.ts
 
@@ -83,7 +84,7 @@ for (const f of HAND_WRITTEN) {
   const path = join(LEAN, f)
   const text = readFileSync(path, 'utf8')
   const address = toUuid(text)
-  if (proofEntryValid(handCache[f], f, address) && !process.env.UUIDNA_PROVE_ALL) {
+  if (proofEntryValid(handCache[f], f, address) && !provingAll()) {
     console.log('✓ lean/' + f + ' — hand-written, verified by receipt (unchanged at ' + handleOf(address) + ')')
     continue
   }

@@ -169,19 +169,19 @@ export function laws(): Laws {
         ['package.json', JSON.stringify({ scripts: { prepare: 'node hooks/install.mjs' } })],
         ['hooks/install.mjs', "['core.hooksPath', 'hooks']"],
         ['hooks/pre-commit', 'node dist/scripts/chain.js deployed --index || exit 1\necho "pre-commit: fused — court"'],
-        ['hooks/post-commit', '[ -n "$UUIDNA_CHAIN" ] && exit 0\nnode dist/scripts/chain.js start'],
-        ['hooks/pre-push', 'if [ -z "$UUIDNA_CHAIN" ]; then exit 1; fi\nnode dist/scripts/chain.js deployed --pushed || exit 1\necho "pre-push: fused — court"'],
+        ['hooks/post-commit', 'node dist/scripts/chain.js start'],
+        ['hooks/pre-push', 'node dist/scripts/chain.js admits || exit 1\nnode dist/scripts/chain.js deployed --pushed || exit 1\necho "pre-push: fused — court"'],
         ['src/quantum/os/exec/index.ts', "push: 'node dist/scripts/chain.js start',"],
       ])) =>
         hookChainGaps(whole).length === 0
         && hookChainGaps(new Map()).length === 7
         && hookChainGaps(new Map([...whole, ['src/quantum/os/exec/index.ts', 'push: `git push origin main`,']])).length === 1
         && hookChainGaps(new Map([...whole, ['hooks/pre-push', 'node dist/scripts/chain.js deployed --pushed']])).length === 1
-        && hookChainGaps(new Map([...whole, ['hooks/post-commit', 'node dist/scripts/chain.js start']])).length === 1
+        && hookChainGaps(new Map([...whole, ['hooks/post-commit', '[ -n "$UUIDNA_CHAIN" ] && exit 0\nnode dist/scripts/chain.js start']])).length === 1
         && chainPlan('main').join() === 'deploy-local,land,ship'
         && chainPlan('hook-chain').join() === 'deploy-local,land,open-pr'
         && chainPlan('HEAD').length === 0)(),
-      detail: 'a whole chain reads clean; an empty tree names all seven pieces, and a pre-push that lets a hand through, a post-commit that would restart on its own commits, or a push applet that pushes by itself is named; the plan deploys before it lands on main and on a branch, and a detached HEAD plans nothing; the tree\'s own hooks are read by the guard finder on the host' },
+      detail: 'a whole chain reads clean; an empty tree names all seven pieces, and a pre-push that lets a hand through, a hook that decides by a variable a hand can set, or a push applet that pushes by itself is named; the plan deploys before it lands on main and on a branch, and a detached HEAD plans nothing; the tree\'s own hooks are read by the guard finder on the host' },
     { law: 'Every exit of the push chain passes its metadata to the next command: each step writes what it established to the chain record, the next step reads it instead of asking git again, open-pr and ship act on the commit land pushed and never on HEAD, and every exit, green or red, names the exact next command.',
       said: 'the captain, 2026-12-08: "continue autonomously fixing every exit to pass metadata to next command"',
       enforcedBy: 'exit-record exitRecordOf (one record per exit, its verdict agreeing with its code; the host half scripts/exit-out recordExit) + hook-chain StepExit · carried · pendingSteps · nextCommand · landExitOf + the record .uuidna/chain/<sha>.json rewritten at every exit (scripts/chain.ts)',

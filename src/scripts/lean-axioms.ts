@@ -18,6 +18,7 @@ import { join, dirname } from 'node:path'
 import { tmpdir, platform, cpus } from 'node:os'
 import { theorems } from '../index.js'
 import { ROOT, MAXBUF, savedOleanOf, savingTo } from './lean-gen.js'
+import { provingAll } from './lane.js'
 
 // The receipt is the kernel's own `#print axioms`: every axiom it names is reported, with no list in between.
 import { toUuid } from '../address.js'
@@ -127,7 +128,7 @@ async function main() {
   // being audited, and which theorems are being asked about. Fold both into one handle — every wing's bytes plus
   // the ledger's — and an unchanged pair means the previous verdict still stands, because the kernel would be
   // answering the identical question. A moved byte anywhere in either re-audits everything; --check and
-  // UUIDNA_PROVE_ALL=1 always re-ask, so nothing hides behind the gate.
+  // prove-all always re-ask, so nothing hides behind the gate.
   const wingBytes = files.map((f) => readFileSync(join(ROOT, 'lean', f), 'utf8')).join('')
   const ledgerSrc = existsSync(LEDGER_SRC) ? readFileSync(LEDGER_SRC, 'utf8') : ''
   // a full uuid over the toolchain too — a 32-bit handle could be collided by an edit, and a new Lean must re-ask
@@ -163,25 +164,25 @@ async function main() {
   }
 
   const cachePath = join(ROOT, 'lean', 'axioms.json')
-  if (!check && !process.env.UUIDNA_PROVE_ALL && existsSync(cachePath)) {
+  if (!check && !provingAll() && existsSync(cachePath)) {
     try {
       const prior = JSON.parse(readFileSync(cachePath, 'utf8')) as { audited?: number; axiomFree?: number; asked?: string; toolchain?: string }
       // a receipt that does not name its toolchain is re-written through the per-wing path (every unchanged wing reused)
       const toolchainNow = readFileSync(join(ROOT, 'lean-toolchain'), 'utf8').trim()
       if (prior.asked === askedKey && prior.audited === T.length && prior.axiomFree === T.length && prior.toolchain === toolchainNow) {
-        console.log('✓ axiom audit — ' + T.length + '/' + T.length + ' kernel-only, verified by receipt (unchanged at ' + askedKey + '; UUIDNA_PROVE_ALL=1 re-asks)')
+        console.log('✓ axiom audit — ' + T.length + '/' + T.length + ' kernel-only, verified by receipt (unchanged at ' + askedKey + '; node dist/scripts/prove-all.js re-asks)')
         return
       }
     } catch { /* an unreadable receipt is no receipt — fall through and re-audit */ }
   }
 
   // PER-WING (lead 228): a wing whose text and asked keys are unchanged since its last receipt is not re-probed —
-  // its verdict is read back. Only the wings that moved reach the kernel. --check and UUIDNA_PROVE_ALL=1 re-ask all.
+  // its verdict is read back. Only the wings that moved reach the kernel. --check and prove-all re-ask all.
   // the toolchain is part of every wing's question: a new Lean re-asks them all
   const toolchain = readFileSync(join(ROOT, 'lean-toolchain'), 'utf8').trim()
   const asks: Record<string, string> = Object.fromEntries(files.map((f) => [f, wingAskedKey(readFileSync(join(ROOT, 'lean', f), 'utf8'), byFile[f], toolchain)]))
   let priorWings: Record<string, WingReceipt> | undefined
-  if (!check && !process.env.UUIDNA_PROVE_ALL && existsSync(cachePath)) {
+  if (!check && !provingAll() && existsSync(cachePath)) {
     try { priorWings = (JSON.parse(readFileSync(cachePath, 'utf8')) as { wings?: Record<string, WingReceipt> }).wings } catch { priorWings = undefined }
   }
   // BOOTSTRAP FROM THE LAST COMMITTED COMPLETE RECEIPT (lead 228's second half). A receipt written before this
@@ -191,7 +192,7 @@ async function main() {
   // said no theorem depended on any axiom, has its verdict already — the kernel answered this identical question
   // and a commit sealed the answer. Anything else (a moved wing, a new key, an incomplete or offending receipt,
   // any git failure) goes to the kernel: the bootstrap only ever READS BACK, never assumes.
-  if (!check && !process.env.UUIDNA_PROVE_ALL) {
+  if (!check && !provingAll()) {
     try {
       const { execSync } = await import('node:child_process')
       const git = (args: string): string => execSync('git ' + args, { cwd: ROOT, encoding: 'utf8', maxBuffer: MAXBUF, stdio: ['ignore', 'pipe', 'ignore'] })

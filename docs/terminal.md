@@ -18,8 +18,8 @@ description: uuidnaOS on the MCP wire — Layer 1 exec, court, and the full tool
 **Layer 1:** type `ls /terminal`, `apk info busybox`, `nginx`, or `court` — the wire runs `uuidna_exec` on the host and
 returns receipt + 32 hexbit states ([`a_spec_compiles_to_hexbits`](/theorem/a_spec_compiles_to_hexbits)).
 
-**Court + git fuse:** when `court` reports green, copy `export UUIDNA_OS_MCP=<prefix>` into your shell — pre-commit and
-pre-push hooks fuse to the same MCP door instead of re-running the playbook.
+**Court:** when `court` reports green it prints its receipt. A hosted court judged the hosted tree, so it does not fuse
+your git hooks: they sit their own court, fused only by a receipt filed for the tree they judge (`.uuidna/court/<tree>.json`).
 
 **Living field:** `sequence field`, `sequence run 9`, `sequence dash`, `sequence invariants` — same surface as MCP
 **Living field** tools on [/mcp](/mcp). Full reference: [The living field](/sequence-field).

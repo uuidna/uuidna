@@ -13,8 +13,9 @@
 //
 // AND THE CHAIN RUNS IT, NOT A HAND (the captain, 2026-12-08: "push comes after deploy via hook and not manually",
 // beside "always deploy green before commit and push. always!!!"; issue #22). A commit's post-commit hook starts the
-// chain (scripts/chain.ts), and the chain runs land with UUIDNA_CHAIN set; pre-push refuses any push without it, so a
-// land typed at a prompt would walk a whole mint only to be refused at the end, and it is refused here first instead.
+// chain (scripts/chain.ts), and the chain runs land under its lane (src/scripts/lane.ts); pre-push refuses any push
+// land did not make, so a land typed at a prompt would walk a whole mint only to be refused at the end, and it is
+// refused here first instead: no live chain is its ancestor, whatever its shell exports.
 // It lands the CURRENT BRANCH by SHA: main is pushed, read back, deposited, waited on at the forge and released, as
 // before; any other branch is pushed, read back and deposited, and the chain opens its pull request. Before the push
 // it asks the deploy receipt for HEAD's tree, and earns it with a local deploy when there is none.
@@ -24,8 +25,9 @@ import { existsSync, mkdtempSync, symlinkSync, copyFileSync, writeFileSync, mkdi
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { acquire, awaitAcquire, release, LOCK_PATH, working } from './one-writer.js'
-import { CHAIN_ENV } from '../hook-chain.js'
+import { chainShaArg } from '../hook-chain.js'
 import { LAND_DRAIN_MESSAGE, LAND_RECEIPT_MESSAGE } from '../land-messages.js'
+import { CHAIN_LANE, chainCarried, underLane } from './lane.js'
 import { recordExit } from './exit-out.js'
 
 const ROUNDS = 4   // bounded: more than the worst day needed once every cure is taught; never a spin loop
@@ -37,7 +39,7 @@ const run = (cmd: string): { ok: boolean; out: string } => {
 /** a message as git's arguments: one -m per paragraph, each a quoted literal, so git joins them with a blank line */
 const messageArgs = (paragraphs: readonly string[]): string => paragraphs.map((p) => '-m ' + JSON.stringify(p)).join(' ')
 
-if (!process.env[CHAIN_ENV]) {
+if (!underLane(CHAIN_LANE, 'chain')) {
   console.error('✗ land — a push comes from the hook chain, never by hand (the captain, 2026-12-08: "push comes after deploy via hook and not manually"). Nothing was healed, committed or pushed.\n  next: node dist/scripts/chain.js start   # what post-commit runs: deploy → land → pull request')
   process.exit(1)
 }
@@ -290,14 +292,15 @@ for (let round = 1; round <= ROUNDS; round++) {
   // PUSH COMES AFTER DEPLOY (issue #22). The tree this push sends holds a green local deploy receipt, or earns one now;
   // a red local deploy ends the landing here, before anything leaves the machine. pre-commit left the receipt for a
   // tree this landing committed, so the usual answer is the O(1) read; pre-push asks the same receipt again.
-  // The chain hands land the tree its deploy step proved and that tree's receipt (UUIDNA_CHAIN_TREE, UUIDNA_CHAIN_RECEIPT):
-  // when the tree to push is that tree, the receipt it names is read, not asked for again; a tree this landing changed
-  // by its own commits is asked of the receipts, and deployed now if it holds none.
+  // The chain names the commit it lands (--chain <sha>), and that commit's record holds the tree its deploy step proved
+  // and that tree's receipt: when the tree to push is that tree, the receipt it names is read, not asked for again; a
+  // tree this landing changed by its own commits is asked of the receipts, and deployed now if it holds none.
   EXIT.stage = 'deploy'
   const tree = run(`git rev-parse ${before}^{tree}`).out.trim()
   EXIT.tree = tree
-  const handed = process.env.UUIDNA_CHAIN_RECEIPT
-  const deployed = tree === process.env.UUIDNA_CHAIN_TREE && handed && existsSync(join(ROOT, handed))
+  const proven = chainCarried(chainShaArg(process.argv.slice(2)))
+  const handed = proven.receipt
+  const deployed = tree === proven.tree && handed && existsSync(join(ROOT, handed))
     ? { ok: true, out: `land — tree ${tree.slice(0, 12)} is the tree the chain deployed green (${handed}), handed on by its deploy step` }
     : run(`node dist/scripts/chain.js deployed --tree ${tree}`)
   console.log(deployed.out.trim())
