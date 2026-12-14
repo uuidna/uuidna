@@ -1,6 +1,6 @@
 {
   "covers": {
-    "src": "efaab64b9a0c8ec306d74aafc7c23df1",
+    "src": "63a96527a2b3f0277e9d545f40839b00",
     "lean": "d8cbe66f41e594bcab97210d4d3e94e9"
   },
   "files": {
@@ -76501,8 +76501,8 @@
     "src/hologram-fanout.ts": "fcd4d8c07aab1803",
     "src/hologram-lattice.ts": "de72c0744d2e6f53",
     "src/hologram.test.ts": "d853753d6008c01b",
-    "src/hook-chain.test.ts": "ad023d4cf3db745f",
-    "src/hook-chain.ts": "083b323004fe8e4e",
+    "src/hook-chain.test.ts": "dec288b524cefda3",
+    "src/hook-chain.ts": "956318db4ba77fcc",
     "src/import-architecture.test.ts": "204cadf4c00b0d70",
     "src/imprint.ts": "58c41ee592404450",
     "src/index.ts": "c47abd8c92dca008",
@@ -77230,7 +77230,7 @@
     "src/scripts/browser-apps-usable.ts": "d772005633b02733",
     "src/scripts/captain-claim-algebra.ts": "8c9f7d28b9382679",
     "src/scripts/captain-discovers-novelty.ts": "c838979ec0d8f763",
-    "src/scripts/chain.ts": "b18a5ae17f8d0ed7",
+    "src/scripts/chain.ts": "e279bb4d2e2faf29",
     "src/scripts/circle.ts": "0b7f20493a7aa02e",
     "src/scripts/claim-gate.ts": "deda1291c3a7379b",
     "src/scripts/claim-host.ts": "5ee1e685e6b01ba9",
