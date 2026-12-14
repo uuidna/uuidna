@@ -51,11 +51,18 @@ export const unmeasuredHere = (what: string): Unmeasured =>
   ({ unmeasured: `${what} — UNMEASURED on this surface: it has no filesystem (the edge, a browser), and the sources live on the host's disk; ask the host` })
 export const isUnmeasured = (x: unknown): x is Unmeasured => typeof x === 'object' && x !== null && 'unmeasured' in x
 
+/** every repo-relative path this process has asked the boundary for (rdRoot, lsRoot, existsRoot), in name order. The
+ *  library reaches the disk only here, so this is what a computation read beyond its own code: a receipt minted over
+ *  it records these paths and is served again only while what they hold has not moved (receipt-memo). */
+const _rootReads = new Set<string>()
+export const rootReads = (): readonly string[] => [..._rootReads].sort()
+
 /** the repo root (dist/boundary.js → one level up); '' in a browser, where no path exists to resolve */
 export const ROOT = fs && path && url ? path.join(path.dirname(url.fileURLToPath(import.meta.url)), '..') : ''
 /** read a repo-relative file as utf8 — the boundary's first verb; Node-only, refuses elsewhere by name */
 export const rdRoot = (p: string): string => {
   if (!fs || !path) throw new Error('boundary: filesystem reach is Node-only — a browser bundle must never call rdRoot')
+  _rootReads.add(p)
   return fs.readFileSync(path.join(ROOT, p), 'utf8')
 }
 /** list a repo-relative directory's entries — the boundary's second verb, same refusal-by-name outside Node.
@@ -63,6 +70,7 @@ export const rdRoot = (p: string): string => {
  *  from the real tree the moment a page is added or removed without updating a copy elsewhere. */
 export const lsRoot = (p: string): Dirent[] => {
   if (!fs || !path) throw new Error('boundary: filesystem reach is Node-only — a browser bundle must never call lsRoot')
+  _rootReads.add(p)
   return fs.readdirSync(path.join(ROOT, p), { withFileTypes: true })
 }
 /** does a repo-relative path exist — and where there is no filesystem the answer is FALSE, not a refusal.
@@ -76,6 +84,7 @@ export const lsRoot = (p: string): Dirent[] => {
  *  uuidna_quantum_profile answered the Worker with the boundary refusal instead of their own empty result. */
 export const existsRoot = (p: string): boolean => {
   if (!fs || !path) return false
+  _rootReads.add(p)
   return fs.existsSync(path.join(ROOT, p))
 }
 /** write a repo-relative utf8 file — Node-only, same refusal-by-name outside Node. */
