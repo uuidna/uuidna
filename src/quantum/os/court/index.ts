@@ -16,7 +16,7 @@ const fsModule = (): FsModule => {
   return fs
 }
 import { callTool } from '../../../mcp.js'
-import { gateCommitMessage } from '../../../sign.js'
+import { gateCommitMessage, refusalOf } from '../../../sign.js'
 import { receiptCovers, coversPrimed } from '../../../gate.js'
 import { HEXBIT_STATES, UUID_HEXBITS, hexbitDoorOf } from '../../../hexbit/index.js'
 import { quantumAdvantagePlaybook, type PlaybookStep } from '../../advantage/mcp/agent/playbook/index.js'
@@ -275,11 +275,15 @@ export function runCourtCli(argv: readonly string[]): number {
       for (const { unit, kind } of g.overreach) console.error(`  • [${kind}] "${unit.slice(0, 80)}"`)
       return 1
     }
-    if (g.sig.fabricated.length) {
-      console.error('✗ court — REFUSED, the citation is not in the ledger: ' + g.sig.reason)
+    const refusal = refusalOf(g.sig)
+    if (refusal) {
+      console.error('✗ court — ' + refusal)
       return 1
     }
-    if (g.sig.signed) {
+    if (g.sig.declared !== null) {
+      fsModule().writeFileSync(msgFile, g.body + '\n\nNo-Lean-Meaning: ' + g.sig.address + '\n')
+      console.log('✓ court — ' + g.sig.reason + ' (No-Lean-Meaning ' + handleOf(g.sig.address) + '…)')
+    } else if (g.sig.signed) {
       fsModule().writeFileSync(msgFile, g.body + '\n\nTrial-Receipt: ' + g.sig.fold + '\n')
       console.log('✓ court — Trial-Receipt ' + handleOf(g.sig.fold) + '…')
     } else {

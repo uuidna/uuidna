@@ -1,13 +1,13 @@
-// sign — SIGN a commit message as TRUE, or fail. A commit is signed-true iff, checked against the sealed ledger, it
-// CITES real sealed theorems and none fabricated (slimGate VERIFIED). The signature is the message's content-address
-// FOLDED with its cited theorems through merkleGravity — one root, order-invariant, through the abstract-0 (÷0=0)
-// fold: "folding to 1 through 0". The reconcile FAILS unless the commit is signed-true, so a message that overclaims
-// (cites a proof not in the ledger, or cites none) cannot be committed AS TRUTH.
+// sign — SIGN what a commit message says backs it. A message that names sealed theorems and none fabricated (slimGate
+// VERIFIED) is signed: its content-address FOLDED with the cited theorems through merkleGravity — one root,
+// order-invariant, through the abstract-0 (÷0=0) fold. The gate checks that each cited NAME is sealed; it does not
+// check that the cited statement reaches the change, and it says so in the verdict.
 //
-// integrity, not truth. "Signed-true" means the message is BACKED by a sealed proof it names — NOT that
-// the underlying claim is true. It signs the citation, not the world. A commit citing no theorem is UNVERIFIED
-// (unsigned) and refused; one citing a real sealed theorem is signed; one citing a fabricated proof is refused. No
-// word-list, no numerology forced — only whether the ledger seals what the message cites.
+// A change no theorem reaches says so on a line of its own, `No Lean meaning: <why>`, and is signed as exactly that
+// declaration (the court writes a No-Lean-Meaning trailer, never a Trial-Receipt). Naming a theorem beside such a line
+// is refused, since one of the two is false; so is a citation the ledger does not seal. A message that does neither
+// passes UNSIGNED (court/index.ts prints the reason and exits 0): nothing downstream reads the signature. Integrity,
+// not truth: it signs the citation or the declaration, not the world.
 import { slimGate } from './slimgate.js'
 import { overreachOf } from './prose-gate.js'
 import { toUuid } from './address.js'
@@ -23,9 +23,13 @@ export interface CommitSignature {
   citedCount: number         // how many sealed theorems back it — reported, not forced to any number
   fabricated: string[]       // cited proofs NOT in the ledger — the reason a commit is refused
   fold: string               // merkleGravity of (message address + cited theorem addresses) — one root, through ÷0
+  declared: string | null    // the reason on a `No Lean meaning: <why>` line, or null when the message declares none
   reason: string
   honest: string
 }
+
+/** a line `No Lean meaning: <why>` with a reason on it: the message says no theorem reaches it, and why */
+export const NO_LEAN_MEANING = /^No Lean meaning:[ \t]*(\S.*)$/m
 
 /** signCommit(message) → sign the commit message against the sealed ledger. Signed-true iff it cites a real sealed
  *  theorem and none fabricated; the signature is the message address folded with the cited theorems to one gravity
@@ -36,18 +40,30 @@ export function signCommit(message: string): CommitSignature {
   const cited = g.real
   const signed = g.verdict === 'VERIFIED'                                       // cites a real sealed theorem, none fabricated
   const fold = merkleGravity([address, ...cited.map((k) => sealedAddressOf(k) as string)]) // one root, through the ÷0 gravity fold
+  const declared = message.match(NO_LEAN_MEANING)?.[1]?.trim() ?? null
   const reason = g.fabricated.length
     ? `REFUSED — cites a proof NOT in the ledger: ${g.fabricated.join(', ')}. A commit cannot be signed true on a fabricated citation.`
-    : cited.length
-      ? `SIGNED — backed by ${cited.length} sealed theorem(s): ${cited.join(', ')}. Folded to ${fold}.`
-      : 'UNSIGNED — cites no sealed theorem. A commit is signed true only when it names a proof the ledger seals; add a /theorem/<key> or "theorem <key>" it is backed by.'
+    : declared !== null && cited.length
+      ? `REFUSED — declares no Lean meaning and cites ${cited.join(', ')}: one of the two is false.`
+      : declared !== null
+        ? `DECLARED — no Lean meaning: ${declared}`
+        : cited.length
+          ? `SIGNED — cites ${cited.length} sealed theorem(s) by name: ${cited.join(', ')}; whether a cited statement reaches this change is not checked. Folded to ${fold}.`
+          : 'UNSIGNED — cites no sealed theorem and declares nothing. Name the theorem whose statement reaches this change, or say on a line of its own: No Lean meaning: <why>.'
   return {
-    signed, verdict: g.verdict, address, cited, citedCount: cited.length, fabricated: g.fabricated, fold, reason,
+    signed, verdict: g.verdict, address, cited, citedCount: cited.length, fabricated: g.fabricated, fold, declared, reason,
     honest:
-      'Signed-true means the commit message is BACKED by a sealed proof it names (cites a real /theorem/<key>, none ' +
-      'fabricated), and is content-addressed and folded to one gravity root through the abstract-0 — NOT that the ' +
-      'claim is true. It signs the citation, not the world. A fabricated citation or no citation is refused. Integrity, not truth.',
+      'Signed means the commit message names sealed theorems (a real /theorem/<key>, none fabricated) and is ' +
+      'content-addressed and folded with them to one gravity root through the abstract-0. The gate checks that each ' +
+      'name is sealed, not that its statement reaches the change, and NOT that the claim is true. A message no ' +
+      'theorem reaches declares it on a line `No Lean meaning: <why>` and is signed as that declaration. Integrity, not truth.',
   }
+}
+
+/** refusalOf(sig) → why the commit-msg court refuses this signature, or null: a citation the ledger does not seal, or a
+ *  declaration of no Lean meaning beside a citation */
+export function refusalOf(sig: CommitSignature): string | null {
+  return sig.fabricated.length || (sig.declared !== null && sig.cited.length) ? sig.reason : null
 }
 
 /** Shell-damage scan — backtick substitution and collapsed whitespace (2026-08-17). Unique: the permanent record
@@ -80,11 +96,11 @@ export function gateCommitMessage(raw: string): {
   if (damage.length) return { ok: false, damage, overreach: [], sig: signCommit(body), body }
   if (COMMIT_META.test(msg)) {
     const sig = signCommit(body)
-    return { ok: !sig.fabricated.length, damage: [], overreach: [], sig, body }
+    return { ok: refusalOf(sig) === null, damage: [], overreach: [], sig, body }
   }
   const units = msg.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length > 3)
   const overreach = units.map((u) => ({ unit: u, kind: overreachOf(u) })).filter((x): x is { unit: string; kind: string } => x.kind !== null)
   if (overreach.length) return { ok: false, damage: [], overreach, sig: signCommit(body), body }
   const sig = signCommit(body)
-  return { ok: !sig.fabricated.length, damage: [], overreach: [], sig, body }
+  return { ok: refusalOf(sig) === null, damage: [], overreach: [], sig, body }
 }

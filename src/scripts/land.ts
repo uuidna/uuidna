@@ -25,6 +25,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { acquire, awaitAcquire, release, LOCK_PATH, working } from './one-writer.js'
 import { CHAIN_ENV } from '../hook-chain.js'
+import { LAND_DRAIN_MESSAGE, LAND_RECEIPT_MESSAGE } from '../land-messages.js'
 import { recordExit } from './exit-out.js'
 
 const ROUNDS = 4   // bounded: more than the worst day needed once every cure is taught; never a spin loop
@@ -33,6 +34,8 @@ const run = (cmd: string): { ok: boolean; out: string } => {
   try { return { ok: true, out: execSync(cmd, { cwd: ROOT, encoding: 'utf8', stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 }) } }
   catch (e) { const err = e as { stdout?: string; stderr?: string }; return { ok: false, out: (err.stdout ?? '') + (err.stderr ?? '') } }
 }
+/** a message as git's arguments: one -m per paragraph, each a quoted literal, so git joins them with a blank line */
+const messageArgs = (paragraphs: readonly string[]): string => paragraphs.map((p) => '-m ' + JSON.stringify(p)).join(' ')
 
 if (!process.env[CHAIN_ENV]) {
   console.error('✗ land — a push comes from the hook chain, never by hand (the captain, 2026-12-08: "push comes after deploy via hook and not manually"). Nothing was healed, committed or pushed.\n  next: node dist/scripts/chain.js start   # what post-commit runs: deploy → land → pull request')
@@ -197,9 +200,8 @@ for (let round = 1; round <= ROUNDS; round++) {
     // — exactly the bytes a push sends — and the receipt is written from that tree into this one. The drain is
     // committed FIRST because the receipt must cover the ledger the push carries, and gate-receipt.json itself is
     // outside the covered src/ and lean/, so committing it afterwards moves nothing the receipt attests.
-    // cites a sealed theorem so commit-msg can sign it; an unsignable automated commit is a hand-amend waiting
-    const msg = 'Land: heal, re-derive and seal what the drain owns — gate-clean, unattended. Backed by theorem two_coins'
-    const committed = run('git commit -m ' + JSON.stringify(msg) + pathspec())
+    // no theorem decides a drain's content, so the message declares it (src/land-messages.ts) rather than naming one
+    const committed = run('git commit ' + messageArgs(LAND_DRAIN_MESSAGE) + pathspec())
     if (!committed.ok) {
       console.error('✗ land — the commit was REFUSED (the gate speaks below); a human decides here:\n')
       console.error(committed.out.split('\n').filter((l) => /^(✗|GAP|FIX|BLOCKED)/.test(l.trim())).join('\n') || committed.out.slice(-1200))
@@ -267,7 +269,7 @@ for (let round = 1; round <= ROUNDS; round++) {
       process.exit(1)
     }
     run('git add gate-receipt.json')
-    const sealed = run('git commit -m ' + JSON.stringify('Land: the receipt, minted over a clean worktree of HEAD. Backed by theorem two_coins') + ' -- gate-receipt.json')
+    const sealed = run('git commit ' + messageArgs(LAND_RECEIPT_MESSAGE) + ' -- gate-receipt.json')
     if (!sealed.ok) {
       console.error('✗ land — the receipt commit was REFUSED:\n' + (sealed.out.split('\n').filter((l) => /^(✗|GAP|FIX|BLOCKED)/.test(l.trim())).join('\n') || sealed.out.slice(-1200)))
       process.exit(1)

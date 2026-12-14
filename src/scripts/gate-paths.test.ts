@@ -232,7 +232,7 @@ test('land commits the drain, mints over a clean worktree of the PINNED commit, 
   // raced that way for an hour and pushed nothing. The SHA is now resolved once and both the mint and the push use it.
   const land = readFileSync(join(ROOT, 'src', 'scripts', 'land.ts'), 'utf8')
   const stage = land.indexOf('stage()')
-  const commitDrain = land.indexOf("run('git commit -m ' + JSON.stringify(msg) + pathspec())")
+  const commitDrain = land.indexOf("run('git commit ' + messageArgs(LAND_DRAIN_MESSAGE) + pathspec())")
   const verify = land.indexOf("gate-receipt.js --verify'", commitDrain)
   const worktree = land.indexOf("git worktree add --detach")
   const mint = land.indexOf('--verified guard,tests --root')
