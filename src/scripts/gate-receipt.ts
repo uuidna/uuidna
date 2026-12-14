@@ -15,18 +15,18 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './api.js'
-import { fileManifest, treeCovers, committedTree } from '../gate-receipt-index.js'
+import { fileManifest, treeCovers, committedManifest, coversOf } from '../gate-receipt-index.js'
 
 const RECEIPT = join(ROOT, 'gate-receipt.json')
 // LEAD 235: THE RECEIPT ATTESTS WHAT IS PUSHED, NEVER THE DIRECTORY. --root <dir> lets land mint over a clean
-// worktree of HEAD (guard and suite ran there); --verify compares the receipt to the COMMITTED tree (git archive of
-// HEAD's src and lean), so an open edit in this directory can neither pass a stale receipt nor fail a fresh one.
+// worktree of HEAD (guard and suite ran there); --verify compares the receipt to the COMMITTED tree (HEAD's src and
+// lean, read from git's object store), so an open edit in this directory can neither pass a stale receipt nor fail a fresh one.
 const rootArg = ((): string => { const i = process.argv.indexOf('--root'); return i >= 0 && process.argv[i + 1] ? String(process.argv[i + 1]) : ROOT })()
 
 if (process.argv.includes('--verify')) {
   if (!existsSync(RECEIPT)) { console.error('✗ gate-receipt — absent; the tree carries no push-time proof'); process.exit(1) }
   const want = JSON.parse(readFileSync(RECEIPT, 'utf8')) as { covers: Record<string, string>; verified: string[] }
-  const have = treeCovers(committedTree())
+  const have = coversOf(committedManifest())
   const moved = (['src', 'lean'] as const).filter((d) => want.covers?.[d] !== have[d])
   if (moved.length) {
     console.error(`✗ gate-receipt — the tree MOVED since it was proven: ${moved.join(', ')} does not match the receipt`)
@@ -38,7 +38,7 @@ if (process.argv.includes('--verify')) {
     // about exactly that arithmetic, and it applies to the gate's own diagnosis, not only to the checks behind it.
     const prior = (want as { files?: Record<string, string> }).files ?? {}
     if (Object.keys(prior).length) {
-      const now = fileManifest(committedTree())
+      const now = committedManifest()
       const changed = Object.keys(now).filter((f) => prior[f] !== undefined && prior[f] !== now[f])
       const appeared = Object.keys(now).filter((f) => prior[f] === undefined)
       const vanished = Object.keys(prior).filter((f) => now[f] === undefined)
