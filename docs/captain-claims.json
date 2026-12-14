@@ -483552,7 +483552,7 @@
     },
     {
       "key": "reconciled_b13fd37a",
-      "lineAddress": "1f62093a-cc91-8da8-8634-ce7da5773a67",
+      "lineAddress": "98e369db-f232-89d4-a0cf-a8b8fe166ad2",
       "address": "a19b5d7c-575d-8ea9-8d1b-30305c0e9cfa",
       "principle": "The involution of lead b13fd37a",
       "held": "discovery+formalisation"
@@ -509846,7 +509846,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "5b505ad2-a25f-8f25-8674-5530fdef5473",
+  "claim_receipt": "ec07e34a-113e-882d-aa77-5c44d1784e6b",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",

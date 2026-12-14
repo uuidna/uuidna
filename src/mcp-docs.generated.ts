@@ -1376,7 +1376,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"formalBytes\":8241821,\"bytesPerTheorem\":113.82630132445757,\"verifyOps\":72407,\"produceOverVerify\":113.82630132445757,\"largest\":{\"key\":\"a_template…"
+   "excerpt": "{\"count\":72407,\"formalBytes\":8241839,\"bytesPerTheorem\":113.82654991920671,\"verifyOps\":72407,\"produceOverVerify\":113.82654991920671,\"largest\":{\"key\":\"a_template…"
   }
  },
  "uuidna_unlocks": {
