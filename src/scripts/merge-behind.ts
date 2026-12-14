@@ -38,7 +38,7 @@ rmSync(wt, { recursive: true, force: true }); mkdirSync(tmpdir(), { recursive: t
 try {
   if (!git(['worktree', 'add', '-q', '--detach', wt, head]).ok) fail('could not open a scratch worktree')
   for (const d of ['dist', 'node_modules']) if (existsSync(join(ROOT, d))) symlinkSync(join(ROOT, d), join(wt, d))
-  const msg = `Merge origin/${branch}: ${changed.length} path(s) origin gained while the gate was walked, none carrying local work here.\n\nBacked by theorem two_coins.`
+  const msg = `Merge origin/${branch}: ${changed.length} path(s) origin gained while the gate was walked, none carrying local work here.\n\nNo Lean meaning: no theorem decides a merge of what origin gained.`
   const merged = git(['merge', '--no-edit', '-m', msg, `origin/${branch}`], wt)
   if (!merged.ok) { git(['merge', '--abort'], wt); fail(`the merge did not conclude:\n${merged.out.slice(-800)}`) }
   const tip = git(['rev-parse', 'HEAD'], wt).out

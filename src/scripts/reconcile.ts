@@ -13,6 +13,7 @@
 // fails loudly if the ledger does not reconcile, aborting before any commit/push. Integrity.
 import { ROOT, stageDerived, shellRun, shellOut } from './api.js'
 import { acquire, awaitAcquire, release, LOCK_PATH } from './one-writer.js'
+import { RECONCILE_MESSAGE } from '../land-messages.js'
 
 const run = (cmd: string): void => { console.log('  · ' + cmd); shellRun(cmd) }
 const out = (cmd: string): string => shellOut(cmd)
@@ -21,7 +22,10 @@ const out = (cmd: string): string => shellOut(cmd)
 // which meant a routine self-heal could publish to origin — so the pass that exists to make the gate green
 // unattended could not be run unattended. This flag splits the two: re-derive and re-seal locally, publish never.
 const deriveOnly = process.argv.includes('--derive-only')
-const msg = process.argv.slice(2).filter((a) => a !== '--derive-only').join(' ') || 'Reconcile: regenerate the derived layer + sync heartbeats to the ledger, backed by theorem two_coins'
+// the commit's paragraphs: the words given, as one, or RECONCILE_MESSAGE, which declares that no theorem reaches it
+const given = process.argv.slice(2).filter((a) => a !== '--derive-only').join(' ')
+const paragraphs: readonly string[] = given ? [given] : RECONCILE_MESSAGE
+const msg = paragraphs.join('\n\n')
 
 // GUARD FIRST, AND THE CHAIN OWNS IT. The standing law is "run the guard before every reconcile", and it was being
 // obeyed by a human typing `guard && reconcile` — a manual step compensating for a missing precondition, which is
@@ -124,14 +128,16 @@ if (deriveOnly) {
 if (out('git status --porcelain').length === 0) {
   console.log('✓ nothing to reconcile — the derived layer already matches the source.')
 } else {
-  // SIGN the commit as TRUE before it is made — FAIL unless the message cites a real sealed theorem (none fabricated).
+  // SIGN the commit as TRUE before it is made — FAIL unless the message cites a real sealed theorem (none fabricated)
+  // or declares, on a `No Lean meaning: <why>` line, that none reaches it (src/sign.ts).
   // Loaded from the FRESH dist rebuilt above, so a message may cite a theorem sealed in THIS run. The signature folds
   // the message + its cited theorems to one gravity root through the abstract-0. A message that overclaims cannot commit.
   const { signCommit } = await import('../index.js')
   const sig = signCommit(msg)
   if (!sig.signed) {
     console.error('✗ reconcile — commit NOT signed true: ' + sig.reason)
-    console.error('  A commit must cite a real sealed theorem — add `theorem <key>` or `/theorem/<key>` (see uuidna_theorems). Nothing committed.')
+    console.error('  A commit cites a real sealed theorem — `theorem <key>` or `/theorem/<key>` (see uuidna_theorems) — or declares on a')
+    console.error('  line of its own that none reaches it: `No Lean meaning: <why>`. Nothing committed.')
     process.exit(1)
   }
   console.log('  ✓ commit signed true — ' + sig.reason)
@@ -161,7 +167,7 @@ if (out('git status --porcelain').length === 0) {
     console.error('      (src/scripts/api.ts) — run `node dist/scripts/one-receipt.js drain` for the exact list.')
     process.exit(1)
   }
-  run('git commit -m ' + JSON.stringify(msg))
+  run('git commit ' + paragraphs.map((p) => '-m ' + JSON.stringify(p)).join(' '))
   console.log('  committed: ' + msg)
 }
 // RECONCILED-MEANS-SYNCED (gap 32, paid 2026-08-17): the old bare push could die with a raw Node trace — or

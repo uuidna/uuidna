@@ -1986,7 +1986,7 @@ export function seal(): void {
       // seal commit whose message describes the seal's work (four times in one day it did).
       const st = stageDerived(ROOT)
       if (st.leftForHumans.length) console.log('· seal — left for a human (not staged' + st.leftForHumans.join(', '))
-      step('commit', 'git commit -m "Seal: the landing folds and passes on — gate-clean, unattended. Backed by theorem two_coins"')
+      step('commit', 'git commit -m "Seal: the landing folds and passes on — gate-clean, unattended." -m "No Lean meaning: no theorem decides that the staged files are what the seal derived."')
     }
     // THE PUSH IS THE HOOK CHAIN'S (issue #22): the seal commit started it through post-commit, and asking again covers a
     // commit made with the hooks off. The chain lands asynchronously, so the seal ends here instead of polling origin.
