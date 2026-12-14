@@ -7,7 +7,7 @@
 **Discovery claimed:** 71974 — the other 433 restate a fact a named source found first
 
 *The 433 is a FLOOR, not a count.* Three instruments that fail differently locate it (a name list, an eponym shape, a unit match); 348 of 382 are found by exactly one of them and 2 by all three, so they barely overlap. On the only rows whose answer this tree already knows the classifier scores 28/51 — it misses Eratosthenes, Landauer and Van de Graaf because those names are not on its list, and they were deliberately left off rather than added to flatter the score. The true figure is higher by an amount no instrument here can name.
-**Claim receipt:** `ec07e34a-113e-882d-aa77-5c44d1784e6b`
+**Claim receipt:** `7ed7dabc-641f-8367-abf2-2f88aeb3165d`
 
 ### Facts the captain does not claim to have discovered
 

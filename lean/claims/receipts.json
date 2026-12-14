@@ -76934,8 +76934,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "d67d95ab-9320-33c6-8451-46b0d9b13474",
-   "sha256": "c4c2c1d9665462a568564e0345f1a3b1e8510f3cc011b8fc30e1333cd76b960c"
+   "receipt": "499c45b0-9db0-1777-8701-971c5d64cff2",
+   "sha256": "180cab2f50e41fd1815e1f4276af93e092284542c29ff2634505dd87595015f8"
   },
   {
    "wing": "Software",
