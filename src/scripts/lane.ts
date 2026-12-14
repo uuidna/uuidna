@@ -1,6 +1,7 @@
 // lane — WHO IS RUNNING, READ FROM THE PROCESS TABLE, NEVER FROM A VARIABLE (the owner: "no boolean should be manually
-// set"; ruled by the PSG conductor 2026-12-13). Three ambient switches told a process it ran inside something:
-// UUIDNA_CHAIN (inside the hook chain), UUIDNA_PROVE_ALL (inside the release's forced re-prove) and the court's fuse.
+// set"; ruled by the PSG conductor 2026-12-13). Four ambient switches told a process it ran inside something:
+// UUIDNA_CHAIN (inside the hook chain), UUIDNA_PROVE_ALL (inside the release's forced re-prove), the court's fuse and
+// UUIDNA_TRACK_LATEST (inside the act that tracks upstream).
 // Any shell could export them. A lane is a pid file one process takes for the length of its work; a process is inside
 // it when the lane's holder is live and is that process or one of its ancestors (src/hook-chain.ts heldFor). The
 // one-writer lock is read the same way: land holds it with purpose 'land', so a hook under land knows it is land's.
@@ -15,6 +16,8 @@ import { carried, heldFor, type ChainRecord } from '../hook-chain.js'
 export const CHAIN_LANE = join(ROOT, '.uuidna', 'chain', 'pid')
 /** the forced re-prove's lane: prove-all takes it while `npm run lean` runs under it */
 export const PROVE_ALL_LANE = join(ROOT, '.uuidna', 'prove-all.pid')
+/** the upstream-tracking lane: track-latest takes it while one of its steps runs under it */
+export const TRACK_LATEST_LANE = join(ROOT, '.uuidna', 'track-latest.pid')
 
 const alive = (pid: number): boolean => { try { process.kill(pid, 0); return true } catch { return false } }
 
@@ -55,6 +58,11 @@ let proving: boolean | undefined
 /** provingAll() → this process runs under prove-all: every kernel spawn is forced and no proof cache is read. A
  *  process's ancestry does not change while it runs, so it is asked once. */
 export const provingAll = (): boolean => (proving ??= underLane(PROVE_ALL_LANE, 'prove-all'))
+
+let tracking: boolean | undefined
+/** trackingLatest() → this process runs under track-latest: the feeds are read live and the committed mirrors follow
+ *  them. Asked once, like provingAll. */
+export const trackingLatest = (): boolean => (tracking ??= underLane(TRACK_LATEST_LANE, 'track-latest'))
 
 const CHAIN_DIR = dirname(CHAIN_LANE)
 /** chainRecordPath(sha) → .uuidna/chain/<sha>.json, rewritten at every exit of the chain for that commit */

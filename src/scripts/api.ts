@@ -642,7 +642,7 @@ export const DRAIN_PATHS: readonly string[] = [
   'docs/configuration.md',
   // the library as an ISO/IEC 25051 product (gen-product), its prose read from the cited theorems' Lean docs
   'docs/product.md',
-  // the public model feed mirror — lean-models re-pins it under UUIDNA_TRACK_LATEST (reconcile's lean step)
+  // the public model feed mirror — lean-models re-pins it under track-latest's lane (reconcile's lean step)
   'src/quantum/models/mirror.ts',
   // ledger slot stamps (<!--L:distinct--> / <!--L:keys-->) — stamp.js runs inside `npm run lean`
   'docs/doctrine.md',
@@ -710,6 +710,9 @@ export const RECONCILE_OUTPUTS: Readonly<Record<string, readonly string[]>> = {
   // the hook chain (issue #22): reconcile hands HEAD to it instead of pushing. It writes only its records under
   // .uuidna/chain and .uuidna/deploy, which are gitignored — nothing for the drain to stage; land's commits are its own
   'chain': [],
+  // runs `npm run lean` under its lane (scripts/track-latest.ts) and writes nothing itself; lean's emitters ride
+  // `npm run lean` and are declared where they ride (DRAIN_WRITERS)
+  'track-latest': [],
   'vector-receipts': ['lean/vectors'],
   'claim-receipts': ['lean/claims/receipts.json'],
   'gen-zenodo-seals': ['zenodo'],

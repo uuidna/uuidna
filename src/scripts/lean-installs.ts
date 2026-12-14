@@ -24,12 +24,13 @@ import { fetchDefaultInstalls, renderMirror } from '../os/installs/index.js'
 import { routeOf, compileToHexbits, portFrom, buildOrder } from '../quantum/os/index.js'
 import { alpineRelease } from '../os/alpine/index.js'
 import { INSTALLS_MIRROR, type InstallsMirror } from '../quantum/os/mirror/index.js'
+import { trackingLatest } from './lane.js'
 
 // ── always latest: refresh the mirror at the boundary, best-effort, then seal from the SAME data ─────────────
-// ONLY when asked to track upstream (UUIDNA_TRACK_LATEST), never in the gate: the gate's re-prove verifies the COMMITTED world — a live refresh inside the
+// ONLY under track-latest's lane (src/scripts/track-latest.ts: its live holder is an ancestor), never in the gate: the gate's re-prove verifies the COMMITTED world — a live refresh inside the
 // gate is nondeterminism in the one place determinism is the whole point (the models feed proved it by
 // breaking spin mid-walk; Alpine moves slower but the law is the same). Tracking upstream = reconcile's act.
-const live = process.env.UUIDNA_TRACK_LATEST ? await fetchDefaultInstalls() : null
+const live = trackingLatest() ? await fetchDefaultInstalls() : null
 const data: InstallsMirror = live ?? INSTALLS_MIRROR
 if (live) {
   const rendered = renderMirror(live)

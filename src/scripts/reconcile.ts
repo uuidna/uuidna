@@ -72,10 +72,11 @@ try {
 }
 
 console.log('reconcile — regenerating the derived layer to match the Lean source …')
-// UUIDNA_TRACK_LATEST: reconcile is THE deliberate upstream-tracking act — its lean step refreshes the
-// committed mirrors (Alpine, the model feed) and commits what moved in the same run. Every other lean is
-// OFFLINE by default: a moving public feed under a plain lean dirtied the tree mid-gate all day 2026-08-22.
-run('UUIDNA_TRACK_LATEST=1 npm run lean')             // generated.ts + PRINCIPLE.md + CHANGELOG — verifies every proof
+// TRACKING UPSTREAM: reconcile is THE deliberate upstream-tracking act — its lean step runs under track-latest's lane
+// (src/scripts/track-latest.ts), so lean-installs and lean-models refresh the committed mirrors (Alpine, the model
+// feed) and the commit carries what moved. Every other lean is OFFLINE: a moving public feed under a plain lean
+// dirtied the tree mid-gate all day 2026-08-22.
+run('node dist/scripts/track-latest.js lean')       // generated.ts + PRINCIPLE.md + CHANGELOG — verifies every proof
 run('node dist/scripts/one-receipt.js coherent || { rm -rf dist; npm run build; node dist/scripts/one-receipt.js coherent; }') // SELF-HEAL the mixed-dist class (interleaved writers on the shared tree): probe every dist import against dist/index.js; on drift, one clean emit — the known total cure — then re-probe. The wrapper no longer dies mid-chain on a stale export.
 // THE EDGE ROOT FOLLOWS THE LEDGER IN THE SAME CHAIN: the bake ran only by hand before a ship, so every ledger change
 // left src/theorems/edge-root.ts naming the previous root until someone remembered (2026-11-15: the trinity wing's

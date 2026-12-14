@@ -18,13 +18,14 @@ import { ROOT } from './api.js'
 import { fetchPublicModels, renderModelsMirror } from '../os/models/index.js'
 import { modelComparison, foldLlm, TOKEN_BYTES, HEXBITS_PER_TOKEN, UUID_TEXT_CHARS, UUID_PAYLOAD_BITS } from '../quantum/models/index.js'
 import { MODELS_MIRROR, type ModelsMirror } from '../quantum/models/mirror.js'
+import { trackingLatest } from './lane.js'
 
 // ── always live: refresh the mirror at the boundary, best-effort, then seal from the SAME data ───────────────
-// ONLY when asked to track upstream (UUIDNA_TRACK_LATEST), never in the gate: the gate's re-prove verifies the COMMITTED world, and the public feed moves
+// ONLY under track-latest's lane (src/scripts/track-latest.ts: its live holder is an ancestor), never in the gate: the gate's re-prove verifies the COMMITTED world, and the public feed moves
 // constantly — a fetch inside the gate rewrote the mirror mid-walk and broke spin's seal every time (found
 // 2026-08-22, five blocked pushes deep). Tracking upstream is the deliberate reconcile's act; verification
 // proves what is, not what just changed.
-const live = process.env.UUIDNA_TRACK_LATEST ? await fetchPublicModels() : null
+const live = trackingLatest() ? await fetchPublicModels() : null
 const data: ModelsMirror = live ?? MODELS_MIRROR
 if (live) {
   const rendered = renderModelsMirror(live)
