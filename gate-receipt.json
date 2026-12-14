@@ -1,6 +1,6 @@
 {
   "covers": {
-    "src": "66414fa57285ffddf2d75080cee10d23",
+    "src": "b65bfb7034ab3503844cdc3c7bc94d34",
     "lean": "d9226c8abc1975b4b984cabb31f3985d"
   },
   "files": {
@@ -3346,9 +3346,9 @@
     "src/gaming-shelf.test.ts": "920557e2d9198e34",
     "src/gap-survey.ts": "8c0c51b19a87e50b",
     "src/gate-backing.test.ts": "984c11cf640b68b4",
-    "src/gate-receipt-committed.test.ts": "3b9ae63a90047bed",
+    "src/gate-receipt-committed.test.ts": "fd25ea836df350c5",
     "src/gate-receipt-index.test.ts": "32b6c63b01f1c205",
-    "src/gate-receipt-index.ts": "ab3cb3e47acfe399",
+    "src/gate-receipt-index.ts": "689bbee882a8077d",
     "src/gate.ts": "4c3511c2a81bb723",
     "src/github-audit.test.ts": "1cdcce010fd2ad69",
     "src/github-audit.ts": "807caa4d01efbbfb",
@@ -76908,7 +76908,7 @@
     "src/quantum/os/chat/index.test.ts": "2c9c81ee992c4457",
     "src/quantum/os/chat/index.ts": "7f5551c145018010",
     "src/quantum/os/cli/index.test.ts": "06f0496fc0a6d907",
-    "src/quantum/os/cli/index.ts": "15100805e9e16afa",
+    "src/quantum/os/cli/index.ts": "982a1de4e4abad41",
     "src/quantum/os/codecs/index.test.ts": "3c7eae58dc3c6384",
     "src/quantum/os/codecs/index.ts": "46ab4a3915f346bd",
     "src/quantum/os/coreutils/index.ts": "7cbb792b8a442d60",
@@ -77298,7 +77298,7 @@
     "src/scripts/gate-all.test.ts": "7fb905f0626ba744",
     "src/scripts/gate-all.ts": "6d77cd2475427c21",
     "src/scripts/gate-paths.test.ts": "d9ba636f3ab3c312",
-    "src/scripts/gate-receipt.ts": "f171f612e2a8f455",
+    "src/scripts/gate-receipt.ts": "d4dbcbfd055e4ffe",
     "src/scripts/gateways.ts": "335c1b47091d0b46",
     "src/scripts/gcp-analytics.ts": "50bb97627d5c81cc",
     "src/scripts/gen-alpine-apps.ts": "b5fbac222ca6028f",

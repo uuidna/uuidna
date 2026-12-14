@@ -1,9 +1,8 @@
 // gate-receipt-index — FILE-LEVEL FINGERPRINTS for verify-don't-recompute (verify_beats_recompute_by_magnitudes).
 // Coarse src/lean digests gate deploy; per-file manifest lets green run only the tests whose inputs moved.
 import { createHash } from 'node:crypto'
-import { readFileSync, existsSync, readdirSync, mkdtempSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { execFileSync, execSync } from 'node:child_process'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { ROOT } from './scripts/api.js'
 import { deltaTestFiles, isTestSource } from './test-paths.js'
@@ -28,9 +27,9 @@ const FULL_SUITE_PREFIXES = [
   'src/wave-deposit.ts',
 ] as const
 
-// A COMMITTED TREE HAS NO INDEX TO ASK. In a git checkout the covered set is `git ls-files` (tracked files); in the
-// directory committedTree() extracts — exactly HEAD's src/ and lean/, no .git — the same set is simply every file
-// present, so the walk below answers there. Both give one answer for one tree; the test holds them equal.
+// A DIRECTORY WITH NO .git HAS NO INDEX TO ASK. In a git checkout the covered set is `git ls-files` (tracked files); in
+// a bare copy of a tree (an extracted archive, a mint's root) the same set is simply every file present, so the walk
+// below answers there. Both give one answer for one tree; gate-receipt-committed.test holds them equal.
 const walk = (root: string, dir: string): string[] => {
   if (EXCLUDED.test(dir + '/')) return []
   const abs = join(root, dir)
@@ -54,27 +53,62 @@ export const listCoveredFiles = (root: string = ROOT): string[] =>
       .filter((f) => !EXCLUDED.test(f)),
   ).sort()
 
+const digestOf = (rel: string, bytes: Uint8Array): string => createHash('sha256').update(rel).update(bytes).digest('hex').slice(0, 16)
+const digestFile = (root: string, rel: string): string =>
+  digestOf(rel, existsSync(join(root, rel)) ? readFileSync(join(root, rel)) : Buffer.alloc(0))
+
 // ── THE COMMITTED TREE (lead 235). A working directory is a private tree that answers like a public one: twice in
 // one day a green was true of a directory (an open peer edit made it compile) and false of committed HEAD. The
-// receipt must attest what a push SENDS, so its covers are computed over `git archive <ref> src lean`
-// excluding generated payloads — the exact committed bytes the tests and the guard read, nothing open
-// in this directory and nothing the suite never opens.
-const _committed = new Map<string, string>()
-export function committedTree(ref: string = 'HEAD', root: string = ROOT): string {
-  const key = `${root}@${ref}`
+// receipt must attest what a push SENDS, so its covers are computed over the commit's own src/ and lean/,
+// excluding generated payloads — the exact committed bytes the tests and the guard read, nothing open in this
+// directory and nothing the suite never opens.
+//
+// READ FROM THE OBJECT STORE, NOT WRITTEN TO DISK. This was `git archive <ref> src lean | tar -x` into a temporary
+// directory, then a walk and a read of every file: 77,828 files and about two minutes per call here (measured
+// 2026-12-13), and a push made three such calls (land's seal check, its re-check after the mint, the pre-push
+// court). git already holds those bytes: `ls-tree` lists them with their object ids (0.3 s) and one `cat-file --batch`
+// streams every blob by id (1.2 s for 132 MB). A blob is what a checkout writes here — `* text=auto eol=lf` normalises line endings on the
+// way IN and converts nothing on the way out, and the one filtered path (src/seeds, LFS) is excluded — and
+// gate-receipt-committed.test holds this instrument equal to the archive it replaces. Were an attribute ever to
+// convert a covered file on checkout, the receipt minted over a checkout and this manifest would part on that file
+// and --verify would name it as moved: the check fails closed, never open. (`--filters` would apply the conversion,
+// but git 2.54 refuses it in batch mode: "missing path", for every spelling of <rev>:<path>.)
+const _committed = new Map<string, Record<string, string>>()
+/** committedManifest(ref) → every covered path the commit holds → its content digest, exactly as fileManifest digests a checkout */
+export function committedManifest(ref: string = 'HEAD', root: string = ROOT): Record<string, string> {
+  const commit = execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { cwd: root, encoding: 'utf8' }).trim()
+  const key = `${root}@${commit}`
   const hit = _committed.get(key)
   if (hit) return hit
-  const dir = mkdtempSync(join(tmpdir(), 'uuidna-committed-'))
-  execSync(`git archive ${ref} -- src lean ':!:src/chunks' ':!:src/seeds' | tar -x -C ${JSON.stringify(dir)}`, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], maxBuffer: 64 * 1024 * 1024 })
-  _committed.set(key, dir)
-  return dir
-}
-
-const digestFile = (root: string, rel: string): string => {
-  const h = createHash('sha256')
-  h.update(rel)
-  h.update(existsSync(join(root, rel)) ? readFileSync(join(root, rel)) : Buffer.alloc(0))
-  return h.digest('hex').slice(0, 16)
+  const listed = execFileSync('git', ['ls-tree', '-r', '-z', '--full-tree', commit, '--', ...COVERED], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  const blobs: { path: string; oid: string }[] = []
+  for (const entry of listed.split('\0').filter(Boolean)) {
+    const tab = entry.indexOf('\t')
+    const [mode, type, oid] = entry.slice(0, tab).split(' ')
+    const path = entry.slice(tab + 1)
+    if (EXCLUDED.test(path)) continue
+    // a checkout writes a link or a submodule as something other than its object's bytes: refuse rather than differ
+    if (type !== 'blob' || mode === '120000') throw new Error(`committedManifest — ${path} is a ${mode === '120000' ? 'symbolic link' : type}; its committed object is not the bytes a checkout holds`)
+    blobs.push({ path, oid: oid! })
+  }
+  blobs.sort((x, y) => (x.path < y.path ? -1 : x.path > y.path ? 1 : 0))
+  const out: Record<string, string> = {}
+  if (blobs.length) {
+    // ASKED BY OBJECT ID, which ls-tree already printed: asked as <commit>:<path>, git walks the trees once per file,
+    // 14.5 s for this repository's 77,828 against 1.2 s by id (measured 2026-12-13).
+    const bytes = execFileSync('git', ['cat-file', '--batch'], { cwd: root, input: blobs.map((b) => b.oid).join('\n') + '\n', maxBuffer: 1024 * 1024 * 1024 })
+    let at = 0
+    for (const { path, oid } of blobs) {
+      const eol = bytes.indexOf(10, at)
+      const header = bytes.subarray(at, eol).toString('utf8')
+      const [got, , size] = header.split(' ')
+      if (got !== oid || !Number.isInteger(Number(size))) throw new Error(`committedManifest — git answered "${header}" for ${path} (${oid})`)
+      out[path] = digestOf(path, bytes.subarray(eol + 1, eol + 1 + Number(size)))
+      at = eol + 1 + Number(size) + 1
+    }
+  }
+  _committed.set(key, out)
+  return out
 }
 
 /** fileManifest() → every covered path → content digest (order-invariant map). */
@@ -84,19 +118,24 @@ export function fileManifest(root: string = ROOT): Record<string, string> {
   return out
 }
 
-/** treeCovers() → coarse src/ and lean/ digests (deploy gate). */
-export function treeCovers(root: string = ROOT): Record<string, string> {
-  const files = listCoveredFiles(root)
+/** coversOf(manifest) → the coarse src/ and lean/ digests (deploy gate) folded from a per-file manifest */
+export function coversOf(manifest: Readonly<Record<string, string>>): Record<string, string> {
+  const files = Object.keys(manifest).sort()
   const out: Record<string, string> = {}
   for (const dir of COVERED) {
     const h = createHash('sha256')
     for (const f of files.filter((p) => p.startsWith(dir + '/'))) {
       h.update(f)
-      h.update(digestFile(root, f))
+      h.update(manifest[f]!)
     }
     out[dir] = h.digest('hex').slice(0, 32)
   }
   return out
+}
+
+/** treeCovers() → coarse src/ and lean/ digests of a directory (deploy gate). */
+export function treeCovers(root: string = ROOT): Record<string, string> {
+  return coversOf(fileManifest(root))
 }
 
 /** changedFiles(want, have) → paths that moved between two manifests. */

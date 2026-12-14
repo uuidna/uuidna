@@ -8,7 +8,7 @@
 //   --msg <file>  commit-msg gate (damage · overreach · sign)
 import { runCourtCli } from '../court/index.js'
 import { testQuantumAlpineCoverage, renderQuantumAlpineCoverage } from '../alpine/index.js'
-import { changedFiles, fileManifest, treeCovers, committedTree } from '../../../gate-receipt-index.js'
+import { changedFiles, fileManifest, committedManifest, coversOf } from '../../../gate-receipt-index.js'
 import { primeTreeCovers } from '../../../gate.js'
 import { ROOT } from '../../../boundary.js'
 import { courtReceiptPath, courtTreeOf, type CourtMode } from '../../../court-receipt.js'
@@ -53,7 +53,7 @@ export function runUuidnaOsCli(argv: readonly string[]): number {
   // gathering happens here and the JUDGEMENT stays in the court — which is why the court can now run in a tab
   // and still carry the arm. Only the push door (--proven) reads the result; priming always is harmless.
   // LEAD 235: the court judges the COMMITTED tree — what a push sends — not this directory's open edits
-  if (argv.includes('--proven')) primeTreeCovers(treeCovers(committedTree()))
+  if (argv.includes('--proven')) primeTreeCovers(coversOf(committedManifest()))
   // a plain --court (the wave, mid-arc) does not ask --proven's question, so it files nothing a push could fuse on
   const mode: CourtMode | null = argv.includes('--msg') ? null : !argv.includes('--court') ? 'daily' : argv.includes('--proven') ? 'publish' : null
   const code = runCourtCli(argv, (receipt) => { if (mode) fileCourtReceipt(mode, receipt) })
