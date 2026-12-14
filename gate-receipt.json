@@ -1,6 +1,6 @@
 {
   "covers": {
-    "src": "63a96527a2b3f0277e9d545f40839b00",
+    "src": "cff511e528d8f9fbe96346187c5b080d",
     "lean": "d8cbe66f41e594bcab97210d4d3e94e9"
   },
   "files": {
@@ -76501,8 +76501,8 @@
     "src/hologram-fanout.ts": "fcd4d8c07aab1803",
     "src/hologram-lattice.ts": "de72c0744d2e6f53",
     "src/hologram.test.ts": "d853753d6008c01b",
-    "src/hook-chain.test.ts": "dec288b524cefda3",
-    "src/hook-chain.ts": "956318db4ba77fcc",
+    "src/hook-chain.test.ts": "67afd7fcb5cc39f9",
+    "src/hook-chain.ts": "9775077aec36247b",
     "src/import-architecture.test.ts": "204cadf4c00b0d70",
     "src/imprint.ts": "58c41ee592404450",
     "src/index.ts": "c47abd8c92dca008",
@@ -76763,6 +76763,8 @@
     "src/pqc/mlkem/index.ts": "aac3e4495b7301a1",
     "src/pqc/montgomery/index.ts": "d43248f4aaf77532",
     "src/pqc/slhdsa/index.ts": "bea46327a135fad1",
+    "src/pr-base.test.ts": "04678f599b292b82",
+    "src/pr-base.ts": "591789bd4ab3637a",
     "src/practice-shelf.test.ts": "bc795ad0600b9757",
     "src/precede.test.ts": "51b687d36321c08b",
     "src/predict.test.ts": "6c2e9534ca36f4f6",
@@ -77230,7 +77232,7 @@
     "src/scripts/browser-apps-usable.ts": "d772005633b02733",
     "src/scripts/captain-claim-algebra.ts": "8c9f7d28b9382679",
     "src/scripts/captain-discovers-novelty.ts": "c838979ec0d8f763",
-    "src/scripts/chain.ts": "e279bb4d2e2faf29",
+    "src/scripts/chain.ts": "1d975ebfc77afe1b",
     "src/scripts/circle.ts": "0b7f20493a7aa02e",
     "src/scripts/claim-gate.ts": "deda1291c3a7379b",
     "src/scripts/claim-host.ts": "5ee1e685e6b01ba9",
