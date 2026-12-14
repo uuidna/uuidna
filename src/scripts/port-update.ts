@@ -7,7 +7,8 @@
 //   OFFLINE (default) — reports the pinned port's status from the committed mirror (deterministic, no network).
 //     A coherence check runs: the boot image must be 32·(count+1) states and reproduce from the mirror, or the
 //     port is INCOHERENT (a hand-edit to the mirror that its derived no longer matches) — exit 2.
-//   LIVE (UUIDNA_TRACK_LATEST set) — reads Alpine latest-stable at the os/ boundary (the one honest place for a
+//   LIVE (under track-latest's lane: `npm run x -- track-latest port-update`) — reads Alpine latest-stable at the
+//     os/ boundary (the one honest place for a
 //     live read), computes portDelta, and reports CURRENT or STALE with exactly what moved. Exit 1 on STALE, so
 //     a cron / CI step can OPEN the update: the mirror rewrite itself is lean-installs' job, auto-discovered by
 //     lean-all and run in the same reconcile — this command decides WHETHER that rewrite is due and names why.
@@ -21,6 +22,7 @@ import { fetchDefaultInstalls } from '../os/installs/index.js'
 import { INSTALLS_MIRROR } from '../quantum/os/mirror/index.js'
 import { verifyPinnedRootfs } from '../os/runtime/index.js'
 import { ROOT } from './api.js'
+import { trackingLatest } from './lane.js'
 
 /** maybeFetchRootfs() — Layer 2 prerequisite when UUIDNA_FETCH_ROOTFS=1 (invokes fetch-pinned-rootfs). */
 function maybeFetchRootfs(): void {
@@ -55,15 +57,15 @@ async function main(): Promise<number> {
     return 2
   }
 
-  if (!process.env.UUIDNA_TRACK_LATEST) {
+  if (!trackingLatest()) {
     console.log('✓ port-update — pinned port is COHERENT. Freshness vs upstream not checked (offline).')
-    console.log('  To check upstream and open an update if Alpine moved: UUIDNA_TRACK_LATEST=1 npm run x -- port-update')
+    console.log('  To check upstream and open an update if Alpine moved: npm run x -- track-latest port-update')
     maybeFetchRootfs()
     return 0
   }
 
   // LIVE freshness — read upstream at the boundary and decide.
-  console.log('  UUIDNA_TRACK_LATEST set — reading Alpine latest-stable at the os/ boundary…')
+  console.log('  under the track-latest lane — reading Alpine latest-stable at the os/ boundary…')
   const upstream = await fetchDefaultInstalls()
   if (!upstream) {
     console.error('✗ port-update — upstream unreachable; the pinned port stands (best-effort, never a fabricated pin). Retry when the mirror is reachable.')
@@ -82,7 +84,7 @@ async function main(): Promise<number> {
   if (d.changed.length) console.log(`  changed (${d.changed.length}): ` + d.changed.map((c) => c.name).join(', '))
   if (d.added.length) console.log(`  added   (${d.added.length}): ` + d.added.join(', '))
   if (d.removed.length) console.log(`  removed (${d.removed.length}): ` + d.removed.join(', '))
-  console.log('  OPEN THE UPDATE: UUIDNA_TRACK_LATEST=1 npm run reconcile — lean-installs rewrites the mirror from the SAME upstream read,')
+  console.log('  OPEN THE UPDATE: npm run reconcile — its lean step runs under track-latest, so lean-installs rewrites the mirror from the SAME upstream read,')
   console.log('  the derived layer regenerates, uuidna_exec/registry/port all update, and the gate re-verifies before it lands.')
   return 1
 }

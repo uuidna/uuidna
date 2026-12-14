@@ -499,7 +499,7 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000089",
+   "promptPrice": "0.000000888188",
    "completionPrice": "0.0000015069"
   },
   {

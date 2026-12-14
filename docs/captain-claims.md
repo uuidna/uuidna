@@ -7,7 +7,7 @@
 **Discovery claimed:** 71974 — the other 433 restate a fact a named source found first
 
 *The 433 is a FLOOR, not a count.* Three instruments that fail differently locate it (a name list, an eponym shape, a unit match); 348 of 382 are found by exactly one of them and 2 by all three, so they barely overlap. On the only rows whose answer this tree already knows the classifier scores 28/51 — it misses Eratosthenes, Landauer and Van de Graaf because those names are not on its list, and they were deliberately left off rather than added to flatter the score. The true figure is higher by an amount no instrument here can name.
-**Claim receipt:** `5b505ad2-a25f-8f25-8674-5530fdef5473`
+**Claim receipt:** `7ed7dabc-641f-8367-abf2-2f88aeb3165d`
 
 ### Facts the captain does not claim to have discovered
 
@@ -2036,7 +2036,7 @@ The claims, each backed — a claim renders as its citation or it is not a claim
 ### The involution of lead b13fd37a
 
 - **Theorems:** 2
-- **Sample lineAddress:** `1f62093a-cc91-8da8-8634-ce7da5773a67`
+- **Sample lineAddress:** `98e369db-f232-89d4-a0cf-a8b8fe166ad2`
 
 The claims, each backed — a claim renders as its citation or it is not a claim (the captain submits to his own court, [court_theorem_beats_assertion](/theorem/court_theorem_beats_assertion)):
 

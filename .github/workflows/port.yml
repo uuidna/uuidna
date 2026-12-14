@@ -2,7 +2,7 @@
 # "always alpine latest"). Once a day a CHEAP check reads Alpine latest-stable at the os/ boundary and asks the
 # PURE portDelta comparator whether the pinned mirror still IS latest. On a quiet day (the common case — stable
 # Alpine moves ~twice a year) it costs one fetch and stops. Only when upstream actually MOVED does the expensive
-# job run: UUIDNA_TRACK_LATEST=1 reconcile — lean-installs rewrites the mirror from the SAME upstream read,
+# job run: reconcile, whose lean step runs under track-latest's lane — lean-installs rewrites the mirror from the SAME upstream read,
 # regenerates the whole derived layer (uuidna_ls / exec / registry / port follow, they all read defaultInstalls),
 # re-proves every theorem, re-seals, and pushes ONLY if the gate accepts. The two-handle law holds: the mirror is
 # deterministic upstream data, so the computing handle may follow it; nothing of meaning is minted. Nothing is
@@ -42,11 +42,9 @@ jobs:
         run: npm run build
       - name: FRESHNESS — the pinned port vs Alpine latest-stable, decided by the pure comparator
         id: freshness
-        env:
-          UUIDNA_TRACK_LATEST: '1'
         run: |
           set -uo pipefail
-          npm run -s mcp -- uuidna_ci '{"step":"port-update"}' --local
+          npm run -s mcp -- uuidna_ci '{"step":"track-latest","args":"port-update"}' --local
           code=$?
           if [ "$code" -eq 0 ]; then
             echo "stale=false" >> "$GITHUB_OUTPUT"
@@ -87,8 +85,6 @@ jobs:
       - name: Install deps
         run: npm install --no-audit --no-fund
       - name: RECONCILE — refresh the mirror from upstream, regenerate, re-prove, re-seal, and push if the gate accepts
-        env:
-          UUIDNA_TRACK_LATEST: '1'
         run: |
           git config user.name "uuidna-port"
           git config user.email "port@uuidna.com"

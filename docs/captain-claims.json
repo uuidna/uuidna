@@ -9951,8 +9951,8 @@
     },
     {
       "key": "a_template_distinguishes_only_by_its_variable",
-      "lineAddress": "ad2c13f8-1f1a-8d87-874f-3dfbac631c70",
-      "address": "89124682-7a01-8fbc-b500-342ce35fb2f0",
+      "lineAddress": "6e78392f-ec46-8a35-a3f7-444683a149c3",
+      "address": "55ae449d-8d29-85ff-8a0f-59b057b282f7",
       "principle": "The site build as arithmetic",
       "held": "discovery+formalisation"
     },
@@ -483552,7 +483552,7 @@
     },
     {
       "key": "reconciled_b13fd37a",
-      "lineAddress": "1f62093a-cc91-8da8-8634-ce7da5773a67",
+      "lineAddress": "98e369db-f232-89d4-a0cf-a8b8fe166ad2",
       "address": "a19b5d7c-575d-8ea9-8d1b-30305c0e9cfa",
       "principle": "The involution of lead b13fd37a",
       "held": "discovery+formalisation"
@@ -509846,7 +509846,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "5b505ad2-a25f-8f25-8674-5530fdef5473",
+  "claim_receipt": "7ed7dabc-641f-8367-abf2-2f88aeb3165d",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",

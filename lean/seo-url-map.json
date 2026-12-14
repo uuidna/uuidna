@@ -1,6 +1,6 @@
 {
   "frozen": true,
-  "generated": "7d43e613-c",
+  "generated": "8b8af9d8-9",
   "entries": [
     {
       "route": "/",
@@ -5902,9 +5902,9 @@
       "kind": "publication",
       "identity": "involutionb13fd37a",
       "canonical": "https://uuidna.com/publications/involutionb13fd37a",
-      "address": "05c67925-e25a-8a32-9c98-5bd650835a0a",
-      "handle": "05c67925",
-      "hexbitDoor": "https://uuidna.com/05c67925"
+      "address": "03482c96-07d2-86cf-a1ba-7bb6849a866c",
+      "handle": "03482c96",
+      "hexbitDoor": "https://uuidna.com/03482c96"
     },
     {
       "route": "/publications/involutionc0727ef6",
@@ -5974,9 +5974,9 @@
       "kind": "publication",
       "identity": "links",
       "canonical": "https://uuidna.com/publications/links",
-      "address": "41c9876b-2155-8ed7-bf43-59923ad2768d",
-      "handle": "41c9876b",
-      "hexbitDoor": "https://uuidna.com/41c9876b"
+      "address": "17adcbf0-343a-876f-b024-27c0f7755b7f",
+      "handle": "17adcbf0",
+      "hexbitDoor": "https://uuidna.com/17adcbf0"
     },
     {
       "route": "/publications/looms",
@@ -6469,9 +6469,9 @@
       "kind": "publication",
       "identity": "site-build",
       "canonical": "https://uuidna.com/publications/site-build",
-      "address": "29b1d96d-def0-853f-a080-f7f88eef3665",
-      "handle": "29b1d96d",
-      "hexbitDoor": "https://uuidna.com/29b1d96d"
+      "address": "de5c4662-4a2f-83d8-a8db-58ca9976c153",
+      "handle": "de5c4662",
+      "hexbitDoor": "https://uuidna.com/de5c4662"
     },
     {
       "route": "/publications/software",
@@ -7189,9 +7189,9 @@
       "kind": "theorem",
       "identity": "a_template_distinguishes_only_by_its_variable",
       "canonical": "https://uuidna.com/theorem/a_template_distinguishes_only_by_its_variable",
-      "address": "89124682-7a01-8fbc-b500-342ce35fb2f0",
-      "handle": "89124682",
-      "hexbitDoor": "https://uuidna.com/89124682"
+      "address": "55ae449d-8d29-85ff-8a0f-59b057b282f7",
+      "handle": "55ae449d",
+      "hexbitDoor": "https://uuidna.com/55ae449d"
     },
     {
       "route": "/theorem/a_token_approximates_eight_hexbits",
@@ -68835,6 +68835,6 @@
       "hexbitDoor": "https://uuidna.com/9ae4d228"
     }
   ],
-  "receipt": "7d43e613-c0f1-88ca-acca-af4699b73c39",
+  "receipt": "8b8af9d8-9b80-89c7-986d-e9bd013d78a8",
   "honest": "FINAL SEO FREEZE: editorial routes are sealed in lean/seo-url-map.json. Link permanence after freeze is solved ONLY via quantum hexbit doors (https://uuidna.com/<handle> = handleOf(content-address)). A route rename or identity move fails the audit; regenerate the map deliberately only when adding a NEW sealed subject, never to chase a slug edit."
 }

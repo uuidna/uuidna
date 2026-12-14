@@ -74761,8 +74761,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "008a4f3b-0a01-3774-8ed3-4efe7704e4c6",
-   "sha256": "d89b63ca23af9f107d03a5551c2136f208cb30f693f2c84c0e0b20bcf49f5ee4"
+   "receipt": "18277059-bcf4-1b1c-8ed1-187014009a42",
+   "sha256": "dc2dbfe3c6a910daacbce547add2e9c8903c16299c8e1d639a6438aad4334091"
   },
   {
    "wing": "Involutionc0727ef6",
@@ -75301,8 +75301,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "212a57cf-8806-4824-aec2-573e0d7116f5",
-   "sha256": "87489463ae3a0b624d6a2051f96171461eb886b7ea0f374e9ce6bdfcdc492aeb"
+   "receipt": "09929db3-e25a-6f2f-b53d-13def283ad44",
+   "sha256": "896689241bfd361a119f7f4512c5e6e5f2fa962f102d61ad09b59b0e7ed2dcc3"
   },
   {
    "wing": "Looms",
@@ -76934,8 +76934,8 @@
    "ok": true,
    "messages": [],
    "toolchain": "leanprover/lean4:v4.33.0",
-   "receipt": "d67d95ab-9320-33c6-8451-46b0d9b13474",
-   "sha256": "c4c2c1d9665462a568564e0345f1a3b1e8510f3cc011b8fc30e1333cd76b960c"
+   "receipt": "499c45b0-9db0-1777-8701-971c5d64cff2",
+   "sha256": "180cab2f50e41fd1815e1f4276af93e092284542c29ff2634505dd87595015f8"
   },
   {
    "wing": "Software",
