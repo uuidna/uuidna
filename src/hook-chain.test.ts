@@ -179,13 +179,16 @@ test('nextCommand names the exact next command at every exit', () => {
 // branch" (d960536c, 2026-12-09), sixteen commits deep in work main already has.
 test('the chain opens its pull request titled by the commit that started it, never by the branch\'s oldest commit', () => {
   const message = 'Pull requests open against main\n\nThe base is read from git.\nNo Lean meaning: no theorem decides it.\n'
-  assert.deepEqual(prCreateArgs('hook-chain', message),
+  assert.deepEqual(prCreateArgs('hook-chain', 'main', message),
     ['pr', 'create', '--base', 'main', '--head', 'hook-chain', '--title', 'Pull requests open against main', '--body', 'The base is read from git.\nNo Lean meaning: no theorem decides it.'])
-  assert.deepEqual(prCreateArgs('hook-chain', 'One line only\n'),
+  assert.deepEqual(prCreateArgs('hook-chain', 'main', 'One line only\n'),
     ['pr', 'create', '--base', 'main', '--head', 'hook-chain', '--title', 'One line only', '--body', ''], 'a subject alone opens with an empty body, never a filled one')
   // CONTROL: the arguments carry the message they are given, and nothing gh would fill from the branch
-  assert.notDeepEqual(prCreateArgs('hook-chain', 'Another subject\n'), prCreateArgs('hook-chain', message))
-  assert.ok(!prCreateArgs('hook-chain', message).some((a) => a.startsWith('--fill')), 'nothing is filled from the branch')
+  assert.notDeepEqual(prCreateArgs('hook-chain', 'main', 'Another subject\n'), prCreateArgs('hook-chain', 'main', message))
+  assert.ok(!prCreateArgs('hook-chain', 'main', message).some((a) => a.startsWith('--fill')), 'nothing is filled from the branch')
+  // a stacked branch opens against the base it was cut from (src/pr-base.ts reads it), titled the same way
+  assert.deepEqual(prCreateArgs('seal-check-objects', 'hook-chain', 'One line only\n'),
+    ['pr', 'create', '--base', 'hook-chain', '--head', 'seal-check-objects', '--title', 'One line only', '--body', ''])
 })
 
 test('landExitOf reads the record land leaves at every exit (exit-record kind land), and nothing else', () => {
