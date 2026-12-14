@@ -1502,8 +1502,8 @@ spends to learn what the tree already knows. Each row prices one opening questio
 | --- | ---: | ---: | ---: | --- |
 | how many theorems are sealed? | 6,138,334 | 6 | 1,023,055× | `theorems().length` |
 | what does the tree hold right now? | 6,166,068 | 225 | 27,404× | `npm run state` |
-| which Alpine domains are ported? | 1,742,962 | 350 | 4,979× | `portsCensus()` |
-| is the tree green to release? | 1,226,538 | 65 | 18,869× | `leads-gate + gate-receipt --verify` |
+| which Alpine domains are ported? | 1,742,959 | 350 | 4,979× | `portsCensus()` |
+| is the tree green to release? | 1,226,583 | 65 | 18,870× | `leads-gate + gate-receipt --verify` |
 
 Median ratio **27,404×**. Tokens are estimated at four bytes each — an approximation, and
 applied identically to both sides, so the RATIO survives it even where the absolute figure would not.
@@ -1518,7 +1518,7 @@ fetched only if someone actually wants it.
 
 | The message is about | Payload (bytes) | Address (bytes) | Not sent |
 | --- | ---: | ---: | ---: |
-| the whole Alpine catalogue | 6,971,851 | 16 | 435,740× |
+| the whole Alpine catalogue | 6,971,837 | 16 | 435,739× |
 | the sealed ledger | 24,553,338 | 16 | 1,534,583× |
 | the leads record | 98,670 | 16 | 6,166× |
 

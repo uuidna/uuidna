@@ -4,17 +4,17 @@
     "lean/PRINCIPLE.md": "9493bad5a9ee8dfb",
     "CHANGELOG.md": "445ffcea96f68c77",
     "lean/axioms.json": "22f54f82aa588c0d",
-    "docs/mcp.md": "447fbe7c36758495",
+    "docs/mcp.md": "aa509b4022418ded",
     "audit-citations.json": "2d60fe20b3f28de1",
-    "support-audit.json": "e889a7caabb48f19",
-    "research-leads.json": "772ee9195c368294",
+    "support-audit.json": "57b03112209e8cb6",
+    "research-leads.json": "12043355bf3f87f0",
     ".zenodo.json": "71d6f2d9f3828f62",
-    "reports.json": "b10d4293e3818141",
+    "reports.json": "207230006acd8c96",
     "lean/statement-index.json": "c3ee584d4f8d8a21",
     "README.md": "dfed8e5de5e08bc6",
     "llm.txt": "1ca00d0277bc8a97",
     "src/chunks": "5ee9c400b4c18830",
-    "lean": "2bb86fee999285df"
+    "lean": "dd61b8916cb58792"
   },
-  "receipt": "49de64d0-74e9-8893-ba95-a5654caad188"
+  "receipt": "d9fd4cc5-4ea2-8b40-a691-ea5e3a5d9d43"
 }
