@@ -3,10 +3,7 @@ import assert from 'node:assert/strict'
 import { compress, decompress, bytesToBase64, base64ToBytes, tarEntries, PLATFORM_CODECS } from './index.js'
 import { uuidnaExecAsync, CODEC_APPLETS } from '../exec/index.js'
 import { sessionWrite, sessionRead } from '../session/index.js'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { ROOT } from '../../../boundary.js'
-import { catalogFileOf } from '../../../vector-catalog.js'
+import { catalogProduct } from '../../../scripts/vector-host.js'
 
 const enc = (s: string): Uint8Array => new TextEncoder().encode(s)
 const dec = (b: Uint8Array): string => new TextDecoder().decode(b)
@@ -17,7 +14,7 @@ test('base64 here is the standard alphabet and an exact inverse, including the p
   }
   // the standard's answers, so this cannot be self-consistent and wrong together: RFC 4648 §10's BASE64 set, read from
   // the catalog (src/tests/vectors/base64.json; uuidna/uuidna#26) and proved by lean/vectors/Base64.lean
-  const B64 = catalogFileOf('src/tests/vectors/base64.json', readFileSync(join(ROOT, 'src/tests/vectors/base64.json'), 'utf8'))
+  const B64 = catalogProduct('base64')
   assert.equal(B64.variants.length, 7)
   for (const v of B64.variants) assert.equal(bytesToBase64(Buffer.from(v.input.message!, 'hex')), Buffer.from(v.output, 'hex').toString('latin1'), v.options.case)
   assert.equal(base64ToBytes('not base64 !!'), null, 'a character outside the alphabet is null, never a partial decode')

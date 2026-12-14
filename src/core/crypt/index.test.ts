@@ -1,10 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as node from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { ROOT } from '../../boundary.js'
-import { catalogFileOf } from '../../vector-catalog.js'
+import { catalogProduct } from '../../scripts/vector-host.js'
 import { aeadOpen, aeadSeal, chacha20, ed25519PublicKey, ed25519Sign, ed25519Verify, fromHex, hexOf, hkdf, hmac, md5, pbkdf2Sha256, randomBytes, sha256, sha512, x25519, x25519PublicKey } from './index.js'
 
 const b64 = (b: Uint8Array) => Buffer.from(b).toString('base64url')
@@ -12,14 +9,13 @@ const sizes = [0, 1, 55, 56, 63, 64, 111, 112, 127, 128, 1000]
 
 // THE KNOWN ANSWERS ARE THE CATALOG'S (src/tests/vectors/<product>.json; uuidna/uuidna#26), proved by the Lean products
 // generated from the same files
-const product = (slug: string) => catalogFileOf(`src/tests/vectors/${slug}.json`, readFileSync(join(ROOT, `src/tests/vectors/${slug}.json`), 'utf8'))
 
 test('known answers (FIPS 180-4, RFC 7748, RFC 8032)', () => {
-  const abc = (slug: string) => product(slug).variants.find((v) => v.options.case === '"abc"')!
+  const abc = (slug: string) => catalogProduct(slug).variants.find((v) => v.options.case === '"abc"')!
   assert.equal(hexOf(sha256('abc')), abc('sha-256').output)
   assert.equal(hexOf(sha512('abc')), abc('sha-512').output)
-  for (const v of product('x25519').variants) assert.equal(hexOf(x25519(fromHex(v.input.scalar!), fromHex(v.input.u!))), v.output, v.options.case)
-  for (const v of product('ed25519').variants) {
+  for (const v of catalogProduct('x25519').variants) assert.equal(hexOf(x25519(fromHex(v.input.scalar!), fromHex(v.input.u!))), v.output, v.options.case)
+  for (const v of catalogProduct('ed25519').variants) {
     const seed = fromHex(v.input.seed!)
     assert.equal(hexOf(v.options.part === 'signature' ? ed25519Sign(seed, fromHex(v.input.message!)) : ed25519PublicKey(seed)), v.output, v.options.case)
   }

@@ -1,8 +1,6 @@
 import { test } from 'node:test'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { ROOT } from './boundary.js'
-import { catalogFileOf, type Variant } from './vector-catalog.js'
+import { type Variant } from './vector-catalog.js'
+import { catalogProduct } from './scripts/vector-host.js'
 import assert from 'node:assert/strict'
 import { sha512, sha384, sha224, hex, K512, IV512, IV384, IV224 } from './sha512.js'
 import { sha256, IV256 } from './sha256.js'
@@ -29,17 +27,16 @@ test('the derived round constants and initial values equal the published ones', 
 
 // THE VECTORS ARE THE CATALOG'S (src/tests/vectors/sha-512.json, sha-384.json, sha-224.json; uuidna/uuidna#26), proved
 // by the Lean products generated from the same files; a repeated message is its bytes and its count
-const product = (slug: string) => catalogFileOf(`src/tests/vectors/${slug}.json`, readFileSync(join(ROOT, `src/tests/vectors/${slug}.json`), 'utf8'))
 const messageOf = (v: Variant): Uint8Array => {
   const one = Buffer.from(v.input.message!, 'hex'), r = v.input.repeat ? parseInt(v.input.repeat, 16) : 1
   return new Uint8Array(Buffer.concat(Array.from({ length: r }, () => one)))
 }
 const conforms = (slug: string, fn: (m: Uint8Array) => Uint8Array): void => {
-  for (const v of product(slug).variants) assert.equal(hex(fn(messageOf(v))).slice(0, v.output.length), v.output, `${slug} ${v.options.case}`)
+  for (const v of catalogProduct(slug).variants) assert.equal(hex(fn(messageOf(v))).slice(0, v.output.length), v.output, `${slug} ${v.options.case}`)
 }
 
 test('SHA-512 matches the standard test vectors, including the million-character one', () => {
-  assert.equal(product('sha-512').variants.length, 4)
+  assert.equal(catalogProduct('sha-512').variants.length, 4)
   conforms('sha-512', sha512)
 })
 

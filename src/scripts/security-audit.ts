@@ -9,7 +9,8 @@ import { securityAudit, type SecurityCheck } from '../security-audit.js'
 import { toUuid, merkleGravity } from '../index.js'
 import { ROOT } from './lean-gen.js'
 import { listTracked } from './api.js'
-import { CATALOG_DIR, catalogFileOf, katMissingOf, type CatalogFile } from '../vector-catalog.js'
+import { katMissingOf } from '../vector-catalog.js'
+import { readCatalog } from './vector-host.js'
 
 // HIGH-CONFIDENCE credential patterns only — real leaked secrets
 // passphrases and crypto prose, so a loose scan would cry wolf). Each pattern is the literal shape of a live token.
@@ -56,8 +57,9 @@ const KAT_ANCHORS: [string, string][] = [
 ]
 const readTracked = (f: string): string => { try { return readFileSync(join(ROOT, f), 'utf8') } catch { return '' } }
 const tests = tracked.filter((f) => f.startsWith('src/') && f.endsWith('.test.ts')).map(readTracked)
-const catalog = tracked.filter((f) => f.startsWith(`${CATALOG_DIR}/`) && f.endsWith('.json'))
-  .flatMap((f): CatalogFile[] => { try { return [catalogFileOf(f, readTracked(f))] } catch { return [] } })
+// the catalog through the one opener (uuidna/uuidna#34): a file that does not parse refuses the audit by name, rather
+// than dropping out of it and leaving its vectors "missing" for a reason nobody is told
+const catalog = readCatalog()
 const katMissing = katMissingOf(KAT_ANCHORS, tests, catalog)
 const katPresent = katMissing.length === 0
 

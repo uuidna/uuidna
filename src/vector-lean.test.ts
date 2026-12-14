@@ -7,31 +7,26 @@
 // each step a statement about the same definitions the vector's own theorem names.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { ROOT } from './boundary.js'
-import { CATALOG_DIR, catalogFileOf, type CatalogFile, type Variant } from './vector-catalog.js'
+import { type CatalogFile, type Variant } from './vector-catalog.js'
+import { catalogProduct, readCatalog } from './scripts/vector-host.js'
 import { KERNEL_BUDGET, PB_UNITS, PORTS, STEP_SECONDS, partsOf, proofOf, sourceOf, stepFileOf, stepPartsOf, stepsOf } from './vector-lean.js'
 
-const catalog = (): CatalogFile[] => readdirSync(join(ROOT, CATALOG_DIR)).filter((f) => f.endsWith('.json')).sort()
-  .map((f) => catalogFileOf(`${CATALOG_DIR}/${f}`, readFileSync(join(ROOT, CATALOG_DIR, f), 'utf8')))
-const product = (slug: string): CatalogFile => catalog().find((c) => c.product.slug === slug)!
 const variant = (c: CatalogFile, cased: string): Variant => c.variants.find((v) => v.options.case === cased)!
 const stepSource = (c: CatalogFile, v: Variant, i: number): string => sourceOf(c, { file: stepFileOf(c, v, i), variants: [v], step: stepsOf(c, v)[i]! }, 'genesis')
 
 test('kernel only: every published vector is kernel-sized or split into kernel-sized steps', () => {
   const left: string[] = []
-  for (const c of catalog()) {
+  for (const c of readCatalog()) {
     const port = PORTS[c.product.lean]!
     for (const v of c.variants) if (proofOf(port, v) === 'native' && !port.chain?.(v)) left.push(`${c.product.slug}: ${v.options.case}`)
   }
   assert.deepEqual(left, [], 'each of these would need native_decide, which does not count')
-  for (const c of catalog()) for (const p of partsOf(c)) assert.doesNotMatch(sourceOf(c, p, 'genesis'), /native_decide/, `${p.file} compiles a decision`)
+  for (const c of readCatalog()) for (const p of partsOf(c)) assert.doesNotMatch(sourceOf(c, p, 'genesis'), /native_decide/, `${p.file} compiles a decision`)
 })
 
 test('a chained variant\'s steps run from its start to its published output, each from where the one before ended', () => {
   let chained = 0
-  for (const c of catalog()) {
+  for (const c of readCatalog()) {
     const port = PORTS[c.product.lean]!
     for (const v of c.variants) {
       const chain = port.chain?.(v)
@@ -55,7 +50,7 @@ test('a chained variant\'s steps run from its start to its published output, eac
 })
 
 test('PBKDF2 c=4096 is chained by iterations from U1, each step by the kernel, the last cut to dk bytes', () => {
-  const c = product('pbkdf2-hmac-sha256')
+  const c = catalogProduct('pbkdf2-hmac-sha256')
   const v = variant(c, 'c=4096 dk=32')
   const P = '(bytesOf 8 0x70617373776f7264)', S = '(bytesOf 4 0x73616c74)'
   const chain = PORTS.Pbkdf2HmacSha256!.chain!(v)!
@@ -77,7 +72,7 @@ test('PBKDF2 c=4096 is chained by iterations from U1, each step by the kernel, t
 })
 
 test('SHA-512 of "a" x 1,000,000 is chained over its 7,812 full blocks, all the first block, and the last step pads the 64-byte tail', () => {
-  const c = product('sha-512')
+  const c = catalogProduct('sha-512')
   const v = c.variants.find((x) => x.input.repeat)!
   const chain = PORTS.Sha512!.chain!(v)!
   assert.equal(chain.start, '(0, H512)')
@@ -92,7 +87,7 @@ test('SHA-512 of "a" x 1,000,000 is chained over its 7,812 full blocks, all the 
 })
 
 test('the receipts script checks a chained variant step by step, each step a source of its own, in step order', () => {
-  const c = product('pbkdf2-hmac-sha256')
+  const c = catalogProduct('pbkdf2-hmac-sha256')
   const [a, b] = [variant(c, 'c=4096 dk=32'), variant(c, 'c=4096 dk=40 multi-block')]
   const parts = stepPartsOf(c)
   assert.equal(parts.length, stepsOf(c, a).length + stepsOf(c, b).length)

@@ -13,10 +13,7 @@ import { sha256, hmacSha256, pbkdf2Sha256, chachaBlock, chacha20, poly1305, aead
   twoBoardsOf, nextCoinOf, flipCoin,
 } from './index.js'
 import { hex } from './test-api.js'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { ROOT } from './boundary.js'
-import { catalogFileOf } from './vector-catalog.js'
+import { catalogProduct } from './scripts/vector-host.js'
 
 const toh = hex
 const hx = (h: string): Uint8Array => new Uint8Array((h.match(/../g) || []).map((x) => parseInt(x, 16)))
@@ -31,9 +28,8 @@ const vectors = (table: [string, Uint8Array, string][]): void => {
 // THE VECTORS ARE THE CATALOG'S (src/tests/vectors/<product>.json, uuidna/uuidna#26): one source, read here and
 // proved by the Lean product generated from the same file (lean/vectors/<Product>.lean), so the bytes these tests
 // assert and the bytes Lean decides cannot drift apart: both are read from that one file, by construction.
-const product = (slug: string) => catalogFileOf(`src/tests/vectors/${slug}.json`, readFileSync(join(ROOT, `src/tests/vectors/${slug}.json`), 'utf8'))
-const SHA256 = product('sha-256'), HMAC = product('hmac-sha256'), PBKDF2 = product('pbkdf2-hmac-sha256')
-const CHACHA = product('chacha20'), POLY = product('poly1305'), AEAD = product('chacha20-poly1305')
+const SHA256 = catalogProduct('sha-256'), HMAC = catalogProduct('hmac-sha256'), PBKDF2 = catalogProduct('pbkdf2-hmac-sha256')
+const CHACHA = catalogProduct('chacha20'), POLY = catalogProduct('poly1305'), AEAD = catalogProduct('chacha20-poly1305')
 test('SHA-256 conforms to its published vectors (FIPS 180-4 and the widely-published set)', () => {
   assert.equal(SHA256.variants.length, 11)
   vectors(SHA256.variants.map((v): [string, Uint8Array, string] => [v.options.case!, sha256(hx(v.input.message!)), v.output]))
