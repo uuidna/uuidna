@@ -5,7 +5,7 @@
 // not a theorem. Names come from the *-manifest.json emitted alongside each proof. Run by `npm run lean`.
 import { STANDING_DOI } from '../handle-permanence.js'
 import { xorWings } from './equilibrium-family.js'
-import { chunkWidth } from './lean-gen.js'
+import { chunkWidth, GENERATED_HEADER } from './lean-gen.js'
 import { involutionWings } from './involution-family.js'
 import { writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs'
 import { leanEntries, leanPath } from '../lean-files.js'
@@ -287,7 +287,7 @@ const ordered = [...new Set([...PRINCIPLE.map((p) => p[0]).filter((f) => allFile
 // real title and a real blurb. The 252 curated rows keep their exact prose, because an override that changes
 // nothing is the only safe way to remove a duplicate at this scale. A wing can no longer fall out of the
 // publication list by being new.
-const HEADER = /^--\s*lean\/\S+\s+—\s*GENERATED\.\s*([\s\S]*)$/
+const HEADER = GENERATED_HEADER
 /** derivedPrinciple(file) → [file, title, blurb] read from the wing's own header, the single place it is stated */
 const derivedPrinciple = (f: string): [string, string, string] => {
   const first = (() => { try { return readFileSync(join(ROOT, 'lean', f), 'utf8').split('\n')[0] ?? '' } catch { return '' } })()

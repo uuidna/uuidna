@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@id": "urn:uuid:3ec5c843-6ced-8c95-a783-da54a6a80fd0",
+  "@type": "Dataset",
+  "name": "uuidna certified readings of public sources",
+  "description": "Readings of public sources made from Node, each with the public certificate of every host that answered it: the SHA-256 of the certificate’s DER, its subject, issuer, serial and validity. The edge serves this statement and did not read the hosts itself; the identifier is the fold of the figures and recomputes from this document alone.",
+  "url": "https://uuidna.com/certified-readings.jsonld",
+  "identifier": "05968ce8-0805-8db5-81a1-b5914070212d",
+  "isAccessibleForFree": true,
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "day of the readings",
+      "value": "2026-12-08",
+      "measurementTechnique": "declared",
+      "citation": "handed to the generator by its caller: this tree reads no clock; each certificate’s validity bounds the day from below"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "funding — receipt of the reading",
+      "value": "5b3f62ac-c50a-4f68-9403-ab7d95e333bd",
+      "measurementTechnique": "measured",
+      "citation": "the data door’s reading of funding (https://search.worldbank.org + https://data.europa.eu + https://apis.guru), made from Node on 2026-12-08; the receipt folds the reading and the addresses of the certificates it was read under"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "funding — certificate of https://1forge.com",
+      "value": "b2317ba33f3319bb415ddd737cb370088313ea5180a5e02d7ace6ee7ff198aad",
+      "unitText": "SHA-256 of the certificate (DER), lowercase hex",
+      "measurementTechnique": "measured",
+      "citation": "presented on the connection that carried the request and verified against the trusted roots, read 2026-12-08; subject CN=1forge.com; issuer C=US, O=Let's Encrypt, CN=YE2; serial 06416A577BE0300F238BFFB44437B5220459; valid 2026-10-23T23:09:48Z to 2027-01-21T23:09:47Z"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "funding — certificate of https://api.apis.guru",
+      "value": "9ac83966402d4c133463e53d1c62fd2771d7fa4a148b7cd5aad729dc4158cbe4",
+      "unitText": "SHA-256 of the certificate (DER), lowercase hex",
+      "measurementTechnique": "measured",
+      "citation": "presented on the connection that carried the request and verified against the trusted roots, read 2026-12-08; subject CN=ec22c5dc.sni.cloudflaressl.com; issuer C=US, O=Google Trust Services, CN=WE1; serial D1743F50E4D1DE130ECB6BCD46B3F6E9; valid 2026-11-20T20:07:39Z to 2027-02-18T21:07:26Z"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "funding — certificate of https://data.europa.eu",
+      "value": "6c40b13f9801a1a0cc7c8cb0f41084adcc3c3cfe382a6cc7098b099b1c6d9df8",
+      "unitText": "SHA-256 of the certificate (DER), lowercase hex",
+      "measurementTechnique": "measured",
+      "citation": "presented on the connection that carried the request and verified against the trusted roots, read 2026-12-08; subject CN=data.europa.eu; issuer C=US, O=Amazon, CN=Amazon RSA 2048 M04; serial 0387A053782A42EA7D0EA3407BC20557; valid 2026-10-20T00:00:00Z to 2027-05-05T23:59:59Z"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "funding — certificate of https://search.worldbank.org",
+      "value": "83a227c42bddbc261005554ed3f939cd3af5f2a0ebf29365eb05e60949c570a3",
+      "unitText": "SHA-256 of the certificate (DER), lowercase hex",
+      "measurementTechnique": "measured",
+      "citation": "presented on the connection that carried the request and verified against the trusted roots, read 2026-12-08; subject CN=search.worldbank.org; issuer C=US, O=Google Trust Services, CN=WE1; serial 510E2C90C7B88A570ED1F67A822C0733; valid 2026-11-17T14:30:39Z to 2027-02-15T15:30:36Z"
+    }
+  ]
+}

@@ -29,7 +29,7 @@ const exportNames = (src: string): Set<string> => {
 
 const moduleExports = new Map<string, Set<string>>()
 for (const rel of walk(SRC)) {
-  const ts = rel.replace(/\.test\.ts$/, '.ts').replace(/test-api\.ts$/, 'test-api.ts')
+  const ts = rel.replace(/\.test\.ts$/, '.ts')
   if (ts.endsWith('.ts') && existsSync(join(ROOT, ts))) {
     moduleExports.set(ts, exportNames(readFileSync(join(ROOT, ts), 'utf8')))
   }

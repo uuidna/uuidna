@@ -120,6 +120,49 @@ export function statementCensus(): StatementCensus {
   return { entries: T.length, distinct: by.size, renamings: T.length - by.size, groups }
 }
 
+/**
+ * THE SHAPE CENSUS — what the key count is made of (uuidna/uuidna#18, 2026-12-07).
+ *
+ * A count of keys says nothing of their composition. Measured that day: 65,536 of 72,408 keys stated one sentence
+ * at 65,536 different numbers (the four-hex enumeration), and the headline gave only the total. A SHAPE is a
+ * statement with its numerals set aside, so two keys share a shape exactly when they say the same sentence about
+ * different numbers. The census names the largest shape and what is left of the ledger beside it. It is read from
+ * the ledger, so the split printed under the headline moves with the ledger and is never typed.
+ *
+ * Narrow on purpose, as normStatement is: it merges instances of one sentence and claims nothing about proofs.
+ */
+export interface ShapeCensus {
+  entries: number
+  shapes: number
+  largest: { shape: string; keys: number; distinct: number; files: string[] }
+  rest: number
+}
+
+export const shapeOf = (statement: string): string => statement.replace(/\d+/g, 'N')
+
+export function shapeCensusOf(rows: readonly { statement: string; file: string }[]): ShapeCensus {
+  const by = new Map<string, { statement: string; file: string }[]>()
+  for (const r of rows) {
+    const k = shapeOf(r.statement)
+    const g = by.get(k)
+    if (g) g.push(r); else by.set(k, [r])
+  }
+  // the first shape to reach the largest count is the one named: ledger order decides a tie, so two runs agree
+  let shape = ''
+  let top: { statement: string; file: string }[] = []
+  for (const [k, g] of by) if (g.length > top.length) { shape = k; top = g }
+  return {
+    entries: rows.length,
+    shapes: by.size,
+    largest: { shape, keys: top.length, distinct: new Set(top.map((r) => normStatement(r.statement))).size, files: [...new Set(top.map((r) => r.file))].sort() },
+    rest: rows.length - top.length,
+  }
+}
+
+export function shapeCensus(): ShapeCensus {
+  return shapeCensusOf([...groupByStatement().values()].flat())
+}
+
 /** the desk's census — the committed prose-trials artifact (derived, never authored); repo-reads via the boundary */
 export interface EditorialState { surfaces: number; paragraphs_tried: number; usable: number; unverified: number; drained: number; receipt: string }
 export function editorialState(): EditorialState {

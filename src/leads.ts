@@ -231,7 +231,7 @@ const CALL = /\b[a-z][A-Za-z0-9_]*\s*\(/g
 // CAMEL CASE IS THE ONLY IDENTIFIER SHAPE PROSE DOES NOT PRODUCE, and the lead that forced it into this module is
 // "decrypt skipped verifyEnvelope" — no path, no parentheses, no capitals at the front. `verifyEnvelope` carries an
 // interior capital, which English does not, so it is read as an identifier; `decrypt` is a word and is not.
-const CAMEL = /\b[a-z][a-z0-9]*(?:[A-Z][A-Za-z0-9]*)+\b/g
+const CAMEL = /\b[a-z][a-z0-9]*(?:[A-Z][a-z0-9]*)+\b/g
 // A CONSTANT COUNTS ONLY WHERE IT IS PINNED TO A VALUE. A bare run of capitals is as often an English acronym — the
 // first draft read CSS, RFC and UUID as constants, which would have filed a plain claim about the ledger's own UUID
 // count under "the kernel cannot see this". The assignment or comparison is what makes it a pin in the source.

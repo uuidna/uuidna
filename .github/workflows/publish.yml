@@ -47,9 +47,9 @@ jobs:
   editorial:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }   # a wing reads a committed definition from history (lean-involutions, 7a54411e)
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - name: Install deps
@@ -70,9 +70,9 @@ jobs:
       contents: read
       id-token: write # dual use: OIDC trusted-publishing auth (token-free) + the Sigstore provenance attestation
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }   # a wing reads a committed definition from history (lean-involutions, 7a54411e)
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           registry-url: 'https://registry.npmjs.org'
@@ -146,9 +146,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }   # a wing reads a committed definition from history (lean-involutions, 7a54411e)
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - name: Pack the desktop extension
@@ -213,9 +213,9 @@ jobs:
       # It waits on CONTENT: the feed @id content-addresses the whole ledger, so it moves if any theorem moves.
       # node 26 runs the TypeScript directly, so this job needs the SOURCE and nothing else — no install, no build,
       # no dist. await-live.ts imports nothing from the package for exactly that reason.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }   # a wing reads a committed definition from history (lean-involutions, 7a54411e)
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - name: Wait until uuidna.com serves THIS release (feed @id == the tag's own ledger fold)
@@ -294,8 +294,8 @@ jobs:
     needs: [publish, extension]   # the GitHub Release is what Zenodo mints from
     if: startsWith(github.ref, 'refs/tags/')
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: npm
@@ -314,7 +314,7 @@ jobs:
           done
           echo "::error::the release is not live after 6 minutes — npm and/or Zenodo do not carry $V completely. See the check list above; lean/release-live.json holds the verdict."
           exit 1
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: release-live
@@ -327,9 +327,9 @@ jobs:
     needs: publish
     if: startsWith(github.ref, 'refs/tags/')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }   # a wing reads a committed definition from history (lean-involutions, 7a54411e)
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version-file: .node-version, cache: npm }
       - run: npm ci
       - run: npm run build

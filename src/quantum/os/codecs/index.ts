@@ -16,6 +16,7 @@
 // base64, DECLARED rather than assumed: `gzip` answers with base64 and `gunzip` accepts it, so a round trip
 // through the session is exact and a reader is never handed mojibake and told it is a compressed file.
 import { untarMember } from '../../../os/packages/index.js'
+import { stripEnd } from '../../../strip-run.js'
 
 /** the codecs the platform provides, and therefore the only ones ported */
 export const PLATFORM_CODECS = ['gzip', 'deflate', 'deflate-raw'] as const
@@ -44,7 +45,7 @@ export function bytesToBase64(bytes: Uint8Array): string {
 
 /** base64ToBytes(s) → the inverse. Returns null on a character outside the alphabet, never a partial decode. */
 export function base64ToBytes(s: string): Uint8Array | null {
-  const clean = s.replace(/\s+/g, '').replace(/=+$/, '')
+  const clean = stripEnd(s.replace(/\s+/g, ''), '=')
   const out: number[] = []
   let bits = 0, value = 0
   for (const ch of clean) {

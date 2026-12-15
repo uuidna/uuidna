@@ -9,7 +9,7 @@
 // gridSeats(). Theorem k432 (432 = 16 × 27) stays pure arithmetic.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { PROJECTED, gridSeats, wings, wingSlug, wingRoot, seatName, grid, gridSeat, gridRoot, gridGaps, gridReport, DIMENSIONS, theorems } from './index.js'
+import { PROJECTED, gridSeats, wings, wingSlug, wingRoot, wingRoots, seatName, grid, gridSeat, gridRoot, gridGaps, gridReport, DIMENSIONS, theorems } from './index.js'
 
 const digitalRoot = (n: number): number => (n === 0 ? 0 : 1 + ((n - 1) % 9))
 
@@ -95,4 +95,13 @@ test('every wing carries at least one sealed theorem — no empty seat', () => {
   const byWing = new Map<string, number>()
   for (const t of theorems()) byWing.set(t.file, (byWing.get(t.file) ?? 0) + 1)
   for (const w of wings()) assert.ok((byWing.get(w) ?? 0) > 0, `${w} is empty`)
+})
+
+// ONE READING OF THE LEDGER GIVES WHAT A READING PER WING GAVE (uuidna/uuidna#10). grid() folds its roots through
+// wingRoots(), which reads the ledger once; wingRoot(w) is the reading per wing it replaced there. A grouping that
+// dropped a theorem, or put one in a neighbouring wing, would move that wing's root and fail here by name.
+test('wingRoots gives every wing the root wingRoot folds for it, in the order wings() gives', () => {
+  const roots = wingRoots()
+  assert.deepEqual([...roots.keys()], wings(), 'the same wings, in the same order')
+  for (const [wing, root] of roots) assert.equal(root, wingRoot(wing), `${wing} folds to one root either way`)
 })

@@ -4,6 +4,7 @@
 import { toUuid, toUuidOnce, canonicalJson } from './address.js'
 import { merkleGravity } from './gravity/index.js'
 import { handleOf } from './handle.js'
+import { stripEnd, stripStart } from './strip-run.js'
 import { adjudicate, contentWords, type VerdictKind } from './adjudicate.js'
 import { testClaim } from './quantum/apps/categories/coding/claim-tester.js'
 import { theoremFor, axiomIndex, THEOREMS, sealedKeys, sealedCount, sealedKeyAt, type WingDefEntry } from './theorems/index.js'
@@ -154,7 +155,7 @@ const sealedKeySet = (): Set<string> => new Set(sealedKeys())
 export function sealedKeysIn(text: string, keys: Set<string> = sealedKeySet()): string[] {
   const named = new Set<string>()
   for (const w of text.match(/[A-Za-z0-9_']+/g) ?? []) {
-    for (const c of [w, w.replace(/^'+/, ''), w.replace(/^'+|'+$/g, '')]) if (keys.has(c)) named.add(c)
+    for (const c of [w, stripStart(w, "'"), stripEnd(stripStart(w, "'"), "'")]) if (keys.has(c)) named.add(c)
   }
   return [...named].sort()
 }

@@ -11,6 +11,7 @@
 // an answer becomes a content-address, and the address's first eight hexbits are the handle it is known by.
 import { toUuid } from '../address.js'
 import { hexbitDoorOf, type HexbitDoor } from '../hexbit/index.js'
+import { certificateOf, type CertificateReading } from '../certificate.js'
 export { publicApiRegistry, type PublicApiEntry, type PublicApiKind } from '../public-apis.js'
 
 export interface Answered extends HexbitDoor {
@@ -19,12 +20,17 @@ export interface Answered extends HexbitDoor {
   status: number
   bytes: number
   address: string       // the content-address of what came back
+  /** who answered, as the connection showed it (2026-12-08): the host's public certificate, or why none was read.
+   *  It rides BESIDE the address and never inside it: who answered does not move what was answered. */
+  certificate: CertificateReading
 }
 
-/** address an answer that has already arrived — pure, so it is testable without a network. */
-export const answered = (host: string, url: string, status: number, body: string): Answered => {
+/** address an answer that has already arrived — pure, so it is testable without a network. The certificate is
+ *  handed in by whoever saw the connection; an answer built from bytes alone says that none was handed. */
+export const answered = (host: string, url: string, status: number, body: string,
+  certificate: CertificateReading = { read: false, why: 'this answer was addressed from its bytes alone: no connection was handed with it' }): Answered => {
   const address = toUuid(body)
-  return { host, url, status, bytes: body.length, address, ...hexbitDoorOf(address) }
+  return { host, url, status, bytes: body.length, address, certificate, ...hexbitDoorOf(address) }
 }
 
 /** ask a source and hand back its answer, addressed. Every failure is NAMED — a source that refused is recorded
@@ -35,7 +41,7 @@ export const ask = async (url: string, ms = 9000): Promise<Answered | { host: st
     const r = await fetch(url, { signal: AbortSignal.timeout(ms) })
     const body = await r.text()
     if (!r.ok) return { host, url, refused: `HTTP ${r.status}` }
-    return answered(host, r.url || url, r.status, body)
+    return answered(host, r.url || url, r.status, body, certificateOf(r.url || url))
   } catch (e) { return { host, url, refused: String((e as Error).message).slice(0, 60) } }
 }
 

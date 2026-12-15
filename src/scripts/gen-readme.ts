@@ -11,7 +11,7 @@ import { buildReceiptMd } from '../build-graph.js'
 import { ROOT as ROOT_DIR } from './api.js'
 import { injectPorts } from '../quantum/os/ports/index.js'
 import {
-  theorems, statementCensus, runTrial, coins, RESEARCH_SOURCE_NAMES,
+  theorems, statementCensus, shapeCensus, runTrial, coins, RESEARCH_SOURCE_NAMES,
   byGravity, decidedMass, gravityOf, isUnbound, wingRatings, ledgerMass, hexbitsOf,
   HANDLE_SPAN, HANDLE_HEXBITS, HEXBIT_BITS, HEXBIT_STATES, COINS, PRINCIPLES, tamperCosts, phdProofs,
   sha256IsFourSixtyfours,
@@ -126,21 +126,35 @@ function generateReadme(): string {
   // Every leg below is computed, so the unflattering ones cannot be dropped by an edit — only by a generator
   // change, which is a different kind of act.
   const rows = mirrorRows()
+  const tenthsOf = (n: number): string => {
+    const permille = ((n * 1000) - ((n * 1000) % T.length)) / T.length
+    return `${(permille - (permille % 10)) / 10}.${permille % 10}`
+  }
   const legCensus = LEGS.map((l) => {
     const n = rows.filter((r) => r.legs.includes(l)).length
     // TENTHS, because an integer percent renders 15 of 2601 as "0%" — which reads as NONE and is the flattering
     // direction reached by rounding. No Math.*: integer division, then the point placed by hand.
-    const permille = ((n * 1000) - ((n * 1000) % T.length)) / T.length
-    return { leg: l, n, pct: `${(permille - (permille % 10)) / 10}.${permille % 10}` }
+    return { leg: l, n, pct: tenthsOf(n) }
   })
   const complete = legCensus.filter((c) => c.n === T.length).map((c) => c.leg)
   const scarce = legCensus.filter((c) => c.n < T.length).sort((a, b) => a.n - b.n)
+
+  // WHAT THE COUNT IS MADE OF, AT THE DOOR TOO (uuidna/uuidna#18, 2026-12-07). The same altitude error as the legs
+  // above, one line higher: the headline counts keys, and a key count says nothing of composition. Measured that
+  // day, 65,536 of 72,408 keys were one sentence stated at 65,536 different numbers, and nothing near the front
+  // said so. The split is read from shapeCensus at generation time, so it cannot be dropped or rounded by an edit.
+  const shape = shapeCensus()
+  const en = (n: number): string => n.toLocaleString('en-US')
+  const plural = (n: number, word: string): string => `${en(n)} ${word}${n === 1 ? '' : 's'}`
+  const composition = `**What the count is made of.** Of ${en(shape.entries)} keys, **${en(shape.largest.keys)}** (${tenthsOf(shape.largest.keys)}%) are one sentence stated at ${plural(shape.largest.distinct, 'different number')} — \`${shape.largest.shape}\`, in ${plural(shape.largest.files.length, 'Lean file')} from [${shape.largest.files[0]}](lean/${shape.largest.files[0]}) on — and the other **${en(shape.rest)}** keys carry ${plural(shape.shapes - 1, 'other shape')}. A shape is a statement with its numerals set aside; the split is computed by [shapeCensus](src/editorial.ts) from the same ledger as the headline.`
 
   return `# ${name} — ${census.distinct.toLocaleString('en-US')} distinct theorems under ${T.length.toLocaleString('en-US')} keys · ${coinN} coins · one receipt
 
 \`${receipt}\`
 
 **What every theorem carries, and what most do not.** Of ${T.length.toLocaleString('en-US')} keys: ${complete.join(' · ')} hold for all of them${scarce.length ? '; ' + scarce.map((c) => `**${c.leg} ${c.n}** (${c.pct}%)`).join(', ') : ''}. A witness is an anchor OUTSIDE this repository that a stranger could consult — a published standard, a named author — so that fraction is the one to read first: the arithmetic is kernel-decided throughout, and independent corroboration is scarce. **That scarcity is real and not a recording gap:** ${UNREACHED.length} anchor(s) named anywhere in this repository fail to reach the wing the census reads, counted by the same rule the leg is decided by, so the two cannot disagree. Nothing here is dropped for being unflattering; every figure is computed by [gen-readme](src/scripts/gen-readme.ts) from [rosetta-legs](src/rosetta-legs.ts).
+
+${composition}
 
 **v${pkg.version}** · License **${license}** ([${licenseUrl}](${licenseUrl})) · Archive DOI [${STANDING_DOI}](https://doi.org/${STANDING_DOI})
 

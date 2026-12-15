@@ -72,7 +72,7 @@ export function parseListRecords(xml: string): { records: OaiRecord[]; token: st
   for (const m of xml.matchAll(/<record>([\s\S]*?)<\/record>/g)) {
     const r = m[1]!
     const idm = /<identifier>oai:zenodo\.org:(\d+)</.exec(r)
-    const dois = allTags(r, 'dc:identifier').filter((d) => d.includes('doi.org/'))
+    const dois = allTags(r, 'dc:identifier').filter((d) => /^https?:\/\/(?:dx\.)?doi\.org\//.test(d.trim()))
     records.push({
       recordId: idm ? idm[1]! : '',
       title: tag(r, 'dc:title'),
