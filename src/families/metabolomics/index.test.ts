@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MetabolomicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('metabolomics: concentration, flux, pathway, foldchange, turnover, retention, ratio, coverage — crossing to biochemistry', async (t) => {
   assert.equal(MetabolomicsFormulas.concentration(1000, 50).value, 20, 'moles over volume')

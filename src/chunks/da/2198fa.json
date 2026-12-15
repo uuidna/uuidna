@@ -1,0 +1,12 @@
+{
+  "handle": "da2198fa",
+  "address": "da2198fa-b8ea-887d-99f1-a0dd63f76688",
+  "statement": "((((10 : Int) * (10 : Int)) * (10 : Int)) = (1000 : Int)) ∧ (((100 : Int) * (8 : Int)) = (800 : Int)) ∧ (((6 : Int) + (6 : Int)) = (12 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (4 : Int)))) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ ((((74 : Int) * (100 : Int)) / (100 : Int)) = (74 : Int)) ∧ (((2 : Int) ^ (3 : Nat)) = (8 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_lattice"
+  ],
+  "files": [
+    "FamiliesL.lean"
+  ]
+}

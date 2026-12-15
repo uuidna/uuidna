@@ -7,7 +7,7 @@ description: "Computed from lean/FamiliesK.lean — 9 sealed theorems, every cla
 
 > THE FAMILIES, K — each family's formulas sealed at the witnesses its own test states: the formula's right-hand side as exact integer arithmetic at the test's arguments, equal to the test's value, and equal to what the family's method returns. — held by [fam_kalman](/theorem/fam_kalman) and its 8 siblings below.
 
-**9 theorems** and **3,502 decided cases**, from [fam_kalman](/theorem/fam_kalman) onward, each proven `by decide` in <a href="/lean/FamiliesK.lean">lean/FamiliesK.lean</a>, axiom-free against the bare Lean kernel. The case count is what the generator's own walk visited while computing the facts — the ledger's tally, never a number typed into prose. This article is computed from the ledger — nothing here is authored, and every claim carries its citation. This wing states what HOLDS and seals no boundary of its own — read its honest scope in the wing header, which is not a theorem.
+**9 theorems** and **3,457 decided cases**, from [fam_kalman](/theorem/fam_kalman) onward, each proven `by decide` in <a href="/lean/FamiliesK.lean">lean/FamiliesK.lean</a>, axiom-free against the bare Lean kernel. The case count is what the generator's own walk visited while computing the facts — the ledger's tally, never a number typed into prose. This article is computed from the ledger — nothing here is authored, and every claim carries its citation. This wing states what HOLDS and seals no boundary of its own — read its honest scope in the wing header, which is not a theorem.
 
 **[Re-prove this wing in your browser ↗](https://live.lean-lang.org/#project=mathlib-stable&url=https%3A%2F%2Fraw.githubusercontent.com%2Fuuidna%2Fuuidna%2Frefs%2Fheads%2Fmain%2Flean%2FFamiliesK.lean)** — nothing to install. The editor fetches `lean/FamiliesK.lean` from the repository and re-decides all 9 proofs on Lean v4.33.0, the toolchain this ledger is sealed against. The wing imports nothing, so what the reader runs is the whole input: a green run there is the reader's own verdict, not ours.
 
@@ -32,11 +32,11 @@ The ledger holds this as [fam_kerning](/theorem/fam_kerning) — proven `by deci
 ((fmax (0 : Int) ((120 : Int) - (40 : Int))) = (80 : Int)) ∧ (((10 : Int) * (20 : Int)) = (200 : Int)) ∧ ((((750 : Int) * (1000 : Int)) / (1000 : Int)) = (750 : Int)) ∧ (((80 : Int) + (80 : Int)) = (160 : Int)) ∧ ((((500 : Int) + (80 : Int)) + (80 : Int)) = (660 : Int)) ∧ (((fmax (0 : Int) ((5 : Int) - (1 : Int))) * (250 : Int)) = (1000 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ ((((72 : Int) * (950 : Int)) / (1000 : Int)) = (68 : Int))
 ```
 
-### kinematics: velocity(100, 20) = 5; acceleration(60, 12) = 5; displacement(5, 20) = 100; momentum(10, 5) = 50; kinetic(10, 4) = 80; projectile(10, 10) = 10; freefall(10, 3) = 45; impulse(20, 5) = 100; velocity(100, 0) = 0; projectile(10, 0) = 0
+### kinematics: velocity(100, 20) = 5; acceleration(60, 12) = 5; displacement(5, 20) = 100; momentum(10, 5) = 50; kinetic(10, 4) = 80; projectile(10, 10) = 10; freefall(10, 3) = 45; impulse(20, 5) = 100; projectile(10, 0) = 0
 The ledger holds this as [fam_kinematics](/theorem/fam_kinematics) — proven `by decide`, sorry-free:
 
 ```lean
-(((100 : Int) / (20 : Int)) = (5 : Int)) ∧ (((60 : Int) / (12 : Int)) = (5 : Int)) ∧ (((5 : Int) * (20 : Int)) = (100 : Int)) ∧ (((10 : Int) * (5 : Int)) = (50 : Int)) ∧ ((((10 : Int) * ((4 : Int) ^ (2 : Nat))) / (2 : Int)) = (80 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) / (10 : Int)) = (10 : Int)) ∧ ((((10 : Int) * ((3 : Int) ^ (2 : Nat))) / (2 : Int)) = (45 : Int)) ∧ (((20 : Int) * (5 : Int)) = (100 : Int)) ∧ (((100 : Int) / (0 : Int)) = (0 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) / (0 : Int)) = (0 : Int))
+(((100 : Int) / (20 : Int)) = (5 : Int)) ∧ (((60 : Int) / (12 : Int)) = (5 : Int)) ∧ (((5 : Int) * (20 : Int)) = (100 : Int)) ∧ (((10 : Int) * (5 : Int)) = (50 : Int)) ∧ ((((10 : Int) * ((4 : Int) ^ (2 : Nat))) / (2 : Int)) = (80 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) / (10 : Int)) = (10 : Int)) ∧ ((((10 : Int) * ((3 : Int) ^ (2 : Nat))) / (2 : Int)) = (45 : Int)) ∧ (((20 : Int) * (5 : Int)) = (100 : Int)) ∧ ((((10 : Int) ^ (2 : Nat)) / (0 : Int)) = (0 : Int))
 ```
 
 ### kinesiology: rangeofmotion(150, 20) = 130; flexion(30, 60) = 90; extension(90, 30) = 60; muscleactivation(300, 400) = 75; jointangle(360, 4) = 90; momentarm(50, 12) = 600; contraction(100, 70) = 30; balance(5, 10) = 1; balance(15, 10) = 0

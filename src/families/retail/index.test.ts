@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RetailFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('retail: markup, margin, turnover, footfall, basket, shrinkage, restock, sales — crossing to econ', async (t) => {
   assert.equal(RetailFormulas.markup(50, 80).value, 60, 'a 60% markup over cost')

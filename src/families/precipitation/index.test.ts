@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PrecipitationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('precipitation: intensity, runoff, accumulation, returnperiod, snowratio, catchmentyield, raindepth, infiltration — crossing to hydrology', async (t) => {
   assert.equal(PrecipitationFormulas.intensity(50, 5).value, 10, 'millimetres per hour')

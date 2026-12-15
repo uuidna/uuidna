@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LinehaulFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('linehaul: transittime, costpermile, avgspeed, fuelburn, payloadmiles, driverhours, teamutilization, laneprofit — crossing to logistics', async (t) => {
   assert.equal(LinehaulFormulas.transittime(1200, 60).value, 20)

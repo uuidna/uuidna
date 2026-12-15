@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NeurologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('neurology: glasgow, reflex, conduction, seizure, stroke, latency, perfusion, recovery — crossing to med', async (t) => {
   assert.equal(NeurologyFormulas.glasgow(4, 5, 6).value, 15, 'a fully responsive patient')

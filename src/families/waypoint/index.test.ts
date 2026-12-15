@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { WaypointFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('waypoint: legdistance, eta, crosstrack, totalroute, bearingdelta, fuelburn, groundspeed, turnradius — crossing to navigation', async (t) => {
   assert.equal(WaypointFormulas.legdistance(30, 40).value, 2500, 'a 3-4-5 leg, squared')

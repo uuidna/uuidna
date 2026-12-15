@@ -1,0 +1,12 @@
+{
+  "handle": "a8098f16",
+  "address": "a8098f16-5f6e-8a31-8bdd-61f6ccc493e9",
+  "statement": "(((8 : Int) * (2 : Int)) = (16 : Int)) ∧ (((4096 : Int) / (64 : Int)) = (64 : Int)) ∧ (((64 : Int) / (8 : Int)) = (8 : Int)) ∧ (((4 : Int) * (16 : Int)) = (64 : Int)) ∧ (((39 : Int) * (39 : Int)) = (1521 : Int)) ∧ (((70000 : Int) / (100 : Int)) = (700 : Int)) ∧ (((125 : Int) / (8 : Int)) = (15 : Int)) ∧ (((2 : Int) ^ (20 : Nat)) = (1048576 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_hardware"
+  ],
+  "files": [
+    "FamiliesH.lean"
+  ]
+}

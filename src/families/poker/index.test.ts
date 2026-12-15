@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PokerFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('poker: potodds, outs, equity, expectedvalue, impliedodds, fold, stackratio, rake — crossing to probability', async (t) => {
   assert.equal(PokerFormulas.potodds(90, 10).value, 10, 'call is 10% of the pot it wins')

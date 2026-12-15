@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PhycologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('phycology: chlorophyll, biomass, productivity, bloomdensity, growthrate, lipidcontent, turbidity, nutrientuptake — crossing to botany', async (t) => {
   assert.equal(PhycologyFormulas.chlorophyll(500, 8).value, 4000, 'pigment molecules across the cells')

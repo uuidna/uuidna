@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GlycolysisFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('glycolysis: flux, gluconeogenesis, glucoseconsumed, lactate, nadh, netatp, phosphorylation, pyruvate — crossing to biochemistry', async (t) => {
   assert.equal(GlycolysisFormulas.flux(600, 60).value, 10, 'glucose molecules per second')

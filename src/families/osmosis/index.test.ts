@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OsmosisFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('osmosis: osmoticpressure, osmolarity, tonicity, waterpotential, netflux, reflectioncoeff, gradient, equilibrium — crossing to biochemistry', async (t) => {
   assert.equal(OsmosisFormulas.osmoticpressure(2, 300, 310).value, 186000, 'van\'t Hoff for a dissociating solute')

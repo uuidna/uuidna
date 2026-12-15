@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TpuFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('tpu: MACs, TOPS, tiles, throughput, utilisation and the systolic dataflow — crossing to hardware', async (t) => {
   assert.equal(TpuFormulas.macs(256, 256).value, 65536, 'rows × cols of the array')

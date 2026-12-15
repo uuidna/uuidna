@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { QuantizationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('quantization: levels, stepsize, snr, bits, dynamicrange, quantizationerror, coderate, resolution — crossing to signal', async (t) => {
   assert.equal(QuantizationFormulas.levels(8).value, 256, '8 bits give 256 codes')

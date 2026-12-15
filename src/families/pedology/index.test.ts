@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PedologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('pedology: porosity, moisture, ph, organic, infiltration, texture, erosion, fertility — crossing to agriculture', async (t) => {
   assert.equal(PedologyFormulas.porosity(40, 100).value, 40, 'two fifths pore space')

@@ -1,5 +1,5 @@
 import { hexRegisterOf, hexFamiliesOf, qpuHexUuidOf } from '../../quantum/processing/unit/index.js'
-import { DOORS } from '../../mcp/discovery.js'
+import { DOORS } from '../../mcp/discovery/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 
 /** GUIDE — THE PUBLIC WAY IN. The MCP exposes a few doors, but every family is reachable; a first-time caller should not

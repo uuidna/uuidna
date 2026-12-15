@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TransliterationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('transliteration: mappings, charpairs, schemeorderings, ambiguouschars, reversibility, diacriticcount, schemesubsets, coverage — crossing to linguistics', async (t) => {
   assert.equal(TransliterationFormulas.mappings(26, 2).value, 52)

@@ -158,7 +158,7 @@ export const moduleOf = (root: string, file: string): GraphModule => {
   }
   if (readsFs) {
     for (const m of scan.matchAll(SRC_LITERAL_RE)) {
-      // 'src/mcp/print-chips.ts#printChipsOf' names one file and an export in it: the fragment is a label, and read
+      // 'src/mcp/printchips/index.ts#printChipsOf' names one file and an export in it: the fragment is a label, and read
       // with it the path had no extension and counted as the whole source tree (mcp/papers.js reached 1160 tests)
       const lit = m[1]!.replace(/#.*$/, '')
       if (/\.[a-z]+$/i.test(lit) && !readsOnLine(scan, m.index ?? 0)) continue   // a path in a table, not a read
@@ -173,7 +173,7 @@ export const moduleOf = (root: string, file: string): GraphModule => {
   for (const m of text.matchAll(JOINED_CONST_RE)) joined.set(m[1]!, [...m[2]!.matchAll(/['"]([^'"]*)['"]/g)].map((x) => x[1]!).join('/'))
   let importsUnknown = false
   for (const m of text.matchAll(DYNAMIC_OPEN_RE)) {
-    // `import(${…})` sits inside a template literal: source this module WRITES for another process (mcp/job.ts builds
+    // `import(${…})` sits inside a template literal: source this module WRITES for another process (mcp/job/index.ts builds
     // its child's script this way), a mention and never an import of its own
     if (text.startsWith('${', m.index! + m[0].length)) continue
     OPEN_ARG_RE.lastIndex = m.index!

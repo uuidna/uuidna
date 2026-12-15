@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BioenergeticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('bioenergetics: atphydrolysis, efficiency, electrontransport, gibbsfree, phosphateratio, protonmotive, redoxpotential, yield — crossing to biochemistry', async (t) => {
   assert.equal(BioenergeticsFormulas.atphydrolysis(10, 31).value, 310, 'ten moles of ATP at ~31 kJ')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MarketingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('marketing: roas, cpc, cpm, cpl, roi, budget, reach, churn — crossing to analytics', async (t) => {
   assert.equal(MarketingFormulas.roas(40000, 10000).value, 400, '4x return on ad spend')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BundlingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('bundling: chunks, treeshake, minifyratio, gzipratio, splitpoints, cachehash, loadtime, dedupe — crossing to compression', async (t) => {
   assert.equal(BundlingFormulas.chunks(100, 30).value, 4, 'four chunks for the modules')

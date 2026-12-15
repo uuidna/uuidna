@@ -10,6 +10,7 @@ import { toUuid } from '../address.js'
 import { hmacSha256 } from '../sha256.js'
 
 import { ROOT, poolByHandle } from './api.js'
+import { provingAll } from './lane.js'
 import { handleOf } from '../handle.js'   // THE one derivation — see handle.ts
 export { ROOT }
 
@@ -17,7 +18,7 @@ export { ROOT }
 // maps each generated file to the content-address of the last text the KERNEL ITSELF verified; byte-identical
 // content carries that prior signature, recomputable by anyone from the address, so the spawn is skipped. A
 // changed wing's address moves and always re-proves; a stale cache can only cause EXTRA proving
-// pass. UUIDNA_PROVE_ALL=1 forces every spawn (the full recalibration door, like heartbeats --all).
+// pass. prove-all forces every spawn under it (the full recalibration door, like heartbeats --all).
 const CACHE_PATH = join(ROOT, 'lean', 'proof-cache.json')
 export const readProofCache = (): Record<string, string> => {
   try { return existsSync(CACHE_PATH) ? JSON.parse(readFileSync(CACHE_PATH, 'utf8')) : {} } catch { return {} }
@@ -33,7 +34,7 @@ const writeProofCache = (c: Record<string, string>): void => {
 // text's address made the delta gate answer "verified by receipt" for text the kernel never signed. Now a mint
 // on a host holding UUIDNA_PROOF_KEY writes `address|hmac(key, file:address)` — and a KEY-BEARING host
 // DISTRUSTS any entry that is unsigned or mis-signed, re-proving instead. A keyless host keeps today's floor
-// (address match), honestly weaker; the release's UUIDNA_PROVE_ALL stays the final authority either way. The
+// (address match), honestly weaker; the release's prove-all stays the final authority either way. The
 // key is a machine secret in the environment, never committed — only a real kernel run on a keyed host mints.
 const PROOF_KEY = process.env.UUIDNA_PROOF_KEY
 const utf8 = (s: string): Uint8Array => new TextEncoder().encode(s)
@@ -400,13 +401,13 @@ export function emit({ file, header, facts, defs = '', skill }: EmitArgs): numbe
   // that wrote the file and then FAILED verification leaves a different text behind with the cache unmoved, so a
   // later correct run would match the cache, skip the write, and leave the bad file standing. Compare content.
   const onDisk = existsSync(leanPath) ? readFileSync(leanPath, 'utf8') : ''
-  if (proofEntryValid(cache[file], file, address) && onDisk === lean && existsSync(manifestPath) && !process.env.UUIDNA_PROVE_ALL) {
+  if (proofEntryValid(cache[file], file, address) && onDisk === lean && existsSync(manifestPath) && !provingAll()) {
     // THE MANIFEST IS NOT THE PROOF. A fact's skill or name lives only in the manifest, never in the Lean text, so a
     // skill-only change left the text — and the receipt — unchanged and the old manifest standing: six universals kept
     // skill quantum after their facts said infinity (2026-09-15). The kernel's work is still skipped; the manifest is
     // rewritten whenever it says something different.
     if (readFileSync(manifestPath, 'utf8') !== manifest) writeFileSync(manifestPath, manifest)
-    console.log('✓ lean/' + file + ' — ' + facts.length + ' theorems, verified by receipt (unchanged at ' + handleOf(address) + '; the kernel signed this exact text — UUIDNA_PROVE_ALL=1 re-proves)')
+    console.log('✓ lean/' + file + ' — ' + facts.length + ' theorems, verified by receipt (unchanged at ' + handleOf(address) + '; the kernel signed this exact text — node dist/scripts/prove-all.js re-proves)')
     return facts.length
   }
   writeFileSync(leanPath, lean)

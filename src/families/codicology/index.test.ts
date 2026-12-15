@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CodicologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('codicology: quires, foliocount, gatheringorderings, collationpairs, rulingpatterns, inkcombos, bindingstages, completeness — crossing to linguistics', async (t) => {
   assert.equal(CodicologyFormulas.quires(20, 4).value, 24)

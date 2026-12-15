@@ -68,6 +68,16 @@ test('landingGaps is SILENT on a quoted git push that is not handed to a runner 
   })
 })
 
+// THE SAME CUT FOR COMMIT. The header's rule — a command actually RUN is handed to a runner as a string — was applied
+// to push alone, so a file that only NAMES `git commit` as the next command a person types (src/local-deploy.ts's
+// green exit) read as committing blind. It runs no git at all.
+test('landingGaps is SILENT on a quoted git commit that is not handed to a runner — naming the next command is mention, not a commit', () => {
+  withFixture('names-commit.ts', 'const next = `git commit -m "<what changed>" -- <paths>   # then the hook chain pushes`\n', (rel) => {
+    assert.deepEqual(landingGaps([rel]).filter((g) => /git commit/.test(g.what)), [],
+      'a string telling a person what to run is quoting, not committing; requiring a runner is the cut push already makes')
+  })
+})
+
 test('landingGaps is SILENT on a file that lands nothing at all', () => {
   withFixture('no-git.ts', 'export const two = 1 + 1\n', (rel) => assert.deepEqual(landingGaps([rel]), []))
 })

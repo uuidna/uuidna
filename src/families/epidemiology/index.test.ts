@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EpidemiologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('epidemiology: r0, incidence, prevalence, attack, fatality, herd, doubling, vaccine — crossing to med', async (t) => {
   assert.equal(EpidemiologyFormulas.r0(10, 30).value, 3, 'three new cases per case')

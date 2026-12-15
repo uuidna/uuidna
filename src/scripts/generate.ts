@@ -102,7 +102,7 @@ const GENERATORS: Gen[] = [
   { file: 'gen-store.js', args: [], note: 'the storefront — apps, games, books unified at /store, derived from each shelf' },
   { file: 'gen-os.js', args: [], note: 'the default install — every path\'s exact meaning from the committed Alpine mirror; every claim an Installs.lean seal' },
   { file: 'gen-alpine-overlay.js', args: [], note: 'npm/curl apps ported as Alpine overlay rows (omp/oh-my-pi); merged into catalogue at read time' },
-  { file: 'gen-alpine-testing-leads.js', args: [], note: 'edge/testing packages that close latest-stable community deps; named gaps are filled, not kept open' },
+  { file: 'gen-alpine-testing-leads.js', args: [], note: 'edge/testing packages that close latest-stable community deps; a dep no Alpine repository publishes is named in the header, never filled' },
   { file: 'gen-remaining-alpine.js', args: [], note: 'lean/remaining-alpine-port.json — the port census for the mirrors as they stand, recorded here so the heal commits it and tests only read it' },
   { file: 'gen-rights-page.js', args: [], note: 'docs/rights.md — the public rights door: the instrument table and the land-rights wing rendered, nothing written per instrument' },
   { file: 'browser-apps-usable.js', args: [], note: 'browser usability seal — store mounts + man→app→hexbit + terminal man samples; orphans named, never padded' },

@@ -2,13 +2,13 @@
  "definition": "store+os+man→app→browser",
  "manDriven": {
   "definition": "man→app→hexbit",
-  "total": 4762,
-  "witnessed": 4762,
+  "total": 4822,
+  "witnessed": 4822,
   "missing": [],
   "gaps": [],
   "byVia": {
    "corpus": 2,
-   "origin": 4751,
+   "origin": 4811,
    "gtk-doc": 5,
    "libs": 0,
    "dev": 1,
@@ -296,7 +296,7 @@
   {
    "topic": "apk list --all",
    "ok": true,
-   "detail": "catalogue 28669 packages"
+   "detail": "catalogue 28642 packages"
   },
   {
    "topic": "ls /catalogue",
@@ -344,14 +344,20 @@
    "ok": true
   },
   {
-   "route": "/terminal/network",
-   "package": "busybox-ifupdown",
+   "route": "/network/bridge",
+   "package": "bridge",
    "hexbits": 32,
    "ok": true
   },
   {
    "route": "/trust",
    "package": "ca-certificates-bundle",
+   "hexbits": 32,
+   "ok": true
+  },
+  {
+   "route": "/network",
+   "package": "ifupdown-ng",
    "hexbits": 32,
    "ok": true
   },
@@ -482,17 +488,17 @@
   "computeOk": 18,
   "manSamplesOk": 12,
   "catalogueExecOk": 6,
-  "installOk": 25,
-  "manWitnessed": 4762,
-  "manTotal": 4762
+  "installOk": 26,
+  "manWitnessed": 4822,
+  "manTotal": 4822
  },
  "gaps": [],
  "ok": true,
  "honest": "Honest scope: store interactive mounts + uuidnaOS terminal (man samples + catalogue census via apk/ls + driver/device) + default-install routes + manDrivenPortCoverage (man→app→hexbit). Not 28k browser sessions. Orphan -doc rows are named, never padded.",
- "receipt": "4c0ba315-5dc7-8e33-a5f5-bfdb8f006e0b",
+ "receipt": "e3ea611a-954e-82f7-b190-3c1cabef6bdd",
  "crossed": {
-  "sorted": "4c0ba315-5dc7-8e33-a5f5-bfdb8f006e0b",
-  "reversed": "4c0ba315-5dc7-8e33-a5f5-bfdb8f006e0b",
+  "sorted": "e3ea611a-954e-82f7-b190-3c1cabef6bdd",
+  "reversed": "e3ea611a-954e-82f7-b190-3c1cabef6bdd",
   "agrees": true
  }
 }

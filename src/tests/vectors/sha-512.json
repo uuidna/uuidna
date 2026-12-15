@@ -1,0 +1,59 @@
+{
+  "category": {
+    "slug": "hash",
+    "title": "Hash function"
+  },
+  "product": {
+    "slug": "sha-512",
+    "title": "SHA-512",
+    "enableVariants": true,
+    "variantTypes": [
+      "source",
+      "case"
+    ],
+    "lean": "Sha512"
+  },
+  "variants": [
+    {
+      "options": {
+        "source": "RFC 6234 §8.5",
+        "case": "\"abc\""
+      },
+      "input": {
+        "message": "616263"
+      },
+      "output": "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"
+    },
+    {
+      "options": {
+        "source": "RFC 6234 §8.5",
+        "case": "896-bit message"
+      },
+      "input": {
+        "message": "61626364656667686263646566676869636465666768696a6465666768696a6b65666768696a6b6c666768696a6b6c6d6768696a6b6c6d6e68696a6b6c6d6e6f696a6b6c6d6e6f706a6b6c6d6e6f70716b6c6d6e6f7071726c6d6e6f707172736d6e6f70717273746e6f707172737475"
+      },
+      "output": "8e959b75dae313da8cf4f72814fc143f8f7779c6eb9f7fa17299aeadb6889018501d289e4900f7e4331b99dec4b5433ac7d329eeb6dd26545e96e55b874be909"
+    },
+    {
+      "options": {
+        "source": "RFC 6234 §8.5",
+        "case": "\"a\" × 1,000,000"
+      },
+      "input": {
+        "message": "61",
+        "repeat": "000f4240"
+      },
+      "output": "e718483d0ce769644e2e42c7bc15b463"
+    },
+    {
+      "options": {
+        "source": "ACVP SHA2-512-1.0 tcId 114",
+        "case": "1720-bit message"
+      },
+      "input": {
+        "message": "acce99bf41199a374153cb5a711977b32b78c03e21d7f09e1d1d61e33f2d06aad9de9695f1aad2506fac3b79d1ce82baa11f37c5e2e7e842648b69146a0ae37ccc9d29f3d418d3633ea3260919552a8732cced23a9d24803d26aaec50e10f495b554cefc56b4868f43e1972aeabaad125177255ea098d19a997fa75ba81644d6ce11c3c6677bff572b8ebc7a6de18379c556db53e6c2a6781b3577550bb11dff5c050c6e3473692ccb0c214711ecd010d5b30cc515a1dbda7ff739d0a8ca634cd5cd673df2592dd21bf1f4c29d267055061f206ffdf2cc"
+      },
+      "output": "f36a0fa801ce439a2cafde7734014d6e29e6672b5cc09f543149cef1301d04aa2ea7c0dd8457f9feec279b9c62a43a3e83e7641d9cc1a5060614d275850638b6"
+    }
+  ]
+}

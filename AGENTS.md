@@ -30,18 +30,34 @@ Everything a session needs to remember lives in this repository, which is public
 - "Slow comes from quantum cracks." (2026-09-07) · "no repeating manual tasks whatsoever" (2026-09-13)
 - "always harmonise drift" (2026-08-23) · "purge all nots so all leans proving itself in metrics" (2026-09-02)
 - "do not ignore dead links" (2026-09-03)
+- "always deploy green before commit and push. always!!!" · "push comes after deploy via hook and not manually" ·
+  "continue autonomously fixing every exit to pass metadata to next command" (2026-12-08). The hook chain does all
+  three (issue #22): see Before you act.
 
 ## House commands
 
 - `npm run state`: laws, ledger, sync, every blocking finder, and the next exact command, in one call.
 - `npm run guard`: the fast pre-flight. Run it once, to gate a landing.
-- `npm run land`: the only lawful push. It heals, certifies the committed tree, and pushes.
-- `npm run ship`: the deploy. It builds the site locally, then runs `wrangler deploy`. The container never builds it.
-- `npm run release-cut -- --push`: cuts the tag, and publish.yml publishes through OIDC.
+- `npm run land`: the only lawful push, run by the hook chain and never typed (typed, it refuses). It heals, certifies
+  the committed tree, proves that tree deployed green locally, and pushes the branch by SHA; main also waits on the
+  forge and releases.
+- `npm run ship:local`: the local deploy. Its green receipt is filed by git tree id under `.uuidna/deploy/`.
+- `npm run ship`: the production deploy. The chain runs it on main, from a clean worktree of the pushed commit.
+- `npm run release-cut -- --push`: cuts the tag, and publish.yml publishes through OIDC. The chain runs it on main
+  (land → release); typed by hand, its tag push is refused like any push from outside the chain.
 
 ## Before you act
 
 - Several sessions share this working tree. Commit by pathspec (`git commit -m … -- <paths>`), never `-a`/`add -A`.
+- Commit; never push. `npm install` points git at `hooks/` (`prepare` → `hooks/install.mjs`). pre-commit refuses a
+  staged tree with no green local deploy, deploying it first if it can. post-commit starts the chain
+  (`dist/scripts/chain.js`): deploy → land → pull request on a branch, or the production ship on main. pre-push
+  refuses any push from outside the chain, and `next --push` hands HEAD to the same chain. Every exit rewrites
+  `.uuidna/chain/<sha>.json` with what it established and the exact next command; a red step resumes with
+  `node dist/scripts/chain.js resume <sha>`.
+- A script a pipeline runs hands its result on as data: `recordExit(kind, meta)` (`src/scripts/exit-out.ts`) writes one
+  record at whichever exit it takes to the path in `UUIDNA_EXIT_OUT`, and the caller reads it with `exitRecordOf`
+  (`src/exit-record.ts`). Never regex a script's prose for what it established.
 - The tree is not edited while a landing holds it; the PreToolUse hook refuses the edit and names the holder.
 - Ask the captain only for credentials, irreversible outward acts, or a choice no theorem decides. The acts only the
   owner can take are listed in `.claude/lessons.md` § Owner decisions.

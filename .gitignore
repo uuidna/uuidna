@@ -13,6 +13,7 @@ web/.open-next/
 .uuidna-writer.lock
 .uuidna-sessions/
 .uuidna-books/
+.uuidna/
 generator-metrics.json
 docs/public/alpine-catalogue.tsv
 mirror/alpine-minirootfs-*.tar.gz

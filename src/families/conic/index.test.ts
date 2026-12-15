@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ConicFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('conic: eccentricityscaled, focallength, directrix, latusrectum, semimajor, semiminor, discriminant, vertexdistance — crossing to geometry', async (t) => {
   assert.equal(ConicFormulas.eccentricityscaled(3, 5).value, 60, 'eccentricity 0.6, scaled by 100')

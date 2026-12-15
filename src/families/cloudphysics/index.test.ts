@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CloudphysicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cloudphysics: dropletcount, condensationlevel, nucleipairs, albedo, opticalthickness, terminalvelocity, phasesubsets, precipefficiency — crossing to physics', async (t) => {
   assert.equal(CloudphysicsFormulas.dropletcount(1000, 100).value, 100000)

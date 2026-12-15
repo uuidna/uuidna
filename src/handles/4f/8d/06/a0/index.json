@@ -1,0 +1,12 @@
+{
+  "handle": "4f8d06a0",
+  "address": "4f8d06a0-85f5-8262-bab4-b8405c677a2d",
+  "kind": "chunk",
+  "keys": [
+    "the_port_rises_from_the_floor"
+  ],
+  "statement": "(invOrder.length = 26) ∧ invOrder.Nodup ∧ (invOrder.all (fun x => x < 26)) ∧ (nth invOrder 0 = 25) ∧ ((installEdges.filter (fun e => nth invOrder e.1 ≤ nth invOrder e.2)) = [(22, 23)])",
+  "files": [
+    "Installs.lean"
+  ]
+}

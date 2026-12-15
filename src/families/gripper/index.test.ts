@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GripperFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('gripper: gripforce, strokewidth, payloadlimit, closetime, fingercount, frictionhold, contactpressure, slipmargin — crossing to robotics', async (t) => {
   assert.equal(GripperFormulas.gripforce(50, 4).value, 200)

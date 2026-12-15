@@ -61,7 +61,7 @@ jobs:
           git commit -m "$(cat <<'EOF'
           Books pass: cache-warmed reads and novel Nat facts queued for the wave.
 
-          Backed by theorem silence_never_refutes and theorem provenance_integrity_not_content_truth
+          No Lean meaning: the facts this pass queues are not sealed yet; no theorem decides the pass.
           EOF
           )"
           git push origin HEAD || echo "::warning::push refused — another writer holds main; queue is local until next tick"

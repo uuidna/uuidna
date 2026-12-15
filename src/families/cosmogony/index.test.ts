@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CosmogonyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cosmogony: stageorderings, elementcombos, creationdays, emanationlevels, dualitypairs, cyclelength, principlesubsets, orderfromchaos — crossing to philosophy', async (t) => {
   assert.equal(CosmogonyFormulas.stageorderings(5).value, 120)

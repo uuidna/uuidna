@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FpgaFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('fpga: LUTs, flip-flops, DSP, block-RAM, fMAX, utilisation and throughput — crossing to hardware', async (t) => {
   assert.equal(FpgaFormulas.luts(100, 8).value, 800, 'LUTs across the slices')

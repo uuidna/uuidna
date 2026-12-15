@@ -7,7 +7,7 @@ description: "Computed from lean/FamiliesW.lean — 21 sealed theorems, every cl
 
 > THE FAMILIES, W — each family's formulas sealed at the witnesses its own test states: the formula's right-hand side as exact integer arithmetic at the test's arguments, equal to the test's value, and equal to what the family's method returns. — held by [fam_walkability](/theorem/fam_walkability) and its 20 siblings below.
 
-**21 theorems** and **7,703 decided cases**, from [fam_walkability](/theorem/fam_walkability) onward, each proven `by decide` in <a href="/lean/FamiliesW.lean">lean/FamiliesW.lean</a>, axiom-free against the bare Lean kernel. The case count is what the generator's own walk visited while computing the facts — the ledger's tally, never a number typed into prose. This article is computed from the ledger — nothing here is authored, and every claim carries its citation. This wing states what HOLDS and seals no boundary of its own — read its honest scope in the wing header, which is not a theorem.
+**21 theorems** and **7,613 decided cases**, from [fam_walkability](/theorem/fam_walkability) onward, each proven `by decide` in <a href="/lean/FamiliesW.lean">lean/FamiliesW.lean</a>, axiom-free against the bare Lean kernel. The case count is what the generator's own walk visited while computing the facts — the ledger's tally, never a number typed into prose. This article is computed from the ledger — nothing here is authored, and every claim carries its citation. This wing states what HOLDS and seals no boundary of its own — read its honest scope in the wing header, which is not a theorem.
 
 **[Re-prove this wing in your browser ↗](https://live.lean-lang.org/#project=mathlib-stable&url=https%3A%2F%2Fraw.githubusercontent.com%2Fuuidna%2Fuuidna%2Frefs%2Fheads%2Fmain%2Flean%2FFamiliesW.lean)** — nothing to install. The editor fetches `lean/FamiliesW.lean` from the repository and re-decides all 21 proofs on Lean v4.33.0, the toolchain this ledger is sealed against. The wing imports nothing, so what the reader runs is the whole input: a green run there is the reader's own verdict, not ours.
 
@@ -109,11 +109,11 @@ The ledger holds this as [fam_welfare](/theorem/fam_welfare) — proven `by deci
 ((((25 : Int) * (100 : Int)) / (100 : Int)) = (25 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((((600 : Int) * (100 : Int)) / (1000 : Int)) = (60 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ ((((30 : Int) * (100 : Int)) / (100 : Int)) = (30 : Int)) ∧ ((((15 : Int) * (100 : Int)) / (100 : Int)) = (15 : Int))
 ```
 
-### wind: power(50, 50, 1) = 2500; turbines(20, 4) = 24; capacity(35, 100) = 35; rated(3, 1000) = 3000; tipratio(70, 10) = 7; farm(20, 2000) = 40000; blades(3, 0) = 3; pairs(8, 2) = 28
+### wind: power(50, 50, 1) = 2500; turbines(20, 4) = 24; capacity(35, 100) = 35; rated(3, 1000) = 3000; tipratio(70, 10) = 7; farm(20, 2000) = 40000; pairs(8, 2) = 28
 The ledger holds this as [fam_wind](/theorem/fam_wind) — proven `by decide`, sorry-free:
 
 ```lean
-((((50 : Int) * (50 : Int)) * (1 : Int)) = (2500 : Int)) ∧ (((20 : Int) + (4 : Int)) = (24 : Int)) ∧ ((((35 : Int) * (100 : Int)) / (100 : Int)) = (35 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((20 : Int) * (2000 : Int)) = (40000 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))
+((((50 : Int) * (50 : Int)) * (1 : Int)) = (2500 : Int)) ∧ (((20 : Int) + (4 : Int)) = (24 : Int)) ∧ ((((35 : Int) * (100 : Int)) / (100 : Int)) = (35 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((20 : Int) * (2000 : Int)) = (40000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))
 ```
 
 ### windchill: index(50, 20) = 40; apparenttemp(80, 50) = 85; frostbitetime(10, 15) = 20; heatindex(90, 60) = 95; windfactor(20) = 30; exposurerisk(5, 10) = 1; exposurerisk(20, 10) = 0; effectivetemp(50, 20, 40) = 42; gustadjust(20, 40) = 30
@@ -123,11 +123,11 @@ The ledger holds this as [fam_windchill](/theorem/fam_windchill) — proven `by 
 ((fmax (0 : Int) ((50 : Int) - ((20 : Int) / (2 : Int)))) = (40 : Int)) ∧ (((80 : Int) + ((50 : Int) / (10 : Int))) = (85 : Int)) ∧ ((((10 : Int) * (30 : Int)) / (15 : Int)) = (20 : Int)) ∧ (((90 : Int) + (((90 : Int) * (60 : Int)) / (1000 : Int))) = (95 : Int)) ∧ ((((20 : Int) * (3 : Int)) / (2 : Int)) = (30 : Int)) ∧ ((if (if (5 : Int) ≤ (10 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (1 : Int)) ∧ ((if (if (20 : Int) ≤ (10 : Int) then (1 : Int) else 0) ≠ 0 then (1 : Int) else 0) = (0 : Int)) ∧ ((fmax (0 : Int) (((50 : Int) - ((20 : Int) / (2 : Int))) + ((40 : Int) / (20 : Int)))) = (42 : Int)) ∧ ((((20 : Int) + (40 : Int)) / (2 : Int)) = (30 : Int))
 ```
 
-### windpower: turbineoutput(2, 1000) = 2000; sweptarea(50, 50) = 2500; capacityfactor(35, 100) = 35; cutinspeed(3, 0) = 3; ratedpower(3, 1000) = 3000; tipspeedratio(70, 10) = 7; farmoutput(20, 2000) = 40000; availability(95, 100) = 95
+### windpower: turbineoutput(2, 1000) = 2000; sweptarea(50, 50) = 2500; capacityfactor(35, 100) = 35; ratedpower(3, 1000) = 3000; tipspeedratio(70, 10) = 7; farmoutput(20, 2000) = 40000; availability(95, 100) = 95
 The ledger holds this as [fam_windpower](/theorem/fam_windpower) — proven `by decide`, sorry-free:
 
 ```lean
-(((2 : Int) * (1000 : Int)) = (2000 : Int)) ∧ (((50 : Int) * (50 : Int)) = (2500 : Int)) ∧ ((((35 : Int) * (100 : Int)) / (100 : Int)) = (35 : Int)) ∧ (((3 : Int) + (0 : Int)) = (3 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((20 : Int) * (2000 : Int)) = (40000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int))
+(((2 : Int) * (1000 : Int)) = (2000 : Int)) ∧ (((50 : Int) * (50 : Int)) = (2500 : Int)) ∧ ((((35 : Int) * (100 : Int)) / (100 : Int)) = (35 : Int)) ∧ (((3 : Int) * (1000 : Int)) = (3000 : Int)) ∧ (((70 : Int) / (10 : Int)) = (7 : Int)) ∧ (((20 : Int) * (2000 : Int)) = (40000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int))
 ```
 
 ### winemaking: abv(24, 6) = 9; brix(240, 1000) = 24; acidity(7, 1000) = 7; sulfite(200, 50) = 10000; yield(5000, 650) = 3250; extraction(1000, 70) = 700; fermentation(24, 0, 12) = 2; blend(60, 30, 10) = 100

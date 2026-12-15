@@ -1,6 +1,6 @@
 # AUTOMATE RELEASE, TEN DIMENSIONS GREEN (lead 99, the captain's order 2026-08-24: "automate release in github
 # tested for 100% coverage of all 10 dimensions"). On a version tag the FULL gate runs — the kernel re-proves
-# every theorem (UUIDNA_PROVE_ALL=1), the audit walks its whole chain, and inside it the DIMENSIONAL GATE: the
+# every theorem (prove-all), the audit walks its whole chain, and inside it the DIMENSIONAL GATE: the
 # fusion census enumerates all 2^10 = 1024 subsets of the ten RFC 9562 schemas and asserts Pascal's row exactly
 # (generate.js exits 1 on any drift — theorem uuid_mix_census_is_quantum). Only a tree that survives ALL of it
 # may ship. THE DEPLOY STEP is present and guarded: it runs when the repository holds CLOUDFLARE_API_TOKEN +
@@ -46,7 +46,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: "the full gate — kernel re-proof, audit chain, the 1024-subset dimensional census"
         # gate-all: SAME chain as scripts.audit, concurrent checks + receipt O(1) where sealed
-        # (verify_beats_recompute_by_magnitudes). prove-all inside the chain forces UUIDNA_PROVE_ALL=1.
+        # (verify_beats_recompute_by_magnitudes). prove-all inside the chain forces every kernel spawn under it.
         run: npm run build && npm run -s mcp -- uuidna_ci '{"step":"npm:gate-all"}' --local
         env:
           # the docs build inside gate-all died at the default heap (2026-09-02, 'Ineffective mark-compacts'); 10 minutes billed for nothing

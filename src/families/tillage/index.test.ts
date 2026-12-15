@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TillageFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('tillage: depth, drafforce, fieldcapacity, fuelperhectare, passes, residuecover, soildisturbance, workingwidth — crossing to agronomy', async (t) => {
   assert.equal(TillageFormulas.depth(3, 100).value, 300, 'three layers at 100mm each')

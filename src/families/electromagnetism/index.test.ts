@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ElectromagnetismFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('electromagnetism: coulomb, field, flux, induction, wave, impedance, poynting, capacitance — crossing to magnetism', async (t) => {
   assert.equal(ElectromagnetismFormulas.coulomb(6, 7).value, 42, 'a force proxy from two charges')

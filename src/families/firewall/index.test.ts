@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FirewallFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('firewall: blockrate, throughput, rules, latency, falseblock, connections, inspection, coverage — crossing to networking', async (t) => {
   assert.equal(FirewallFormulas.blockrate(250, 1000).value, 25, 'a quarter of traffic blocked')

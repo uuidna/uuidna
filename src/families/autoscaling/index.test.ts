@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AutoscalingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('autoscaling: desiredreplicas, targetutilization, scaleout, cooldown, headroom, queuebacklog, costperreplica, burst — crossing to concurrency', async (t) => {
   assert.equal(AutoscalingFormulas.desiredreplicas(100, 30).value, 4, 'four replicas for the load')

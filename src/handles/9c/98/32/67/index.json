@@ -1,0 +1,12 @@
+{
+  "handle": "9c983267",
+  "address": "9c983267-a7a2-84bf-a3bd-f7da73beaba0",
+  "kind": "chunk",
+  "keys": [
+    "fam_buddhism"
+  ],
+  "statement": "(((2 : Int) ^ (5 : Nat)) = (32 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (8 : Int)))) = (40320 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))",
+  "files": [
+    "FamiliesB.lean"
+  ]
+}

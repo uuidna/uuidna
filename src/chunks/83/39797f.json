@@ -1,0 +1,12 @@
+{
+  "handle": "8339797f",
+  "address": "8339797f-fda7-8f3d-9b61-3bd5a314a7b7",
+  "statement": "((((50 : Int) * (20 : Int)) * (20 : Int)) = (20000 : Int)) ∧ ((((95 : Int) * (100 : Int)) / (100 : Int)) = (95 : Int)) ∧ ((fmax (0 : Int) ((10000 : Int) - (8000 : Int))) = (2000 : Int)) ∧ ((((10 : Int) * (100 : Int)) / (100 : Int)) = (10 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_airship"
+  ],
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

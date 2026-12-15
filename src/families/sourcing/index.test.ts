@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SourcingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sourcing: savings, spend, leadtime, suppliers, bid, award, qualification, risk — crossing to procurement', async (t) => {
   assert.equal(SourcingFormulas.savings(1000, 850).value, 150, 'negotiated down from the quote')

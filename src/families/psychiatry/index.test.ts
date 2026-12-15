@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PsychiatryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('psychiatry: phq, severity, remission, relapse, adherence, response, risk, wellbeing — crossing to med', async (t) => {
   assert.equal(PsychiatryFormulas.phq(21).value, 21, 'a PHQ-9 total')

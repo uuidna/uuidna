@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EmbeddingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('embedding: dimensions, dotsim, l2sq, tablesize, lookup, projection, cosine, hamming — crossing to linearalgebra', async (t) => {
   assert.equal(EmbeddingFormulas.dimensions(768, 12).value, 9216, 'a table of 768 dims across 12 heads')

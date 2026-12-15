@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OphthalmologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('ophthalmology: accommodation, astigmatism, cylinderpower, diopter, iop, pupildistance, refractiveerror, visualacuity — crossing to optics', async (t) => {
   assert.equal(OphthalmologyFormulas.accommodation(10, 100).value, 9, 'nine diopters of amplitude')

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SessionmgmtFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sessionmgmt: idletimeout, absolutetimeout, concurrentlimit, tokenttl, renewalwindow, activesessions, expirymargin, cleanupinterval — crossing to networking', async (t) => {
   assert.equal(SessionmgmtFormulas.idletimeout(15, 30).value, 930, 'fifteen minutes plus a grace')

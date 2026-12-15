@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BayesianFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('bayesian: posterior, likelihood, prior, evidence, oddsratio, bayesfactor, update, marginal — crossing to probability', async (t) => {
   assert.equal(BayesianFormulas.posterior(250, 800, 400).value, 500, 'prior · likelihood over evidence')

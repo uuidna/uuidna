@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SalinityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('salinity: practical, absolute, density, conductivity, chlorinity, haline, mixingratio, freezingpoint — crossing to oceanography', async (t) => {
   assert.equal(SalinityFormulas.practical(1000, 1000).value, 35, 'a conductivity ratio of one is 35 PSU')

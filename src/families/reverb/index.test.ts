@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ReverbFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('reverb: rt60, earlyreflections, decaytime, predelay, diffusion, dampingratio, roommodes, wetdrymix — crossing to acoustics', async (t) => {
   assert.equal(ReverbFormulas.rt60(1000, 20).value, 80, 'the Sabine decay of the room')

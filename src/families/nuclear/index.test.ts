@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { NuclearFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('nuclear: decay, activity, binding, criticality, enrichment, fission, dose, shielding — crossing to energy', async (t) => {
   assert.equal(NuclearFormulas.decay(1000, 3).value, 125, 'atoms left after three half-lives')

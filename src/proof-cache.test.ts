@@ -17,7 +17,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './boundary.js'
-import { PROVE_ALL, PROVED_CHAIN, proveAllEnv } from './scripts/prove-all.js'
+import { PROVE_ALL_LANE, PROVED_CHAIN } from './scripts/prove-all.js'
 import { callTool } from './mcp.js'
 
 test('the release gate re-proves from the KERNEL — it never accepts the receipt cache', () => {
@@ -33,16 +33,23 @@ test('the release gate re-proves from the KERNEL — it never accepts the receip
   // because it read the string rather than running it.
   //
   // What the law actually requires is that every kernel spawn is FORCED, so that a delta gate over a committed,
-  // unvalidated cache cannot pass for a proof. That is now decided by the program: prove-all builds the
-  // environment and spawns the lean chain through the host's own resolved shell. Asserted here in both halves —
-  // the chain invokes the runner, and the runner genuinely sets the flag the six consumers read.
+  // unvalidated cache cannot pass for a proof. That is now decided by the program: prove-all spawns the lean chain
+  // through the host's own resolved shell. AND NO LONGER BY A VARIABLE (the PSG conductor's ruling, 2026-12-13, on the
+  // owner's "no boolean should be manually set"): prove-all holds a lane while the chain runs, and a consumer is
+  // forced exactly when that lane's live holder is its ancestor. Asserted here in both halves — the chain invokes the
+  // runner, the runner takes the lane, and the consumers read the lane, not an environment.
   assert.match(audit, /node dist\/scripts\/prove-all\.js/,
     'the release path must force every kernel spawn through the runner that decides it, not through a shell prefix')
-  assert.equal(proveAllEnv({})[PROVE_ALL], '1', 'and the runner must actually set the flag — the law, not the spelling')
-  assert.equal(PROVE_ALL, 'UUIDNA_PROVE_ALL', 'under the exact name lean-all, lean-axioms, lean-gen and the rest read')
-  assert.equal(PROVED_CHAIN, 'npm run lean', 'over the ONE lean chain — a second copy carrying the flag would drift')
-  // the base environment survives: forcing a proof must not strip the PATH the kernel is found on
-  assert.equal(proveAllEnv({ PATH: '/usr/bin' }).PATH, '/usr/bin', 'the flag is added, never substituted for the environment')
+  assert.equal(PROVE_ALL_LANE, join(ROOT, '.uuidna', 'prove-all.pid'), 'the runner holds one lane, under the tree')
+  const runner = readFileSync(join(ROOT, 'src/scripts/prove-all.ts'), 'utf8')
+  assert.match(runner, /takeLane\(PROVE_ALL_LANE\)/, 'and the runner must actually take it — the law, not the spelling')
+  assert.match(runner, /env: shell\.env\(process\.env\)/, 'its chain runs in the environment it was given: nothing is added, nothing stripped')
+  for (const f of ['lean-all', 'lean-axioms', 'lean-gen']) {
+    const src = readFileSync(join(ROOT, `src/scripts/${f}.ts`), 'utf8')
+    assert.match(src, /provingAll\(\)/, `${f} reads the lane`)
+    assert.doesNotMatch(src, /process\.env\.UUIDNA_PROVE_ALL/, `${f} reads no variable a hand can set`)
+  }
+  assert.equal(PROVED_CHAIN, 'npm run lean', 'over the ONE lean chain — a second copy carrying the force would drift')
   // and the manifest must not regress to a form only one shell can read
   assert.doesNotMatch(audit, /[A-Z_]+=\S+\s+npm run/,
     'no link may carry a POSIX env prefix — npm gives the string to whatever shell it picked, and cmd.exe cannot read one')
@@ -65,7 +72,10 @@ test('the release gate re-proves from the KERNEL — it never accepts the receip
   // make five times, most recently for the credential scanner whose own samples it flagged.
   assert.doesNotMatch(hook, /(?:npm run |node\s+dist\/scripts\/)gate-all/,
     'RUNNING gate-all on pre-push is classical recompute — naming it in a comment is not')
-  assert.match(hook, /UUIDNA_OS_MCP/, 'fuse is the same MCP door, not a skip of the law')
+  // THE FUSE IS THE COURT'S OWN RECEIPT (the PSG conductor's ruling, 2026-12-13): it was the variable UUIDNA_OS_MCP,
+  // which any shell could export; now a push fuses only on a publish court's receipt for every tree it sends
+  assert.match(hook, /chain\.js courted --pushed/, 'the fuse is the court\'s own receipt for the pushed trees, not a skip of the law')
+  assert.doesNotMatch(hook.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n'), /\$\{?UUIDNA_/, 'and no variable a hand can set decides it')
   assert.match(hook, /HARD/, 'pre-push is a hard gate')
   assert.match(hook, /exit 1/, 'missing dist blocks the push')
   const preCommit = readFileSync(join(ROOT, 'hooks/pre-commit'), 'utf8')

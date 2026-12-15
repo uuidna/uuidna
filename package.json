@@ -169,6 +169,7 @@
     "lean": "npm run build && node dist/scripts/lean-all.js && npm run build && node dist/scripts/lean-heartbeats.js --sync && node dist/scripts/gen-falsifiers.js && node dist/scripts/rosetta.js && node dist/scripts/gen-latex.js && node dist/scripts/latex-crosscheck.js && npm run build && node dist/scripts/one-receipt.js messaging && node dist/scripts/cube-memory.js && node dist/scripts/sync-changelog.js && node dist/scripts/stamp.js && node dist/scripts/gen-feed.js && node dist/scripts/lean-axioms.js && node dist/scripts/gen-matrix-css.js",
     "mcp": "node dist/scripts/mcp-call.js",
     "daemon": "npm run build && node dist/daemon.js",
+    "prepare": "node hooks/install.mjs",
     "prepack": "npm run build:packages",
     "prepublishOnly": "npm run gate-all",
     "dev": "npm run build && vitepress dev docs",
@@ -181,7 +182,7 @@
     "next:push": "npm run build && node dist/scripts/next.js --verify --push",
     "next:full": "npm run build && node dist/scripts/next.js --full",
     "next:full:push": "npm run build && node dist/scripts/next.js --full --push",
-    "hooks:install": "git config core.hooksPath hooks && chmod +x hooks/pre-commit hooks/pre-push hooks/commit-msg && echo \"git hooks installed (core.hooksPath=hooks): HARD pre-commit + pre-push\"",
+    "hooks:install": "node hooks/install.mjs",
     "develop": "npm run build && node dist/scripts/develop.js",
     "relocate-tests": "npm run build && node dist/scripts/relocate-tests.js && node dist/scripts/fix-test-imports.js && node dist/scripts/repair-test-imports.js && node dist/scripts/fix-colocated-imports.js && node dist/scripts/repair-fs-imports.js && node dist/scripts/index-test-imports.js",
     "lint": "eslint . --config eslint.laws.config.js",
@@ -194,12 +195,13 @@
     "editorial": "npm run build && node dist/scripts/gen-articles.js && node dist/scripts/gen-sequence-field.js && node dist/scripts/gen-search-feed.js && node dist/scripts/gen-seo-freeze.js && node dist/scripts/provenance.js && node dist/scripts/audit-citations.js && node dist/scripts/one-receipt.js prose && node dist/scripts/one-receipt.js legal && node dist/scripts/derive-prose-trials.js && node dist/scripts/prepublish-seal.js",
     "search:trial:all": "npm run build && node dist/scripts/quantum-search-trial.js --all",
     "mcp:drive": "npm run build && node dist/scripts/mcp-drive.js",
-    "setup:git": "git config core.hooksPath hooks && git config core.autocrlf input && git config merge.derived.driver \"true\" && git config merge.derived.name \"derived layer — keep one side; reconcile recomputes the truth\" && echo \"✓ git configured: hooks + LF line endings + the derived merge driver\"",
+    "setup:git": "node hooks/install.mjs",
     "state": "npm run build && node dist/scripts/state.js",
     "x": "npm run build && node dist/scripts/run.js",
     "wave": "npm run build && node dist/scripts/wave-run.js",
     "prepublish-seal": "npm run build && node dist/scripts/prepublish-seal.js",
     "ship": "npm run build && node dist/scripts/deploy-run.js && node dist/scripts/deploy-errors.js",
+    "ship:local": "npm run build && node dist/scripts/deploy-run.js --local",
     "release-cut": "npm run build && node dist/scripts/release-cut.js",
     "cf:zone": "npm run build && node dist/scripts/cloudflare-zone.js",
     "all": "npm run build && node dist/scripts/all-run.js",
@@ -216,6 +218,6 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.70.0",
     "vitepress": "^2.0.0-alpha.20",
-    "wrangler": "^4.131.0"
+    "wrangler": "^4.172.1"
   }
 }

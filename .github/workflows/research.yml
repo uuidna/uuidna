@@ -109,7 +109,7 @@ jobs:
           git config user.email "research@uuidna.com"
           if [ -n "$(git status --porcelain)" ]; then
             git add docs/articles prose-trials.json quantum-fold.json lean/seo-url-map.json lean/search-feed.json lean/github-audit.json docs/search-feed.md docs/open-questions.md
-            git commit -m "Research desk: the quantum search swept every wing, each finding held at trial, and each trial returned its publication — findings content-addressed, verdicts computed, novelty leads remanded, sessionless. External evidence corroborates; only a Lean seal approves. Backed by theorem two_coins and theorem legal_only_the_proven_is_admitted"
+            git commit -m "Research desk: the quantum search swept every wing, each finding held at trial, and each trial returned its publication — findings content-addressed, verdicts computed, novelty leads remanded, sessionless. External evidence corroborates; only a Lean seal approves." -m "No Lean meaning: no theorem decides what this desk run found; its findings enter the ledger only through trial."
             # UNCENSORED (lead 120a): a failed rebase must never be erased — pushing after a swallowed
             # rebase failure lands derived state on an unknown tree, and a rebase over the queue/derived
             # state files can silently interleave them (the wave-queue lesson, 2026-08-23). On failure:
@@ -238,7 +238,7 @@ jobs:
           THEOREMS=$(echo "$STATE" | jq -r '.ledger.theorems')
           AXIOM_FREE=$(echo "$STATE" | jq -r '.ledger.axiomFree')
           FOLD=$(echo "$STATE" | jq -r '.receipt')
-          git commit -m "Release v$NEXT: theorems=$THEOREMS axiom_free=$AXIOM_FREE sorry=0 odometer=$V→$NEXT fold_receipt=$FOLD surfaces=npm+release+zenodo_chains×2. Backed by theorem two_coins and theorem legal_only_the_proven_is_admitted"
+          git commit -m "Release v$NEXT: theorems=$THEOREMS axiom_free=$AXIOM_FREE sorry=0 odometer=$V→$NEXT fold_receipt=$FOLD surfaces=npm+release+zenodo_chains×2." -m "No Lean meaning: a release commit records version metadata; no theorem decides it."
           git pull --rebase --autostash
           git tag "v$NEXT"
           git push origin HEAD "v$NEXT"

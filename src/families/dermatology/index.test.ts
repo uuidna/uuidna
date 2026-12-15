@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DermatologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('dermatology: tbsa, melanoma, uv, healing, lesions, pigmentation, severity, hydration — crossing to med', async (t) => {
   assert.equal(DermatologyFormulas.tbsa(9, 2).value, 18, 'nine regions at two each')

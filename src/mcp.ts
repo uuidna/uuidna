@@ -8,7 +8,7 @@
 import { hologramLattice, sweaterOf } from './hologram-lattice.js'
 import { hologramFanout } from './hologram-fanout.js'
 import { qpuHopOf } from './qpu-hologram.js'
-import { isClifford, cliffordOutcomes } from './quantum/stabilizer.js'
+import { isClifford, cliffordOutcomes } from './quantum/stabilizer/index.js'
 import { runEvidence } from './run-evidence.js'
 import { auditCallSaved, auditState } from './legal-audit.js'
 import { invitation } from './invitation.js'
@@ -1446,7 +1446,7 @@ const TOOLS: Tool[] = ([
     } },
   { name: 'uuidna_port',
     description: 'THE PINNED ALPINE PORT, MADE OBSERVABLE — automate port updates. Reports branch/repo/arch/release, driver bundle, default-install count, routes, floor, boot shape (32·(count+1) states), port + boot receipts. Deterministic, offline. Returns {branch,repo,arch,release,driver,count,routes,floor,receipt,bootReceipt,bootStates,honest}.',
-    detail: 'AUTOMATE PORT UPDATES (the captain\'s order, 2026-08-24). The Alpine mirror already refreshes at the os/ boundary on every lean run (lean-installs, auto-discovered by lean-all) and rewrites ONLY when upstream moved; every surface reads defaultInstalls(), so a moved mirror updates uuidna_exec/registry and this tool at once. What was missing was OBSERVABILITY and a DECIDABLE staleness test — a port update you cannot see or verify is hoped, not automated. This tool is the observable half: the pinned port at a glance, recomputable by anyone. The decidable half lives host-side: `npm run x -- port-update` reports this status and (with UUIDNA_TRACK_LATEST) reads upstream, runs the PURE portDelta comparator, and exits STALE naming exactly what moved (release, changed checksums, added/removed packages) so a scheduler or CI step can OPEN the update — the rewrite itself is lean-installs\' job in the same reconcile, gate-verified before it lands. WHY FRESHNESS IS NOT IN THIS CALL: a served, recomputable surface must not fetch — a live read inside the gate is nondeterminism in the one place determinism is the whole point (the models feed proved it by breaking spin\'s seal mid-walk). So the served tool reports the SEALED pin; tracking upstream is reconcile\'s act, at the one honest boundary. Boundary declared — theorem drift_is_named_or_caught.',
+    detail: 'AUTOMATE PORT UPDATES (the captain\'s order, 2026-08-24). The Alpine mirror already refreshes at the os/ boundary on every lean run (lean-installs, auto-discovered by lean-all) and rewrites ONLY when upstream moved; every surface reads defaultInstalls(), so a moved mirror updates uuidna_exec/registry and this tool at once. What was missing was OBSERVABILITY and a DECIDABLE staleness test — a port update you cannot see or verify is hoped, not automated. This tool is the observable half: the pinned port at a glance, recomputable by anyone. The decidable half lives host-side: `npm run x -- port-update` reports this status and (under the track-latest lane: `npm run x -- track-latest port-update`) reads upstream, runs the PURE portDelta comparator, and exits STALE naming exactly what moved (release, changed checksums, added/removed packages) so a scheduler or CI step can OPEN the update — the rewrite itself is lean-installs\' job in the same reconcile, gate-verified before it lands. WHY FRESHNESS IS NOT IN THIS CALL: a served, recomputable surface must not fetch — a live read inside the gate is nondeterminism in the one place determinism is the whole point (the models feed proved it by breaking spin\'s seal mid-walk). So the served tool reports the SEALED pin; tracking upstream is reconcile\'s act, at the one honest boundary. Boundary declared — theorem drift_is_named_or_caught.',
     inputSchema: { type: 'object', properties: {} },
     run: () => portStatus() },
   { name: 'uuidna_related',
@@ -1588,7 +1588,7 @@ const TOOLS: Tool[] = ([
     inputSchema: { type: 'object', properties: {} },
     run: () => auditCloudflareBindings() },
   { name: 'uuidna_sign',
-    description: 'SIGN a commit message (or any statement) as TRUE — or refuse. A message is SIGNED-TRUE iff, checked against the sealed ledger, it CITES a real sealed theorem (a /theorem/<key> or "theorem <key>") and NONE fabricated (slimGate VERIFIED). The signature is the message content-address FOLDED with its cited theorems through merkleGravity — one gravity root, order-invariant, through the abstract-0 (÷0=0): "folding to 1 through 0". A message citing a proof NOT in the ledger is REFUSED; one citing no theorem is UNSIGNED; one citing a real sealed theorem is SIGNED. The reconcile can FAIL unless the commit is signed-true, so an overclaiming message cannot be committed AS TRUTH. "signed-true" means BACKED by a sealed proof it names — NOT that the claim is true; it signs the CITATION, not the world. No word-list, no forced count. Returns {signed,verdict,address,cited,citedCount,fabricated,fold,reason,honest}. Boundary declared — theorem drift_is_named_or_caught.',
+    description: 'SIGN what a commit message (or any statement) says backs it. A message that CITES real sealed theorems (a /theorem/<key> or "theorem <key>") and NONE fabricated is SIGNED: its content-address FOLDED with the cited theorems through merkleGravity — one gravity root, order-invariant, through the abstract-0 (÷0=0). The gate checks that each cited NAME is sealed; it does not check that the cited statement reaches the change, and the verdict says so. A message no theorem reaches says so on a line `No Lean meaning: <why>` and is DECLARED: signed as exactly that declaration. A citation the ledger does not seal is REFUSED, and so is a declaration beside a citation (one of the two is false). A message doing neither is UNSIGNED, which the commit-msg court lets pass. It signs the citation or the declaration, NOT that the claim is true. Returns {signed,verdict,address,cited,citedCount,fabricated,fold,declared,reason,honest}. Boundary declared — theorem drift_is_named_or_caught.',
     inputSchema: { type: 'object', properties: { message: { type: 'string' } }, required: ['message'] },
     run: (a) => signCommit(String(a.message)) },
   { name: 'uuidna_reveal',
@@ -2383,7 +2383,7 @@ export function messagingSession(): { agent: string; payments: readonly CoinPaym
   return { agent: PAYING_AGENT, payments: PAYMENTS, receiptSeq: rSeq, receiptTip: rTip }
 }
 // the dispatch chain — gated calls serialize on it (one writer, one chain; see the dispatch comment)
-/** a Clifford circuit past the dense width, answered exactly by the stabilizer tableau (quantum/stabilizer.ts): the
+/** a Clifford circuit past the dense width, answered exactly by the stabilizer tableau (quantum/stabilizer/index.ts): the
  *  outcomes and their one shared probability, no amplitudes. The tableau's local rules are the theorems it cites. */
 const stabilizerAnswer = (circuit: string, n: number, ops: GateOp[]): Record<string, unknown> => {
   const r = cliffordOutcomes(n, ops)

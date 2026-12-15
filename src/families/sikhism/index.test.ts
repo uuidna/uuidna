@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SikhismFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('sikhism: gurus, scripturepages, pillars, prayerorderings, articlesoffaith, hymncombos, communitymeals, devotionratio — crossing to anthropology', async (t) => {
   assert.equal(SikhismFormulas.gurus(10, 0).value, 10)

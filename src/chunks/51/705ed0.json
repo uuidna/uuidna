@@ -1,0 +1,12 @@
+{
+  "handle": "51705ed0",
+  "address": "51705ed0-4bad-8acd-86b8-429c5b46922a",
+  "statement": "(((10 : Int) * (31 : Int)) = (310 : Int)) ∧ ((((40 : Int) * (100 : Int)) / (100 : Int)) = (40 : Int)) ∧ (((10 : Int) * (3 : Int)) = (30 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - ((10 : Int) * (5 : Int)))) = (50 : Int)) ∧ ((((25 : Int) * (10 : Int)) / (10 : Int)) = (25 : Int)) ∧ (((140 : Int) + ((59 : Int) * (1 : Int))) = (199 : Int)) ∧ ((fmax (0 : Int) ((820 : Int) - (320 : Int))) = (500 : Int)) ∧ ((fmax (0 : Int) ((320 : Int) - (820 : Int))) = (0 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_bioenergetics"
+  ],
+  "files": [
+    "FamiliesB.lean"
+  ]
+}

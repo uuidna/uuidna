@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CounterpointFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('counterpoint: voicecount, parallelfifths, motioncontrary, intervalconsonance, speciesratio, dissonancecount, cantusspan, imitationdelay — crossing to music', async (t) => {
   assert.equal(CounterpointFormulas.voicecount(2, 2).value, 4, 'four voices sounding')

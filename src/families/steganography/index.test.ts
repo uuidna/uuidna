@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SteganographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('steganography: capacity, payload, distortion, psnr, robustness, detectability, embedding, extraction — crossing to code', async (t) => {
   assert.equal(SteganographyFormulas.capacity(1024, 3).value, 3072, 'three bits per pixel')

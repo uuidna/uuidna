@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HalflifeFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('halflife: elapsedlives, remaining, decayed, constant, meanlife, activity, fraction, generations — crossing to chemistry', async (t) => {
   assert.equal(HalflifeFormulas.elapsedlives(100, 25).value, 4, 'four half-lives have passed')

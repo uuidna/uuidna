@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HarmonyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('harmony: interval, chordquality, consonance, keysignature, voiceleading, tension, inversion, cadence — crossing to music', async (t) => {
   assert.equal(HarmonyFormulas.interval(60, 67).value, 7, 'a perfect fifth')

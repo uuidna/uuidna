@@ -1,0 +1,12 @@
+{
+  "handle": "33c3e8a2",
+  "address": "33c3e8a2-7480-8581-aac7-5c1f6150f3b0",
+  "kind": "chunk",
+  "keys": [
+    "home_reaches_every_install"
+  ],
+  "statement": "(bfsOrder.length = 26) ∧ bfsOrder.Nodup ∧ (nth bfsOrder 0 = 0) ∧ (bfsOrder.all (fun x => x < 26)) ∧ ((List.range 25).all (fun i => (List.range (i+1)).any (fun j => installEdges.contains (nth bfsOrder j, nth bfsOrder (i+1)))))",
+  "files": [
+    "Installs.lean"
+  ]
+}

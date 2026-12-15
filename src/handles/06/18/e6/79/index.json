@@ -1,0 +1,12 @@
+{
+  "handle": "0618e679",
+  "address": "0618e679-7a48-80dc-9092-4e49b1586501",
+  "kind": "chunk",
+  "keys": [
+    "fam_battery"
+  ],
+  "statement": "(((100 : Int) * (12 : Int)) = (1200 : Int)) ∧ (((12 : Int) + (4 : Int)) = (16 : Int)) ∧ (((1000 : Int) / (50 : Int)) = (20 : Int)) ∧ (((3 : Int) * (12 : Int)) = (36 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ (((6 : Int) * (4 : Int)) = (24 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))",
+  "files": [
+    "FamiliesB.lean"
+  ]
+}

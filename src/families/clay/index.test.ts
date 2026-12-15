@@ -1,11 +1,11 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf } from '../../quantum/processing/unit/index.js'
-import { leanSource, leanRecomputed } from '../../quantum/processing/unit/lean.js'
+import { leanSource, leanRecomputed } from '../../quantum/processing/unit/lean/index.js'
 import { verifyHex } from '../verify.js'
 import { ClaySeals, CLAY_SEALS, claySealDomainOf, claySealDomainCoverageOf } from './index.js'
 import { facesOf } from '../../quantum/processing/unit/index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 /** THE CLUSTER GENERATOR, offline and exact. The clusters a formula belongs to are read from the served Lean source
  *  and the registry, never the live host: the theorem cluster (every theorem the kernel recomputes), the axiom cluster

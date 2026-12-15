@@ -13,6 +13,7 @@
 // fails loudly if the ledger does not reconcile, aborting before any commit/push. Integrity.
 import { ROOT, stageDerived, shellRun, shellOut } from './api.js'
 import { acquire, awaitAcquire, release, LOCK_PATH } from './one-writer.js'
+import { RECONCILE_MESSAGE } from '../land-messages.js'
 
 const run = (cmd: string): void => { console.log('  · ' + cmd); shellRun(cmd) }
 const out = (cmd: string): string => shellOut(cmd)
@@ -21,7 +22,10 @@ const out = (cmd: string): string => shellOut(cmd)
 // which meant a routine self-heal could publish to origin — so the pass that exists to make the gate green
 // unattended could not be run unattended. This flag splits the two: re-derive and re-seal locally, publish never.
 const deriveOnly = process.argv.includes('--derive-only')
-const msg = process.argv.slice(2).filter((a) => a !== '--derive-only').join(' ') || 'Reconcile: regenerate the derived layer + sync heartbeats to the ledger, backed by theorem two_coins'
+// the commit's paragraphs: the words given, as one, or RECONCILE_MESSAGE, which declares that no theorem reaches it
+const given = process.argv.slice(2).filter((a) => a !== '--derive-only').join(' ')
+const paragraphs: readonly string[] = given ? [given] : RECONCILE_MESSAGE
+const msg = paragraphs.join('\n\n')
 
 // GUARD FIRST, AND THE CHAIN OWNS IT. The standing law is "run the guard before every reconcile", and it was being
 // obeyed by a human typing `guard && reconcile` — a manual step compensating for a missing precondition, which is
@@ -68,10 +72,11 @@ try {
 }
 
 console.log('reconcile — regenerating the derived layer to match the Lean source …')
-// UUIDNA_TRACK_LATEST: reconcile is THE deliberate upstream-tracking act — its lean step refreshes the
-// committed mirrors (Alpine, the model feed) and commits what moved in the same run. Every other lean is
-// OFFLINE by default: a moving public feed under a plain lean dirtied the tree mid-gate all day 2026-08-22.
-run('UUIDNA_TRACK_LATEST=1 npm run lean')             // generated.ts + PRINCIPLE.md + CHANGELOG — verifies every proof
+// TRACKING UPSTREAM: reconcile is THE deliberate upstream-tracking act — its lean step runs under track-latest's lane
+// (src/scripts/track-latest.ts), so lean-installs and lean-models refresh the committed mirrors (Alpine, the model
+// feed) and the commit carries what moved. Every other lean is OFFLINE: a moving public feed under a plain lean
+// dirtied the tree mid-gate all day 2026-08-22.
+run('node dist/scripts/track-latest.js lean')       // generated.ts + PRINCIPLE.md + CHANGELOG — verifies every proof
 run('node dist/scripts/one-receipt.js coherent || { rm -rf dist; npm run build; node dist/scripts/one-receipt.js coherent; }') // SELF-HEAL the mixed-dist class (interleaved writers on the shared tree): probe every dist import against dist/index.js; on drift, one clean emit — the known total cure — then re-probe. The wrapper no longer dies mid-chain on a stale export.
 // THE EDGE ROOT FOLLOWS THE LEDGER IN THE SAME CHAIN: the bake ran only by hand before a ship, so every ledger change
 // left src/theorems/edge-root.ts naming the previous root until someone remembered (2026-11-15: the trinity wing's
@@ -84,6 +89,8 @@ run('npm run build')                                  // REBUILD dist from the f
 // by this chain. The manifest is now the single list: adding a generator there reaches the reconcile automatically,
 // and drainGaps expands `generate` to the manifest so every one still declares what it writes.
 run('node dist/scripts/generate.js')                  // every emitter, in manifest order, one process
+run('node dist/scripts/vector-receipts.js')           // lean/vectors — every catalog vector's kernel receipt from qpu's lean; an unchanged source keeps its receipt with no call (uuidna/uuidna#26)
+run('node dist/scripts/claim-receipts.js')            // lean/claims/receipts.json — every wing's theorems through qpu's lean, the same way (uuidna/uuidna#25)
 run('node dist/scripts/sync-changelog.js')            // RE-STAMP CHANGELOG from the FRESH dist. `npm run lean` above stamps it during its OWN pre-lean-all build, so it reads the STALE (pre-new-theorem) count; without this re-stamp the committed CHANGELOG lags by the just-added theorems, and the pre-push gate (`npm run next`) recomputes the true count and BLOCKS on the drift — forcing a manual second reconcile. Re-stamping here makes reconcile ONE-SHOT (the measured cost of manual work, sealed as manipulation_never_faster / guard-before-reconcile).
 run('node dist/scripts/lean-axioms.js')               // lean/axioms.json — re-derive the axiom-free audit from the CURRENT ledger (gated under lean/; the pre-push gate regenerates it, so reconcile must too or the git-diff blocks the push)
 run('node dist/scripts/lean-heartbeats.js --sync')    // heartbeats.json — prune stale, measure the new, 100% coverage
@@ -122,14 +129,16 @@ if (deriveOnly) {
 if (out('git status --porcelain').length === 0) {
   console.log('✓ nothing to reconcile — the derived layer already matches the source.')
 } else {
-  // SIGN the commit as TRUE before it is made — FAIL unless the message cites a real sealed theorem (none fabricated).
+  // SIGN the commit as TRUE before it is made — FAIL unless the message cites a real sealed theorem (none fabricated)
+  // or declares, on a `No Lean meaning: <why>` line, that none reaches it (src/sign.ts).
   // Loaded from the FRESH dist rebuilt above, so a message may cite a theorem sealed in THIS run. The signature folds
   // the message + its cited theorems to one gravity root through the abstract-0. A message that overclaims cannot commit.
   const { signCommit } = await import('../index.js')
   const sig = signCommit(msg)
   if (!sig.signed) {
     console.error('✗ reconcile — commit NOT signed true: ' + sig.reason)
-    console.error('  A commit must cite a real sealed theorem — add `theorem <key>` or `/theorem/<key>` (see uuidna_theorems). Nothing committed.')
+    console.error('  A commit cites a real sealed theorem — `theorem <key>` or `/theorem/<key>` (see uuidna_theorems) — or declares on a')
+    console.error('  line of its own that none reaches it: `No Lean meaning: <why>`. Nothing committed.')
     process.exit(1)
   }
   console.log('  ✓ commit signed true — ' + sig.reason)
@@ -159,7 +168,7 @@ if (out('git status --porcelain').length === 0) {
     console.error('      (src/scripts/api.ts) — run `node dist/scripts/one-receipt.js drain` for the exact list.')
     process.exit(1)
   }
-  run('git commit -m ' + JSON.stringify(msg))
+  run('git commit ' + paragraphs.map((p) => '-m ' + JSON.stringify(p)).join(' '))
   console.log('  committed: ' + msg)
 }
 // RECONCILED-MEANS-SYNCED (gap 32, paid 2026-08-17): the old bare push could die with a raw Node trace — or
@@ -184,20 +193,20 @@ if (unstagedNow !== '' && !deriveOnly) {
   console.log('    git add <your files>')
   console.log('    npm run guard && node dist/scripts/test-plan.js')
   console.log('    node dist/scripts/gate-receipt.js --verified guard,tests   # AFTER staging: staging moves files')
-  console.log('    git add gate-receipt.json && git commit -m "… Backed by theorem <key>" && git push origin HEAD')
+  console.log('    git add gate-receipt.json && git commit -m "… Backed by theorem <key>"   # post-commit starts the hook chain: deploy → land → publish')
   console.log('')
   process.exit(0)
 }
+// THE PUSH IS THE CHAIN'S (the captain, 2026-12-08: "push comes after deploy via hook and not manually"; issue #22).
+// reconcile's commit started the chain through post-commit; asking again is harmless (a running chain lands HEAD before
+// it ends) and covers a commit made with the hooks off. pre-push refuses any push from outside the chain, so reconcile
+// no longer pushes, and it no longer reads origin back here: the chain lands asynchronously, reads the remote back
+// itself, and its record names the outcome and the next command.
 try {
-  run('git push origin HEAD')                          // the pre-push readiness gate re-verifies; passes if reconciled
+  run('node dist/scripts/chain.js start')
 } catch {
-  console.error('✗ reconcile — push REJECTED (the gate\'s verdict is printed above). The commit is LOCAL; fix the denial, then push — nothing is synced.')
+  console.error('✗ reconcile — the hook chain did not start; the commit is LOCAL and nothing was pushed.\n  next: node dist/scripts/chain.js start')
   process.exit(1)
 }
-run('git fetch origin')
-const ahead = out('git rev-list --count origin/main..HEAD')
-if (ahead !== '0') {
-  console.error(`✗ reconcile — NOT SYNCED: ${ahead} commit(s) still ahead of origin/main after the push. Reconciled-means-synced; failing loudly instead of exiting 0 unsynced.`)
-  process.exit(1)
-}
-console.log('✓ reconciled and pushed — verified synced with origin (0 ahead).')
+const landing = out('git rev-parse HEAD').trim()
+console.log(`✓ reconciled and committed — the hook chain lands ${landing.slice(0, 8)}; .uuidna/chain/${landing}.json names the outcome and the next command.`)

@@ -1,0 +1,12 @@
+{
+  "handle": "42030b29",
+  "address": "42030b29-3f0b-800c-b5c1-eec19a7136d7",
+  "kind": "chunk",
+  "keys": [
+    "fam_toxicology"
+  ],
+  "statement": "(((5 : Int) * (70 : Int)) = (350 : Int)) ∧ (((10 : Int) * (50 : Int)) = (500 : Int)) ∧ (((1000 : Int) / (10 : Int)) = (100 : Int)) ∧ (((600 : Int) / (15 : Int)) = (40 : Int)) ∧ ((((693 : Int) * (10000 : Int)) / ((1000 : Int) * (14 : Int))) = (495 : Int)) ∧ (((25 : Int) * (8 : Int)) = (200 : Int)) ∧ (((5000 : Int) / (25 : Int)) = (200 : Int)) ∧ (((1000 : Int) / (4 : Int)) = (250 : Int))",
+  "files": [
+    "FamiliesT.lean"
+  ]
+}

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SerializationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('serialization: overhead, payload, throughput, framing, encoding, schema, delta, batch — crossing to compression', async (t) => {
   assert.equal(SerializationFormulas.overhead(12, 100).value, 1200, 'a 12-byte header on every message')

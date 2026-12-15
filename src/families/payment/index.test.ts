@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PaymentFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('payment: fee, chargeback, settlement, interchange, fx, payout, decline, authorization — crossing to accounting', async (t) => {
   assert.equal(PaymentFormulas.fee(10000, 290).value, 290, '2.9% in basis points')

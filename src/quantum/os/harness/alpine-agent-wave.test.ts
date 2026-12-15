@@ -11,7 +11,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { runWaves, type WaveJob } from '../waves/index.js'
 import {
-  catalogue, catalogueCompile, packageSelfTest, type CataloguePackage,
+  catalogue, catalogueCompile, isUpstreamClosureGap, packageSelfTest, type CataloguePackage,
 } from '../catalogue/index.js'
 import { laneOf, handleOf, handlePath, handleOfPath, isHandle } from '../../../handle.js'
 import { empty, remember, union, receipt, verify, missing, type Store } from '../../../agent/memory/index.js'
@@ -45,8 +45,13 @@ function shard(): Share[] {
   return (CACHED = shares)
 }
 
+/** honestPass(p) → the package tests itself green, or its ONE failure is Alpine's: the closure check alone failed and
+ *  every unresolved dep names a package no Alpine repository publishes (isUpstreamClosureGap — the owner, 2026-12-10,
+ *  when the ocaml 4.14.5 rebuild left rows needing unpublished builds; os.test's browser self-test holds the same
+ *  rule). Any other failing check, or one unresolved dep uuidna should resolve, is still a defect of the face. */
 function honestPass(p: CataloguePackage): boolean {
-  return packageSelfTest(p).ok
+  const t = packageSelfTest(p)
+  return t.ok || (t.checks.every((c) => c.ok || c.check === 'closure') && isUpstreamClosureGap(t.unresolved))
 }
 
 test('fourteen agents test the whole catalogue in ONE wave — partitioned, concurrent, no coordinator', async () => {
@@ -79,7 +84,7 @@ test('fourteen agents test the whole catalogue in ONE wave — partitioned, conc
   const wave = await runWaves(jobs, { width: FACES })
   assert.equal(wave.waves.length, 1, 'width = faces, so every agent runs in the same wave')
   assert.equal(wave.jobs, FACES)
-  assert.equal(wave.okTotal, FACES, 'every face share is closed — no allowed self-test gaps')
+  assert.equal(wave.okTotal, FACES, 'every face share is closed — no failure but an upstream gap')
 })
 
 test('agents communicate by receipt — merge order cannot change what they agree on, and they build the cover by reasoning', async () => {

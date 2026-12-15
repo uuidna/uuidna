@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ImmigrationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('immigration: points, residence, continuous, quota, sponsorship, overstay, naturalization — crossing to law', async (t) => {
   assert.equal(ImmigrationFormulas.points(50, 20, 20).value, 90, 'a points-based score')

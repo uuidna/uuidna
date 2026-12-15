@@ -1,0 +1,12 @@
+{
+  "handle": "49225f58",
+  "address": "49225f58-10e6-84ee-9ebd-3281ed97d93b",
+  "kind": "chunk",
+  "keys": [
+    "fam_taoism"
+  ],
+  "statement": "((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ (((8 : Int) * (8 : Int)) = (64 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (5 : Int)) (Int.toNat (2 : Int)))) = (10 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int))",
+  "files": [
+    "FamiliesT.lean"
+  ]
+}

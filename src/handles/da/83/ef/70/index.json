@@ -1,0 +1,12 @@
+{
+  "handle": "da83ef70",
+  "address": "da83ef70-0707-85b2-9ef2-e808036104c4",
+  "kind": "chunk",
+  "keys": [
+    "fam_alloy"
+  ],
+  "statement": "(((3 : Int) + (2 : Int)) = (5 : Int)) ∧ ((fmax (0 : Int) ((1500 : Int) - (300 : Int))) = (1200 : Int)) ∧ ((((70 : Int) * (100 : Int)) / (100 : Int)) = (70 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ (((100 : Int) * (50 : Int)) = (5000 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

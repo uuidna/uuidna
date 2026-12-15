@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { LoggingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('logging: ingestrate, retention, samplingrate, storagecost, errorratio, indexsize, rotationcount, compressionsavings — crossing to observability', async (t) => {
   assert.equal(LoggingFormulas.ingestrate(60000, 60).value, 1000, 'events per second')

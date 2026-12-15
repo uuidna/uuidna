@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { IncidenceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('incidence: rate, cumulative, persontime, relativerisk, attributablerisk, oddsratio, riskdifference, standardized — crossing to epidemiology', async (t) => {
   assert.equal(IncidenceFormulas.rate(50, 100000).value, 50, 'fifty new cases per 100k')

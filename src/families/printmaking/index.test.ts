@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PrintmakingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('printmaking: editionsize, platepasses, registrationlayers, inkcombos, impressionorderings, pressuresetting, colorsubsets, yieldratio — crossing to materials', async (t) => {
   assert.equal(PrintmakingFormulas.editionsize(50, 1).value, 50)

@@ -30,9 +30,10 @@ for (let i = 1; i <= POLLS; i++) {
     if (!ok('node dist/scripts/guard.js')) {
       console.log(`[sentry ${i}/${POLLS}] guard RED — the charges, read aloud:\n${charges(guardLog)}`)
     } else {
-      console.log(`[sentry ${i}] guard green — pushing ${left} commit(s) through the full gate (its output follows, uncensored):`)
-      try { execSync('git push origin main', { cwd: ROOT, stdio: 'inherit' }); console.log('[sentry] DELIVERED — the waves are on origin'); process.exit(0) }
-      catch { console.log('[sentry] the push gate refused — its verdict is printed above, nothing hidden'); process.exit(1) }
+      // the push is the hook chain's (issue #22): pre-push refuses one from outside it, so the sentry hands HEAD on
+      console.log(`[sentry ${i}] guard green — handing ${left} commit(s) to the hook chain, which deploys, lands and publishes:`)
+      try { execSync('node dist/scripts/chain.js start', { cwd: ROOT, stdio: 'inherit' }); console.log('[sentry] HANDED ON — the chain\'s record under .uuidna/chain/ names the outcome and the next command'); process.exit(0) }
+      catch { console.log('[sentry] the hook chain did not start — nothing was pushed. next: node dist/scripts/chain.js start'); process.exit(1) }
     }
   }
   pauseSeconds(180)

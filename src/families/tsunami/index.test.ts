@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TsunamiFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('tsunami: wavespeed, wavelength, runup, traveltime, amplitude, inundationdistance, energyindex, warningtime — crossing to oceanography', async (t) => {
   assert.equal(TsunamiFormulas.wavespeed(40000, 20).value, 2000)

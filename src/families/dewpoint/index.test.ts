@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DewpointFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('dewpoint: approximation, comfortband, condensationlevel, depression, frostpoint, humidityfromdew, lclheight, spread — crossing to climatology', async (t) => {
   assert.equal(DewpointFormulas.approximation(30, 50).value, 20, 'dewpoint from temp and humidity')

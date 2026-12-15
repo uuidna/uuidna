@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AccelerometerFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('accelerometer: gforce, sensitivity, bandwidth, tilt, vibrationrms, offset, fullscale, samplerate — crossing to mechanical', async (t) => {
   assert.equal(AccelerometerFormulas.gforce(2000, 1000).value, 2, 'two g of raw count')

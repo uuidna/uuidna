@@ -1,0 +1,12 @@
+{
+  "handle": "5afddd30",
+  "address": "5afddd30-198c-8e87-bcf8-8d616f47614f",
+  "statement": "((Int.ofNat (fchoose (Int.toNat (15 : Int)) (Int.toNat (3 : Int)))) = (455 : Int)) ∧ (((Int.ofNat (ffact (Int.toNat (6 : Int)))) / (Int.ofNat (ffact (Int.toNat ((6 : Int) - (2 : Int)))))) = (30 : Int)) ∧ (((8 : Int) + (4 : Int)) = (12 : Int)) ∧ ((((60 : Int) * (100 : Int)) / (100 : Int)) = (60 : Int)) ∧ (((2 : Int) ^ (5 : Nat)) = (32 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_screenwriting"
+  ],
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

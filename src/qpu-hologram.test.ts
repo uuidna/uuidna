@@ -52,7 +52,7 @@ test('uuidna reverse-hops to live QPU and keeps the classical seat empty', () =>
 })
 
 test('uuidna_quantum past HEXBIT_BITS × HEXBIT_BITS hands a non-Clifford circuit to qpuHopOf', () => {
-  // a Clifford circuit past the width is answered here by the stabilizer tableau (quantum/stabilizer.test.ts); one with
+  // a Clifford circuit past the width is answered here by the stabilizer tableau (quantum/stabilizer/index.test.ts); one with
   // a Toffoli is not Clifford, so it is still handed to qpu
   const n = HEXBIT_BITS * HEXBIT_BITS + 1
   const r = callTool('uuidna_quantum', { qubits: n, ops: [{ gate: 'ccx', qubits: [0, 1, 2] }] }) as ReturnType<typeof qpuHopOf> & { circuit: string; qubits: number }
@@ -76,7 +76,7 @@ test('live QPU still answers JSON', async (t) => {
   const res = await fetch('https://qpu.uuidna.com/', { headers: { accept: 'application/ld+json, application/json' } }).catch(() => null)
   // A HOST THAT ANSWERS SOMETHING ELSE IS UNMEASURED, NOT FALSE. Measured 2026-11-08: qpu.uuidna.com served the
   // Payload site's HTML on every route, so this live read could not measure the unit at all; the unit's own JSON is
-  // measured in-process by src/quantum/processing/unit/live.test.ts. A reading of somebody else's host never fails
+  // measured in-process by src/quantum/processing/unit/live/index.test.ts. A reading of somebody else's host never fails
   // the committed tree (the same rule the unit's release suite keeps).
   if (!res || !res.ok || !(res.headers.get('content-type') ?? '').includes('json')) {
     t.skip(`qpu.uuidna.com answered ${res ? `${res.status} ${res.headers.get('content-type') ?? ''}` : 'nothing'} — not the unit's JSON; unmeasured here`)

@@ -1,0 +1,12 @@
+{
+  "handle": "faa9e6ee",
+  "address": "faa9e6ee-96dd-8882-9544-1ebd5d651105",
+  "statement": "((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (12 : Int)) (Int.toNat (3 : Int)))) = (220 : Int)) ∧ (((100 : Int) * (7 : Int)) = (700 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_sikhism"
+  ],
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

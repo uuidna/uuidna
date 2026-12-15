@@ -4,7 +4,7 @@
 // its own witness, and a check is never satisfied by the sentence describing it.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { selfExcluded, invokesFile } from '../../../scripts/api.js'
+import { selfExcluded, invokesFile, invocationIndexOf, invokedIn } from '../../../scripts/api.js'
 import { dormantGaps } from '../../../scripts/one-receipt.js'
 
 test('a file is never its own witness — selfExcluded drops only the candidate', () => {
@@ -53,13 +53,23 @@ test('both extensions are invocations — node runs TypeScript directly', () => 
   assert.equal(invokesFile('node dist/scripts/await-live.js https://example.test x', 'await-live'), true)
 })
 
-// ── a third runner (2026-12-08): the stall watch (scripts/heat-watch.ts) starts heat-watch-worker.js on a thread of
-// its own, because the run's thread is the one that may be stuck. Nothing imports that file and nothing spawns it, so
-// the law read a file that runs in every test run as dormant.
-test('a worker thread is an invocation — the file runs on its own thread as node runs one in its own process', () => {
-  assert.equal(invokesFile("const worker = new Worker(new URL('./stall-worker.js', import.meta.url), { workerData })", 'stall-worker'), true)
-  assert.equal(invokesFile('the worker of the watch lives in stall-worker.js', 'stall-worker'), false,
-    'the word alone is a mention: the runner is the constructor')
+test('one law, read once: the index answers as invokesFile does over every source but the asker’s own', () => {
+  // measured 2026-12-08: the predictor re-joined and re-split a 15 MB, 265k-line corpus once for each of 486 scripts, and
+  // that was 138 s of a 218 s site bake. The index reads each source once; the three rules are invokesFile's, unchanged.
+  const sources = new Map([
+    ['hooks/pre-commit', 'node dist/scripts/chain.js --pre-commit'],
+    ['src/scripts/generate.ts', "const EMITTERS = [\n  { file:\n    'gen-feed.js' },\n]"],
+    ['.github/workflows/ci.yml', `run: npm run -s mcp -- uuidna_ci '{"step":"ci-thin","args":[]}'`],
+    ['src/scripts/self.ts', 'node dist/scripts/self.js   # a script naming itself'],
+    ['docs/prose.md', 'the chain.js file is described here, and gen-mute.js too, but nothing runs them'],
+  ])
+  const joinedBut = (self: string): string => [...sources].filter(([p]) => p !== self).map(([, t]) => t + '\n').join('')
+  const index = invocationIndexOf(sources)
+  for (const base of ['chain', 'gen-feed', 'ci-thin', 'self', 'gen-mute', 'absent'])
+    for (const self of ['', 'src/scripts/self.ts', 'hooks/pre-commit', 'src/scripts/generate.ts', '.github/workflows/ci.yml'])
+      assert.equal(invokedIn(index, base, self), invokesFile(joinedBut(self), base), `${base} asked by ${self || 'nobody'}`)
+  assert.equal(invokedIn(index, 'self', 'src/scripts/self.ts'), false, 'a file is never its own witness')
+  assert.equal(invokedIn(index, 'gen-feed'), true, 'a manifest entry across lines is still an entry')
 })
 
 test('the live tree obeys the law — no script is dormant, and none is exempt by self-reference', () => {

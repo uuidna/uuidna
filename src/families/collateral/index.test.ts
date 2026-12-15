@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CollateralFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('collateral: loantovalue, haircut, marginrequirement, coverageratio, collateralvalue, shortfall, overcollateralization, callthreshold — crossing to banking', async (t) => {
   assert.equal(CollateralFormulas.loantovalue(8000, 10000).value, 80, 'an 80% loan-to-value')

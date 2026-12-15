@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TornadoFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('tornado: efscale, windspeed, pathlength, width, durationmin, damageindex, pressuredeficit, vorticity — crossing to meteorology', async (t) => {
   assert.equal(TornadoFormulas.efscale(3, 5).value, 5)

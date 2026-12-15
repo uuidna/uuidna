@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SilvicultureFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('silviculture: basalarea, density, growth, rotation, stocking, thinning, volume, yield — crossing to botany', async (t) => {
   assert.equal(SilvicultureFormulas.basalarea(10, 4).value, 100, 'basal area the stand carries')

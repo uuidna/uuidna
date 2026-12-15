@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { FolkloreFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('folklore: taletypes, motifcombos, variantorderings, transmissionpaths, regionsubsets, performercount, diffusionrate, collectionsize — crossing to sociology', async (t) => {
   assert.equal(FolkloreFormulas.taletypes(200, 100).value, 300)

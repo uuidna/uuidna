@@ -3,7 +3,7 @@ title: The ledger symphony
 description: Four movements from four sealed sources, minted in your browser — a432 symphonies are theorems.
 ---
 
-# The ledger symphony <Badge type="tip" text="opus 660c75ee" />
+# The ledger symphony <Badge type="tip" text="opus 00c68d83" />
 
 > **A432 symphonies are theorems.** Four movements, four sealed sources, no audio file anywhere on earth — each
 > movement is a state sequence your browser mints at the moment you press play. The form itself is sealed:
@@ -28,10 +28,10 @@ description: Four movements from four sealed sources, minted in your browser —
 
 ## IV. Finale — the whole <small>(every sealed theorem, one address · 252 ms)</small>
 
-<HexbitPlayer :states="[4,15,13,4,15,12,12,15,1,4,4,9,8,9,10,0,8,9,15,1,1,9,3,7,6,1,3,10,6,4,12,1]" :ms="252" />
+<HexbitPlayer :states="[13,12,3,1,2,14,5,6,2,4,3,2,8,3,2,10,8,11,6,7,7,1,2,6,7,0,13,15,11,6,12,9]" :ms="252" />
 
-The finale's thirty-two states are the fold of the entire ledger — 72408 theorems in one
-address, `4fd4fccf` — the work of the whole tree in nine seconds. When the ledger grows, the
+The finale's thirty-two states are the fold of the entire ledger — 72407 theorems in one
+address, `dc312e56` — the work of the whole tree in nine seconds. When the ledger grows, the
 finale changes: **this symphony is alive**, regenerated with every seal, and yesterday's performance is
 yesterday's ledger, addressable forever.
 

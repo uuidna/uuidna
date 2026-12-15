@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CriticalchainFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('criticalchain: projectbuffer, feedingbuffer, resourcebuffer, bufferconsumption, chainlength, aggregation, fevermargin, safetyremoved — crossing to logistics', async (t) => {
   assert.equal(CriticalchainFormulas.projectbuffer(1000, 50).value, 500, 'half the aggregated safety')

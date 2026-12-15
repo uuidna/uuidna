@@ -180,20 +180,45 @@ export function selfExcluded(candidate: string, sources: ReadonlyMap<string, str
  *  a script's source); requiring the runner adjacent misses a constructed path built up from parts. One line
  *  carrying both is the rule that survived testing in both directions. */
 export function invokesFile(corpus: string, base: string): boolean {
-  const named = new RegExp(base.replace(/-/g, '[-]') + '\\.(js|ts)\\b')
-  // A WORKER THREAD IS A RUNNER (2026-12-08): `new Worker(new URL('./x.js', …))` runs x on its own thread exactly as
-  // `node x.js` runs it in its own process. The stall watch starts its worker this way, and the law read it as dormant.
-  const runner = /\b(node|execSync|spawn(Sync)?|npm run|x\s+--|new Worker)\b/
-  if (corpus.split('\n').some((line) => named.test(line) && runner.test(line))) return true
+  return invokedIn(invocationIndexOf(new Map([['', corpus]])), base)
+}
+
+const RUNNER = /\b(node|execSync|spawn(Sync)?|npm run|x\s+--)\b/
+
+/** invokesFile's inputs, each with its source: runner lines, uuidna_ci lines, sources holding `file:` */
+export interface InvocationIndex { runnerLines: [string, string][]; ciLines: [string, string][]; manifests: [string, string][] }
+
+/** invocationIndexOf(sources) → the index, built once per corpus (measured 2026-12-08: per-file re-split was 138 s of a
+ *  218 s site bake, 486 scripts × 265k lines) */
+export function invocationIndexOf(sources: ReadonlyMap<string, string>): InvocationIndex {
+  const index: InvocationIndex = { runnerLines: [], ciLines: [], manifests: [] }
+  for (const [name, text] of sources) {
+    for (const line of text.split('\n')) {
+      if (RUNNER.test(line)) index.runnerLines.push([name, line])
+      if (line.includes('uuidna_ci')) index.ciLines.push([name, line])
+    }
+    if (text.includes('file:')) index.manifests.push([name, text])
+  }
+  return index
+}
+
+/** invokedIn(index, base, self) → does any source but `self` invoke `base`? invokesFile's three rules: */
+export function invokedIn(index: InvocationIndex, base: string, self?: string): boolean {
+  const name = base.replace(/-/g, '[-]')
+  // one line holding the file's name and a runner
+  const named = new RegExp(name + '\\.(js|ts)\\b')
+  if (index.runnerLines.some(([from, line]) => from !== self && named.test(line))) return true
   // THE CI DOOR IS AN INVOCATION. A workflow that is a thin MCP client runs a program as
   // `uuidna_ci '{"step":"<name>"…}'`, and the door spawns dist/scripts/<name>.js — the runner and the name share the line.
-  if (new RegExp('uuidna_ci\\b.*"step":"' + base.replace(/-/g, '[-]') + '"').test(corpus)) return true
+  const ci = new RegExp('uuidna_ci\\b.*"step":"' + name + '"')
+  if (index.ciLines.some(([from, line]) => from !== self && ci.test(line))) return true
   // A MANIFEST ENTRY IS AN INVOCATION. The line-with-a-runner rule fits a shell chain, where the filename and
   // the `node` sit together. It does not fit a manifest: generate.ts lists its emitters as `{ file: 'gen-x.js' }`
   // and spawns them in a generic loop, so the name and the runner are never on one line and every generator it
   // runs on every pass reads as dead. Both the dormant finder and the gap predictor hit this and each was about
   // to grow its own copy of the rule — so it lives here, where they already both look.
-  return new RegExp("file:\\s*'" + base.replace(/-/g, '[-]') + "\\.js'").test(corpus)
+  const manifest = new RegExp("file:\\s*'" + name + "\\.js'")
+  return index.manifests.some(([from, text]) => from !== self && manifest.test(text))
 }
 // ── THE PATH HAS ONE SPELLING. A repo-relative path is DATA here, not a filesystem gesture: the finders compare it
 // against literals (`src/scripts/`), the reports print it, and the sealed artifacts FOLD it. So its separator is
@@ -530,6 +555,8 @@ export const DRAIN_PATHS: readonly string[] = [
   'gate-receipt.json',
   // the practice block is generated from the ledger; a figure that moves must move the file
   'docs/school.md',
+  // the kernel receipts qpu's lean returns for every vector and every wing's theorems (vector-receipts, claim-receipts)
+  'lean/vectors', 'lean/claims/receipts.json',
   // the rights page is generated from the instrument table and the land-rights wing
   'docs/rights.md',
   'docs/sequence-field.md',
@@ -620,7 +647,7 @@ export const DRAIN_PATHS: readonly string[] = [
   'docs/configuration.md',
   // the library as an ISO/IEC 25051 product (gen-product), its prose read from the cited theorems' Lean docs
   'docs/product.md',
-  // the public model feed mirror — lean-models re-pins it under UUIDNA_TRACK_LATEST (reconcile's lean step)
+  // the public model feed mirror — lean-models re-pins it under track-latest's lane (reconcile's lean step)
   'src/quantum/models/mirror.ts',
   // ledger slot stamps (<!--L:distinct--> / <!--L:keys-->) — stamp.js runs inside `npm run lean`
   'docs/doctrine.md',
@@ -685,6 +712,14 @@ export const RECONCILE_OUTPUTS: Readonly<Record<string, readonly string[]>> = {
   'gen-remaining-alpine': ['lean/remaining-alpine-port.json'],
   'gen-zenodo': ['.zenodo.json'],
   'test-plan': [],   // runs the delta the receipt names; reports, writes nothing (the receipt is gate-receipt's to mint)
+  // the hook chain (issue #22): reconcile hands HEAD to it instead of pushing. It writes only its records under
+  // .uuidna/chain and .uuidna/deploy, which are gitignored — nothing for the drain to stage; land's commits are its own
+  'chain': [],
+  // runs `npm run lean` under its lane (scripts/track-latest.ts) and writes nothing itself; lean's emitters ride
+  // `npm run lean` and are declared where they ride (DRAIN_WRITERS)
+  'track-latest': [],
+  'vector-receipts': ['lean/vectors'],
+  'claim-receipts': ['lean/claims/receipts.json'],
   'gen-zenodo-seals': ['zenodo'],
   'gen-school': ['docs/school.md'],
   'gen-rights-page': ['docs/rights.md'],

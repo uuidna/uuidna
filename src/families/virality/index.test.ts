@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ViralityFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('virality: coefficient, cycletime, shares, amplification, reach, engagement, saturation, halflife — crossing to content', async (t) => {
   assert.equal(ViralityFormulas.coefficient(200, 15).value, 30, 'K-factor from invites at 15%')

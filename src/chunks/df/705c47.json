@@ -1,0 +1,12 @@
+{
+  "handle": "df705c47",
+  "address": "df705c47-35a9-8c8a-bbae-d1f8e8e82d3c",
+  "statement": "(installMeanings.length = 26) ∧ (installMeanings.all (fun m => m != \"\"))",
+  "tactic": "decide",
+  "keys": [
+    "every_path_carries_its_published_meaning"
+  ],
+  "files": [
+    "Installs.lean"
+  ]
+}

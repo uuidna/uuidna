@@ -1,0 +1,12 @@
+{
+  "handle": "2b0f2aec",
+  "address": "2b0f2aec-0d59-8140-a904-7114a000aa27",
+  "statement": "(1622837 * 25 < 41943040) ∧ (1622837 * 26 > 41943040) ∧ (25 > 1)",
+  "tactic": "decide",
+  "keys": [
+    "the_keys_are_a_small_fraction_of_the_rows"
+  ],
+  "files": [
+    "DoorSurface.lean"
+  ]
+}

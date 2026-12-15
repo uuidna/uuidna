@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { IdealismFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('idealism: mindcategories, phenomenasubsets, dialecticstages, conceptpairs, absolutelevels, representationmodes, syntheticunity, thesisorderings — crossing to philosophy', async (t) => {
   assert.equal(IdealismFormulas.mindcategories(12, 0).value, 12)

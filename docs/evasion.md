@@ -13,7 +13,7 @@ description: Every trick with the finder that catches it and the seal that convi
 
 | metric | value | unit |
 |---|---|---|
-| sealed theorems | **72408** | by decide, axiom-free |
+| sealed theorems | **72407** | by decide, axiom-free |
 | prose unverified | **28443** / 36068 | paragraphs — doors, not defeats |
 | prose drained | **0** / 36068 | fabricated citations caught |
 | leads in trial | **48** | leads awaiting their two coins |
@@ -21,11 +21,11 @@ description: Every trick with the finder that catches it and the seal that convi
 | refused at boundary | **0** | sources that answered 418, named |
 | tricks catalogued | **10** | each with its finder and its convicting seal |
 
-Board fold: `62cb4bde` — recompute it from these figures or the tape has moved.
+Board fold: `374a27f0` — recompute it from these figures or the tape has moved.
 
 **The catches, sung** — the board's own address on the lattice:
 
-<HexbitPlayer :states="[6,2,12,11,4,11,13,14,5,12,5,15,8,1,8,2,10,7,12,4,4,4,13,0,6,5,1,7,0,0,6,8]" />
+<HexbitPlayer :states="[3,7,4,10,2,7,15,0,15,5,11,5,8,13,4,6,10,15,8,1,8,0,13,11,8,8,2,12,9,13,13,4]" />
 
 ## The catalogue — 10 tricks, each convicted at least once
 

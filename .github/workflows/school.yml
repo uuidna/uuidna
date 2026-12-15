@@ -95,7 +95,7 @@ jobs:
           # On a clean runner it answers in a second: a real exercise every run.
           npm run -s mcp -- uuidna_ci '{"step":"sentry","args":"3"}' --local || echo "::warning::the sentry could not deliver - its uncensored verdict is above; commits remain on the runner"
           if [ -n "$(git diff --cached --name-only)" ]; then
-            git commit -m "Heartbeat: the school verifies itself and drains the derived drift — gate-clean, sessionless. Backed by theorem two_coins"
+            git commit -m "Heartbeat: the school verifies itself and drains the derived drift — gate-clean, sessionless." -m "No Lean meaning: no theorem decides that the drained files are their generators' outputs."
             git push
             echo "drained and pushed"
             npm run -s mcp -- uuidna_ci '{"step":"session","args":["depart","the resident school — janitor, conveyor, registrar"]}' --local || true
@@ -170,7 +170,7 @@ jobs:
           [ -f lean/Discover.lean ] && git add -- lean/Discover.lean
           npm run -s mcp -- uuidna_ci '{"step":"one-receipt","args":"stage"}' --local
           if [ -n "$(git diff --cached --name-only)" ]; then
-            git commit -m "The school teaches itself — the resident discovery pass sealed what the ledger's own algebra implies, oracle-free: the rosetta's third frame is deterministic. Backed by theorem generators_are_two_and_five and theorem two_coins"
+            git commit -m "The school teaches itself — the resident discovery pass sealed what the ledger's own algebra implies, oracle-free: the rosetta's third frame is deterministic. The theorems it sealed are in the commit's lean/ files."
             git pull --rebase --autostash || true
             git push
             echo "the lesson landed"

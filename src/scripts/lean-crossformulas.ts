@@ -17,9 +17,8 @@
 // WHY THE COUNTS ARE WORTH A THEOREM AND NOT JUST A REPORT. A count in prose drifts silently; a count in a `decide`
 // moves the wing's content-address the moment it stops being true, and the recompute test goes red. That is the only
 // difference between a measurement and a claim in this tree, and it is the whole reason this file exists.
-import { quantumCombinatorics, forcedArithmetic, corpusAlgebra, formulas } from '../formulas.js'
+import { quantumCombinatorics, forcedArithmetic, corpusAlgebra, corpusOf } from '../formulas.js'
 import { duplicationCensus } from '../formula-duplication.js'
-import { theorems } from '../theorems/index.js'
 import { emit } from './lean-gen.js'
 
 /**
@@ -44,15 +43,23 @@ const idiv = (a: number, b: number): number => (a - (a % b)) / b
  */
 const bracket = (a: number, b: number): number => (b === 0 ? 0 : idiv(a, b))
 
-const C = quantumCombinatorics()
-const F = forcedArithmetic()
+// THE WING DOES NOT COUNT ITS OWN STATEMENTS. Its theorems are formulas, so their integers joined the corpus whose
+// closure they state, and every derivation moved the counts it states: 3,543,651 crosses on 2026-11-24 drifting to
+// 3,532,109 on 2026-12-13, when the last of them landed on handle 0e84713b, already held by enumeration_hex4_f650, and
+// the handle store refused the derivation. Cyber leaves its own records out of the store it measures for the same
+// reason; leaving this wing's own formulas out of its census makes the census no function of what it states.
+const FILE = 'CrossFormulas.lean'
+const CORPUS = corpusOf([FILE])
+const OWN = corpusOf().formulas.length - CORPUS.formulas.length
+const A = corpusAlgebra([FILE])
+const C = quantumCombinatorics([FILE])
+const F = forcedArithmetic(A)
 /** how many times the forced crosses outnumber the unstated — measured, so the theorem's bound moves with the corpus */
 const FORCED_OVER = bracket(C.forced, C.unstated)
 /** the k with crossing * k < unstated < crossing * (k+1): the share that COUPLES wings, bracketed exactly */
 const INSIDE_OVER = bracket(C.unstated, C.crossing)
 /** the k with wings * k <= formulas < wings * (k+1): the formulas per wing, bracketed exactly */
 const PER_WING = bracket(C.formulas, C.wings)
-const A = corpusAlgebra()
 
 // the three roles an arithmetic operator plays over THIS corpus's integers, each decided by running the operator
 // rather than by naming it: commutative (a ⊕ b = b ⊕ a), diagonal-forced (a ⊕ a is one value for every a), neither
@@ -75,8 +82,8 @@ const NEITHER = A.arithmetic.filter((o) => !F.commutative.has(o) && !F.diagonal.
 // against what they replaced they agree exactly (* +, = ≠, <→> >→< ≤→≥ ≥→≤) and the census is byte-identical, which
 // is the outcome to want: the lists were right, and now an operator added to the grammar is classified rather than
 // silently un-canonicalised.
-const DUP = duplicationCensus(theorems().map((t) => ({ key: t.key, statement: t.statement, file: t.file, skill: t.skill, name: t.name })))
-const DISTINCT_BYTES = new Set(formulas().map((r) => r.source)).size
+const DUP = duplicationCensus(CORPUS.theorems.map((t) => ({ key: t.key, statement: t.statement, file: t.file, skill: t.skill, name: t.name })))
+const DISTINCT_BYTES = new Set(CORPUS.formulas.map((r) => r.source)).size
 const DISTINCT_CONTENT = DUP.forms
 const BRIDGES = { length: DUP.crosses }
 const WIDEST = ((): number => {
@@ -125,6 +132,6 @@ const FACTS = [
 
 console.log(`computing ${FACTS.length} CROSS-FORMULA facts (the closure the corpus's own integers generate) …`)
 
-emit({ file: 'CrossFormulas.lean', skill: 'cross-formulas', defs: '',
-  header: `THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25: "compute the missing formulas per domain and wing combinatorial experiments", then "strictly formulate all"). A CROSS is three integers and two operators — a ⊕ b ▷ c, as in 2 × 64 = 128 or 110 − 108 = 2 — and most of the sealed formula corpus is made of them. Because that shape is combinatorial, the corpus's own integers GENERATE a closure, and the part of it nobody has stated is computable rather than arguable: ${C.landing} crosses land on an integer the corpus carries, of which ${C.forced} are forced by an operator's own algebra, ${C.stated} are stated, and ${C.unstated} remain — a partition that accounts for the whole, so nothing is filtered out of sight. NOTHING HERE IS CHOSEN. The ${A.arithmetic.length} arithmetic operators are the ones the sealed statements USE; the ${C.integers} integers are the ones those statements are BUILT FROM; the enumeration is bounded by the corpus's own largest numeral, which is why it needs no size cap; and an operator's role — commutative, diagonal-forced, or neither — is decided by RUNNING it over those integers rather than by being named, which is what keeps this free of the allow lists this ledger's laws forbid. THE FORCED INSTANCES ARE THE REASON THE RAW CLOSURE SAYS NOTHING: 0 × 0 = 0 and 1 × 64 = 64 hold of every integer, so they carry no information about the particular integers this ledger carries, and they outnumber the substantive remainder more than five to one. CLAIMED: the four counts and the inequalities between them, over ${C.formulas} formula-shaped statements in ${C.wings} wings, every universal walked by the kernel. NOT CLAIMED: that an unstated cross is a defect — each is true as written and decidable by decide, most are the ordinary arithmetic of the quantities involved, and which of them is worth a theorem is a question this census does not answer. A wing with no unstated cross is not more complete than its neighbour; it has fewer integers.`,
+emit({ file: FILE, skill: 'cross-formulas', defs: '',
+  header: `THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25: "compute the missing formulas per domain and wing combinatorial experiments", then "strictly formulate all"). A CROSS is three integers and two operators — a ⊕ b ▷ c, as in 2 × 64 = 128 or 110 − 108 = 2 — and most of the sealed formula corpus is made of them. Because that shape is combinatorial, the corpus's own integers GENERATE a closure, and the part of it nobody has stated is computable rather than arguable: ${C.landing} crosses land on an integer the corpus carries, of which ${C.forced} are forced by an operator's own algebra, ${C.stated} are stated, and ${C.unstated} remain — a partition that accounts for the whole, so nothing is filtered out of sight. NOTHING HERE IS CHOSEN. The ${A.arithmetic.length} arithmetic operators are the ones the sealed statements USE; the ${C.integers} integers are the ones those statements are BUILT FROM; the enumeration is bounded by the corpus's own largest numeral, which is why it needs no size cap; and an operator's role — commutative, diagonal-forced, or neither — is decided by RUNNING it over those integers rather than by being named, which is what keeps this free of the allow lists this ledger's laws forbid. THE FORCED INSTANCES ARE THE REASON THE RAW CLOSURE SAYS NOTHING: 0 × 0 = 0 and 1 × 64 = 64 hold of every integer, so they carry no information about the particular integers this ledger carries, and they outnumber the substantive remainder more than five to one. CLAIMED: the four counts and the inequalities between them, over ${C.formulas} formula-shaped statements in ${C.wings} wings, every universal walked by the kernel, counted without this wing's own ${OWN} formulas so that stating the census cannot move it. NOT CLAIMED: that an unstated cross is a defect — each is true as written and decidable by decide, most are the ordinary arithmetic of the quantities involved, and which of them is worth a theorem is a question this census does not answer. A wing with no unstated cross is not more complete than its neighbour; it has fewer integers.`,
   facts: FACTS })

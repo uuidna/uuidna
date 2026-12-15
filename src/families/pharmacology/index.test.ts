@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PharmacologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('pharmacology: halflife, clearance, bioavailability, loading, therapeutic, dose, bound, elimination — crossing to pharma', async (t) => {
   assert.equal(PharmacologyFormulas.halflife(5000, 100).value, 34, 't½ proxy')

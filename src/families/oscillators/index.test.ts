@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OscillatorsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('oscillators: frequency, period, dutycycle, phase, resonance, harmonics, jitter, stability — crossing to electronics', async (t) => {
   assert.equal(OscillatorsFormulas.frequency(1000, 5).value, 200, 'two hundred hertz')

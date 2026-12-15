@@ -1,0 +1,12 @@
+{
+  "handle": "1ccddd9c",
+  "address": "1ccddd9c-0131-8d05-bd85-e85bce6f0b2e",
+  "kind": "chunk",
+  "keys": [
+    "fam_sort"
+  ],
+  "statement": "(((1000 : Int) * (10 : Int)) = (10000 : Int)) ∧ (((1000 : Int) / (2 : Int)) = (500 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ (((1024 : Int) / (2 : Int)) = (512 : Int)) ∧ (((2 : Int) ^ (4 : Nat)) = (16 : Int)) ∧ (((100 : Int) / (10 : Int)) = (10 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int))",
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

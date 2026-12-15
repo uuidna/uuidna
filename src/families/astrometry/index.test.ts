@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AstrometryFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('astrometry: parallax, distance, propermotion, magnitude, airmass, resolution, fieldofview, pixelscale — crossing to astronomy', async (t) => {
   assert.equal(AstrometryFormulas.parallax(1000, 50).value, 20, 'baseline over distance')

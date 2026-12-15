@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AtmosphericFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('atmospheric: pressure, lapserate, humidity, ozone, windshear, stability, coriolis, aerosol — crossing to climate', async (t) => {
   assert.equal(AtmosphericFormulas.pressure(1013, 300).value, 713, 'pressure drops with altitude')

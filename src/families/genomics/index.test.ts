@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GenomicsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('genomics: coverage, gccontent, snp, heterozygosity, assembly, n50, mutation, synteny — crossing to genetics', async (t) => {
   assert.equal(GenomicsFormulas.coverage(3000, 100).value, 30, 'thirty-fold depth')

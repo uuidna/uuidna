@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GreenspaceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('greenspace: percapita, canopycover, parkaccess, biodiversity, coolingeffect, stormwater, recreationcapacity, connectivity — crossing to geography', async (t) => {
   assert.equal(GreenspaceFormulas.percapita(9000, 300).value, 30, 'square metres of park per resident')

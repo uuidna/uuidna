@@ -1,0 +1,12 @@
+{
+  "handle": "d7062914",
+  "address": "d7062914-a680-8dc0-8b3b-39c8a96875ac",
+  "kind": "chunk",
+  "keys": [
+    "fam_aquaponics"
+  ],
+  "statement": "(((4 : Int) * (2 : Int)) = (8 : Int)) ∧ ((((2 : Int) * (100 : Int)) / (100 : Int)) = (2 : Int)) ∧ (((1000 : Int) * (4 : Int)) = (4000 : Int)) ∧ (((2 : Int) + (1 : Int)) = (3 : Int)) ∧ (((68 : Int) / (10 : Int)) = (6 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (100 : Int)) = (90 : Int))",
+  "files": [
+    "FamiliesA.lean"
+  ]
+}

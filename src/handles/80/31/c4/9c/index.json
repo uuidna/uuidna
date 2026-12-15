@@ -1,0 +1,12 @@
+{
+  "handle": "8031c49c",
+  "address": "8031c49c-6d47-85e5-bba2-70142b99ecb0",
+  "kind": "chunk",
+  "keys": [
+    "fam_gematria"
+  ],
+  "statement": "((((10 : Int) + (20 : Int)) + (30 : Int)) = (60 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (22 : Int)) (Int.toNat (2 : Int)))) = (231 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (5 : Int)))) = (120 : Int)) ∧ (((60 : Int) % (9 : Int)) = (6 : Int))",
+  "files": [
+    "FamiliesG.lean"
+  ]
+}

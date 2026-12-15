@@ -2,7 +2,7 @@
 // pinned here, because a detector that over-reports gets switched off and one that under-reports gets believed.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { shapeTrue, conjunctsOf, dataNumerals, paddingCensus, paddingGaps } from './padding-conjunct.js'
+import { shapeTrue, conjunctsOf, dataNumerals, paddingCensus, paddingGaps, cannotFail } from './padding-conjunct.js'
 
 // ─── what padding IS: true because of its form, whatever the numbers ────────────────────────────────────────
 test('a conjunct true by its shape is padding', () => {
@@ -78,4 +78,24 @@ test('the gap names the cure, including the case a rewrite cannot reach', () => 
   assert.equal(gaps.length, 1)
   assert.match(gaps[0]!.fix, /second route|walk over the domain|characterisation/)
   assert.match(gaps[0]!.fix, /ratchet/, 'two coinciding counts are a measurement wearing a theorem name, not a rewrite')
+})
+
+// ─── ONE DECISION, ASKED IN TWO PLACES ───────────────────────────────────────────────────────────────────
+// The census asks one question of a term: is it short arithmetic that holds whatever its numerals are. Until 2026-12-07
+// only the census could ask it, so the families emitter sealed 441 witnesses the census then reported (a formula read at
+// an argument of 0 or 1 hands its other argument back). The question is exported so an emitter asks it BEFORE it seals.
+test('the census question is one function an emitter can ask', () => {
+  assert.equal(cannotFail('(((1 : Int) * (340 : Int)) = (340 : Int))'), true, 'a × 1 = a holds for every a')
+  assert.equal(cannotFail('(((2 : Int) + (0 : Int)) = (2 : Int))'), true, 'a + 0 = a holds for every a')
+  assert.equal(cannotFail('(((8000 : Int) / (1 : Int)) = (8000 : Int))'), true, 'a ÷ 1 = a holds for every a')
+  assert.equal(cannotFail('(((1000 : Int) * (2 : Int)) = (2000 : Int))'), false, 'a product of two data numerals can fail')
+  assert.equal(cannotFail('((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int))'), false, 'longer than the census reads')
+  assert.equal(cannotFail('[1, 2].all (fun x => x = x)'), false, 'a walk does work whatever its numerals are')
+})
+
+test('the census reports exactly the terms the exported question names', () => {
+  const statement = '(((1 : Int) * (340 : Int)) = (340 : Int)) ∧ (((1000 : Int) * (2 : Int)) = (2000 : Int)) ∧ (0 < 257)'
+  const named = conjunctsOf(statement).filter((c) => cannotFail(c))
+  assert.deepEqual(paddingCensus([{ key: 'k', statement, file: 'W.lean' }]).findings.map((f) => f.conjunct), named)
+  assert.equal(named.length, 2)
 })

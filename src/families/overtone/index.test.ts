@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OvertoneFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('overtone: harmonicfreq, harmonicnumber, partialamplitude, inharmonicity, seriessum, fundamentalfrom, spectralcentroid, harmoniccount — crossing to acoustics', async (t) => {
   assert.equal(OvertoneFormulas.harmonicfreq(440, 3).value, 1320, 'the third harmonic of A440')

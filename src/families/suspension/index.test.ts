@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SuspensionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('suspension: springrate, damping, ride, travel, roll, stiffness, frequency, load — crossing to automotive', async (t) => {
   assert.equal(SuspensionFormulas.springrate(1000, 50).value, 20, 'N per mm of travel')

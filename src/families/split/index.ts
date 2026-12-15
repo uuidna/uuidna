@@ -1,5 +1,5 @@
 import { bigPowModOf, hexRegisterOf } from '../../quantum/processing/unit/index.js'
-import { leanSource } from '../../quantum/processing/unit/lean.js'
+import { leanSource } from '../../quantum/processing/unit/lean/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { floorOf, ipow, maxOf, productExceedsPow2, quot, roundOf, roundQuot } from '../../exact.js'
 

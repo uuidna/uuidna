@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { GpsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('gps: satellites, trilateration, hdop, fixquality, pseudorange, ttff, accuracy, elevationmask — crossing to navigation', async (t) => {
   assert.equal(GpsFormulas.satellites(31, 7).value, 24, 'satellites in view')

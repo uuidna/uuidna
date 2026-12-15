@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PetroleumFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('petroleum: api, recovery, porosity, permeability, refined, depth, flow, saturation — crossing to energy', async (t) => {
   assert.equal(PetroleumFormulas.api(1000).value, 10, 'API gravity proxy at specific 1000')

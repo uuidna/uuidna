@@ -1,0 +1,12 @@
+{
+  "handle": "d750a83e",
+  "address": "d750a83e-eb58-8377-a6b2-d5980c15a3c5",
+  "kind": "chunk",
+  "keys": [
+    "fam_glider"
+  ],
+  "statement": "(((400 : Int) / (10 : Int)) = (40 : Int)) ∧ (((225 : Int) / (15 : Int)) = (15 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (8 : Int)) (Int.toNat (2 : Int)))) = (28 : Int)) ∧ ((fmax (0 : Int) ((2000 : Int) - (1500 : Int))) = (500 : Int)) ∧ (((40 : Int) * (1000 : Int)) = (40000 : Int))",
+  "files": [
+    "FamiliesG.lean"
+  ]
+}

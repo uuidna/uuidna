@@ -1,0 +1,12 @@
+{
+  "handle": "4d6ed796",
+  "address": "4d6ed796-d093-8d0b-a950-35af10b85089",
+  "kind": "chunk",
+  "keys": [
+    "fam_eclipse"
+  ],
+  "statement": "(((450 : Int) / (60 : Int)) = (7 : Int)) ∧ ((((100 : Int) * (100 : Int)) / (100 : Int)) = (100 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesE.lean"
+  ]
+}

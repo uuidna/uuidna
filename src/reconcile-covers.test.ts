@@ -25,6 +25,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './boundary.js'
 import { plan } from './scripts/gate-all.js'
+import { TRACKED } from './scripts/track-latest.js'
 
 /** the reconcile source, cut at the SPLIT its own comment names: everything above re-derives, everything below
  *  publishes. Only the deriving half is the subject here. */
@@ -38,6 +39,9 @@ function deriveBlock(): string {
 test('every GENERATOR the audit runs is also in reconcile\'s derive block', () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { scripts: Record<string, string> }
   const derive = deriveBlock()
+  // reconcile runs the lean chain under track-latest's lane: its `lean` step is `npm run lean` itself
+  const runsLean = /run\('npm run lean'\)/.test(derive)
+    || (TRACKED.lean === 'npm run lean' && /run\('node dist\/scripts\/track-latest\.js lean'\)/.test(derive))
   const missing: string[] = []
 
   for (const step of plan(pkg.scripts.audit ?? '', pkg.scripts)) {
@@ -47,12 +51,12 @@ test('every GENERATOR the audit runs is also in reconcile\'s derive block', () =
     // build`, which the block calls by name; only the direct script invocations are matched here
     if (!m) continue
     const name = m[1]!
-    // prove-all is the audit's forced-kernel wrapper around `npm run lean`; reconcile calls the lean chain
-    // itself, with UUIDNA_TRACK_LATEST, so the ledger is regenerated either way
-    if (name === 'prove-all' && /npm run lean/.test(derive)) continue
+    // prove-all is the audit's forced-kernel wrapper around `npm run lean`; reconcile runs the lean chain itself,
+    // under track-latest's lane, so the ledger is regenerated either way
+    if (name === 'prove-all' && runsLean) continue
     // rosetta and one-receipt messaging are steps INSIDE `npm run lean`, which the block runs
     if (new RegExp(`\\b${name}\\.js\\b`).test(derive)) continue
-    if (new RegExp(`\\b${name}\\.js\\b`).test(pkg.scripts.lean ?? '') && /npm run lean/.test(derive)) continue
+    if (new RegExp(`\\b${name}\\.js\\b`).test(pkg.scripts.lean ?? '') && runsLean) continue
     missing.push(`${name}.js`)
   }
 

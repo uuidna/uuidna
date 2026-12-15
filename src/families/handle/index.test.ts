@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { HandleFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('handle: a UUID is the product of four 8-hex handles handling each other — folder, index, sealed plugin; crossing to merkaba', async (t) => {
   assert.equal(HandleFormulas.hexits().value, 8, 'hex digits in a handle')

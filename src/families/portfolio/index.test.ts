@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PortfolioFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('portfolio: allocation, beta, diversification, drawdown, income, rebalance, sharpe, weight — crossing to trading', async (t) => {
   assert.equal(PortfolioFormulas.allocation(60, 40).value, 60, 'sixty percent stocks')

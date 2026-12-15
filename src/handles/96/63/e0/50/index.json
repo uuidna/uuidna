@@ -1,0 +1,12 @@
+{
+  "handle": "9663e050",
+  "address": "9663e050-696e-8b56-bb54-682888b28c97",
+  "kind": "chunk",
+  "keys": [
+    "fam_synapse"
+  ],
+  "statement": "(((100 : Int) * (10 : Int)) = (1000 : Int)) ∧ (((200 : Int) / (10 : Int)) = (20 : Int)) ∧ (((100 : Int) / (50 : Int)) = (2 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int)) ∧ ((fmax (0 : Int) ((100 : Int) - (20 : Int))) = (80 : Int)) ∧ ((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int))",
+  "files": [
+    "FamiliesS.lean"
+  ]
+}

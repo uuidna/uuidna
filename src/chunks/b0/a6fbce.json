@@ -1,0 +1,12 @@
+{
+  "handle": "b0a6fbce",
+  "address": "b0a6fbce-eb37-8b12-9919-3c1b3eee16e3",
+  "statement": "((((45 : Int) * (100 : Int)) / (100 : Int)) = (45 : Int)) ∧ ((((30 : Int) * (60 : Int)) / (60 : Int)) = (30 : Int)) ∧ (((300 : Int) / (100 : Int)) = (3 : Int)) ∧ (((1000 : Int) / (20 : Int)) = (50 : Int)) ∧ ((((90 : Int) * (100 : Int)) / (60 : Int)) = (150 : Int)) ∧ (((120 : Int) / (40 : Int)) = (3 : Int)) ∧ (((12 : Int) * (3 : Int)) = (36 : Int)) ∧ ((((80 : Int) * (100 : Int)) / (100 : Int)) = (80 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_mobility"
+  ],
+  "files": [
+    "FamiliesM.lean"
+  ]
+}

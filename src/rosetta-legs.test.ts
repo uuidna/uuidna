@@ -43,6 +43,34 @@ test('THE MIRROR THE HOSTED EDGE ANSWERS FROM MATCHES A LIVE RECOMPUTE, KEY FOR 
   assert.deepEqual(caught.disagreeing, [live[0].key])
 })
 
+// THE CHECK WALKS THE LIVE ROWS ONCE (2026-12-07). It asked `live.some(...)` for every mirrored key, so every key the
+// mirror holds was compared against every live row, 2.6 billion comparisons a call: the test above took 243 s in the
+// whole-suite run and printed nothing while it did, and the tool asks the same question on every census. The count
+// below is of reads, not of seconds, so it says the same thing on a loaded machine: three rows of the test's own are
+// read a few times each, where the scan per key read them once for every key the mirror holds.
+test('the mirror check reads each live row a fixed number of times, however many keys the mirror holds', () => {
+  const own = [THREE, TWO, FIVE]
+  let reads = 0
+  const counted = new Proxy(own, {
+    get(target, prop, receiver) {
+      if (typeof prop === 'string' && /^\d+$/.test(prop)) reads += 1
+      return Reflect.get(target, prop, receiver) as unknown
+    },
+  })
+  const agreement = mirrorAgreement(counted)
+  assert.equal(agreement.live, own.length)
+  assert.equal(agreement.agrees, false, 'rows the mirror does not hold must disagree, or the count below measured nothing')
+  assert.ok(mirrorRows().length > own.length * own.length, 'the mirror must be the larger side for the bound to bind')
+  assert.ok(reads <= own.length * own.length, `${reads} reads of ${own.length} live rows — one scan per mirrored key (${mirrorRows().length})`)
+})
+
+test('a key the mirror holds and the live census lost is named', () => {
+  // the other direction of the comparison: the tampered row above keeps its key, so nothing there reaches this loop
+  const lost = mirrorAgreement(live.slice(1))
+  assert.equal(lost.agrees, false)
+  assert.deepEqual(lost.disagreeing, [live[0].key])
+})
+
 test('the two surfaces give the SAME answer for the same theorem, not merely the same tool name', () => {
   const key = live.find((r) => r.legs.length === LEGS.length)?.key ?? live[0].key
   const stdio = callTool('uuidna_rosetta_legs', { key }) as { legs: string[]; wing: string; claimedBy: string }

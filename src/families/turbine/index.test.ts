@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TurbineFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('turbine: power, rpm, torque, efficiency, capacity, sweep, tipspeed, output — crossing to energy', async (t) => {
   assert.equal(TurbineFormulas.power(50, 20).value, 1000, 'shaft power from flow and head')

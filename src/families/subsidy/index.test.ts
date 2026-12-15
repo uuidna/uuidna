@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { SubsidyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('subsidy: amount, costtotal, pricereduction, beneficiaries, efficiencyloss, passthrough, budgetpct, multipliereffect — crossing to macroeconomics', async (t) => {
   assert.equal(SubsidyFormulas.amount(500, 2).value, 1000)

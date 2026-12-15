@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ShogiFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('shogi: squares, pieces, promotions, dropcombos, movepaths, handsubsets, rankcount, branchingfactor — crossing to graphtheory', async (t) => {
   assert.equal(ShogiFormulas.squares(9, 9).value, 81)

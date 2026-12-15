@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PlanetologyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('planetology: gravity, escapevelocity, density, albedo, insolation, roche, hillsphere, equilibrium — crossing to astronomy', async (t) => {
   assert.equal(PlanetologyFormulas.gravity(1000, 10).value, 10, 'surface gravity ⌊1000/100⌋')

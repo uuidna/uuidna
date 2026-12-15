@@ -163,10 +163,10 @@ export { auditCloudflareBindings, type CloudflareAudit, type BindingAudit } from
 // process, folded to one recomputable docket. A fair process whose rules are theorems — NOT a court or legal advice.
 export { dueProcess, courtProcedure, fileSealed, verifyFiling, tryClaim, type OneTrial, type DueProcess, type Guarantee, type DocketEntry, type CourtStage, type CourtProcedure } from './due-process.js'
 
-// sign — SIGN a commit message as TRUE, or fail: signed-true iff it cites a real sealed theorem and none fabricated
-// (slimGate VERIFIED); the signature is the message address folded with the cited theorems to one gravity root through
-// the abstract-0 (÷0=0) — "folding to 1 through 0". The reconcile fails unless signed. It signs the CITATION, never the
-// truth of the claim. Integrity, not truth.
+// sign — what a commit message says backs it: a message naming sealed theorems and none fabricated is signed (its
+// address folded with theorems' through the abstract-0); one with a `No Lean meaning: <why>` line is signed as that
+// declaration; one doing neither passes unsigned. The gate checks that a cited NAME is sealed, not that its statement
+// reaches the change. Integrity, not truth.
 export { signCommit, type CommitSignature } from './sign.js'
 
 // gravity — decidable contractions (a set of addresses falls to one root; an integer to ℤ/9). merkleGravity is

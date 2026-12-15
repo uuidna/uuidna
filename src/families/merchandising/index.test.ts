@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { MerchandisingFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('merchandising: margin, markup, sellthrough, turnover, facings, planogram, assortment, gmroi — crossing to retail', async (t) => {
   assert.equal(MerchandisingFormulas.margin(100, 60).value, 40, 'forty points of margin')

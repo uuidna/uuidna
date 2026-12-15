@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ConsolidationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('consolidation: shipmentsmerged, fillimprovement, costsavings, ordersperload, freightclass, densitygain, splitcount, poolingratio — crossing to supplychain', async (t) => {
   assert.equal(ConsolidationFormulas.shipmentsmerged(100, 40).value, 60)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { StaticsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('statics: centroid, equilibrium, friction, moment, normalforce, reaction, shear, truss — crossing to kinematics', async (t) => {
   assert.equal(StaticsFormulas.centroid(10, 30, 8).value, 6, 'combined centroid from the first mass')

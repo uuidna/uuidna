@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { BenchmarkFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('benchmark: opspersec, throughput, latencyp50, speedup, iterationpairs, variance, percentilesubsets, efficiency — crossing to statistics', async (t) => {
   assert.equal(BenchmarkFormulas.opspersec(60000, 60).value, 1000)

@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { ClaimsFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('claims: frequency, severity, lossratio, reserve, settlement, deductible, payout, incurred — crossing to insurance', async (t) => {
   assert.equal(ClaimsFormulas.frequency(250, 1000).value, 250, 'claims per thousand policies')

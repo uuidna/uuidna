@@ -1,0 +1,12 @@
+{
+  "handle": "f99d4b9b",
+  "address": "f99d4b9b-6cda-8bba-801f-7fd4fe84180f",
+  "statement": "(100 - 29 = 71) ∧ (11 - 9 = 2)",
+  "tactic": "decide",
+  "keys": [
+    "mombh_quantum_n2_population_needs_density"
+  ],
+  "files": [
+    "MoMBHStar1.lean"
+  ]
+}

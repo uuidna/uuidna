@@ -42,11 +42,24 @@ export function thinCiGaps(file: string, text: string): string[] {
 export function unbuiltDoorGaps(file: string, text: string): string[] {
   const gaps: string[] = []
   let inJobs = false, built = true
+  // the shell conditionals in flight: a build inside one branch covers that branch only, so each `if` keeps what held
+  // when its branches began and what each finished branch left; what follows `fi` is built only when it was built
+  // before, or when an `else` exists and every branch built (next.yml built in `then` and called the door in `else`)
+  const open: { before: boolean; branches: boolean[]; closed: boolean }[] = []
   text.split('\n').forEach((line, n) => {
     if (/^jobs:\s*$/.test(line)) { inJobs = true; return }
-    if (inJobs && /^ {2}[A-Za-z0-9_-]+:\s*$/.test(line)) { built = false; return }
+    if (inJobs && /^ {2}[A-Za-z0-9_-]+:\s*$/.test(line)) { built = false; open.length = 0; return }
     if (!inJobs || line.trimStart().startsWith('#')) return
-    for (const cmd of commandsOf(line)) {
+    for (let cmd of commandsOf(line)) {
+      // a shell keyword is followed by a space or ends the command; the YAML key `if:` is neither
+      for (let word; (word = /^(if|then|elif|else|fi)(?=\s|$)\s*/.exec(cmd)); cmd = cmd.slice(word[0].length)) {
+        const top = open[open.length - 1]
+        if (word[1] === 'if') open.push({ before: built, branches: [], closed: false })
+        else if (!top) continue
+        else if (word[1] === 'then') top.before = built
+        else if (word[1] === 'fi') { open.pop(); built = top.before || (top.closed && [...top.branches, built].every(Boolean)) }
+        else { top.branches.push(built); top.closed ||= word[1] === 'else'; built = top.before }
+      }
       if (/^npm\s+run\s+build(?:\s|$)/.test(cmd)) built = true
       else if (/^npm\s+run\s+-s\s+mcp\s+--\s+uuidna_ci\b/.test(cmd)) { if (!built) gaps.push(`${file}:${n + 1}`); built = true }
     }

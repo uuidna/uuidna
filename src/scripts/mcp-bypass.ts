@@ -289,8 +289,15 @@ export const GAP_FILE = join('dist', 'evidence', 'mcp-gaps.jsonl')
 const GAP_VAR = 'UUIDNA_MCP_GAP'
 const PLACEHOLDER = '<what is missing>'
 
-/** gapOf(command) → the missing capability the command states in UUIDNA_MCP_GAP=…, or null (absent, empty, or the
- *  placeholder copied unfilled) */
+/** literal(s) → s as a regular expression that matches exactly s */
+const literal = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+/** namesPath(command, path) → whether the command names the path AS a path: after the start, a shell separator, a quote,
+ *  `=` or `/` (so ./path and an absolute …/path count), and before the end, `/`, a separator or a quote. A word that only
+ *  holds the path's letters is not a read of it: `lean`, `packages` and `zenodo` are drain paths, and the substring match
+ *  this replaces refused `clean`, `cleanup` and `harden-clay-lean` (uuidna/uuidna#28). */
+const namesPath = (command: string, path: string): boolean =>
+  new RegExp(`(?:^|[\\s;&|()<>'"=\`/])${literal(path)}(?=$|[\\s;&|()<>'"\`/])`).test(command)
+
 /** readsOf(command, root, scripts) → the derived artefacts a command reads OUTSIDE the tree's declared entry points.
  *
  *  THE JUDGE WATCHED A SYNTAX, SO THE LAW HELD FOR ONE SHAPE AND NOTHING ELSE. It refused an ad-hoc `node -e`
@@ -310,16 +317,18 @@ const PLACEHOLDER = '<what is missing>'
  *  demonstrably exists to produce it — the door the refusal names is never a door that isn't there. A second copy
  *  of that check here would be the duplicate this repository keeps finding drifted. */
 export function readsOf(command: string, protectedPaths: readonly string[], scripts: readonly string[]): Bypass[] {
-  const declared = new RegExp(`(?:^|[\\s;&|(])(?:npm|npx|pnpm|yarn)\\s+(?:run\\s+)?(?:${scripts.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\w:-])`)
+  const declared = new RegExp(`(?:^|[\\s;&|(])(?:npm|npx|pnpm|yarn)\\s+(?:run\\s+)?(?:${scripts.map(literal).join('|')})(?![\\w:-])`)
   if (declared.test(command)) return []                       // a declared entry point IS the computation path
   if (/(?:^|[\s;&|(])node\s+(?:--\S+\s+)*dist\/scripts\//.test(command)) return []   // the runner's own dispatch
-  const named = protectedPaths.filter((p) => command.includes(p))
+  const named = protectedPaths.filter((p) => namesPath(command, p))
   if (!named.length) return []
   const form = (/(?:^|[\s;&|(])([\w.\/-]+)/.exec(command.trim())?.[1] ?? 'command').split('/').pop()!
   const words = [...new Set(named.flatMap((p) => p.split(/[\/.\-_]/).filter((w) => w.length > 3)))]
   return [{ form, imports: named, ids: [], words, tools: [] }]
 }
 
+/** gapOf(command) → the missing capability the command states in UUIDNA_MCP_GAP=…, or null (absent, empty, or the
+ *  placeholder copied unfilled) */
 export function gapOf(command: string): string | null {
   const m = /(?:^|[\s;&|(])(?:export\s+)?UUIDNA_MCP_GAP=(?:"((?:\\.|[^"\\])*)"|'([^']*)'|([^\s;&|]+))/.exec(command)
   if (!m) return null

@@ -1,0 +1,12 @@
+{
+  "handle": "9bcace97",
+  "address": "9bcace97-010c-86c2-babd-0daa6893b2fa",
+  "statement": "((Int.ofNat (fchoose (Int.toNat (6 : Int)) (Int.toNat (2 : Int)))) = (15 : Int)) ∧ (((2 : Int) ^ (6 : Nat)) = (64 : Int)) ∧ (((6 : Int) * (6 : Int)) = (36 : Int)) ∧ ((Int.ofNat (ffact (Int.toNat (6 : Int)))) = (720 : Int)) ∧ ((((50 : Int) * (100 : Int)) / (100 : Int)) = (50 : Int))",
+  "tactic": "decide",
+  "keys": [
+    "fam_backgammon"
+  ],
+  "files": [
+    "FamiliesB.lean"
+  ]
+}

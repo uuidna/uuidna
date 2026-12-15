@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CompositesFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('composites: rule, fiberfraction, stiffness, strength, density, layup, anisotropy, porosity — crossing to materials', async (t) => {
   assert.equal(CompositesFormulas.rule(60, 40).value, 100, 'the rule of mixtures proxy')

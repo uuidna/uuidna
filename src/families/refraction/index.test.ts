@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { RefractionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('refraction: index, snell, criticalangle, dispersion, opticaldensity, speedinmedium, prismdeviation, totalinternal — crossing to optics', async (t) => {
   assert.equal(RefractionFormulas.index(300, 225).value, 1333, 'water index ×1000')

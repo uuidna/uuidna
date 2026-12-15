@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { EtlFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('etl: throughput, rejectrate, batchwindow, transformcost, dedupe, latency, loadfactor, skew — crossing to compression', async (t) => {
   assert.equal(EtlFormulas.throughput(6000, 60).value, 100, 'records per second')

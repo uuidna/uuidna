@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { OceanographyFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('oceanography: pressure, salinity, density, tide, current, thermocline, wave, upwelling — crossing to environment', async (t) => {
   assert.equal(OceanographyFormulas.pressure(1000).value, 100, 'a hundred bar at a thousand metres')

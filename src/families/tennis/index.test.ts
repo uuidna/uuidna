@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TennisFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('tennis: firstserve, acerate, breakpoints, winners, rally, dominance, servespeed, returnpct — crossing to sports', async (t) => {
   assert.equal(TennisFormulas.firstserve(60, 100).value, 60, 'first serves landed')

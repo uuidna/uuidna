@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { InsuranceFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('insurance: premium, claim, coinsurance, indemnity, loss ratio, reserve, subrogation — crossing to law', async (t) => {
   assert.equal(InsuranceFormulas.premium(100000, 2).value, 2000, '2% of the sum insured')

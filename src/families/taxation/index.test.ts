@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { TaxationFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('taxation: income, vat, bracket, deduction, effective, withholding, capitalgains, liability — crossing to econ', async (t) => {
   assert.equal(TaxationFormulas.income(50000, 20).value, 10000, 'income tax at 20%')

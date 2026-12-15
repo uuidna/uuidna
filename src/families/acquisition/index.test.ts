@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { AcquisitionFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('acquisition: cac, ltvratio, payback, conversion, channel, organic, velocity, roi — crossing to analytics', async (t) => {
   assert.equal(AcquisitionFormulas.cac(10000, 50).value, 200, 'spend per customer won')

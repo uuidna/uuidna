@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { PaleoclimateFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('paleoclimate: proxyrecords, temperatureanomaly, co2ppm, cyclelength, isotoperatio, interglacials, resolutionyears, correlationpairs — crossing to climate', async (t) => {
   assert.equal(PaleoclimateFormulas.proxyrecords(40, 20).value, 60)

@@ -1,0 +1,12 @@
+{
+  "handle": "b9d0470b",
+  "address": "b9d0470b-6ad5-86de-a573-9ce4a0a88082",
+  "statement": "(installEdges.all (fun e => e.1 < 26)) ∧ (installEdges.all (fun e => e.2 < 26)) ∧ (installEdges.length = 48) ∧ (installNames.length = 26)",
+  "tactic": "decide",
+  "keys": [
+    "default_install_is_dependency_closed"
+  ],
+  "files": [
+    "Installs.lean"
+  ]
+}

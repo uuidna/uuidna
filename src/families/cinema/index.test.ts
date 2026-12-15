@@ -1,8 +1,8 @@
-import { test } from '../../quantum/processing/unit/receipted.js'
+import { test } from '../../quantum/processing/unit/receipted/index.js'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { CinemaFormulas } from './index.js'
-import '../../mcp/families.js'
+import '../../mcp/families/index.js'
 
 test('cinema: boxoffice, roi, runtime, aspect, shots, rating, occupancy, frames — crossing to content', async (t) => {
   assert.equal(CinemaFormulas.boxoffice(1000, 12).value, 12000, 'a sold-out house at the door')
