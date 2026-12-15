@@ -1,6 +1,6 @@
 {
   "frozen": true,
-  "generated": "8b8af9d8-9",
+  "generated": "50a866ad-d",
   "entries": [
     {
       "route": "/",
@@ -4444,9 +4444,9 @@
       "kind": "publication",
       "identity": "cyber",
       "canonical": "https://uuidna.com/publications/cyber",
-      "address": "9012211b-8259-886f-a79d-cc99009e66e2",
-      "handle": "9012211b",
-      "hexbitDoor": "https://uuidna.com/9012211b"
+      "address": "17d476f7-4f5f-8628-b502-86d0c7d4e11f",
+      "handle": "17d476f7",
+      "hexbitDoor": "https://uuidna.com/17d476f7"
     },
     {
       "route": "/publications/decipher",
@@ -60406,9 +60406,9 @@
       "kind": "theorem",
       "identity": "the_store_footprint_is_its_folders",
       "canonical": "https://uuidna.com/theorem/the_store_footprint_is_its_folders",
-      "address": "355d5f84-4c75-83a7-823a-0369caf3e59e",
-      "handle": "355d5f84",
-      "hexbitDoor": "https://uuidna.com/355d5f84"
+      "address": "c93ba922-420b-889e-8bc1-e5f94239a6c8",
+      "handle": "c93ba922",
+      "hexbitDoor": "https://uuidna.com/c93ba922"
     },
     {
       "route": "/theorem/the_store_holds_far_less_than_it_admits",
@@ -68835,6 +68835,6 @@
       "hexbitDoor": "https://uuidna.com/9ae4d228"
     }
   ],
-  "receipt": "8b8af9d8-9b80-89c7-986d-e9bd013d78a8",
+  "receipt": "50a866ad-d63a-8599-8bc7-91a57deb1306",
   "honest": "FINAL SEO FREEZE: editorial routes are sealed in lean/seo-url-map.json. Link permanence after freeze is solved ONLY via quantum hexbit doors (https://uuidna.com/<handle> = handleOf(content-address)). A route rename or identity move fails the audit; regenerate the map deliberately only when adding a NEW sealed subject, never to chase a slug edit."
 }

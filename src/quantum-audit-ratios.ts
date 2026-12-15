@@ -3,10 +3,10 @@
 // Nothing here is authored. runSequence reads polarities off each address; decodeVortexDashAngles reads the ±60°
 // walk; rosettaRayOf reads the seven rays at 360/7° steps. Genesis, axiom balance, and wing parity fold in last.
 import { toUuid } from './address.js'
-import { readReceipt } from './receipt-memo.js'
+import { readReceipt, ledgerDigest, type Reads } from './receipt-memo.js'
 import { merkleGravity } from './gravity/index.js'
 import { sha256 } from './sha256.js'
-import { existsRoot, lsRoot, rdRoot } from './boundary.js'
+import { ROOT, hostFs, existsRoot, lsRoot, rdRoot } from './boundary.js'
 import { runSequence, type SequenceRun } from './sequence-run.js'
 import { THEOREMS, axiomBalance, axiomIndex, type Theorem } from './theorems/index.js'
 import { axiomWitness } from './axiom-witness.js'
@@ -381,12 +381,16 @@ export interface UuidnaDecode {
   fused: string
 }
 
+/** what the decode receipt reads beyond the ledger rows: this walker's program; the files it reads, the boundary
+ *  records as it reads them (receipt-memo Reads) */
+export const DECODE_READS: Reads = { inputs: null, program: import.meta.url }
+
 let _decode: UuidnaDecode | null = null
 
 export function uuidnaDecode(): UuidnaDecode {
   if (_decode) return _decode
   // the receipt minted at reconcile (gen-receipts) answers in O(1) for this ledger; a moved ledger misses and recomputes
-  const minted = readReceipt<UuidnaDecode>('decode')
+  const minted = readReceipt<UuidnaDecode>('decode', ROOT, ledgerDigest(), hostFs, DECODE_READS)
   if (minted) return (_decode = minted)
   const audit = quantumAuditRatios()
   const fused = merkleGravity([audit.fused, audit.life.receipt])
@@ -410,7 +414,7 @@ export function quantumAuditRatios(): QuantumAuditRatios {
   if (_cache) return _cache
   // the decode receipt carries this whole audit as its `audit` field — the same computation, minted once per ledger
   // state; a gateway that asks for the ratios alone (captainRights, 206 s measured) reads it in O(1)
-  const minted = readReceipt<{ audit?: QuantumAuditRatios }>('decode')?.audit
+  const minted = readReceipt<{ audit?: QuantumAuditRatios }>('decode', ROOT, ledgerDigest(), hostFs, DECODE_READS)?.audit
   if (minted) return (_cache = minted)
   const polarities = decodePolarities()
   const angles = decodeAngles()

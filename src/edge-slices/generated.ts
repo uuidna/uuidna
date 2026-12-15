@@ -48,7 +48,7 @@ export const EDGE_SLICES: EdgeSlices = {
  ],
  "receipts": {
   "decode": {
-   "key": "eb7a2b06-90c8-8b2b-99b0-4cce69659634",
+   "key": "8f2a261e-1b92-821d-aaac-c64f4d66acdd",
    "value": {
     "polarities": {
      "minus": 29048,
@@ -82,13 +82,13 @@ export const EDGE_SLICES: EdgeSlices = {
        "ray": 3,
        "minus": 4071,
        "neutral": 2086,
-       "plus": 4098
+       "plus": 4097
       },
       {
        "ray": 4,
        "minus": 4100,
        "neutral": 2115,
-       "plus": 4201
+       "plus": 4202
       },
       {
        "ray": 5,
@@ -134,7 +134,7 @@ export const EDGE_SLICES: EdgeSlices = {
       },
       {
        "seed": 7,
-       "theorems": 7276
+       "theorems": 7275
       },
       {
        "seed": 8,
@@ -142,7 +142,7 @@ export const EDGE_SLICES: EdgeSlices = {
       },
       {
        "seed": 9,
-       "theorems": 7228
+       "theorems": 7229
       }
      ],
      "ratios": [
@@ -187,7 +187,7 @@ export const EDGE_SLICES: EdgeSlices = {
        "balanced": false
       }
      ],
-     "receipt": "24a1b378-0046-8733-af12-6664e9f3f1b0"
+     "receipt": "ed401240-a483-8604-ac70-b8d4a9a38c19"
     },
     "angles": {
      "dashStepDegrees": 60,
@@ -261,7 +261,7 @@ export const EDGE_SLICES: EdgeSlices = {
       },
       {
        "seed": 7,
-       "theorems": 7276
+       "theorems": 7275
       },
       {
        "seed": 8,
@@ -269,7 +269,7 @@ export const EDGE_SLICES: EdgeSlices = {
       },
       {
        "seed": 9,
-       "theorems": 7228
+       "theorems": 7229
       }
      ],
      "fixed": 14415,
@@ -326,7 +326,7 @@ export const EDGE_SLICES: EdgeSlices = {
        "visited": 10
       }
      ],
-     "receipt": "db6c35e7-4d92-85f9-acaa-5ea03bddd78c"
+     "receipt": "5d18a12b-419a-83e2-8614-8c5388809255"
     },
     "rosetta": {
      "rays": [
@@ -348,12 +348,12 @@ export const EDGE_SLICES: EdgeSlices = {
       {
        "ray": 3,
        "degrees": 154,
-       "theorems": 10255
+       "theorems": 10254
       },
       {
        "ray": 4,
        "degrees": 205,
-       "theorems": 10416
+       "theorems": 10417
       },
       {
        "ray": 5,
@@ -613,7 +613,7 @@ export const EDGE_SLICES: EdgeSlices = {
        "balanced": false
       }
      ],
-     "receipt": "1b995aed-b714-811c-bcb3-1aeaf810b8ae"
+     "receipt": "7bb4cf44-aeeb-819c-9c7e-06fd115318d0"
     },
     "life": {
      "os": {
@@ -847,13 +847,13 @@ export const EDGE_SLICES: EdgeSlices = {
         "ray": 3,
         "minus": 4071,
         "neutral": 2086,
-        "plus": 4098
+        "plus": 4097
        },
        {
         "ray": 4,
         "minus": 4100,
         "neutral": 2115,
-        "plus": 4201
+        "plus": 4202
        },
        {
         "ray": 5,
@@ -899,7 +899,7 @@ export const EDGE_SLICES: EdgeSlices = {
        },
        {
         "seed": 7,
-        "theorems": 7276
+        "theorems": 7275
        },
        {
         "seed": 8,
@@ -907,7 +907,7 @@ export const EDGE_SLICES: EdgeSlices = {
        },
        {
         "seed": 9,
-        "theorems": 7228
+        "theorems": 7229
        }
       ],
       "ratios": [
@@ -952,7 +952,7 @@ export const EDGE_SLICES: EdgeSlices = {
         "balanced": false
        }
       ],
-      "receipt": "24a1b378-0046-8733-af12-6664e9f3f1b0"
+      "receipt": "ed401240-a483-8604-ac70-b8d4a9a38c19"
      },
      "angles": {
       "dashStepDegrees": 60,
@@ -1026,7 +1026,7 @@ export const EDGE_SLICES: EdgeSlices = {
        },
        {
         "seed": 7,
-        "theorems": 7276
+        "theorems": 7275
        },
        {
         "seed": 8,
@@ -1034,7 +1034,7 @@ export const EDGE_SLICES: EdgeSlices = {
        },
        {
         "seed": 9,
-        "theorems": 7228
+        "theorems": 7229
        }
       ],
       "fixed": 14415,
@@ -1091,7 +1091,7 @@ export const EDGE_SLICES: EdgeSlices = {
         "visited": 10
        }
       ],
-      "receipt": "db6c35e7-4d92-85f9-acaa-5ea03bddd78c"
+      "receipt": "5d18a12b-419a-83e2-8614-8c5388809255"
      },
      "rosetta": {
       "rays": [
@@ -1113,12 +1113,12 @@ export const EDGE_SLICES: EdgeSlices = {
        {
         "ray": 3,
         "degrees": 154,
-        "theorems": 10255
+        "theorems": 10254
        },
        {
         "ray": 4,
         "degrees": 205,
-        "theorems": 10416
+        "theorems": 10417
        },
        {
         "ray": 5,
@@ -1378,7 +1378,7 @@ export const EDGE_SLICES: EdgeSlices = {
         "balanced": false
        }
       ],
-      "receipt": "1b995aed-b714-811c-bcb3-1aeaf810b8ae"
+      "receipt": "7bb4cf44-aeeb-819c-9c7e-06fd115318d0"
      },
      "life": {
       "os": {
@@ -1818,10 +1818,10 @@ export const EDGE_SLICES: EdgeSlices = {
        "balanced": false
       }
      ],
-     "fused": "0df0e263-484a-834a-be72-5732e11f49ac",
+     "fused": "964a65ac-be92-8037-91a9-61dcad67129e",
      "honest": "Ratios, angles, polarities, and life DECODED — runSequence on every address, ±60° dash, 360/7° rosetta rays, uuidnaOS boot ground, living ledger, latent axioms, genesis chain. Folded order-invariant. Descriptive only."
     },
-    "fused": "093bf76a-ef74-817e-99ff-908143b8ed2a"
+    "fused": "e5c5b24c-1a70-8004-beb4-39d9ac7d2878"
    }
   }
  }

@@ -14,7 +14,8 @@
 // prose is elegant — only that it says nothing its theorems do not. Its content-address recomputes from the text;
 // the member proofs fold, order-invariantly, to one receipt anyone recomputes from the same ledger.
 import { THEOREMS, type Theorem, PRINCIPLES, isPagelessFile } from './theorems/index.js'
-import { readReceipt } from './receipt-memo.js'
+import { readReceipt, ledgerDigest, type Reads } from './receipt-memo.js'
+import { ROOT, hostFs } from './boundary.js'
 import { typeset } from './formula.js'
 import { graphNode, modulusOf, KIN } from './publication-graph.js'
 import { computes } from './gate.js'
@@ -84,6 +85,9 @@ export function auditPublication(markdown: string, sealed: Set<string> = new Set
 
 const slugOf = (file: string): string => file.replace(/\.lean$/i, '').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
 const blurbOf = Object.fromEntries(PRINCIPLES.map((p) => [p[0], p[2]]))
+/** what the publications and coverage receipts read beyond the ledger rows: every PRINCIPLE (file, title, blurb) and
+ *  this composer's program, so a moved title or one moved byte of the composer re-mints them (receipt-memo Reads) */
+export const PUBLICATIONS_READS: Reads = { inputs: PRINCIPLES, program: import.meta.url }
 const titleOf = Object.fromEntries(PRINCIPLES.map((p) => [p[0], p[1]]))
 
 let _byFile: Map<string, Theorem[]> | null = null
@@ -409,7 +413,7 @@ export function publications(): Publication[] {
   if (_pubs) return _pubs
   // the rich monographs as a receipt minted at reconcile (gen-receipts): every gateway that needs them — oeapi,
   // the site, the deposits — reads them in O(1) for this ledger instead of composing 215 s (measured 2026-09-12)
-  const minted = readReceipt<Publication[]>('publications')
+  const minted = readReceipt<Publication[]>('publications', ROOT, ledgerDigest(), hostFs, PUBLICATIONS_READS)
   if (minted) return (_pubs = minted)
   const present = new Set(THEOREMS.map((t) => t.file))
   const files = PRINCIPLES.map((p) => p[0]).filter((f) => present.has(f))
@@ -436,7 +440,7 @@ export interface Coverage {
  *  so a fresh process asks 9 ms instead of composing 178 monographs (215 s, measured 2026-09-12). Misses recompute. */
 export type PublicationProjection = { file: string; theorems: readonly string[] }[]
 function coverageProjection(): PublicationProjection {
-  return readReceipt<PublicationProjection>('coverage') ?? publications().map((p) => ({ file: p.file, theorems: p.theorems }))
+  return readReceipt<PublicationProjection>('coverage', ROOT, ledgerDigest(), hostFs, PUBLICATIONS_READS) ?? publications().map((p) => ({ file: p.file, theorems: p.theorems }))
 }
 export function coverage(): Coverage {
   const projection = coverageProjection()

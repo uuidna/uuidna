@@ -11733,14 +11733,14 @@
   },
   {
    "key": "the_store_footprint_is_its_folders",
-   "statement": "(73095 + 256 + 44022 + 72935 + 73095 + 1 = 263404) ∧ (263404 > 3 * 73095)",
-   "normalised": "(73095+256+44022+72935+73095+1=263404)∧(263404>3*73095)",
+   "statement": "(73095 + 256 + 44021 + 72935 + 73095 + 1 = 263403) ∧ (263403 > 3 * 73095)",
+   "normalised": "(73095+256+44021+72935+73095+1=263403)∧(263403>3*73095)",
    "rawLength": 73,
    "normalisedLength": 55,
    "rawBytes": 75,
    "normalisedBytes": 57,
-   "address": "4d65db54-ddde-8670-a482-0e3d37fe72fe",
-   "sha256": "eac3266110fbd6cbd5ebe5a3827a18bd63f0238432fc446e0e3291fd1028e269"
+   "address": "f327299a-dc2b-81ea-888a-47105798a1ed",
+   "sha256": "b61875af3bbb0952128ffe9342cf82193c3036ac2991df3cd7747962f2905663"
   },
   {
    "key": "the_third_level_already_shares",

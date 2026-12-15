@@ -4,7 +4,9 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, existsSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ledgerDigest, ledgerDigestOf, mintReceipt, readReceipt, receiptPath } from './receipt-memo.js'
+import { pathToFileURL } from 'node:url'
+import { ledgerDigest, ledgerDigestOf, mintReceipt, readReceipt, receiptPath, type Reads } from './receipt-memo.js'
+import { hostFs, rdRoot, existsRoot, lsRoot, rootReads } from './boundary.js'
 import type { LeanTheorem } from './theorems/generated.js'
 
 const world = (): string => { const r = mkdtempSync(join(tmpdir(), 'receipt-')); mkdirSync(join(r, 'lean')); return r }
@@ -41,6 +43,46 @@ test('the digest moves when any field of a row moves, a docstring alone included
   // the fields are told apart, not run together: text shifted from one field into the next is a different ledger
   assert.notEqual(ledgerDigestOf([{ ...row, key: 'k1', statement: '= 1' }]), ledgerDigestOf([{ ...row, key: 'k', statement: '1= 1' }]),
     'the same characters split differently between two fields fold apart')
+})
+
+// THE COMPOSER — the PSG conductor's ruling, 2026-12-14: "A memo key is sound only when it covers everything that
+// determines the output". Beside the rows, a value reads inputs the ledger does not carry (a monograph's title and
+// blurb), the program that computes it, and files on disk; each, moved alone, must miss.
+const composerWorld = (): { root: string; reads: Reads } => {
+  const root = world()
+  writeFileSync(join(root, 'composer.js'), "import { h } from './helper.js'\nexport const compose = () => h + 1\n")
+  writeFileSync(join(root, 'helper.js'), 'export const h = 1\n')
+  writeFileSync(join(root, 'lean', 'input.json'), '{"n":1}\n')
+  return { root, reads: { inputs: [['F.lean', 'A title', 'A blurb']], program: pathToFileURL(join(root, 'composer.js')).href } }
+}
+
+test('a title moved alone MISSES, and a receipt that recorded its reads is served only to a reader that checks them', () => {
+  const { root, reads } = composerWorld()
+  mintReceipt('x', { a: 1 }, root, 'd1', hostFs, reads, [])
+  assert.deepEqual(readReceipt('x', root, 'd1', hostFs, reads), { a: 1 }, 'the same ledger, inputs and program read the value')
+  assert.equal(readReceipt('x', root, 'd1', hostFs, { ...reads, inputs: [['F.lean', 'Another title', 'A blurb']] }), null, 'a title moved alone')
+  assert.equal(readReceipt('x', root, 'd1', hostFs), null, 'a reader that checks no reads')
+})
+
+test('one byte of the composer moved alone MISSES, and so does one byte of a module it imports', () => {
+  const { root, reads } = composerWorld()
+  mintReceipt('x', { a: 1 }, root, 'd1', hostFs, reads, [])
+  writeFileSync(join(root, 'composer.js'), "import { h } from './helper.js'\nexport const compose = () => h + 2\n")
+  assert.equal(readReceipt('x', root, 'd1', hostFs, reads), null, 'a byte of the composer')
+  mintReceipt('x', { a: 2 }, root, 'd1', hostFs, reads, [])
+  assert.deepEqual(readReceipt('x', root, 'd1', hostFs, reads), { a: 2 }, 're-minted over the new composer, it is served')
+  writeFileSync(join(root, 'helper.js'), 'export const h = 2\n')
+  assert.equal(readReceipt('x', root, 'd1', hostFs, reads), null, 'a byte of a module the composer imports')
+})
+
+test('a file the value read, moved alone, MISSES, and the boundary records each path it is asked for', () => {
+  const { root, reads } = composerWorld()
+  mintReceipt('x', { a: 1 }, root, 'd1', hostFs, reads, ['lean/input.json'])
+  assert.deepEqual(readReceipt('x', root, 'd1', hostFs, reads), { a: 1 })
+  writeFileSync(join(root, 'lean', 'input.json'), '{"n":2}\n')
+  assert.equal(readReceipt('x', root, 'd1', hostFs, reads), null, 'a file the value read')
+  rdRoot('package.json'); existsRoot('tsconfig.json'); lsRoot('hooks')
+  for (const p of ['package.json', 'tsconfig.json', 'hooks']) assert.ok(rootReads().includes(p), `the boundary recorded ${p}`)
 })
 
 test('the ledger digest is deterministic within a process and shaped like an address', () => {
