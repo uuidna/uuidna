@@ -16,7 +16,7 @@
   "variants": [
     {
       "options": {
-        "source": "FIPS 180-4",
+        "source": "RFC 6234 §8.5",
         "case": "\"abc\""
       },
       "input": {
@@ -26,7 +26,7 @@
     },
     {
       "options": {
-        "source": "FIPS 180-4",
+        "source": "ACVP SHA2-384-1.0 tcId 134",
         "case": "\"\" (empty)"
       },
       "input": {

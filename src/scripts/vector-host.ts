@@ -13,6 +13,21 @@ import { DoorError, callOnce, transportOf } from './mcp-call.js'
 export const QPU = process.env.UUIDNA_QPU_URL || 'https://qpu.uuidna.com/mcp'
 export const STORE = 'lean/vectors/receipts.json'
 
+/** leanSources() → every Lean source under lean/vectors, by path from the root: the ones the store names and any it
+ *  does not (a stray the gate refuses and vector-receipts removes) */
+export function leanSources(): string[] {
+  const out: string[] = []
+  const go = (dir: string): void => {
+    if (!existsSync(join(ROOT, dir))) return
+    for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+      if (e.isDirectory()) go(`${dir}/${e.name}`)
+      else if (e.name.endsWith('.lean')) out.push(`${dir}/${e.name}`)
+    }
+  }
+  go('lean/vectors')
+  return out.sort()
+}
+
 /** the catalog: every product file under src/tests/vectors, by name */
 export function readCatalog(): CatalogFile[] {
   const dir = join(ROOT, CATALOG_DIR)

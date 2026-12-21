@@ -33,7 +33,7 @@
 //
 // Pure: the host half (src/scripts/vector-gate.ts) reads the files and makes the one qpu call.
 import { theoremOf, variantId, type CatalogFile, type InlineHit } from './vector-catalog.js'
-import { PORTS, partsOf, proofOf, sourceOf, stepFileOf, stepTheoremOf, type Port, type Step } from './vector-lean.js'
+import { CHAIN_BUDGET, PORTS, overBudgetOf, partsOf, proofOf, sourceOf, stepFileOf, stepTheoremOf, type Port, type Step } from './vector-lean.js'
 import { sha256Hex } from './core/crypt/index.js'
 
 /** one checked source: what qpu's `lean` tool answered for it, and where it sits in the chain; step, for one step of a
@@ -66,7 +66,7 @@ export const receiptContentOf = (body: { messages: unknown[]; ok: boolean; sourc
   `lean;${canonicalText({ messages: body.messages, ok: body.ok, source: body.source, toolchain: body.toolchain })}`
 
 /** why a vector is not verified */
-export type RefusalKind = 'inline' | 'unported' | 'unverified' | 'native' | 'drift' | 'chain' | 'link' | 'rejected' | 'tampered' | 'unmeasured'
+export type RefusalKind = 'inline' | 'unported' | 'unverified' | 'native' | 'drift' | 'chain' | 'link' | 'rejected' | 'tampered' | 'unmeasured' | 'stray' | 'over-budget'
 export interface Refusal { kind: RefusalKind; subject: string; detail: string }
 /** the gate's verdict: green only with no refusal at all */
 export interface Verdict { ok: boolean; census: number; verified: number; refusals: Refusal[]; next: string }
@@ -83,10 +83,12 @@ export const NEXT: Readonly<Record<RefusalKind, string>> = {
   rejected: 'read the Lean messages in lean/vectors/receipts.json, fix the port or the vector, then npm run x -- vector-receipts',
   tampered: 'npm run x -- vector-receipts   # a receipt qpu does not seal as recorded is re-checked, never trusted',
   unmeasured: 'rerun when https://qpu.uuidna.com/mcp answers — an unreachable qpu verifies nothing',
+  stray: 'npm run x -- vector-receipts   # it removes every Lean source under lean/vectors the catalog no longer generates',
+  'over-budget': 'remove it from src/tests/vectors/ and name it owed to Lean as a lead, with its kernel cost, measured or projected',
 }
 
-/** judgeVectors(catalog, inline, store, files, seal, ports) → the verdict. seal is qpu's answer for store.entries in
- *  order, or null when qpu could not be asked. */
+/** judgeVectors(catalog, inline, store, files, seal, ports) → the verdict. files is every Lean source under
+ *  lean/vectors, by path; seal is qpu's answer for store.entries in order, or null when qpu could not be asked. */
 export function judgeVectors(catalog: readonly CatalogFile[], inline: readonly InlineHit[], store: ReceiptStore,
   files: ReadonlyMap<string, string>, seal: readonly SealItem[] | null, ports: Readonly<Record<string, Port>> = PORTS): Verdict {
   const refusals: Refusal[] = []
@@ -161,6 +163,12 @@ export function judgeVectors(catalog: readonly CatalogFile[], inline: readonly I
   for (const c of catalog) for (const v of c.variants) {
     census++
     const id = variantId(c.product, v)
+    // a vector its job cannot prove in one run is owed to Lean, never counted: it leaves the catalog for a lead
+    const port = ports[c.product.lean]
+    if (port && overBudgetOf(port, v)) {
+      refusals.push({ kind: 'over-budget', subject: id, detail: `its kernel cost, ${port.cost(v)} s, exceeds the ${CHAIN_BUDGET} s its job has (src/vector-job.ts)` })
+      continue
+    }
     const chain = ports[c.product.lean]?.chain?.(v)
     if (chain) {
       const done = stepsOf.get(id) ?? []
@@ -172,6 +180,10 @@ export function judgeVectors(catalog: readonly CatalogFile[], inline: readonly I
     }
     if (!verified.has(id) && !compiled.has(id)) refusals.push({ kind: 'unverified', subject: id, detail: 'no sealed, accepted, chained Lean receipt proves it' })
   }
+  // a source on disk that no receipt names was generated for a vector that has since left the catalog, or was never
+  // checked: either way it states a theorem nothing verifies here (uuidna/uuidna#35)
+  const named = new Set(store.entries.map((e) => e.file))
+  for (const f of files.keys()) if (!named.has(f)) refusals.push({ kind: 'stray', subject: f, detail: 'a Lean source under lean/vectors that no receipt names' })
   const first = refusals[0]
   return { ok: refusals.length === 0, census, verified: verified.size, refusals, next: first ? NEXT[first.kind] : 'none — every vector is verified by Lean' }
 }

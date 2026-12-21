@@ -11,9 +11,10 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './boundary.js'
-import { variantTypesOf, inlineVectorsOf, theoremOf, catalogFileOf, katMissingOf, type CatalogFile, type Variant } from './vector-catalog.js'
-import { KERNEL_BUDGET, sourceOf, partsOf, proofOf, stepFileOf, stepPartsOf, stepTheoremOf, PORTS, type Port, type Step } from './vector-lean.js'
-import { judgeVectors, receiptContentOf, type ReceiptStore, type SealItem } from './vector-gate.js'
+import { variantTypesOf, inlineVectorsOf, theoremOf, catalogFileOf, katMissingOf, KAT_ANCHORS, unsourcedAnchorsOf,
+  type CatalogFile, type Variant } from './vector-catalog.js'
+import { CHAIN_BUDGET, KERNEL_BUDGET, sourceOf, partsOf, proofOf, stepFileOf, stepPartsOf, stepTheoremOf, PORTS, type Port, type Step } from './vector-lean.js'
+import { NEXT, judgeVectors, receiptContentOf, type ReceiptStore, type SealItem } from './vector-gate.js'
 import { sha256Hex } from './core/crypt/index.js'
 
 const SHA: CatalogFile = {
@@ -56,6 +57,19 @@ test('positive control: a world whose every variant has a sealed Lean receipt is
   assert.equal(v.verified, 2)
 })
 
+test('a vector over its job\'s budget refuses as owed to Lean, and is never counted as verified (#35)', () => {
+  const w = verifiedWorld()
+  const over = { options: { source: 'RFC 7914 §11', case: 'over the job' }, input: { message: '61' }, output: 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb' }
+  const ports = { ...PORTS, Sha256: { ...PORTS.Sha256!, cost: (v: Variant) => (v === over ? CHAIN_BUDGET + 1 : PORTS.Sha256!.cost(v)) } }
+  const v = judgeVectors([{ ...SHA, variants: [...SHA.variants, over] }], w.inline, w.store, w.files, w.seal, ports)
+  assert.equal(v.ok, false)
+  assert.equal(v.verified, 2)
+  assert.equal(v.census, 3)
+  assert.deepEqual(v.refusals.map((r) => [r.kind, r.subject]), [['over-budget', `${SHA.product.slug}/${theoremOf(over)}`]])
+  assert.match(v.refusals[0]!.detail, new RegExp(`exceeds the ${CHAIN_BUDGET} s`))
+  assert.equal(v.next, NEXT['over-budget'])
+})
+
 test('a variant with no receipt refuses — one unverified vector is enough', () => {
   const w = verifiedWorld()
   const extra = { options: { source: 'FIPS 180-4', case: '"a"' }, input: { message: '61' }, output: 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb' }
@@ -63,6 +77,16 @@ test('a variant with no receipt refuses — one unverified vector is enough', ()
   const v = judgeVectors(catalog, w.inline, w.store, w.files, w.seal)
   assert.equal(v.ok, false)
   assert.ok(v.refusals.some((r) => r.kind === 'unverified' && r.subject.endsWith(theoremOf(extra))), JSON.stringify(v.refusals))
+})
+
+test('a Lean source no receipt names refuses as stray: a vector that leaves the catalog leaves no Lean behind (#35)', () => {
+  const w = verifiedWorld()
+  const stray = 'lean/vectors/Sha256/v_gone/step-1.lean'
+  w.files.set(stray, '-- after genesis\n')
+  const v = judgeVectors(w.catalog, w.inline, w.store, w.files, w.seal)
+  assert.equal(v.ok, false)
+  assert.deepEqual(v.refusals.map((r) => [r.kind, r.subject]), [['stray', stray]])
+  assert.match(v.next, /vector-receipts/)
 })
 
 test('a Lean source edited after its receipt refuses as drift', () => {
@@ -125,6 +149,17 @@ test('the finder flags a published vector inline in a test (positive control) an
   // a file that cites no standard pins values, not published vectors
   const pinned = ["test('a pinned address', () => {", `  assert.equal(addr, '${'0123456789abcdef'.repeat(2)}')`, '})'].join('\n')
   assert.deepEqual(inlineVectorsOf('src/y.test.ts', pinned, new Set()), [])
+})
+
+test('every KAT anchor cites the source of the catalog vector that holds it (uuidna/uuidna#35)', () => {
+  const dir = join(ROOT, 'src/tests/vectors')
+  const real = readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+    .map((f) => catalogFileOf(`src/tests/vectors/${f}`, readFileSync(join(dir, f), 'utf8')))
+  assert.deepEqual(unsourcedAnchorsOf(KAT_ANCHORS, real), [])
+  // negative controls: a label citing another document, and a vector no catalog file holds
+  assert.deepEqual(unsourcedAnchorsOf([['FIPS 180-4 SHA-256 "abc"', SHA.variants[0]!.output]], [{ ...SHA, variants: [{ ...SHA.variants[0]!, options: { source: 'RFC 6234 §8.5', case: '"abc"' } }] }]),
+    ['FIPS 180-4 SHA-256 "abc"'])
+  assert.deepEqual(unsourcedAnchorsOf([['RFC 6234 §8.5 SHA-256 "abc"', '00'.repeat(32)]], real), ['RFC 6234 §8.5 SHA-256 "abc"'])
 })
 
 test('a standard anchor is asserted when a test types it or opens the catalog file holding it, and missing otherwise', () => {

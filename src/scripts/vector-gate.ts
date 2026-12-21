@@ -7,12 +7,12 @@
 //
 //   node dist/scripts/vector-gate.js            the cheap check: receipts sealed as recorded
 //   node dist/scripts/vector-gate.js --prove    the strong one: every source re-run through qpu's `lean`, same receipt
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from '../boundary.js'
 import { judgeVectors, receiptContentOf, type SealItem } from '../vector-gate.js'
 import { recordExit } from './exit-out.js'
-import { inlineHits, lean, readCatalog, readStore, sealBrief } from './vector-host.js'
+import { inlineHits, lean, leanSources, readCatalog, readStore, sealBrief } from './vector-host.js'
 
 const meta = recordExit('vector-gate', { census: 0, verified: 0, refusals: 0, next: '' as string })
 const prove = process.argv.includes('--prove')
@@ -20,7 +20,7 @@ const prove = process.argv.includes('--prove')
 const catalog = readCatalog()
 const store = readStore()
 const files = new Map<string, string>()
-for (const e of store.entries) { const p = join(ROOT, e.file); if (existsSync(p)) files.set(e.file, readFileSync(p, 'utf8')) }
+for (const f of leanSources()) files.set(f, readFileSync(join(ROOT, f), 'utf8'))
 const contents = store.entries.map((e) => receiptContentOf({ messages: e.messages, ok: e.ok, source: files.get(e.file) ?? '', toolchain: e.toolchain }))
 
 let seal: SealItem[] | null = null

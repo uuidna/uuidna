@@ -16,7 +16,7 @@
   "variants": [
     {
       "options": {
-        "source": "FIPS 180-4",
+        "source": "RFC 6234 §8.5",
         "case": "\"abc\""
       },
       "input": {
@@ -26,17 +26,7 @@
     },
     {
       "options": {
-        "source": "FIPS 180-4",
-        "case": "\"\" (empty)"
-      },
-      "input": {
-        "message": ""
-      },
-      "output": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
-    },
-    {
-      "options": {
-        "source": "FIPS 180-4",
+        "source": "RFC 6234 §8.5",
         "case": "896-bit message"
       },
       "input": {
@@ -46,7 +36,7 @@
     },
     {
       "options": {
-        "source": "FIPS 180-4",
+        "source": "RFC 6234 §8.5",
         "case": "\"a\" × 1,000,000"
       },
       "input": {
@@ -54,6 +44,16 @@
         "repeat": "000f4240"
       },
       "output": "e718483d0ce769644e2e42c7bc15b463"
+    },
+    {
+      "options": {
+        "source": "ACVP SHA2-512-1.0 tcId 114",
+        "case": "1720-bit message"
+      },
+      "input": {
+        "message": "acce99bf41199a374153cb5a711977b32b78c03e21d7f09e1d1d61e33f2d06aad9de9695f1aad2506fac3b79d1ce82baa11f37c5e2e7e842648b69146a0ae37ccc9d29f3d418d3633ea3260919552a8732cced23a9d24803d26aaec50e10f495b554cefc56b4868f43e1972aeabaad125177255ea098d19a997fa75ba81644d6ce11c3c6677bff572b8ebc7a6de18379c556db53e6c2a6781b3577550bb11dff5c050c6e3473692ccb0c214711ecd010d5b30cc515a1dbda7ff739d0a8ca634cd5cd673df2592dd21bf1f4c29d267055061f206ffdf2cc"
+      },
+      "output": "f36a0fa801ce439a2cafde7734014d6e29e6672b5cc09f543149cef1301d04aa2ea7c0dd8457f9feec279b9c62a43a3e83e7641d9cc1a5060614d275850638b6"
     }
   ]
 }
