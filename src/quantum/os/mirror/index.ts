@@ -53,7 +53,7 @@ export const INSTALLS_MIRROR: InstallsMirror = {
    "desc": "Alpine base dir structure and init scripts",
    "deps": [
     "alpine-baselayout-data",
-    "busybox-binsh"
+    "bash-binsh"
    ]
   },
   {
@@ -204,6 +204,16 @@ export const INSTALLS_MIRROR: InstallsMirror = {
    ]
   },
   {
+   "name": "libncursesw",
+   "version": "6.6_p20261114-r0",
+   "checksum": "Q1qMVIefLJLClRbAc2Fl92bQY9P5M=",
+   "desc": "Console display library (libncursesw)",
+   "deps": [
+    "musl",
+    "ncurses-terminfo-base"
+   ]
+  },
+  {
    "name": "libssl3",
    "version": "3.5.10-r0",
    "checksum": "Q1wi6e9Q2jwjyj9+MqJa30O2rHtO8=",
@@ -238,6 +248,13 @@ export const INSTALLS_MIRROR: InstallsMirror = {
    ]
   },
   {
+   "name": "ncurses-terminfo-base",
+   "version": "6.6_p20261114-r0",
+   "checksum": "Q1dPwbu3E1PN3ztLWIZ4c7pQMpcc4=",
+   "desc": "Descriptions of common terminals",
+   "deps": []
+  },
+  {
    "name": "openrc",
    "version": "0.64.3-r1",
    "checksum": "Q13859nDJw5U04TrH/QMPWyqpd4aU=",
@@ -258,6 +275,16 @@ export const INSTALLS_MIRROR: InstallsMirror = {
    "deps": [
     "musl",
     "openrc"
+   ]
+  },
+  {
+   "name": "readline",
+   "version": "8.3.3-r1",
+   "checksum": "Q1fZ5oe3fG9anq9fIAVU+ZkQG68EQ=",
+   "desc": "GNU readline library",
+   "deps": [
+    "libncursesw",
+    "musl"
    ]
   },
   {

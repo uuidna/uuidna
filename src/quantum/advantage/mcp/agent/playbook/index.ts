@@ -69,7 +69,7 @@ export function quantumAdvantagePlaybook(): QuantumAdvantagePlaybook {
       tool: 'uuidna_decide',
       arguments: { input: `2^${ghz4}=${pow2(ghz4)}` },
       theorem: 'n_qubit_dimension',
-      reads: 'verdict=EVALUATED_TRUE — the classical cost is 2^n amplitudes (not a hardware speedup claim)',
+      reads: 'verdict=EVALUATED_TRUE — the state vector of n qubits holds 2^n amplitudes',
     },
     {
       order: 4,
@@ -90,7 +90,7 @@ export function quantumAdvantagePlaybook(): QuantumAdvantagePlaybook {
       tool: 'uuidna_theorem',
       arguments: { key: 'verify_beats_recompute_by_magnitudes' },
       theorem: 'verify_beats_recompute_by_magnitudes',
-      reads: 'read the sealed statement — magnitudes are VERIFY vs RECOMPUTE, not physics supremacy',
+      reads: 'read the sealed statement — verifying one of 2^n leaves costs n merges, recomputing them 2^n − 1',
     },
     {
       order: 7,
@@ -131,7 +131,7 @@ export function quantumAdvantagePlaybook(): QuantumAdvantagePlaybook {
     },
     curriculum: { endpoint: cur.endpoint, receipt: cur.receipt, exampleCount: cur.examples.length },
     receipt,
-    honest: 'Classical exact state-vector computation (2^n amplitudes, exponential — theorem n_qubit_dimension). Magnitudes cite verify_beats_recompute_by_magnitudes (integrity verification), not quantum hardware supremacy. Alpine apps: provenance via uuidna_exec only.',
+    honest: 'Classical exact state-vector computation (2^n amplitudes, exponential — theorem n_qubit_dimension). Magnitudes cite verify_beats_recompute_by_magnitudes: n merges to verify one of 2^n leaves against 2^n − 1 to recompute them (Merkle 1979). Alpine apps: provenance via uuidna_exec only.',
   }
 }
 
