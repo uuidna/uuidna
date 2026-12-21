@@ -1,4 +1,5 @@
 import { hexFamiliesOf, hexRegisterOf, hexRunOf, qpuHexUuidOf, latticeNamesOf } from '../../quantum/processing/unit/index.js'
+import { LEAN_STEPS } from '../../quantum/processing/unit/leaneval/index.js'
 import { DOORS, fedWindowOf } from '../../mcp/discovery/index.js'
 import { crossFormulaOf, type CrossFormula } from '../cross/index.js'
 import { minOf } from '../../exact.js'
@@ -36,7 +37,11 @@ const edges = new Map<string, { value: number; holds: boolean | null; formula: s
 // that range, about 660 million bits of it. The discovery asks flows(11) when the job family discovers, so a process
 // holding both families stood on that one product (the whole suite, for 80 minutes). The discovery hands a Lean family
 // only the small naturals, fedWindowOf; a flow asks the same rule, and a domain family keeps the window above.
-const FLOWCAP = 2 ** 16
+// THE WINDOW BOUNDS THE VALUE, NOT THE WORK, and for an exact formula those part ways: sympProd at the window's top is a
+// product of 65,536 factors four billion bits wide, and that one edge stopped the whole suite (2026-12-08). So the
+// window is the Lean evaluator's own budget — the steps one evaluation has — and a formula that would work past it
+// is refused there, before it works. The refusal throws, and the edge is undecided, as any run that throws is.
+const FLOWCAP = Number(LEAN_STEPS)
 const handedOf = (family: string, value: number): boolean => value <= FLOWCAP && (!family.startsWith('Qpu.') || value < fedWindowOf(family))
 /** The arguments one edge is called with: nothing for a constant, the carried value when the family is handed it. */
 export const flowArgsOf = (family: string, arity: number, value: number): bigint[] | null => {

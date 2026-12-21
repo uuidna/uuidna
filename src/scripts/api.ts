@@ -183,7 +183,9 @@ export function invokesFile(corpus: string, base: string): boolean {
   return invokedIn(invocationIndexOf(new Map([['', corpus]])), base)
 }
 
-const RUNNER = /\b(node|execSync|spawn(Sync)?|npm run|x\s+--)\b/
+// A WORKER THREAD IS A RUNNER (2026-12-08): `new Worker(new URL('./x.js', …))` runs x on its own thread exactly as
+// `node x.js` runs it in its own process. The stall watch starts its worker this way, and the law read it as dormant.
+const RUNNER = /\b(node|execSync|spawn(Sync)?|npm run|x\s+--|new Worker)\b/
 
 /** invokesFile's inputs, each with its source: runner lines, uuidna_ci lines, sources holding `file:` */
 export interface InvocationIndex { runnerLines: [string, string][]; ciLines: [string, string][]; manifests: [string, string][] }

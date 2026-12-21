@@ -72,6 +72,15 @@ test('one law, read once: the index answers as invokesFile does over every sourc
   assert.equal(invokedIn(index, 'gen-feed'), true, 'a manifest entry across lines is still an entry')
 })
 
+// ── a third runner (2026-12-08): the stall watch (scripts/heat-watch.ts) starts heat-watch-worker.js on a thread of
+// its own, because the run's thread is the one that may be stuck. Nothing imports that file and nothing spawns it, so
+// the law read a file that runs in every test run as dormant.
+test('a worker thread is an invocation — the file runs on its own thread as node runs one in its own process', () => {
+  assert.equal(invokesFile("const worker = new Worker(new URL('./stall-worker.js', import.meta.url), { workerData })", 'stall-worker'), true)
+  assert.equal(invokesFile('the worker of the watch lives in stall-worker.js', 'stall-worker'), false,
+    'the word alone is a mention: the runner is the constructor')
+})
+
 test('one law, read once: the index answers as invokesFile does over every source but the asker’s own', () => {
   // measured 2026-12-08: the predictor re-joined and re-split a 15 MB, 265k-line corpus once for each of 486 scripts, and
   // that was 138 s of a 218 s site bake. The index reads each source once; the three rules are invokesFile's, unchanged.
