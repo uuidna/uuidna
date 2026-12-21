@@ -33,6 +33,7 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
     "@modelcontextprotocol/server": "2.4.0",
     "@opennextjs/cloudflare": "^1.11.0",
     "@payloadcms/admin-bar": "4.0.0-beta.11",
@@ -57,8 +58,11 @@
     "@radix-ui/react-checkbox": "^1.1.4",
     "@radix-ui/react-dialog": "^1.1.14",
     "@radix-ui/react-label": "^2.1.2",
+    "@radix-ui/react-progress": "^1.2.4",
     "@radix-ui/react-select": "^2.1.6",
+    "@radix-ui/react-separator": "^1.2.3",
     "@radix-ui/react-slot": "^1.1.2",
+    "@radix-ui/react-tabs": "^1.2.4",
     "@stripe/react-stripe-js": "^4",
     "@stripe/stripe-js": "^4.0.0",
     "@uuidna/qpu": "^1.1.0",
@@ -80,10 +84,12 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.71.1",
+    "recharts": "2.15.4",
     "sharp": "0.35.5",
     "sonner": "^1.7.2",
     "stripe": "18.5.0",
-    "tailwind-merge": "^3.4.0"
+    "tailwind-merge": "^3.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
