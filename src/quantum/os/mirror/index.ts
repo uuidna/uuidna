@@ -18,20 +18,20 @@ export const INSTALLS_MIRROR: InstallsMirror = {
  "repo": "main",
  "arch": "x86_64",
  "release": {
-  "version": "3.25.0",
-  "rootfsSha256": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568"
+  "version": "3.25.1",
+  "rootfsSha256": "b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec0fa5a53"
  },
  "driver": {
   "flavor": "alpine-netboot",
-  "file": "alpine-netboot-3.25.0-x86_64.tar.gz",
-  "sha256": "9ca4996d1626e902db1a842fe987daef68ffb4b88d3aecefe723e8072e479481"
+  "file": "alpine-netboot-3.25.1-x86_64.tar.gz",
+  "sha256": "d5bb8a55d95e9f3afd7d69460bf4cf3ec7e53a9d5d62883a205162ecf0316221"
  },
  "count": 26,
  "packages": [
   {
    "name": "alpine-base",
-   "version": "3.25.0-r0",
-   "checksum": "Q1EgYn4sYE7Kj5G3MIKOYpplZi9Oc=",
+   "version": "3.25.1-r0",
+   "checksum": "Q1VRlbaNhlOYIEpfIRS/pb49AK/Qk=",
    "desc": "Meta package for minimal alpine base",
    "deps": [
     "alpine-baselayout",
@@ -53,7 +53,7 @@ export const INSTALLS_MIRROR: InstallsMirror = {
    "desc": "Alpine base dir structure and init scripts",
    "deps": [
     "alpine-baselayout-data",
-    "bash-binsh"
+    "busybox-binsh"
    ]
   },
   {
@@ -83,8 +83,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "alpine-release",
-   "version": "3.25.0-r0",
-   "checksum": "Q1k8Mj9+umYkdAv0TgXhrTBtQUWZw=",
+   "version": "3.25.1-r0",
+   "checksum": "Q1FY8KIsuboI9CUr7nj43mDWxGCjQ=",
    "desc": "Alpine release data",
    "deps": [
     "alpine-keys"
@@ -92,8 +92,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "apk-tools",
-   "version": "3.0.12-r0",
-   "checksum": "Q1QrYzUfRUItYqThejjfw5MsQtCQM=",
+   "version": "3.0.13-r0",
+   "checksum": "Q1HJjCc0TgCaH1B8MrSLYTirZ0IUc=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "ca-certificates-bundle",
@@ -112,8 +112,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox",
-   "version": "1.38.0-r9",
-   "checksum": "Q1BxzC9zo4BrORZKDsIMwBQ6LHFXA=",
+   "version": "1.38.0-r13",
+   "checksum": "Q1WsTQpK2oadSZMeBMM/nYCq+iZBo=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "musl"
@@ -121,8 +121,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-binsh",
-   "version": "1.38.0-r9",
-   "checksum": "Q1RSHghCjTdWNrIVL1CEKFUhko2ws=",
+   "version": "1.38.0-r13",
+   "checksum": "Q1OScDrVcOQVjRnzLwt2I8y4Qpius=",
    "desc": "busybox ash /bin/sh",
    "deps": [
     "busybox"
@@ -130,8 +130,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-mdev-openrc",
-   "version": "1.38.0-r9",
-   "checksum": "Q1kRBJRVFj65TFqCMPvUoZ4rW3qyA=",
+   "version": "1.38.0-r13",
+   "checksum": "Q14Rc8j32ze8Apn1m95dX5enrD+Ik=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "mdev-conf",
@@ -140,8 +140,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-openrc",
-   "version": "1.38.0-r9",
-   "checksum": "Q1pVi/nSMTJfevR2pOxdXT+LKlA58=",
+   "version": "1.38.0-r13",
+   "checksum": "Q1g/9RNkGg7i/HgbHQHLZPSmqW9Nw=",
    "desc": "Size optimized toolbox of many common UNIX utilities",
    "deps": [
     "openrc"
@@ -149,8 +149,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "busybox-suid",
-   "version": "1.38.0-r9",
-   "checksum": "Q1OBvKRsP7Ejn80/rqBCMkaP66kDQ=",
+   "version": "1.38.0-r13",
+   "checksum": "Q1CJdiEKmRp4xhl0QVlJuYnSa2VAE=",
    "desc": "suid binaries of Busybox",
    "deps": [
     "busybox",
@@ -175,8 +175,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "libapk",
-   "version": "3.0.12-r0",
-   "checksum": "Q14avpeMmbyIL81qSeZsyv22/4W4g=",
+   "version": "3.0.13-r0",
+   "checksum": "Q1x5X3hJn0a2ONzFSuiHqJamntLIM=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "libcrypto3",
@@ -204,16 +204,6 @@ export const INSTALLS_MIRROR: InstallsMirror = {
    ]
   },
   {
-   "name": "libncursesw",
-   "version": "6.6_p20261114-r0",
-   "checksum": "Q1qMVIefLJLClRbAc2Fl92bQY9P5M=",
-   "desc": "Console display library (libncursesw)",
-   "deps": [
-    "musl",
-    "ncurses-terminfo-base"
-   ]
-  },
-  {
    "name": "libssl3",
    "version": "3.5.10-r0",
    "checksum": "Q1wi6e9Q2jwjyj9+MqJa30O2rHtO8=",
@@ -225,8 +215,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "mdev-conf",
-   "version": "4.11.1-r0",
-   "checksum": "Q1Ic8efG9kAhq6UpIpGdWzFQh7q08=",
+   "version": "4.11.2-r0",
+   "checksum": "Q1T+NGlT7O1Inuns7F8TnyI/jCpJs=",
    "desc": "Configuration files for mdev and mdevd",
    "deps": []
   },
@@ -246,13 +236,6 @@ export const INSTALLS_MIRROR: InstallsMirror = {
     "musl",
     "scanelf"
    ]
-  },
-  {
-   "name": "ncurses-terminfo-base",
-   "version": "6.6_p20261114-r0",
-   "checksum": "Q1dPwbu3E1PN3ztLWIZ4c7pQMpcc4=",
-   "desc": "Descriptions of common terminals",
-   "deps": []
   },
   {
    "name": "openrc",
@@ -275,16 +258,6 @@ export const INSTALLS_MIRROR: InstallsMirror = {
    "deps": [
     "musl",
     "openrc"
-   ]
-  },
-  {
-   "name": "readline",
-   "version": "8.3.3-r1",
-   "checksum": "Q1fZ5oe3fG9anq9fIAVU+ZkQG68EQ=",
-   "desc": "GNU readline library",
-   "deps": [
-    "libncursesw",
-    "musl"
    ]
   },
   {
