@@ -1376,7 +1376,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72408,\"formalBytes\":8255227,\"bytesPerTheorem\":114.00987459949177,\"verifyOps\":72408,\"produceOverVerify\":114.00987459949177,\"largest\":{\"key\":\"a_template…"
+   "excerpt": "{\"count\":72408,\"formalBytes\":8255199,\"bytesPerTheorem\":114.0094879018893,\"verifyOps\":72408,\"produceOverVerify\":114.0094879018893,\"largest\":{\"key\":\"a_template_d…"
   }
  },
  "uuidna_unlocks": {
@@ -13618,7 +13618,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"stations\":65536,\"occupied\":7121,\"vacant\":58415,\"theoremsSeated\":6872,\"axiomsSeated\":680,\"problemsSeated\":18,\"collisions\":[{\"station\":\"000e\",\"keys\":[\"euler_ph…"
+   "excerpt": "{\"stations\":65536,\"occupied\":7118,\"vacant\":58418,\"theoremsSeated\":6872,\"axiomsSeated\":680,\"problemsSeated\":18,\"collisions\":[{\"station\":\"000e\",\"keys\":[\"euler_ph…"
   }
  },
  "uuidna_skills": {
@@ -15002,7 +15002,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"polarities\":{\"minus\":29058,\"neutral\":14399,\"plus\":28951,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4182,\"neutral\":2036,\"plus\":4140…"
+   "excerpt": "{\"polarities\":{\"minus\":29056,\"neutral\":14400,\"plus\":28952,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4182,\"neutral\":2037,\"plus\":4140…"
   }
  },
  "uuidna_treason": {
@@ -15488,7 +15488,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72408,\"total\":true,\"failures\":[],\"receipt\":\"08d6d9ae-c3f1-8a9e-948b-4f4d20c7d77e\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
+   "excerpt": "{\"count\":72408,\"total\":true,\"failures\":[],\"receipt\":\"afd84a12-b3dc-866b-9304-72b59516fcda\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
   }
  },
  "uuidna_dictionary": {
@@ -15530,7 +15530,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"terms\":72408,\"skills\":133,\"principles\":293,\"receipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
+   "excerpt": "{\"terms\":72408,\"skills\":133,\"principles\":293,\"receipt\":\"1a40d997-6ce5-804e-898a-5e0d259cf2ef\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
   }
  },
  "uuidna_quantum_voting": {
@@ -16917,7 +16917,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"branch\":\"latest-stable\",\"repo\":\"main\",\"arch\":\"x86_64\",\"release\":{\"version\":\"3.24.4\",\"rootfsSha256\":\"cdaa38cb8de3537967ee5b6c9b6cd00cc962da2b018e6eea48696bb27…"
+   "excerpt": "{\"branch\":\"latest-stable\",\"repo\":\"main\",\"arch\":\"x86_64\",\"release\":{\"version\":\"3.25.0\",\"rootfsSha256\":\"2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd0280961…"
   }
  },
  "uuidna_related": {
@@ -16968,7 +16968,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"candidates\":10,\"ported\":[\"alpine-base\",\"busybox\",\"busybox-binsh\",\"busybox-ifupdown\",\"busybox-mdev-openrc\",\"busybox-openrc\",\"busybox-suid\",\"musl\",\"openrc\",\"op…"
+   "excerpt": "{\"candidates\":11,\"ported\":[\"alpine-base\",\"bash\",\"bash-binsh\",\"busybox\",\"busybox-ifupdown\",\"busybox-mdev-openrc\",\"busybox-openrc\",\"busybox-suid\",\"musl\",\"openrc\"…"
   }
  },
  "uuidna_registry": {
@@ -17060,7 +17060,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":282,\"tools\":257,\"installs\":25,\"packages\":[{\"kind\":\"install\",\"id\":\"uuidna/alpine-base\",\"name\":\"alpine-base\",\"route\":\"/\",\"meaning\":\"Meta package for min…"
+   "excerpt": "{\"count\":286,\"tools\":257,\"installs\":29,\"packages\":[{\"kind\":\"install\",\"id\":\"uuidna/alpine-base\",\"name\":\"alpine-base\",\"route\":\"/\",\"meaning\":\"Meta package for min…"
   }
  },
  "uuidna_alpine": {
@@ -18370,7 +18370,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"verifiedAll\":{\"theorems\":72408,\"verified\":72408,\"unverified\":0,\"receipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
+   "excerpt": "{\"verifiedAll\":{\"theorems\":72408,\"verified\":72408,\"unverified\":0,\"receipt\":\"1a40d997-6ce5-804e-898a-5e0d259cf2ef\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
   }
  },
  "uuidna_cloudflare_audit": {
@@ -18691,7 +18691,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72408,\"fnvReceipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\",\"sha256\":\"34ad76b1ab3c9da4047f22b213b7c995b08e0ae9d94bd7c5e03edf1ef2cb3ae7\",\"tamperCost\":\"A …"
+   "excerpt": "{\"count\":72408,\"fnvReceipt\":\"1a40d997-6ce5-804e-898a-5e0d259cf2ef\",\"sha256\":\"7c17418daa8d41cac51f05ce3bc38b1957e00ad269f5c1b47c1e6b818ca73da7\",\"tamperCost\":\"A …"
   }
  },
  "uuidna_forensics": {
@@ -19107,7 +19107,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72408,\"verified\":72408,\"unverified\":0,\"leanBacked\":72408,\"receipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
+   "excerpt": "{\"count\":72408,\"verified\":72408,\"unverified\":0,\"leanBacked\":72408,\"receipt\":\"1a40d997-6ce5-804e-898a-5e0d259cf2ef\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
   }
  },
  "uuidna_css": {
@@ -19619,7 +19619,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "args": {
     "input": "2 + 2 = 4"
    },
-   "excerpt": "gen-mcp-docs sandbox: writeFileSync refused while documenting (/Users/ceci/github/uuidna/uuidna/lean/asked.json)"
+   "excerpt": "gen-mcp-docs sandbox: writeFileSync refused while documenting (/Users/ceci/github/uuidna/uuidna-bootcount/lean/asked.json)"
   }
  },
  "uuidna_optimise": {
@@ -20254,7 +20254,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"f3e42fa6\",\"theorems\":{\"count\":72408,\"verified\":72408,\"receipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
+   "excerpt": "{\"handle\":\"83a825ee\",\"theorems\":{\"count\":72408,\"verified\":72408,\"receipt\":\"1a40d997-6ce5-804e-898a-5e0d259cf2ef\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
   }
  },
  "uuidna_quantum_profile": {
@@ -20369,7 +20369,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"78f4d1b6\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
+   "excerpt": "{\"handle\":\"1a18bd13\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
   }
  },
  "uuidna_social_profile": {
@@ -21623,7 +21623,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"fingerprint\":{\"count\":72408,\"fnvReceipt\":\"9956e530-b34e-8cc8-84e9-62a0ebcc4bc4\",\"sha256\":\"34ad76b1ab3c9da4047f22b213b7c995b08e0ae9d94bd7c5e03edf1ef2cb3ae7\",\"…"
+   "excerpt": "{\"fingerprint\":{\"count\":72408,\"fnvReceipt\":\"1a40d997-6ce5-804e-898a-5e0d259cf2ef\",\"sha256\":\"7c17418daa8d41cac51f05ce3bc38b1957e00ad269f5c1b47c1e6b818ca73da7\",\"…"
   }
  },
  "uuidna_audit_agent_statement": {
@@ -22599,7 +22599,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-ports·one-registry\",\"ports\":[{\"domain\":\"shell\",\"offers\":\"one exec door over uuidnaOS applets\",\"packages\":1282,\"origins\":683,\"api\":[\"shell…"
+   "excerpt": "{\"definition\":\"alpine-ports·one-registry\",\"ports\":[{\"domain\":\"shell\",\"offers\":\"one exec door over uuidnaOS applets\",\"packages\":1319,\"origins\":703,\"api\":[\"shell…"
   }
  },
  "uuidna_chat": {
@@ -22658,7 +22658,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-chat-port·one-api\",\"ported\":{\"packages\":241,\"origins\":130},\"protocols\":[{\"protocol\":\"irc\",\"packages\":105},{\"protocol\":\"xmpp\",\"packages\":6…"
+   "excerpt": "{\"definition\":\"alpine-chat-port·one-api\",\"ported\":{\"packages\":253,\"origins\":136},\"protocols\":[{\"protocol\":\"irc\",\"packages\":110},{\"protocol\":\"xmpp\",\"packages\":7…"
   }
  },
  "uuidna_shell": {
@@ -22737,7 +22737,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-shell-port·one-exec-api\",\"ported\":{\"packages\":1282,\"origins\":683},\"applets\":[\"ls\",\"apk\",\"man\",\"driver\",\"device\",\"cat\",\"which\",\"stat\",\"pwd…"
+   "excerpt": "{\"definition\":\"alpine-shell-port·one-exec-api\",\"ported\":{\"packages\":1319,\"origins\":703},\"applets\":[\"ls\",\"apk\",\"man\",\"driver\",\"device\",\"cat\",\"which\",\"stat\",\"pwd…"
   }
  },
  "uuidna_fs_seal": {
@@ -23081,7 +23081,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-security-port·attested-operations\",\"ported\":{\"packages\":86,\"origins\":47},\"ops\":[{\"op\":\"confine\",\"binary\":\"firejail\",\"plannable\":false},{\"…"
+   "excerpt": "{\"definition\":\"alpine-security-port·attested-operations\",\"ported\":{\"packages\":89,\"origins\":48},\"ops\":[{\"op\":\"confine\",\"binary\":\"firejail\",\"plannable\":false},{\"…"
   }
  },
  "uuidna_declare_spend": {
@@ -23209,7 +23209,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-social-port·one-api\",\"ported\":{\"packages\":303,\"origins\":164},\"shelves\":[{\"shelf\":\"mail\",\"packages\":195},{\"shelf\":\"feeds\",\"packages\":53},{…"
+   "excerpt": "{\"definition\":\"alpine-social-port·one-api\",\"ported\":{\"packages\":310,\"origins\":168},\"shelves\":[{\"shelf\":\"mail\",\"packages\":200},{\"shelf\":\"feeds\",\"packages\":53},{…"
   }
  },
  "uuidna_engineering": {
@@ -24077,7 +24077,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-port-all·identity-and-classification\",\"packages\":28669,\"identities\":28669,\"classified\":11629,\"unclassified\":17040,\"domains\":27,\"remainder…"
+   "excerpt": "{\"definition\":\"alpine-port-all·identity-and-classification\",\"packages\":28642,\"identities\":28642,\"classified\":11883,\"unclassified\":16759,\"domains\":27,\"remainder…"
   }
  },
  "uuidna_interface": {
@@ -24142,7 +24142,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-interface-port·census-both-sides\",\"alpineTotal\":1424,\"providedByBrowser\":609,\"rows\":[{\"ui\":\"terminal/tui\",\"alpinePackages\":245,\"provider\"…"
+   "excerpt": "{\"definition\":\"alpine-interface-port·census-both-sides\",\"alpineTotal\":1441,\"providedByBrowser\":618,\"rows\":[{\"ui\":\"terminal/tui\",\"alpinePackages\":250,\"provider\"…"
   }
  },
  "uuidna_os_census": {

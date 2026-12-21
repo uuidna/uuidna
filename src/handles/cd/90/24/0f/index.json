@@ -1,0 +1,12 @@
+{
+  "handle": "cd90240f",
+  "address": "cd90240f-2ee3-8808-9fd6-d7dd80a1ccac",
+  "kind": "chunk",
+  "keys": [
+    "every_install_and_its_path_named_once"
+  ],
+  "statement": "((List.range 29).all (fun i => (List.range i).all (fun j => nthS installNames i != nthS installNames j))) ∧ ((List.range 29).all (fun i => (List.range i).all (fun j => nthS installRoutes i != nthS installRoutes j))) ∧ (installRoutes.length = installNames.length)",
+  "files": [
+    "Installs.lean"
+  ]
+}

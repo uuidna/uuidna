@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-09",
   "captain_authority": "a93c01a5-64e8-8356-ab64-1b73550ce39e",
   "coins_held": 2,
   "total_claimed": 72408,
@@ -7585,8 +7585,8 @@
     },
     {
       "key": "reach_window_finite",
-      "lineAddress": "53c97ec7-1a20-8aa3-bc89-9e78a558baa7",
-      "address": "f09c8798-d087-8271-846c-e895b91e682f",
+      "lineAddress": "4626218d-f4de-821c-aaa0-fc92239302eb",
+      "address": "5ec1fb7d-49c9-8f21-99cb-fbf5326e3a26",
       "principle": "The physics infinities, made finite",
       "held": "discovery+formalisation"
     },
@@ -8007,8 +8007,8 @@
     },
     {
       "key": "prose_folds_receipt",
-      "lineAddress": "86092547-06d6-8c6c-beee-f43b719d805e",
-      "address": "2aa9d07a-e559-87c3-ae0e-fb28dd0ecbc3",
+      "lineAddress": "3c735808-d8d0-8f8b-ab46-e0d84a68f4ab",
+      "address": "27ed53b1-543f-8716-9aa9-0b4e0e17042c",
       "principle": "The detectors, proven",
       "held": "discovery+formalisation"
     },
@@ -10436,8 +10436,8 @@
     },
     {
       "key": "the_store_footprint_is_its_folders",
-      "lineAddress": "7e653d84-39ef-868b-b5c5-5a5732ee8920",
-      "address": "0cbd4215-5b58-8b44-a1d0-594fe70d0eb3",
+      "lineAddress": "c2b707b8-b498-89b5-936b-ebbc3a544b38",
+      "address": "91f0a05c-233a-85da-8d4b-0288303b2d55",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
@@ -481443,15 +481443,15 @@
     },
     {
       "key": "default_install_is_dependency_closed",
-      "lineAddress": "ccc4cb34-1f6f-8472-a51c-c8955c6e47e4",
-      "address": "096e89d6-1c63-828d-b7bb-e719ff1c6717",
+      "lineAddress": "0c72d1bf-0d37-8f50-98ba-03ce9d1562b3",
+      "address": "fcd3701c-bac9-8aef-959c-871a6da233c2",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "every_install_and_its_path_named_once",
-      "lineAddress": "b2fa239f-b0f1-8692-a963-9d5d487bec8f",
-      "address": "5554e227-1fda-8d22-9fa3-8ed2d64e4646",
+      "lineAddress": "dd3ccf8a-54e9-8b55-98ba-67414e968cae",
+      "address": "07210511-c507-81b7-950b-3d583fea5fc5",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
@@ -481464,43 +481464,43 @@
     },
     {
       "key": "home_reaches_every_install",
-      "lineAddress": "2e6d1fcc-0588-825a-a14c-e612d94d8c4f",
-      "address": "f54b5f97-a732-8201-b4c3-1f0f163d4a57",
+      "lineAddress": "2654eece-e62f-873f-ac8b-2905c762374d",
+      "address": "8b5b99a5-399b-899c-9d1f-9defaca97a44",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_port_rises_from_the_floor",
-      "lineAddress": "7f75ce66-70ce-8593-81d5-75b631425b87",
-      "address": "16a2abc2-872f-82c8-9c23-59ac46f235da",
+      "lineAddress": "96f374f5-939c-8e70-978c-fecb3cadffdc",
+      "address": "9d56870f-99c4-83be-a94d-393613e04243",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_services_hold_each_other_up",
-      "lineAddress": "1524b97e-6cbc-86bd-b6e8-6f18735d1589",
-      "address": "38e45836-65d9-81d7-bbd4-67f25c07d04b",
+      "lineAddress": "4f24fd88-face-8a00-bd0f-a0b253704e66",
+      "address": "f4e997e4-ba5f-800d-bee5-e912ee54bd73",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_terminal_is_the_toolbox",
-      "lineAddress": "aaf046f1-8950-84c9-99fb-884a45963ff0",
-      "address": "4e5020c6-ed12-847c-a432-9fd48a7a7148",
+      "lineAddress": "5ee810d0-8696-85fa-b7fd-709ad5cd0824",
+      "address": "aa57dcc5-12c5-865f-acf0-e13a6a1b67cf",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_foundation_depends_on_nothing",
-      "lineAddress": "db98964b-cc4f-8606-a9bb-ab580b0cd59c",
-      "address": "ffd4ae6d-6a88-8163-a456-492a5412086b",
+      "lineAddress": "5e9af87c-a1c3-8931-a419-c7feb3e84eb5",
+      "address": "9029502a-2f21-897a-acca-592ab2b8f648",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
     {
       "key": "every_path_carries_its_published_meaning",
-      "lineAddress": "5527d89d-6dc1-82fe-b72b-7350b74e4995",
-      "address": "422aee1b-4890-84a7-b8a1-655de839b08b",
+      "lineAddress": "8ee32c27-7981-89ee-9c63-e1e24cbdfe53",
+      "address": "fe655b9d-ebc8-89f1-a3d6-df2d9dba2364",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
@@ -481513,8 +481513,8 @@
     },
     {
       "key": "the_os_is_bootable_quantum",
-      "lineAddress": "cdd84013-a955-8a12-9903-f056f58105ac",
-      "address": "8b5f439d-0e9f-82ab-ac73-3fd15eef7e49",
+      "lineAddress": "812b7f03-3fe5-8a24-8dec-6762ea6b0be6",
+      "address": "8d3a3827-4748-899f-8f1a-e173bafcc8b7",
       "principle": "The installs",
       "held": "discovery+formalisation"
     },
@@ -481576,8 +481576,8 @@
     },
     {
       "key": "context_windows_are_transient_hexbits",
-      "lineAddress": "4d52fed9-d547-8106-975d-1d780307636e",
-      "address": "e6c7df0a-d3dd-8685-9f41-5af17529b521",
+      "lineAddress": "3a4b327f-be8d-8b66-a451-02e85234397a",
+      "address": "20828bdb-5fd2-84da-bfb9-9bff9c4e3d7e",
       "principle": "The models",
       "held": "discovery+formalisation"
     },
@@ -501689,8 +501689,8 @@
     },
     {
       "key": "the_generated_closure_partitions_into_three_kinds",
-      "lineAddress": "b66bf0f8-55f9-8a31-b1c2-27ffc3f3dcbf",
-      "address": "b731966e-2332-84e1-935f-24497e6f953d",
+      "lineAddress": "8b6d0d5f-5618-8cf0-a7ec-75e5fc9c06c5",
+      "address": "703f8e1f-e754-81ca-a1dc-859204463284",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501703,15 +501703,15 @@
     },
     {
       "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-      "lineAddress": "5dbf3e41-f290-89b7-bf96-0a1d98df0408",
-      "address": "a437051a-7adb-8a40-81f5-5b5fefc95623",
+      "lineAddress": "5da471e7-7a43-8dfb-8b00-1984de76b85a",
+      "address": "3754afc9-dea3-85cf-9c7d-a15225dbf244",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "lineAddress": "dabb3072-7431-87e9-b28e-970596e519e4",
-      "address": "d90f53f6-fc4d-8484-9191-278e66b1109f",
+      "lineAddress": "7601735f-6e25-83c8-9219-ae794b64cfcb",
+      "address": "cc33dda9-fb07-88eb-bc88-49806ee7eec0",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -509853,7 +509853,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "f192b18a-780e-80f9-a3d4-d52024f6ecc6",
+  "claim_receipt": "de87bccf-a405-8459-b285-952a753ef79b",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",

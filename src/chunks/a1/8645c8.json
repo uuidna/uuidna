@@ -1,0 +1,12 @@
+{
+  "handle": "a18645c8",
+  "address": "a18645c8-1aa5-84b0-baae-6de977f033ea",
+  "statement": "(nthS installNames 21 = \"musl\") ∧ (nthS installRoutes 21 = \"/core\") ∧ (installEdges.all (fun e => e.1 != 21)) ∧ ((installEdges.filter (fun e => e.2 == 21)).length = 16) ∧ ((List.range 29).all (fun i => (installEdges.filter (fun e => e.2 == i)).length ≤ 16))",
+  "tactic": "decide",
+  "keys": [
+    "the_foundation_depends_on_nothing"
+  ],
+  "files": [
+    "Installs.lean"
+  ]
+}

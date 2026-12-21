@@ -1,0 +1,12 @@
+{
+  "handle": "d1ac6966",
+  "address": "d1ac6966-f741-87c6-badb-2101d3e4c0ac",
+  "kind": "chunk",
+  "keys": [
+    "every_path_carries_its_published_meaning"
+  ],
+  "statement": "(installMeanings.length = 29) ∧ (installMeanings.all (fun m => m != \"\"))",
+  "files": [
+    "Installs.lean"
+  ]
+}

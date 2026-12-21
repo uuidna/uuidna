@@ -6,7 +6,7 @@
  "dependencySets": {
   "(none)": 72408
  },
- "asked": "29884284-0cae-883e-a1a5-0730fd8b25d1",
+ "asked": "777130a3-9008-8f83-8feb-f7f48f247c31",
  "toolchain": "leanprover/lean4:v4.33.0",
  "wings": {
   "45bcb8b0.lean": {
@@ -180,7 +180,7 @@
    }
   },
   "Audit.lean": {
-   "asked": "3a7d45d6-c8e9-896e-b5c7-f01b2f614908",
+   "asked": "5984d0a1-a9a0-8e59-9a28-9224811d0610",
    "verdict": {
     "wall_steady_state": [],
     "flag_truth_table": [],
@@ -666,7 +666,7 @@
    }
   },
   "CrossFormulas.lean": {
-   "asked": "e5905184-e560-811b-adf0-5b80da4f76a6",
+   "asked": "58b7dd41-33ae-8d82-8fc5-17ef59c299ec",
    "verdict": {
     "the_generated_closure_partitions_into_three_kinds": [],
     "the_arithmetic_alphabet_partitions_by_its_own_algebra": [],
@@ -725,7 +725,7 @@
    }
   },
   "Cyber.lean": {
-   "asked": "b4f94f5c-f9ec-8dbe-8520-69356c6438aa",
+   "asked": "9b8e8bb0-1d2c-802f-9b32-b6129d21223c",
    "verdict": {
     "the_store_footprint_is_its_folders": [],
     "the_third_level_already_shares": []
@@ -70644,7 +70644,7 @@
    }
   },
   "Infinity.lean": {
-   "asked": "855e4d78-7b99-8d40-9966-a35a5dd51d4a",
+   "asked": "11b429a2-8618-8ac5-9eb3-88080f8b44bb",
    "verdict": {
     "zeno_finite_sum": [],
     "uv_partition_closed": [],
@@ -70662,7 +70662,7 @@
    }
   },
   "Installs.lean": {
-   "asked": "492c1727-47d9-83e7-97f8-4d5ae1030828",
+   "asked": "ed3e6aca-8e31-8384-af92-a6958b2dfabf",
    "verdict": {
     "default_install_is_dependency_closed": [],
     "every_install_and_its_path_named_once": [],
@@ -71199,7 +71199,7 @@
    }
   },
   "Models.lean": {
-   "asked": "0dcb83b7-7b78-8771-9729-af6985b32100",
+   "asked": "57a6d5ba-b24a-874f-bc41-3c7ba57f108b",
    "verdict": {
     "a_token_approximates_eight_hexbits": [],
     "context_windows_are_transient_hexbits": [],
@@ -73883,10 +73883,10 @@
    }
   }
  },
- "receipt": "420859b5-4c92-8c84-a995-39518f019af5",
+ "receipt": "1bb43779-802a-8939-be56-8dc87cff3ab1",
  "crossed": {
-  "sorted": "420859b5-4c92-8c84-a995-39518f019af5",
-  "reversed": "420859b5-4c92-8c84-a995-39518f019af5",
+  "sorted": "1bb43779-802a-8939-be56-8dc87cff3ab1",
+  "reversed": "1bb43779-802a-8939-be56-8dc87cff3ab1",
   "agrees": true
  }
 }
