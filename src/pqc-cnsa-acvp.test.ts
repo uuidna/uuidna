@@ -1,0 +1,130 @@
+// pqc-cnsa-acvp — uuidna's CNSA 2.0 members against NIST's own vectors: AES-256-GCM (CAVP, SP 800-38D), SHA-384
+// (ACVP, FIPS 180-4), ML-KEM-1024 (ACVP, FIPS 203) and ML-DSA-87 (ACVP, FIPS 204). The cases are pinned in
+// src/tests/vectors-cnsa-acvp.json by src/scripts/pin-cnsa-acvp.ts, which copies them from byte-identical NIST files
+// after checking each file's SHA-256; pqc-cnsa.test.ts holds the same code to the runtime's OpenSSL.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { hex } from './test-api.js'
+import {
+  aes256GcmEncrypt, aes256GcmDecrypt,
+  kem1024Keygen, kem1024Encapsulate, kem1024Decapsulate, dsa87Keygen, dsa87Sign, dsa87Verify,
+} from './index.js'
+import { sha384 } from './sha512.js'
+
+const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
+type Case = Record<string, string | number | boolean | null | undefined>
+interface Fixture {
+  sources: Record<string, { source: string; sha256: string }>
+  aesGcm256: { encrypt: Case[]; decrypt: Case[] }
+  sha384: { aft: Case[]; mct: { tcId: number; seed: string; checkpoints: string[] } }
+  mlKem1024: { keyGen: Case[]; encapsulation: Case[]; decapsulation: Case[]; encapsulationKeyCheck: Case[]; decapsulationKeyCheck: Case[] }
+  mlDsa87: { keyGen: Case[]; sigGen: Case[]; sigVer: Case[] }
+}
+const V = JSON.parse(readFileSync(join(ROOT, 'src', 'tests', 'vectors-cnsa-acvp.json'), 'utf8')) as Fixture
+const un = (h: unknown): Uint8Array => new Uint8Array(Buffer.from(String(h ?? ''), 'hex'))
+const lo = (h: unknown): string => String(h ?? '').toLowerCase()
+const id = (c: Case): string => `tcId ${c['tcId'] ?? `${c['file']} Count ${c['count']}`}`
+
+test('the pinned vectors name their NIST sources', () => {
+  for (const name of ['gcmtestvectors', 'SHA2-384-1.0', 'ML-KEM-keyGen-FIPS203', 'ML-KEM-encapDecap-FIPS203', 'ML-DSA-keyGen-FIPS204', 'ML-DSA-sigGen-FIPS204', 'ML-DSA-sigVer-FIPS204']) {
+    const s = V.sources[name]
+    assert.ok(s, name)
+    assert.match(s.source, /^https:\/\/(raw\.githubusercontent\.com\/usnistgov\/|csrc\.nist\.gov\/)/, name)
+    assert.match(s.sha256, /^[0-9a-f]{64}$/, name)
+  }
+})
+
+test('AES-256-GCM reproduces every pinned NIST CAVP encryption case', () => {
+  assert.ok(V.aesGcm256.encrypt.length >= 25)
+  for (const c of V.aesGcm256.encrypt) {
+    const out = aes256GcmEncrypt(un(c['key']), un(c['iv']), un(c['pt']), un(c['aad']))
+    assert.equal(hex(out.ct), lo(c['ct']), id(c))
+    assert.equal(hex(out.tag), lo(c['tag']), id(c))
+  }
+})
+
+test('AES-256-GCM opens every pinned NIST CAVP decryption case and refuses every forged one', () => {
+  let forged = 0
+  for (const c of V.aesGcm256.decrypt) {
+    const open = (): Uint8Array => aes256GcmDecrypt(un(c['key']), un(c['iv']), un(c['ct']), un(c['tag']), un(c['aad']))
+    if (c['pt'] === null) { assert.throws(open, /does not authenticate/, id(c)); forged++ }
+    else assert.equal(hex(open()), lo(c['pt']), id(c))
+  }
+  assert.ok(forged > 0, 'the pinned cases include forged tags')
+})
+
+test('SHA-384 gives every pinned ACVP digest and the first Monte Carlo checkpoints', () => {
+  assert.ok(V.sha384.aft.length > 0)
+  for (const c of V.sha384.aft) assert.equal(hex(sha384(un(c['msg']))), lo(c['md']), id(c))
+  // the SHAVS standard Monte Carlo test: MD0 = MD1 = MD2 = seed, MDi = SHA(MDi-3 ‖ MDi-2 ‖ MDi-1), 1000 times a checkpoint
+  let seed = un(V.sha384.mct.seed)
+  for (const expect of V.sha384.mct.checkpoints) {
+    let [a, b, c] = [seed, seed, seed]
+    for (let i = 0; i < 1000; i++) {
+      const m = new Uint8Array(a.length * 3); m.set(a); m.set(b, a.length); m.set(c, 2 * a.length)
+      ;[a, b, c] = [b, c, sha384(m)]
+    }
+    seed = c
+    assert.equal(hex(seed), lo(expect))
+  }
+})
+
+test('ML-KEM-1024 keyGen from d ‖ z gives every pinned ACVP key pair', () => {
+  for (const c of V.mlKem1024.keyGen) {
+    const seed = new Uint8Array([...un(c['d']), ...un(c['z'])])
+    const kp = kem1024Keygen(seed)
+    assert.equal(hex(kp.publicKey), lo(c['ek']), id(c))
+    assert.equal(hex(kp.secretKey), lo(c['dk']), id(c))
+  }
+})
+
+test('ML-KEM-1024 encapsulation with the pinned m gives every ACVP ciphertext and key, and decapsulation recovers each key', () => {
+  for (const c of V.mlKem1024.encapsulation) {
+    const out = kem1024Encapsulate(un(c['ek']), un(c['m']))
+    assert.equal(hex(out.cipherText), lo(c['c']), id(c))
+    assert.equal(hex(out.sharedSecret), lo(c['k']), id(c))
+  }
+  for (const c of V.mlKem1024.decapsulation) assert.equal(hex(kem1024Decapsulate(un(c['c']), un(c['dk']))), lo(c['k']), id(c))
+})
+
+test('ML-KEM-1024 refuses every encapsulation and decapsulation key ACVP marks invalid, and takes every valid one', () => {
+  for (const c of V.mlKem1024.encapsulationKeyCheck) {
+    const run = (): unknown => kem1024Encapsulate(un(c['ek']), new Uint8Array(32))
+    if (c['testPassed']) assert.doesNotThrow(run, id(c)); else assert.throws(run, id(c))
+  }
+  for (const c of V.mlKem1024.decapsulationKeyCheck) {
+    const run = (): unknown => kem1024Decapsulate(new Uint8Array(1568), un(c['dk']))
+    if (c['testPassed']) assert.doesNotThrow(run, id(c)); else assert.throws(run, id(c))
+  }
+})
+
+test('ML-DSA-87 keyGen from the seed gives every pinned ACVP key pair', () => {
+  for (const c of V.mlDsa87.keyGen) {
+    const kp = dsa87Keygen(un(c['seed']))
+    assert.equal(hex(kp.publicKey), lo(c['pk']), id(c))
+    assert.equal(hex(kp.secretKey), lo(c['sk']), id(c))
+  }
+})
+
+test('ML-DSA-87 signs every pinned ACVP case byte for byte, deterministic and hedged, through the pure external interface', () => {
+  for (const c of V.mlDsa87.sigGen) {
+    const sig = dsa87Sign(un(c['message']), un(c['sk']), {
+      context: un(c['context']),
+      extraEntropy: c['deterministic'] ? false : un(c['rnd']),
+    })
+    assert.equal(hex(sig), lo(c['signature']), id(c))
+  }
+})
+
+test('ML-DSA-87 accepts every signature ACVP marks valid and refuses every one it marks invalid', () => {
+  let refused = 0
+  for (const c of V.mlDsa87.sigVer) {
+    const ok = dsa87Verify(un(c['signature']), un(c['message']), un(c['pk']), { context: un(c['context']) })
+    assert.equal(ok, c['testPassed'], `${id(c)}: ${String(c['reason'])}`)
+    if (!ok) refused++
+  }
+  assert.ok(refused > 0 && refused < V.mlDsa87.sigVer.length, 'the pinned cases hold both verdicts')
+})

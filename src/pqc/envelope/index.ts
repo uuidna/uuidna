@@ -118,7 +118,7 @@ export function sealHybrid(input: HybridSealInput): HybridEnvelope {
 /** sealHybridAuto(input) → v4 envelope; runs ML-KEM-768 encaps + X25519 ephemeral ECDH. */
 export function sealHybridAuto(input: HybridSealAutoInput): HybridEnvelope {
   const suite = suiteById(HYBRID_SUITE_ID)
-  if (!suite?.asymmetric?.kem.present || !suite.asymmetric.classicalKem.present)
+  if (!suite?.asymmetric?.kem.present || !suite.asymmetric.classicalKem?.present)
     throw new Error('pqc: hybrid seal requires ML-KEM-768 and X25519 instruments')
   const ctx: HybridContext = {
     ...input.context,
