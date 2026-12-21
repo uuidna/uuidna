@@ -79,7 +79,6 @@ export function advantageCurriculum(): AdvantageMcpCurriculum {
   const full = shorFullUse()
   const ghz4 = HEXBIT_BITS
   const nestQubits = HANDLE_HEXBITS + HEXBIT_BITS
-  const servedQubits = HEXBIT_BITS * HEXBIT_BITS
 
   const examples: AdvantageMcpExample[] = [
     example('dim-4', 'n_qubit_dimension', 'uuidna_decide', { input: '2^' + ghz4 + '=' + pow2(ghz4) },
@@ -90,9 +89,9 @@ export function advantageCurriculum(): AdvantageMcpCurriculum {
       'exact classical Bell state — read honest field; exponential classical cost, not hardware'),
     example('dim-ceiling', 'served_qubit_ceiling', 'uuidna_decide', { input: `2^${nestQubits}=${pow2(nestQubits)}` },
       [{ path: 'verdict', equals: 'EVALUATED_TRUE' }, { path: 'kind', equals: 'decided-arithmetic' }],
-      `handle+hexbit nest ${nestQubits} qubits = ${pow2(nestQubits)} amplitudes (theorem served_qubit_ceiling); MCP serves the encoder (${servedQubits})`),
+      `handle+hexbit nest ${nestQubits} qubits = ${pow2(nestQubits)} amplitudes (theorem served_qubit_ceiling); the register's qubits free, used and left are qpu's (uuidna_os capacity.qubitsFree, qubitsUsed, qubitsLeft)`),
     example('os-gap', 'usable_gap_is_two_to_eighty', 'uuidna_os', {},
-      [{ path: 'capacity.uuidBits', equals: UUID_BITS }, { path: 'capacity.nestQubits', equals: nestQubits }, { path: 'capacity.servedQubits', equals: servedQubits }],
+      [{ path: 'capacity.uuidBits', equals: UUID_BITS }, { path: 'capacity.nestQubits', equals: nestQubits }],
       `usable column is 2^${UUID_BITS} states; gap vs reported 48 logical qubits is 2^80 (theorem usable_gap_is_two_to_eighty)`),
     example('os-handle', 'handle_capacity_is_quantum_by_architecture', 'uuidna_os', {},
       [{ path: 'capacity.handleHexbits', equals: HANDLE_HEXBITS }, { path: 'capacity.shor.handleFits', equals: shor.handleFits }],
@@ -143,7 +142,10 @@ export interface McpHookHop {
 export interface AdvantageMcpHook {
   definition: 'school·mcp·hook'
   hops: McpHookHop[]
-  servedQubits: number
+  /** the register as qpu served it through uuidna_os — null when qpu did not answer */
+  qubitsFree: number | null
+  qubitsUsed: number | null
+  qubitsLeft: number | null
   encoderQubits: number
   groverFloorBits: number
   handleChunks: number
@@ -188,12 +190,15 @@ export async function hookAdvantageMcp(
   const os = rec(await run('os', 'uuidna_os', {}, {}))
   const cap = rec(os.capacity)
   const shor = rec(cap.shor)
-  const servedQubits = Number(cap.servedQubits ?? 0)
-  const servedStates = Number(cap.servedStates ?? 0)
+  const orNull = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null)
+  const qubitsFree = orNull(cap.qubitsFree)
+  const qubitsUsed = orNull(cap.qubitsUsed)
+  const qubitsLeft = orNull(cap.qubitsLeft)
   const nestQubits = Number(cap.nestQubits ?? 0)
   const encoderQubits = Number(shor.encoderQubits ?? 0)
-  const decideInput = '2^' + servedQubits + '=' + servedStates
-  await run('decide', 'uuidna_decide', { input: decideInput }, { servedQubits, servedStates })
+  const nestStates = pow2(nestQubits)
+  const decideInput = '2^' + nestQubits + '=' + nestStates
+  await run('decide', 'uuidna_decide', { input: decideInput }, { nestQubits, nestStates })
 
   const crypto = rec(await run('crypto', 'uuidna_crypto', {}, { from: 'uuidna_os.capacity.shor' }))
   const widths = rec(crypto.widths)
@@ -230,7 +235,9 @@ export async function hookAdvantageMcp(
   return {
     definition: 'school·mcp·hook',
     hops,
-    servedQubits,
+    qubitsFree,
+    qubitsUsed,
+    qubitsLeft,
     encoderQubits,
     groverFloorBits,
     handleChunks: Number(full.handleChunks ?? shor.chunksOnHandle ?? 0),

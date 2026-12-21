@@ -92,8 +92,8 @@ test('the routing cost is stated where a test can reach it: nothing shared, noth
   assert.equal(c.sharedState, 0)
 })
 
-test('stream fleet is CPU workers plus one specified GPU worker only when jobs pay postage', () => {
-  const { stream, gpu } = (callTool('uuidna_os', {}) as ServedOS).capacity
+test('stream fleet is CPU workers plus one specified GPU worker only when jobs pay postage', async () => {
+  const { stream, gpu } = (await uuidnaOS()).capacity
   assert.equal(stream.postage, gpu.breakEvenAddresses)
   assert.equal(stream.idle.cpuWorkers, HANDLE_HEXBITS)
   assert.equal(stream.idle.gpuWorkers, 0)
@@ -117,7 +117,7 @@ test('balanceStream opens concurrent capacity versus serial, and GPU stays off b
 })
 
 test('CONTROL — at postage the GPU residue class is named and the nine-worker tail is not hidden', () => {
-  const postage = (callTool('uuidna_os', {}) as ServedOS).capacity.stream.postage
+  const postage = (await uuidnaOS()).capacity.stream.postage
   const hs = handles(postage)
   const b = balanceStream(hs)
   assert.equal(b.gpuWorkers, 1)

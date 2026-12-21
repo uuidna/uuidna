@@ -27,7 +27,7 @@ export { INSTALL_ROUTES, routeOf }
  *  playable by the standard hexbit app (quantum/apps/hexbit-player). */
 import {
   compileToHexbits, hexbitDoorOf,
-  HANDLE_HEXBITS, HANDLE_SPAN, HEXBIT_BITS, HEXBIT_STATES,
+  HANDLE_HEXBITS, HANDLE_SPAN, HEXBIT_BITS,
   COIN_HEXBITS, UUID_HEXBITS, UUID_BITS, COINS,
   fuseWidth, capacityAt, shorCapacityFit, type ShorCapacityFit,
 } from '../../hexbit/index.js'
@@ -223,22 +223,82 @@ export function portDelta(upstream: InstallsMirror): PortDelta {
 // install — loading, not running. bootOS() verifies the whole image and returns the ground a surface stands on;
 // it THROWS on a drifted world, so the MCP refuses to serve, the tests refuse to run, and the fault arrives
 // named with the receipt. Verified once per process (~4 ms first boot), O(1) after — the floor costs nothing.
-/** Four hexbit widths plus nest and encoder a booted uuidnaOS stands on.
- *  servedQubits is HEXBIT_BITS × HEXBIT_BITS (Hilbert 4×4). nestQubits is HANDLE_HEXBITS + HEXBIT_BITS.
- *  Crypto occupancy is sha256IsFourSixtyfours — four 64s, not four hexbits. Numbers only. */
-export interface OsQuantumCapacity {
+// ── THE REGISTER IS qpu's — uuidna reads it, never computes it ─────────────────────────────────────────────────
+// The register's qubits (ISO/IEC 4879:2024 3.3.3 is the unit; ISO/IEC 9834-8:2014 15.1 the UUID they live in) are
+// counted, spent and conserved by qpu, and nowhere else: the owner, "prepare qpu to do all so no duplicate logic or
+// rules about quantum". uuidna used to fold its own register here (HEXBIT_BITS × HEXBIT_BITS, served as
+// registerQubits and servedQubits) — a second answer to qpu's question, and one that never said what was used or
+// what was left. Now the OS asks qpu's door, metrics → quantumCapacity, and carries what it answers: free, used,
+// left, full, and qpu's own gate with its holds. A door that does not answer leaves every figure null
+// (unconfirmed) with the reason, never a local stand-in.
+
+/** Where the register is asked: qpu's hosted MCP door and the tool and field that serve it. */
+export const QPU_DOOR = 'https://qpu.uuidna.com/api/mcp'
+export const QPU_CAPACITY_TOOL = 'metrics'
+export const QPU_CAPACITY_FIELD = 'quantumCapacity'
+
+/** qpu's conservation gate over its register, word for word as qpu serves it. */
+export interface QpuCapacityGate { theorem: string; holds: boolean | null; evidence: string }
+
+/** qpu's register as qpu answered it; every figure null when qpu did not answer. */
+export interface QpuRegister {
+  qubitsFree: number | null
+  qubitsUsed: number | null
+  qubitsLeft: number | null
+  qubitsFull: boolean | null
+  qubitsGate: QpuCapacityGate | null
+  qubitsFrom: { door: string; tool: string; field: string; confirmed: boolean; why?: string }
+}
+
+const numOrNull = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null)
+const recOf = (x: unknown): Record<string, unknown> | null =>
+  x !== null && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null
+
+/** qpuRegisterOf(metrics, why?) → the register out of qpu's metrics answer, PURE. `free` is read at
+ *  quantumCapacity.register.free (the hosted door) or quantumCapacity.free (the flat form a qpu build also serves).
+ *  Confirmed only when qpu named all three of free, used and left; anything missing stays null and is named. */
+export function qpuRegisterOf(metrics: unknown, why?: string): QpuRegister {
+  const qc = recOf(recOf(metrics)?.[QPU_CAPACITY_FIELD])
+  const from = { door: QPU_DOOR, tool: QPU_CAPACITY_TOOL, field: QPU_CAPACITY_FIELD }
+  if (!qc) {
+    return { qubitsFree: null, qubitsUsed: null, qubitsLeft: null, qubitsFull: null, qubitsGate: null,
+      qubitsFrom: { ...from, confirmed: false, why: why ?? `qpu's ${QPU_CAPACITY_TOOL} answered without ${QPU_CAPACITY_FIELD}` } }
+  }
+  const free = numOrNull(recOf(qc.register)?.free) ?? numOrNull(qc.free)
+  const used = numOrNull(qc.used)
+  const left = numOrNull(qc.left)
+  const g = recOf(qc.gate)
+  const gate: QpuCapacityGate | null = g && typeof g.theorem === 'string'
+    ? { theorem: g.theorem, holds: typeof g.holds === 'boolean' ? g.holds : null, evidence: typeof g.evidence === 'string' ? g.evidence : '' }
+    : null
+  const missing = [free === null ? 'free' : '', used === null ? 'used' : '', left === null ? 'left' : ''].filter(Boolean)
+  return {
+    qubitsFree: free, qubitsUsed: used, qubitsLeft: left,
+    qubitsFull: typeof qc.full === 'boolean' ? qc.full : null,
+    qubitsGate: gate,
+    qubitsFrom: missing.length
+      ? { ...from, confirmed: false, why: `qpu's ${QPU_CAPACITY_FIELD} did not name ${missing.join(', ')}` }
+      : { ...from, confirmed: true },
+  }
+}
+
+/** The register before qpu is asked: every figure null. servedOS() is the pure boot and reaches no network;
+ *  the uuidna_os door asks qpu and serves its answer in place of this. */
+export const QPU_REGISTER_UNASKED: QpuRegister = qpuRegisterOf(null,
+  'not asked: the pure boot (servedOS, osQuantumCapacity) reaches no network; the uuidna_os door reads the register from qpu')
+
+/** The hexbit widths a booted uuidnaOS stands on, and the register as qpu serves it.
+ *  nestQubits is HANDLE_HEXBITS + HEXBIT_BITS. The register's qubits — free, used, left — are qpu's answer
+ *  (QpuRegister), never a fold of the widths here. Crypto occupancy is sha256IsFourSixtyfours. Numbers only. */
+export interface OsQuantumCapacity extends QpuRegister {
   messageHexbits: number
   handleHexbits: number
   coinHexbits: number
   uuidHexbits: number
   nestQubits: number
-  servedQubits: number
-  registerQubits: number
   uuidBits: number
   fuseBits: number
   handleSpan: number
-  registerStates: number
-  servedStates: number
   shor: ShorCapacityFit
   gpu: GpuCapacity
   stream: {
@@ -253,21 +313,16 @@ export interface OsQuantumCapacity {
 function latticeCapacity(): OsQuantumCapacity {
   const gpu = gpuCapacity()
   const postage = gpu.breakEvenAddresses
-  const hilbertQubits = HEXBIT_BITS * HEXBIT_BITS
-  const hilbertStates = HEXBIT_STATES ** HEXBIT_BITS
   return {
     messageHexbits: HEXBIT_BITS,
     handleHexbits: HANDLE_HEXBITS,
     coinHexbits: COIN_HEXBITS,
     uuidHexbits: UUID_HEXBITS,
     nestQubits: HANDLE_HEXBITS + HEXBIT_BITS,
-    servedQubits: hilbertQubits,
-    registerQubits: hilbertQubits,
+    ...QPU_REGISTER_UNASKED,
     uuidBits: UUID_BITS,
     fuseBits: capacityAt(fuseWidth(HANDLE_HEXBITS, COINS)),
     handleSpan: HANDLE_SPAN,
-    registerStates: hilbertStates,
-    servedStates: hilbertStates,
     shor: shorCapacityFit(),
     gpu,
     stream: {
@@ -289,7 +344,8 @@ export interface BootedOS {
 }
 let BOOTED: BootedOS | null = null
 
-/** After the image verifies, the four widths and the library register are the capacity this world stands on. */
+/** After the image verifies, the hexbit widths this world stands on. Pure: the register's figures are null here
+ *  (QPU_REGISTER_UNASKED); the uuidna_os door asks qpu for them. */
 export function osQuantumCapacity(): OsQuantumCapacity {
   return bootOS().capacity
 }
@@ -305,13 +361,15 @@ export interface ServedOS {
   firmware: FirmwareUpgrade
 }
 
-export function servedOS(): ServedOS {
+/** servedOS(register?) → the uuidnaOS payload, PURE. With no register (the boot, the commit court, the harness) the
+ *  register's figures are null and say they were not asked; the uuidna_os door passes the register qpu answered. */
+export function servedOS(register: QpuRegister = QPU_REGISTER_UNASKED): ServedOS {
   const os = bootOS()
   return {
     layer: osLayer(),
     floor: os.floor,
     receipt: os.receipt,
-    capacity: os.capacity,
+    capacity: { ...os.capacity, ...register },
     firmware: upgradeFirmware(),
     boot: os.boot,
     portCount: os.port.count,
