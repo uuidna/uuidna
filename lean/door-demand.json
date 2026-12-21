@@ -1,27 +1,27 @@
 {
  "why": "The doors sessions asked for, ranked by how often they asked. Every refused ad-hoc command in this repository may proceed only by stating the gap it fills, and the hook appends that sentence to dist/evidence/mcp-gaps.jsonl, so this tree has been recording the list of doors it lacks in its own words. This reads that log. Each row is cross-formulated — what sessions ASK against what the catalogue SERVES, two surfaces that must agree — and each is DEMAND rather than absence, because a repeated ask can mean the asker missed a door that exists. Written by src/scripts/audit-door-demand.ts on every run, EMPTY INCLUDED: an absent file and an empty log are different facts.",
- "requests": 159,
- "distinct": 123,
+ "requests": 300,
+ "distinct": 221,
  "served": 257,
  "families": [
   {
    "verb": "commit",
-   "asks": 36
-  },
-  {
-   "verb": "ledger",
-   "asks": 4
-  },
-  {
-   "verb": "test",
-   "asks": 4
-  },
-  {
-   "verb": "theorem",
-   "asks": 4
+   "asks": 44
   },
   {
    "verb": "wing",
+   "asks": 15
+  },
+  {
+   "verb": "test",
+   "asks": 10
+  },
+  {
+   "verb": "ledger",
+   "asks": 9
+  },
+  {
+   "verb": "theorem",
    "asks": 4
   },
   {
@@ -30,6 +30,18 @@
   },
   {
    "verb": "index",
+   "asks": 2
+  },
+  {
+   "verb": "land",
+   "asks": 2
+  },
+  {
+   "verb": "receipt",
+   "asks": 2
+  },
+  {
+   "verb": "diff",
    "asks": 1
   },
   {
@@ -37,15 +49,27 @@
    "asks": 1
   },
   {
+   "verb": "log",
+   "asks": 1
+  },
+  {
+   "verb": "reach",
+   "asks": 1
+  },
+  {
+   "verb": "status",
+   "asks": 1
+  },
+  {
    "verb": "time",
    "asks": 1
   }
  ],
- "unclassified": 102,
+ "unclassified": 204,
  "held": [
   {
    "verb": "commit",
-   "asks": 36,
+   "asks": 44,
    "samples": [
     "no door counts commits by Trial-Receipt trailer over git history for a settlement measurement",
     "no door recomputes the statement census at a past commit or from the raw lean files",
@@ -53,21 +77,30 @@
    ]
   },
   {
-   "verb": "ledger",
-   "asks": 4,
+   "verb": "wing",
+   "asks": 15,
    "samples": [
-    "no door greps the tree for a constant name or the lead ledger for a handle",
-    "no door shows the raw shape of ledger entries for an independent census rule",
-    "no door recounts ledger keys against distinct statements by an independent rule"
+    "no door counts margin theorem declarations across lean wings against the rows of src/theorems/generated.ts",
+    "no door samples raw theorem lines from the wings",
+    "no door recounts ledger keys, distinct statements and wing theorems by an independent rule"
    ]
   },
   {
    "verb": "test",
-   "asks": 4,
+   "asks": 10,
    "samples": [
     "no door shows which tests cover the changed modules",
     "no door shows why the census example moves between generation and test",
     "no door runs one node:test file of a qpu UUID program whose folder is named lean"
+   ]
+  },
+  {
+   "verb": "ledger",
+   "asks": 9,
+   "samples": [
+    "no door greps the tree for a constant name or the lead ledger for a handle",
+    "no door shows the raw shape of ledger entries for an independent census rule",
+    "no door recounts ledger keys against distinct statements by an independent rule"
    ]
   },
   {
@@ -80,15 +113,6 @@
    ]
   },
   {
-   "verb": "wing",
-   "asks": 4,
-   "samples": [
-    "no door counts margin theorem declarations across lean wings against the rows of src/theorems/generated.ts",
-    "no door samples raw theorem lines from the wings",
-    "no door recounts ledger keys, distinct statements and wing theorems by an independent rule"
-   ]
-  },
-  {
    "verb": "doc",
    "asks": 2,
    "samples": [
@@ -98,9 +122,33 @@
   },
   {
    "verb": "index",
+   "asks": 2,
+   "samples": [
+    "no door runs the sibling qpu repository's index build that writes its archive record",
+    "locate the lake index script"
+   ]
+  },
+  {
+   "verb": "land",
+   "asks": 2,
+   "samples": [
+    "no door reads test sources and git ancestry to triage a failed land",
+    "no door reads git history to triage a failed land"
+   ]
+  },
+  {
+   "verb": "receipt",
+   "asks": 2,
+   "samples": [
+    "no door describes the VitePress site configuration (theme, data loaders, sidebar) needed to add the receipts frontend",
+    "no door shows the matcher of qpu's receipted-booleans gate"
+   ]
+  },
+  {
+   "verb": "diff",
    "asks": 1,
    "samples": [
-    "no door runs the sibling qpu repository's index build that writes its archive record"
+    "review my qpu diff"
    ]
   },
   {
@@ -111,6 +159,27 @@
    ]
   },
   {
+   "verb": "log",
+   "asks": 1,
+   "samples": [
+    "no door reads a train log"
+   ]
+  },
+  {
+   "verb": "reach",
+   "asks": 1,
+   "samples": [
+    "no door checks network reachability"
+   ]
+  },
+  {
+   "verb": "status",
+   "asks": 1,
+   "samples": [
+    "no door shows a source function's body or a file's git status for this cleanup"
+   ]
+  },
+  {
    "verb": "time",
    "asks": 1,
    "samples": [
@@ -118,18 +187,28 @@
    ]
   }
  ],
- "open": 1,
+ "open": 3,
  "leads": [
   {
-   "lead": "36 recorded ask(s) for a door that commits, against 257 doors served — sessions stated this gap 36 times in their own words and the catalogue answers it with nothing named for the verb. Sample: \"no door counts commits by Trial-Receipt trailer over git history for a settlement measurement\".",
+   "lead": "44 recorded ask(s) for a door that commits, against 257 doors served — sessions stated this gap 44 times in their own words and the catalogue answers it with nothing named for the verb. Sample: \"no door counts commits by Trial-Receipt trailer over git history for a settlement measurement\".",
+   "status": "open",
+   "owes": "either the door, named by the verb the asks use so the contract is written by demand rather than by taste, or the door these asks failed to find — a repeated ask can mean the asker missed what is already served, and only reading the sentences decides which"
+  },
+  {
+   "lead": "15 recorded ask(s) for a door that wings, against 257 doors served — sessions stated this gap 15 times in their own words and the catalogue answers it with nothing named for the verb. Sample: \"no door counts margin theorem declarations across lean wings against the rows of src/theorems/generated.ts\".",
+   "status": "open",
+   "owes": "either the door, named by the verb the asks use so the contract is written by demand rather than by taste, or the door these asks failed to find — a repeated ask can mean the asker missed what is already served, and only reading the sentences decides which"
+  },
+  {
+   "lead": "10 recorded ask(s) for a door that tests, against 257 doors served — sessions stated this gap 10 times in their own words and the catalogue answers it with nothing named for the verb. Sample: \"no door shows which tests cover the changed modules\".",
    "status": "open",
    "owes": "either the door, named by the verb the asks use so the contract is written by demand rather than by taste, or the door these asks failed to find — a repeated ask can mean the asker missed what is already served, and only reading the sentences decides which"
   }
  ],
- "receipt": "2ff8aa85-ee77-8f76-a925-9682d1c6f0f6",
+ "receipt": "e7c8844e-52bb-8154-ac87-8825a909645e",
  "crossed": {
-  "sorted": "2ff8aa85-ee77-8f76-a925-9682d1c6f0f6",
-  "reversed": "2ff8aa85-ee77-8f76-a925-9682d1c6f0f6",
+  "sorted": "e7c8844e-52bb-8154-ac87-8825a909645e",
+  "reversed": "e7c8844e-52bb-8154-ac87-8825a909645e",
   "agrees": true
  }
 }

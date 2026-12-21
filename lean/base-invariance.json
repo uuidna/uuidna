@@ -1,17 +1,17 @@
 {
  "kind": "base-invariance-census",
- "asked": 3950,
- "invariant": 809,
- "notational": 1242,
+ "asked": 3949,
+ "invariant": 808,
+ "notational": 1241,
  "declared": 9,
- "suspect": 1880,
+ "suspect": 1881,
  "unread": 10,
  "honest": "notational means the statement is TRUE and depends on base-ten writing; it must declare that, never be deleted. A one-digit artefact cannot convict, so those are suspect and a reader decides.",
  "wings": [
   {
    "wing": "FamiliesC.lean",
-   "notational": 113,
-   "suspect": 6,
+   "notational": 112,
+   "suspect": 7,
    "invariant": 2
   },
   {
@@ -78,7 +78,7 @@
    "wing": "FamiliesD.lean",
    "notational": 39,
    "suspect": 3,
-   "invariant": 3
+   "invariant": 2
   },
   {
    "wing": "FamiliesH.lean",
@@ -1310,7 +1310,6 @@
   "fam_climatology",
   "fam_climbing",
   "fam_cloud",
-  "fam_cloudflare",
   "fam_clustering",
   "fam_coaching",
   "fam_coagulation",
@@ -2303,10 +2302,10 @@
   "vertical_exaggeration",
   "wgs84_polar_shorter"
  ],
- "receipt": "37a13117-d6e5-8424-b733-505c7f866b72",
+ "receipt": "2cea497f-f9d7-846c-86d6-2b6625cd74d9",
  "crossed": {
-  "sorted": "37a13117-d6e5-8424-b733-505c7f866b72",
-  "reversed": "37a13117-d6e5-8424-b733-505c7f866b72",
+  "sorted": "2cea497f-f9d7-846c-86d6-2b6625cd74d9",
+  "reversed": "2cea497f-f9d7-846c-86d6-2b6625cd74d9",
   "agrees": true
  }
 }

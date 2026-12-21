@@ -26,7 +26,7 @@ import { sealToolWire } from './mcp-wire.js'
 import { DOOR, DOOR_NAME, DOOR_SCHEMA, DOOR_DESCRIPTION, LIST, LIST_SCHEMA, LIST_DESCRIPTION, LIST_DETAIL, CONNECT, doorDetail, doorRun, listTools, listedOf, openDoor, unknownLookup, isDoorTool, type DoorRow } from './mcp-door.js' // the same door as stdio, opening what THIS surface serves
 import { renderNames } from './mcp-names.js'
 import { conformance } from './conformance.js'
-import { MCP_CATALOG, callTool, argsGateOf, mcpBenchmark, apiHandleOf, recordPayment, messagingSession, resolveToolName, wireRowOf, indexRowOf, STANDARD_NAMES } from './mcp.js'   // THE ONE CATALOGUE — the edge subtracts from it— gap 39's second party; the ONE handle fold, so both surfaces seal the same way
+import { MCP_CATALOG, callTool, argsGateOf, mcpBenchmark, apiHandleOf, recordPayment, messagingSession, resolveToolName, wireRowOf, indexRowOf, STANDARD_NAMES, MCP_PROTOCOL_LATEST } from './mcp.js'   // THE ONE CATALOGUE — the edge subtracts from it— gap 39's second party; the ONE handle fold, so both surfaces seal the same way
 import { merkleRoot, merkleProof, verifyProof } from './merkle.js'
 import { billUuidna } from './captain/billing/index.js'
 import { coinSupply } from './coin-supply.js'
@@ -50,7 +50,7 @@ import { deepResearch } from './research.js'
 import { skillSurface, skillIndex } from './skills.js'
 import { RowsNeeded, bakedDoor } from './theorems/index.js'
 
-const PROTOCOL_VERSION = '2025-06-18'          // the MCP protocol revision this endpoint speaks
+const PROTOCOL_VERSION = MCP_PROTOCOL_LATEST   // the MCP protocol revision this endpoint speaks: the latest of the one list (mcp.ts)
 // HOW MANY TIMES ONE CALL MAY FETCH THE ROWS ITS DOOR ASKS FOR. Each round fetches at least one piece the call did not
 // hold, so a door that names finitely many keys converges; the bound only stops a door that never does. The occupancy
 // census — the longest fixed key list a door reads — names its keys across a handful of wings, well inside it.

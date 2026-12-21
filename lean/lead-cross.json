@@ -1,17 +1,18 @@
 {
  "kind": "lead-cross",
- "openLeads": 282,
+ "openLeads": 303,
  "clusters": [
   {
    "on": "commits",
-   "count": 8,
-   "coherence": 0.7476656280227709,
+   "count": 9,
+   "coherence": 0.7674745008078343,
    "leads": [
     "the tree escaped the MCP door 18 times for the same missing capability: no door commits a pathspec",
     "the tree escaped the MCP door 17 times for the same missing capability: no door commits a pathspec to git",
     "the tree escaped the MCP door 3 times for the same missing capability: no door commits a change in the qpu repository",
     "the tree escaped the MCP door 2 times for the same missing capability: no door commits",
     "the tree escaped the MCP door 2 times for the same missing capability: no door commits a pathspec in another repository",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door commits by pathspec",
     "the tree escaped the MCP door 2 times for the same missing capability: no door commits the tree",
     "the tree escaped the MCP door 2 times for the same missing capability: no door commits the tree; a signed commit by pathspec is a git act, not a ledger computation",
     "the tree escaped the MCP door 2 times for the same missing capability: no door stages or commits the tree"
@@ -19,14 +20,12 @@
   },
   {
    "on": "local",
-   "count": 6,
-   "coherence": 0.7283760683760683,
+   "count": 4,
+   "coherence": 0.722979797979798,
    "leads": [
-    "the tree escaped the MCP door 10 times for the same missing capability: no door edits a local qpu worktree",
     "the tree escaped the MCP door 5 times for the same missing capability: no door greps a local qpu worktree",
     "the tree escaped the MCP door 3 times for the same missing capability: no door regenerates and judges a local qpu worktree",
     "the tree escaped the MCP door 2 times for the same missing capability: no door commits in a local qpu worktree",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door edits, generates and judges in a local qpu worktree",
     "the tree escaped the MCP door 2 times for the same missing capability: no door judges a staged diff in a local qpu worktree"
    ]
   },
@@ -41,22 +40,25 @@
   },
   {
    "on": "edits",
-   "count": 5,
-   "coherence": 0.6925757575757576,
+   "count": 7,
+   "coherence": 0.6596237096237098,
    "leads": [
+    "the tree escaped the MCP door 10 times for the same missing capability: no door edits a local qpu worktree",
     "the tree escaped the MCP door 6 times for the same missing capability: no door edits qpu sources",
     "the tree escaped the MCP door 4 times for the same missing capability: no door edits the qpu runner",
     "the tree escaped the MCP door 2 times for the same missing capability: no door edits an authored citation",
     "the tree escaped the MCP door 2 times for the same missing capability: no door edits qpu's theorems-index generator",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door edits the harness"
+    "the tree escaped the MCP door 2 times for the same missing capability: no door edits the harness",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door edits, generates and judges in a local qpu worktree"
    ]
   },
   {
    "on": "reports",
-   "count": 15,
-   "coherence": 0.6352818688045963,
+   "count": 16,
+   "coherence": 0.6277215629488359,
    "leads": [
     "the tree escaped the MCP door 5 times for the same missing capability: no door reports the tree holder",
+    "the tree escaped the MCP door 4 times for the same missing capability: no door reports the progress of a running next pipeline",
     "the tree escaped the MCP door 3 times for the same missing capability: no door reports git state",
     "the tree escaped the MCP door 2 times for the same missing capability: no door reports a generated article",
     "the tree escaped the MCP door 2 times for the same missing capability: no door reports a landing",
@@ -74,12 +76,34 @@
    ]
   },
   {
-   "on": "shows",
+   "on": "reads",
+   "count": 15,
+   "coherence": 0.5894915192830918,
+   "leads": [
+    "the tree escaped the MCP door 11 times for the same missing capability: no door reads qpu source",
+    "the tree escaped the MCP door 9 times for the same missing capability: no door reads a broken source",
+    "the tree escaped the MCP door 7 times for the same missing capability: no door reads a generated page",
+    "the tree escaped the MCP door 6 times for the same missing capability: no door reads the separate qpu checkout source for development",
+    "the tree escaped the MCP door 4 times for the same missing capability: no door reads source",
+    "the tree escaped the MCP door 4 times for the same missing capability: the court investigator's source reads for seven refuted rows have no MCP door",
+    "the tree escaped the MCP door 3 times for the same missing capability: no door reads qpu generators",
+    "the tree escaped the MCP door 3 times for the same missing capability: no door reads qpu-strict source lines for type errors",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door reads a local qpu worktree README",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door reads a past commit's ledger files to recount keys against distinct statements",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door reads generated docs",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door reads git history",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door reads qpu licence source",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door reads qpu test sources",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door reads the separate qpu checkout source"
+   ]
+  },
+  {
+   "on": "court",
    "count": 2,
    "coherence": 0.5833333333333334,
    "leads": [
-    "the tree escaped the MCP door 3 times for the same missing capability: no door shows a drained Agent prompt or its breaches",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door shows a qpu diff"
+    "the tree escaped the MCP door 8 times for the same missing capability: court investigation",
+    "the tree escaped the MCP door 2 times for the same missing capability: court must read prepublishSeal gaps"
    ]
   },
   {
@@ -97,35 +121,8 @@
    ]
   },
   {
-   "on": "source",
-   "count": 4,
-   "coherence": 0.58125,
-   "leads": [
-    "the tree escaped the MCP door 6 times for the same missing capability: no door edits source",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door edits the separate qpu checkout source",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door lists where the handle and hexagram constants are defined in source",
-    "the tree escaped the MCP door 2 times for the same missing capability: wing source read door"
-   ]
-  },
-  {
-   "on": "reads",
-   "count": 9,
-   "coherence": 0.575345021526652,
-   "leads": [
-    "the tree escaped the MCP door 9 times for the same missing capability: no door reads a broken source",
-    "the tree escaped the MCP door 7 times for the same missing capability: no door reads a generated page",
-    "the tree escaped the MCP door 6 times for the same missing capability: no door reads the separate qpu checkout source for development",
-    "the tree escaped the MCP door 4 times for the same missing capability: no door reads source",
-    "the tree escaped the MCP door 3 times for the same missing capability: no door reads qpu-strict source lines for type errors",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door reads a local qpu worktree README",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door reads a past commit's ledger files to recount keys against distinct statements",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door reads generated docs",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door reads the separate qpu checkout source"
-   ]
-  },
-  {
    "on": "theorem",
-   "count": 52,
+   "count": 51,
    "coherence": 0.5457248559521287,
    "leads": [
     "src/scripts/deploy-verify.ts refuses 58 time(s) with no sealed theorem named in it",
@@ -172,7 +169,6 @@
     "the tree escaped the MCP door 3 times for the same missing capability: no door counts theorem keys against distinct statements across past commits",
     "the tree escaped the MCP door 3 times for the same missing capability: no door finds qpu theorem citations",
     "the tree escaped the MCP door 2 times for the same missing capability: court investigation: recompute theorem census",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door counts margin theorem declarations across lean wings against the rows of src/theorems/generated.ts",
     "the tree escaped the MCP door 2 times for the same missing capability: no door reports a theorem by key",
     "the tree escaped the MCP door 2 times for the same missing capability: no door reports qpu's intra-file theorem dependency graph",
     "the tree escaped the MCP door 2 times for the same missing capability: no door runs the kernel on a candidate theorem",
@@ -180,6 +176,28 @@
     "the tree escaped the MCP door 2 times for the same missing capability: no door serves a theorem by key",
     "the tree escaped the MCP door 2 times for the same missing capability: no door traces a sealed theorem through the derived layer",
     "the tree escaped the MCP door 2 times for the same missing capability: no MCP door greps theorem keys by word from the local generated ledger"
+   ]
+  },
+  {
+   "on": "runs",
+   "count": 6,
+   "coherence": 0.5397405372405372,
+   "leads": [
+    "the tree escaped the MCP door 2 times for the same missing capability: no door runs kernelVerdicts/kernelHolds/leanFormatFault over the Crt wing",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door runs qpu's commit-msg hook in qpu-strict",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door runs securityAudit locally",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door runs the separate qpu checkout's own pre-commit hook",
+    "the tree escaped the MCP door 2 times for the same missing capability: runs the qpu machine next waves",
+    "the tree escaped the MCP door 2 times for the same missing capability: runs the qpu program audit over the tree"
+   ]
+  },
+  {
+   "on": "folded",
+   "count": 2,
+   "coherence": 0.5384615384615384,
+   "leads": [
+    "the tree escaped the MCP door 6 times for the same missing capability: no door measures folded before staging",
+    "the tree escaped the MCP door 2 times for the same missing capability: list importers of folded modules"
    ]
   },
   {
@@ -193,18 +211,6 @@
    ]
   },
   {
-   "on": "runs",
-   "count": 5,
-   "coherence": 0.530764652014652,
-   "leads": [
-    "the tree escaped the MCP door 2 times for the same missing capability: no door runs kernelVerdicts/kernelHolds/leanFormatFault over the Crt wing",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door runs qpu's commit-msg hook in qpu-strict",
-    "the tree escaped the MCP door 2 times for the same missing capability: no door runs the separate qpu checkout's own pre-commit hook",
-    "the tree escaped the MCP door 2 times for the same missing capability: runs the qpu machine next waves",
-    "the tree escaped the MCP door 2 times for the same missing capability: runs the qpu program audit over the tree"
-   ]
-  },
-  {
    "on": "census",
    "count": 3,
    "coherence": 0.5197649572649573,
@@ -212,6 +218,16 @@
     "the tree escaped the MCP door 5 times for the same missing capability: investigator census",
     "the tree escaped the MCP door 3 times for the same missing capability: no door serves the cross-skill identity census",
     "the tree escaped the MCP door 2 times for the same missing capability: no door crosses the MCP self-sufficiency audits into one census"
+   ]
+  },
+  {
+   "on": "shows",
+   "count": 3,
+   "coherence": 0.5197649572649573,
+   "leads": [
+    "the tree escaped the MCP door 3 times for the same missing capability: no door shows a drained Agent prompt or its breaches",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door shows a qpu diff",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door shows the rule of qpu's receipted-booleans pre-commit gate"
    ]
   },
   {
@@ -225,26 +241,31 @@
    ]
   },
   {
-   "on": "court",
-   "count": 7,
-   "coherence": 0.5053866841792538,
-   "leads": [
-    "the tree escaped the MCP door 8 times for the same missing capability: court investigation",
-    "the tree escaped the MCP door 7 times for the same missing capability: court-wave investigator: read-only source verification",
-    "the tree escaped the MCP door 6 times for the same missing capability: read-only grep census over src for the court wave (no MCP door greps source text)",
-    "the tree escaped the MCP door 4 times for the same missing capability: read-only source verification for court investigation",
-    "the tree escaped the MCP door 4 times for the same missing capability: the court investigator's source reads for seven refuted rows have no MCP door",
-    "the tree escaped the MCP door 3 times for the same missing capability: court investigator verifying refuted leads against source",
-    "the tree escaped the MCP door 2 times for the same missing capability: court must read prepublishSeal gaps"
-   ]
-  },
-  {
    "on": "compares",
    "count": 2,
    "coherence": 0.5,
    "leads": [
     "the tree escaped the MCP door 3 times for the same missing capability: no door compares publications to the kin graph",
     "the tree escaped the MCP door 3 times for the same missing capability: no door compares the wings' cited DOIs to the deposit's references"
+   ]
+  },
+  {
+   "on": "source",
+   "count": 12,
+   "coherence": 0.4716617712798986,
+   "leads": [
+    "the tree escaped the MCP door 7 times for the same missing capability: court-wave investigator: read-only source verification",
+    "the tree escaped the MCP door 6 times for the same missing capability: no door edits source",
+    "the tree escaped the MCP door 6 times for the same missing capability: read-only grep census over src for the court wave (no MCP door greps source text)",
+    "the tree escaped the MCP door 4 times for the same missing capability: no door edits source files; widening verdict types to admit undecided",
+    "the tree escaped the MCP door 4 times for the same missing capability: read-only source verification for court investigation",
+    "the tree escaped the MCP door 3 times for the same missing capability: court investigator verifying refuted leads against source",
+    "the tree escaped the MCP door 3 times for the same missing capability: no door bisects a rejected source chunk",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door edits the separate qpu checkout source",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door lists source references to a removed module",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door lists where the handle and hexagram constants are defined in source",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door shows the source chunk term-hex sent for a wing",
+    "the tree escaped the MCP door 2 times for the same missing capability: wing source read door"
    ]
   },
   {
@@ -331,17 +352,18 @@
   },
   {
    "on": "with",
-   "count": 3,
-   "coherence": 0.23076923076923075,
+   "count": 4,
+   "coherence": 0.1684149184149184,
    "leads": [
     "uuidna/unreal — pull requests: 1 open (#1 Bump the toolchain group with 3 updates by dependabot[bot])",
     "uuidna/verify — pull requests: 1 open (#9 Bump the toolchain group across 1 directory with 43 updates by dependabot[bot])",
-    "the tree escaped the MCP door 3 times for the same missing capability: a witness recompiles the CRT wing with #print axioms; the kernel has no MCP door"
+    "the tree escaped the MCP door 3 times for the same missing capability: a witness recompiles the CRT wing with #print axioms; the kernel has no MCP door",
+    "the tree escaped the MCP door 3 times for the same missing capability: no door edits source files; replacing literal verdicts with computed or undecided ones"
    ]
   },
   {
    "on": "lean",
-   "count": 49,
+   "count": 54,
    "coherence": 0.08277742723809428,
    "leads": [
     "two_routes_reach_four_hundred_and_thirty_two is alone in its principle \"THE COINS BALANCE\" (CoinsBalance.lean)",
@@ -362,8 +384,10 @@
     "the tree escaped the MCP door 5 times for the same missing capability: no door compiles a candidate Lean verdict in a scratch directory",
     "the tree escaped the MCP door 5 times for the same missing capability: no door diagnoses a draft Lean proof",
     "the tree escaped the MCP door 4 times for the same missing capability: no door compiles a draft Lean module",
+    "the tree escaped the MCP door 4 times for the same missing capability: no door compiles a qpu lean module",
     "the tree escaped the MCP door 4 times for the same missing capability: no door compiles candidate Lean",
     "the tree escaped the MCP door 4 times for the same missing capability: no door compiles candidate Lean source and returns #print axioms for a court proposal",
+    "the tree escaped the MCP door 4 times for the same missing capability: no door reads the qpu lean gate",
     "the tree escaped the MCP door 4 times for the same missing capability: no door runs a scratch Lean file for a court verdict proposal",
     "the tree escaped the MCP door 4 times for the same missing capability: no door runs a scratch Lean file for a proposed involution (court investigator needs kernel + #print axioms before proposing)",
     "the tree escaped the MCP door 3 times for the same missing capability: court-wave investigator needs read-only lead text lookup by handle from lean/leads.json",
@@ -373,6 +397,7 @@
     "the tree escaped the MCP door 3 times for the same missing capability: no door reads a local qpu worktree's Lean",
     "the tree escaped the MCP door 3 times for the same missing capability: no MCP door compiles an arbitrary witness-mutated Lean file in a scratch dir for an independent kernel control",
     "the tree escaped the MCP door 3 times for the same missing capability: no MCP door returns a single lead record by handle from lean/leads.json",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door counts margin theorem declarations across lean wings against the rows of src/theorems/generated.ts",
     "the tree escaped the MCP door 2 times for the same missing capability: no door deposits a lead that run_trial adjudicated into lean/leads.json trial[]",
     "the tree escaped the MCP door 2 times for the same missing capability: no door greps Lean sources",
     "the tree escaped the MCP door 2 times for the same missing capability: no door recompiles an arbitrary lean wing and prints #print axioms for a witness",
@@ -382,7 +407,9 @@
     "the tree escaped the MCP door 2 times for the same missing capability: no door runs arbitrary Lean text against the bare kernel for a court investigator to check its own involution",
     "the tree escaped the MCP door 2 times for the same missing capability: no door serves a single lean/leads.json row by handle for a witness judgment",
     "the tree escaped the MCP door 2 times for the same missing capability: no door serves one lean/leads.json row by handle",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door shows a Lean generator's header prose",
     "the tree escaped the MCP door 2 times for the same missing capability: no door shows how the kernel probe invokes lean",
+    "the tree escaped the MCP door 2 times for the same missing capability: no door writes qpu prose lean",
     "the tree escaped the MCP door 2 times for the same missing capability: no MCP door reads a single lean/leads.json row by handle",
     "the tree escaped the MCP door 2 times for the same missing capability: prototype Lean for the observer and self-model theorems",
     "the tree escaped the MCP door 2 times for the same missing capability: read lead records by handle from lean/leads.json",
@@ -445,18 +472,19 @@
  "alone": [
   "harvest 128 - 70 = 58 from \"quantum advantage\" — refused at the wave conveyor",
   "the tree escaped the MCP door 10 times for the same missing capability: $G",
-  "the tree escaped the MCP door 6 times for the same missing capability: no door measures folded before staging",
   "the tree escaped the MCP door 6 times for the same missing capability: no door searches qpu sources",
   "the tree escaped the MCP door 4 times for the same missing capability: debugs the qpu classify door",
   "the tree escaped the MCP door 4 times for the same missing capability: no door times a finder's cost",
   "the tree escaped the MCP door 4 times for the same missing capability: tree walkers",
   "the tree escaped the MCP door 3 times for the same missing capability: no door hunts a derived constant restated as a numeral",
+  "the tree escaped the MCP door 3 times for the same missing capability: no door resolves merge conflicts",
   "the tree escaped the MCP door 3 times for the same missing capability: read laws",
   "the tree escaped the MCP door 2 times for the same missing capability: checking a door's return shape",
   "the tree escaped the MCP door 2 times for the same missing capability: committing the A432 reconcile",
   "the tree escaped the MCP door 2 times for the same missing capability: no door calls a door",
   "the tree escaped the MCP door 2 times for the same missing capability: no door crosses a family declaration",
   "the tree escaped the MCP door 2 times for the same missing capability: no door explains uuid programs",
+  "the tree escaped the MCP door 2 times for the same missing capability: no door finds conflict markers",
   "the tree escaped the MCP door 2 times for the same missing capability: no door probes zenodo header behaviour",
   "the tree escaped the MCP door 2 times for the same missing capability: no door renders one docs page to HTML to locate a Vue template parse error",
   "the tree escaped the MCP door 2 times for the same missing capability: no door serves the computed clay scope",
@@ -473,10 +501,10 @@
   "tree"
  ],
  "honest": "a cluster is leads sharing a distinctive word, which is evidence they ask for one capability. The NAME of a cluster is whichever shared word ranks first, with ties broken alphabetically, so the grouping is the claim and the name is not. A refutation candidate is NOT a settled refutation: nothing here closes a lead, because a wrongly closed lead is a false answer carrying a receipt.",
- "receipt": "46eb49de-3159-8bc8-b5ff-f1d6a0eb7b88",
+ "receipt": "2d07cf48-b3fd-85ea-879d-610d81b0550e",
  "crossed": {
-  "sorted": "46eb49de-3159-8bc8-b5ff-f1d6a0eb7b88",
-  "reversed": "46eb49de-3159-8bc8-b5ff-f1d6a0eb7b88",
+  "sorted": "2d07cf48-b3fd-85ea-879d-610d81b0550e",
+  "reversed": "2d07cf48-b3fd-85ea-879d-610d81b0550e",
   "agrees": true
  }
 }

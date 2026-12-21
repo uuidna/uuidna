@@ -1,12 +1,12 @@
 {
   "kind": "door-receipt",
-  "digest": "fd8d1a35ffab7f0779b0890313904a61",
+  "digest": "0c53ed0e5b959cfd1f9b342fdaa2bcaa",
   "value": {
     "sites": 1125,
     "files": [
       {
         "file": "src/scripts/one-receipt.ts",
-        "gates": 110,
+        "gates": 111,
         "checks": 1,
         "cites": [
           "two_coins",
@@ -770,6 +770,7 @@
           "k432",
           "minting_is_free_and_forging_is_not",
           "the_os_is_bootable_quantum",
+          "crossfade_overlap",
           "a_spec_compiles_to_hexbits",
           "the_aead_envelope_fits_inside_one_chacha_block",
           "n_qubit_dimension",
@@ -1451,14 +1452,6 @@
       },
       {
         "file": "src/scripts/cloudflare-zone.ts",
-        "gates": 0,
-        "checks": 1,
-        "cites": [],
-        "grounded": false,
-        "security": 0
-      },
-      {
-        "file": "src/scripts/court-hooks.ts",
         "gates": 0,
         "checks": 1,
         "cites": [],

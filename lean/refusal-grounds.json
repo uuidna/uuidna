@@ -1,9 +1,9 @@
 {
  "kind": "refusal-grounds",
  "why": "A refusal is only as good as its ground. A guard step that cites a theorem the ledger seals refuses with the kernel's authority; one that decides by a written rule refuses with its author's. This reads the guard's own source, so a finder added tomorrow is classified the day it lands, and it verifies every citation against the sealed set, because a citation to a theorem that does not exist counts for nothing.",
- "finders": 69,
+ "finders": 71,
  "grounded": 1,
- "writtenRule": 68,
+ "writtenRule": 70,
  "groundedRows": [
   {
    "finder": "legal",
@@ -30,6 +30,8 @@
   "lfs",
   "citations",
   "literal",
+  "verdict",
+  "heat",
   "constant",
   "binary",
   "orphan",
@@ -183,10 +185,10 @@
    ]
   }
  ],
- "receipt": "44945bcd-6d54-8ae9-84ff-147b6f68d3b9",
+ "receipt": "3ddf0f9e-2e67-8bdf-af10-f2b6afa73948",
  "crossed": {
-  "sorted": "44945bcd-6d54-8ae9-84ff-147b6f68d3b9",
-  "reversed": "44945bcd-6d54-8ae9-84ff-147b6f68d3b9",
+  "sorted": "3ddf0f9e-2e67-8bdf-af10-f2b6afa73948",
+  "reversed": "3ddf0f9e-2e67-8bdf-af10-f2b6afa73948",
   "agrees": true
  }
 }

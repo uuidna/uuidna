@@ -59,6 +59,26 @@ test('e2e: initialize returns a protocol version and names the server', async ()
   assert.ok(res.capabilities?.tools !== undefined, 'a server with tools must advertise the capability')
 })
 
+// ── THE VERSION IS NEGOTIATED, NOT ECHOED. The MCP lifecycle: a server that speaks the requested revision answers
+// with that same revision; otherwise it answers with one it does speak, the latest. The stdio door echoed whatever
+// string arrived, so a client asking for a revision that does not exist was told the server speaks it, and went on to
+// use features the server has never had. Each want is written out here by hand, never read from the server's list.
+test('e2e: initialize answers a revision it speaks with that revision, and any other with its latest', async () => {
+  const cases: { asked: string | undefined; want: string }[] = [
+    { asked: '2024-11-05', want: '2024-11-05' },
+    { asked: '2025-03-26', want: '2025-03-26' },
+    { asked: '2025-06-18', want: '2025-06-18' },
+    { asked: '2099-01-01', want: '2025-06-18' },   // a revision that does not exist
+    { asked: 'not-a-date', want: '2025-06-18' },   // not a revision at all
+    { asked: undefined, want: '2025-06-18' },      // a client that names none
+  ]
+  for (const { asked, want } of cases) {
+    const r = await rpc('initialize', { ...(asked === undefined ? {} : { protocolVersion: asked }), capabilities: {}, clientInfo: { name: 'e2e', version: '0' } })
+    assert.equal(r.error, undefined, `initialize errored for ${String(asked)}: ${JSON.stringify(r.error)}`)
+    assert.equal((r.result as { protocolVersion?: string }).protocolVersion, want, `asked ${String(asked)}`)
+  }
+})
+
 // ── THE CATALOGUE, ON THE WIRE. mcp-coverage checks the in-process array; this checks what is actually serialised.
 // Since the door (src/mcp-door.ts, 2026-09-15) tools/list carries the door and the tools the instructions name, and
 // the whole catalogue travels in the door's {} answer — so the full-catalogue checks now read that answer.
