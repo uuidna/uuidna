@@ -1,0 +1,12 @@
+{
+  "handle": "8ab4b66f",
+  "address": "8ab4b66f-7c3b-88cc-8c1c-43dc9024918d",
+  "statement": "(installEdges.contains (7, 8)) ∧ (installEdges.contains (8, 7)) ∧ (installEdges.contains (24, 25)) ∧ (installEdges.contains (25, 24)) ∧ (nthS installNames 7 = \"bash\") ∧ (nthS installNames 8 = \"bash-binsh\")",
+  "tactic": "decide",
+  "keys": [
+    "the_services_hold_each_other_up"
+  ],
+  "files": [
+    "Installs.lean"
+  ]
+}
