@@ -2,78 +2,17 @@
 // UI + MCP + Navigation + Sidebars + Typography fused into coherent whole
 
 import { typeScale, typeScaleVars } from './typography.js'
+import { paletteScales } from './css.js'
 
 export const designSystem = {
   // ═══════════════════════════════════════════════════════════════════════════
   // FOUNDATION: Color System (Captain Coins Economy)
   // ═══════════════════════════════════════════════════════════════════════════
 
-  colors: {
-    // Primary: Theorem Proof (Mathematical certainty)
-    primary: {
-      50: '#f0f9ff',   // Lightest: untested hypothesis
-      100: '#e0f2fe',  // Testing: work in progress
-      200: '#bae6fd',  // Proven: theorem in ledger
-      300: '#7dd3fc',  // Verified: both parties agree
-      400: '#38bdf8',  // Active: live on mainnet
-      500: '#0ea5e9',  // Core: captain coins blue
-      600: '#0284c7',  // Emphasis: highlighted claim
-      700: '#0369a1',  // Deep: archived theorems
-      800: '#075985',  // Darkest: historical record
-      900: '#0c2d48',  // Deepest: foundation
-    },
-
-    // Secondary: Contribution (Value created)
-    secondary: {
-      50: '#f0fdf4',   // Lightest: potential
-      100: '#dcfce7',  // Testing: analyzing
-      200: '#bbf7d0',  // Proven: theorems added
-      300: '#86efac',  // Verified: system improved
-      400: '#4ade80',  // Active: improvements live
-      500: '#22c55e',  // Core: growth green
-      600: '#16a34a',  // Emphasis: high impact
-      700: '#15803d',  // Deep: locked achievements
-      800: '#166534',  // Darkest: historical growth
-      900: '#0f2818',  // Deepest: foundation
-    },
-
-    // Tertiary: Cost/Efficiency (System compaction)
-    tertiary: {
-      50: '#fef3c7',   // Lightest: inefficient
-      100: '#fde68a',  // Testing: optimizing
-      200: '#fcd34d',  // Proven: optimized
-      300: '#fbbf24',  // Verified: highly compact
-      400: '#f59e0b',  // Active: live optimization
-      500: '#d97706',  // Core: efficiency amber
-      600: '#b45309',  // Emphasis: critical compaction
-      700: '#92400e',  // Deep: archived efficiency
-      800: '#78350f',  // Darkest: foundation compaction
-      900: '#451a03',  // Deepest: minimal code
-    },
-
-    // Neutral: UI Structure (Interface)
-    neutral: {
-      0: '#ffffff',    // Pure white (theorems, proofs)
-      50: '#f9fafb',   // Off-white (ledger entries)
-      100: '#f3f4f6',  // Light gray (backgrounds)
-      200: '#e5e7eb',  // Gray (borders, dividers)
-      300: '#d1d5db',  // Medium gray (secondary text)
-      400: '#9ca3af',  // Gray (tertiary text)
-      500: '#6b7280',  // Dark gray (body text)
-      600: '#4b5563',  // Darker gray (emphasis)
-      700: '#374151',  // Dark (headings)
-      800: '#1f2937',  // Very dark (strong emphasis)
-      900: '#111827',  // Almost black (highest contrast)
-    },
-
-    // Status: Truth/Lie Indicator
-    status: {
-      true: '#22c55e',   // Green: theorem proven, ✓
-      false: '#ef4444',  // Red: contradiction found, ✗
-      pending: '#f59e0b', // Amber: under verification
-      unknown: '#6b7280', // Gray: not yet proven
-    },
-  },
+  // THE PALETTE IS NOT AUTHORED HERE — it is the matrix. Each family is a ten-step scale on one hue of the ℤ/9 sequence
+  // (primary, secondary, tertiary and the neutral; status reads the 500 step of green, red, amber and the neutral),
+  // computed in src/css.ts paletteScales(). No hex literal: the forty-five that stood here were a second palette.
+  colors: paletteScales(),
 
   // ═══════════════════════════════════════════════════════════════════════════
   // TYPOGRAPHY: Hierarchy (Theorems to Prose)

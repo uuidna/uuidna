@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from '../boundary.js'
 import { CATALOG_DIR, OPENER } from '../vector-catalog.js'
-import { catalogProduct, inlineHits, readCatalog } from './vector-host.js'
+import { SEAL_BODY_BUDGET, batchesOf, catalogProduct, inlineHits, readCatalog } from './vector-host.js'
 
 /**
  * ONE OPENER, AND ITS OWN WITNESS (uuidna/uuidna#34). The tests opened the catalog ten ways of their own, and the
@@ -43,4 +43,25 @@ test('no test opens the catalog but through the opener', () => {
 // them: the suite was green and the gate red. Now the suite asks what the gate asks.
 test('no test types a published vector the catalog does not hold', () => {
   assert.deepEqual(inlineHits(readCatalog()).map((h) => `${h.file}:${h.line} ${h.literal.slice(0, 16)}…`), [])
+})
+
+/**
+ * THE SEAL BATCHES FIT THE DOOR (2026-12-21). qpu's edge answered a `seal` body of 65,000 bytes with 200 and one of
+ * 66,000 bytes with HTTP 403 `mcp_access_denied`, and the gate had sent all 53 Lean sources, 765,189 characters, in one
+ * call, so every commit was refused as "qpu was not reached". The cure cuts the texts into runs; this test is that cut's
+ * witness: nothing dropped, nothing reordered, every run under the budget, and an oversize text alone and whole.
+ */
+test('batchesOf keeps every text once, in order, each batch within the door budget; an oversize text travels alone', () => {
+  const body = (b: string[]) => Buffer.byteLength(JSON.stringify({ texts: b, brief: true }), 'utf8')
+  const texts = Array.from({ length: 53 }, (_, i) => String.fromCharCode(97 + (i % 26)).repeat(14_000 + i * 37))
+  const batches = batchesOf(texts)
+  assert.ok(batches.length > 1, 'positive control: 53 sources of ~15 KB do not fit one call')
+  assert.deepEqual(batches.flat(), texts, 'every text, once, in order')
+  for (const b of batches) assert.ok(body(b) <= 65_000, `a batch body is ${body(b)} bytes, past what the door answered 200`)
+  assert.ok(SEAL_BODY_BUDGET < 65_536, 'the budget sits under the measured 64 KiB limit')
+  const big = 'z'.repeat(SEAL_BODY_BUDGET + 500)
+  assert.deepEqual(batchesOf(['a', big, 'b']), [['a'], [big], ['b']], 'an oversize text is neither cut nor merged')
+  assert.deepEqual(batchesOf([]), [], 'no texts, no calls')
+  // CONTROL: the old one-call shape is what the door refused
+  assert.ok(body(texts) > 65_536, 'control: all the texts in one body is past the limit that was refused')
 })

@@ -15,7 +15,7 @@
  * - `XXX-2`: The color used mainly for hover state of the button.
  *
  * - `XXX-3`: The color for solid background, such as bg color of the button.
- *   It must satisfy the contrast ratio with pure white (#ffffff) text on
+ *   It must satisfy the contrast ratio with pure white text on
  *   top of it.
  *
  * - `XXX-soft`: The color used for subtle background such as custom container
@@ -49,11 +49,11 @@
   --vp-c-default-3: var(--vp-c-gray-3);
   --vp-c-default-soft: var(--vp-c-gray-soft);
 
-  /* uuidna brand — the signature purple (#7a5cff light / #a78bfa dark) */
-  --vp-c-brand-1: #6b46e5;
-  --vp-c-brand-2: #7a5cff;
-  --vp-c-brand-3: #7a5cff;
-  --vp-c-brand-soft: rgba(122, 92, 255, 0.14);
+  /* uuidna brand — qpu's a432 coin hue (72), computed in src/css.ts brandVars() and emitted in computed.css; no colour is typed here */
+  --vp-c-brand-1: var(--brand-1);
+  --vp-c-brand-2: var(--brand-2);
+  --vp-c-brand-3: var(--brand-3);
+  --vp-c-brand-soft: var(--brand-soft);
 
   --vp-c-tip-1: var(--vp-c-brand-1);
   --vp-c-tip-2: var(--vp-c-brand-2);
@@ -114,10 +114,10 @@
  * -------------------------------------------------------------------------- */
 
 .dark {
-  --vp-c-brand-1: #a78bfa;
-  --vp-c-brand-2: #a78bfa;
-  --vp-c-brand-3: #8b6ff0;
-  --vp-c-brand-soft: rgba(167, 139, 250, 0.16);
+  --vp-c-brand-1: var(--brand-dark-1);
+  --vp-c-brand-2: var(--brand-dark-2);
+  --vp-c-brand-3: var(--brand-dark-3);
+  --vp-c-brand-soft: var(--brand-dark-soft);
 }
 
 /* The order-invariant receipt / any content-address, shown large and selectable. */
@@ -305,23 +305,23 @@ code.rcpt {
 @media print {
   :root {
     /* black on white at full contrast: a theme's soft greys read as mud on paper */
-    --vp-c-bg: #fff;
-    --vp-c-bg-alt: #fff;
-    --vp-c-bg-soft: #fff;
-    --vp-c-text-1: #000;
-    --vp-c-text-2: #1a1a1a;
-    --vp-c-text-3: #333;
-    --vp-c-divider: #999;
-    --vp-c-brand-1: #000;
-    --vp-c-brand-2: #000;
-    --vp-c-brand-3: #000;
+    --vp-c-bg: white;
+    --vp-c-bg-alt: white;
+    --vp-c-bg-soft: white;
+    --vp-c-text-1: black;
+    --vp-c-text-2: color-mix(in srgb, black 90%, white);
+    --vp-c-text-3: color-mix(in srgb, black 80%, white);
+    --vp-c-divider: color-mix(in srgb, black 40%, white);
+    --vp-c-brand-1: black;
+    --vp-c-brand-2: black;
+    --vp-c-brand-3: black;
   }
   @page {
     margin: 20mm 18mm;
   }
   html, body, .VPDoc, .vp-doc {
-    background: #fff !important;
-    color: #000 !important;
+    background: white !important;
+    color: black !important;
   }
   /* the screen-only furniture */
   .VPNav, .VPLocalNav, .VPSidebar, .VPDocAside, .VPFooter, .VPDocFooter,
@@ -343,7 +343,7 @@ code.rcpt {
     line-height: 1.5;
   }
   .vp-doc h1 { font-size: 20pt; margin: 0 0 0.4rem; }
-  .vp-doc h2 { font-size: 13pt; margin: 1.1rem 0 0.4rem; border-top: 0.5pt solid #999; padding-top: 0.5rem; }
+  .vp-doc h2 { font-size: 13pt; margin: 1.1rem 0 0.4rem; border-top: 0.5pt solid color-mix(in srgb, black 40%, white); padding-top: 0.5rem; }
   .vp-doc h3 { font-size: 11.5pt; }
   /* headings keep their section with them, and a formula, a table or a proof is never split across a leaf */
   .vp-doc h1, .vp-doc h2, .vp-doc h3 { break-after: avoid; page-break-after: avoid; }
@@ -352,29 +352,29 @@ code.rcpt {
     page-break-inside: avoid;
   }
   .vp-doc figure.formula {
-    border-top: 0.5pt solid #999;
-    border-bottom: 0.5pt solid #999;
+    border-top: 0.5pt solid color-mix(in srgb, black 40%, white);
+    border-bottom: 0.5pt solid color-mix(in srgb, black 40%, white);
     padding: 8pt 0;
     margin: 12pt 0;
   }
-  .vp-doc figure.formula math { font-size: 13pt; color: #000; }
-  .vp-doc figure.formula math mo { color: #000; }
+  .vp-doc figure.formula math { font-size: 13pt; color: black; }
+  .vp-doc figure.formula math mo { color: black; }
   /* the Lean stays legible in monospace, at a size that fits the measure without wrapping mid-term */
   .vp-doc pre, .vp-doc code {
     font-family: 'DejaVu Sans Mono', 'Courier New', monospace;
     font-size: 8.5pt;
-    background: #fff !important;
-    color: #000 !important;
+    background: white !important;
+    color: black !important;
   }
   .vp-doc pre {
-    border: 0.5pt solid #999;
+    border: 0.5pt solid color-mix(in srgb, black 40%, white);
     padding: 6pt;
     white-space: pre-wrap;
     word-break: break-word;
   }
   .vp-doc table { font-size: 8.5pt; border-collapse: collapse; width: 100%; }
-  .vp-doc th, .vp-doc td { border: 0.5pt solid #999; padding: 3pt 5pt; }
-  .vp-doc blockquote { border-left: 1.5pt solid #000; padding-left: 8pt; font-style: italic; }
+  .vp-doc th, .vp-doc td { border: 0.5pt solid color-mix(in srgb, black 40%, white); padding: 3pt 5pt; }
+  .vp-doc blockquote { border-left: 1.5pt solid black; padding-left: 8pt; font-style: italic; }
   /* A CITATION MUST SURVIVE THE PRINTER. A paper carrying `see the handle` with the handle only in an href is
      unciteable off-screen, so every link prints its target — except in-page anchors and the table cells, where
      a repeated URL would flood the measure. */
@@ -383,7 +383,7 @@ code.rcpt {
     font-size: 7.5pt;
     word-break: break-all;
   }
-  .vp-doc a { color: #000 !important; text-decoration: none; }
+  .vp-doc a { color: black !important; text-decoration: none; }
   .vp-doc table a[href^="http"]::after { content: ''; }
   .vp-doc a[href^="#"]::after { content: ''; }
 }

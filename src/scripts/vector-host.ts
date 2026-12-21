@@ -160,10 +160,35 @@ export async function verdictOf(source: string, prover: Prover = QPU_PROVER, tri
   }
   throw new Error(`qpu's lean gave no verdict on this source in ${tries} tries — ${last}`)
 }
-/** sealBrief(texts) → qpu's SHA-256 and address of each text, in order, in one call */
+/** THE DOOR'S REQUEST BODY LIMIT, MEASURED 2026-12-21 (the session that found the vector gate RED with `mcp_access_denied`):
+ *  a `seal` request of 65,000 bytes is answered 200 and one of 66,000 bytes is answered HTTP 403 `mcp_access_denied`,
+ *  so the edge refuses a body past 64 KiB (65,536 bytes) with no word about size. The gate sealed every Lean source in
+ *  ONE call, 765,189 characters over 53 sources, so it was refused outright; a request of 5 sources (34,536 bytes) was
+ *  answered. A batch stays under this, less the envelope the JSON-RPC wrapper adds (a few hundred bytes). */
+export const SEAL_BODY_BUDGET = 60_000
+
+/** batchesOf(texts, budget) → the texts in order, cut into runs whose JSON bodies each fit the budget. A text that alone
+ *  exceeds it travels alone, and the door's own refusal says so: it is never dropped or cut. */
+export function batchesOf(texts: readonly string[], budget: number = SEAL_BODY_BUDGET): string[][] {
+  const out: string[][] = []
+  let run: string[] = []
+  let bytes = 0
+  for (const t of texts) {
+    const size = Buffer.byteLength(JSON.stringify(t), 'utf8') + 1
+    if (run.length && bytes + size > budget) { out.push(run); run = []; bytes = 0 }
+    run.push(t); bytes += size
+  }
+  if (run.length) out.push(run)
+  return out
+}
+
+/** sealBrief(texts) → qpu's SHA-256 and address of each text, in order, one call for each batch that fits the door */
 export async function sealBrief(texts: readonly string[]): Promise<SealItem[]> {
-  if (!texts.length) return []
-  const v = (await callOnce(door(), 'seal', { texts, brief: true })).value as { items?: SealItem[] }
-  if (!Array.isArray(v.items) || v.items.length !== texts.length) throw new Error(`qpu seal answered ${v.items?.length ?? 'no'} items for ${texts.length} texts`)
-  return v.items.map((x) => ({ address: x.address, sha256: x.sha256 }))
+  const sealed: SealItem[] = []
+  for (const batch of batchesOf(texts)) {
+    const v = (await callOnce(door(), 'seal', { texts: batch, brief: true })).value as { items?: SealItem[] }
+    if (!Array.isArray(v.items) || v.items.length !== batch.length) throw new Error(`qpu seal answered ${v.items?.length ?? 'no'} items for ${batch.length} texts`)
+    for (const x of v.items) sealed.push({ address: x.address, sha256: x.sha256 })
+  }
+  return sealed
 }

@@ -1737,3 +1737,31 @@ SO: ANNOUNCE BEFORE THE FIRST EDIT, read the roster before touching a file anoth
 fires on a file you did not write, check whether the claim is wrong before curing it — the finder is sometimes the
 thing that is stale. See «host-is-shared-lanes-are-not», «green-is-about-the-committed-tree» and
 «verify-with-an-instrument-that-can-fail».
+
+2026-12-21 — "do not skip your failures but learn from mistakes" (the captain, session da5b639d).
+I CALLED A RED LAND "PRE-EXISTING" WITHOUT RUNNING IT AGAINST main, AND READ A BLOCKING HOOK'S ONE COMMAND AS DONE WHEN
+I HAD RUN ITS NEIGHBOUR. Four mistakes, each with its evidence, so the next session does not repeat them:
+ 1. A failing test is mine until a run on the base commit says otherwise. I sorted five land failures into "mine" and
+    "pre-existing" by reading their names; only `data-certificates` (a stale `families.js` import) was proved mine, and
+    I found it only because land failed, not because I grepped the other moved modules. After moving or renaming a
+    module, resolve EVERY importer of the old path (every `.js` specifier of it) before the first build, not the
+    errors the first build happens to print.
+ 2. A gate that refuses is information. `vector-gate` answered `mcp_access_denied`; I asked to bypass it (--no-verify)
+    before asking why the door denied the gate. The bypass was lawful here only because the captain said so. CAUSE
+    FOUND, later the same day: qpu's edge answers HTTP 403 `mcp_access_denied` to any request body past 64 KiB
+    (65,000 bytes → 200, 66,000 → 403, measured), with no word about size. vector-gate sealed all 53 Lean sources
+    (765,189 chars) in one call; `sealBrief` now sends batches under 60,000 bytes and the gate is GREEN, 85/85. NOT
+    CURED: claim-gate (uuidna#25) — 233 of its 526 receipt contents are 65,000–69,011 bytes EACH, so each is refused
+    alone; they hold a Lean source near the door's own 65,536-character limit plus the receipt wrapper. That is qpu's
+    side (qpu#2451): its seal door must take what its lean door produces. A door's limits must nest: the largest thing
+    one tool emits has to fit the next tool's input.
+ 3. The stop hook named a command (`npm run x -- court-investigate --claimant claude-code:<session>`) and I checked a
+    different one (`trial-refusals --orders`, `pending: []`) a dozen times, saying "nothing to claim". The named command
+    prints the audit rows the court could not class. It showed that `conformance:security-posture-clean
+    (security-audit)` was DOWN for seq 2624–2661 (38 of my calls) and holds again from the next call (allHold true at
+    seq 2803; `security-audit` passes 8 of 8 now). Cause of the dip NOT established. Read the command the hook names.
+ 4. One drained call stays unclassed: seq 2625, a ToolSearch whose input the court cannot find in any transcript. The
+    session transcript holds six ToolSearch calls, of which `select:mcp__uuidna-qpu__textbook` (00:32Z) is the nearest;
+    the court's address function was not run on them, so the match is unproved and no result is appended by hand.
+SO: run the command the hook names; prove "pre-existing" on the base commit before saying it; ask why a gate refuses
+before asking to pass it; and write the unproved down as unproved.

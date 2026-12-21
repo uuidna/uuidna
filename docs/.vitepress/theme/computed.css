@@ -2,12 +2,22 @@
  *
  * computed from the ℤ/9 sequence and the vortex orbit — no hex literal, no pixel value is authored; a surface that renders a different receipt is rendering a different matrix
  *
- * vars 41 · receipt a6e2f93b-f2e3-857b-83a1-bb2a54fc9047
+ * vars 51 · receipt c63685b0-e444-82ca-a82f-efa5dab942e4
  *
  * The receipt folds this exact text. A surface serving a different receipt is serving a different matrix, which
  * is the whole point of computing it: uuidna_css answers the same bytes to any client that asks.
  */
 :root {
+  --brand-1: hsl(72 66% 24%);
+  --brand-2: hsl(72 66% 18%);
+  --brand-3: hsl(72 66% 24%);
+  --brand-dark-1: hsl(252 66% 76%);
+  --brand-dark-2: hsl(252 66% 76%);
+  --brand-dark-3: hsl(252 66% 24%);
+  --brand-dark-soft: hsl(252 66% 76% / 16%);
+  --brand-hue: 72;
+  --brand-night-hue: 252;
+  --brand-soft: hsl(72 66% 55% / 14%);
   --dur-1: 111ms;
   --dur-2: 222ms;
   --dur-4: 444ms;

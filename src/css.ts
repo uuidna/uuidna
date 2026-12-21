@@ -47,9 +47,76 @@ export function sequenceVars(): Record<string, string> {
   return vars
 }
 
+/** THE BRAND — qpu's a432 coin hue, derived and not typed. The key is the A432 step times the twelve of its name
+ *  (36 × (9 + 3) = 432); the hue is the key's remainder on the turn (432 mod 360 = 72), the same hue qpu's css door
+ *  names `--a432-hue` and its coin colour. Saturation and lightness are the palette's own (wheel()).
+ *  CONTRAST IS COMPUTED, NOT HOPED FOR. A hue of 72 is a yellow-green, bright at the palette's lightness: text on white
+ *  at 30% measures 4.49:1, just under AA's 4.5, and the palette's 55% is far lower. So the ink steps are the
+ *  palette's lightness times (base − heart)/base = 4/9 (24%: 6.39:1 on white, and white text on it the same) and
+ *  times trinity/base = 3/9 (18%: 9.27:1, the hover). The dark theme is the night lobe: the hue a half turn on (see
+ *  below). Measured 2026-12-21 with the WCAG 2.x relative-luminance ratio.
+ *  The soft tint is a share of the base: 1/(base − coins) on light (14%) and 1/(base − trinity) on dark (16%). */
+export function brandVars(): Record<string, string> {
+  const { HEART, sat, light } = wheel()
+  const hue = (A432_STEP * (BASE + TRINITY)) % 360
+  const hsl = (l: number, alpha = ''): string => 'hsl(' + hue + ' ' + sat + '% ' + l + '%' + alpha + ')'
+  const ink = fdiv(light * (BASE - HEART), BASE)
+  const hover = fdiv(light * TRINITY, BASE)
+  // DAY AND NIGHT ARE THE TWO LOBES: the night hue is the day hue a half turn on (360 / coins = 180°), 72 + 180 = 252, a
+  // blue-violet. Applied twice it is the day again (an involution). Blue is dark to the eye at any lightness, so the
+  // night's text cannot take the palette's 55% (2.63:1 on #1b1b1f): it takes the turn less the day ink, 100 − 24 = 76%
+  // (about 7:1), and the button keeps the day ink's 24% under white text (15.28:1). Measured with the WCAG 2.x ratio.
+  const night = (hue + fdiv(360, coins())) % 360
+  const hslNight = (l: number, alpha = ''): string => 'hsl(' + night + ' ' + sat + '% ' + l + '%' + alpha + ')'
+  const nightInk = 100 - ink
+  return {
+    '--brand-hue': String(hue),
+    '--brand-night-hue': String(night),
+    '--brand-1': hsl(ink),
+    '--brand-2': hsl(hover),
+    '--brand-3': hsl(ink),
+    '--brand-soft': hsl(light, ' / ' + fdiv(100, BASE - coins()) + '%'),
+    '--brand-dark-1': hslNight(nightInk),
+    '--brand-dark-2': hslNight(nightInk),
+    '--brand-dark-3': hslNight(ink),
+    '--brand-dark-soft': hslNight(nightInk, ' / ' + fdiv(100, BASE - TRINITY) + '%'),
+  }
+}
+
+/** THE DESIGN SYSTEM'S PALETTE, DERIVED. Each family is a ten-step scale (50, 100 … 900) on one matrix hue: the digit's
+ *  hue (hue(d), the sequence's own law), the palette's saturation, and a lightness that falls by the base (9) a step from
+ *  the turn less the heart (100 − 5 = 95): 95, 86, 77, 68, 59, 50, 41, 32, 23, 14. The families sit on the digits their
+ *  names already point at: primary 7 (192°, cyan-blue), secondary 5 (120°, green: the heart), tertiary 3 (48°, amber),
+ *  false 2 (12°, red: the strand's pole). The neutral keeps the primary's hue at the saturation's ninth (66/9 = 7%), and
+ *  its 0 is the turn itself (100%). Replaces forty-five authored hex literals; the same arithmetic as sequenceVars. */
+export function paletteScales(): {
+  primary: Record<number, string>; secondary: Record<number, string>; tertiary: Record<number, string>
+  neutral: Record<number, string>; status: { true: string; false: string; pending: string; unknown: string }
+} {
+  const { HEART, ANCHOR, sat, light } = wheel()
+  const hue = (d: number) => ((ANCHOR + (d - HEART) * A432_STEP) % 360 + 360) % 360
+  const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]
+  const lightAt = (i: number) => 100 - HEART - BASE * i
+  const scale = (digit: number, s: number): Record<number, string> => {
+    const out: Record<number, string> = {}
+    steps.forEach((step, i) => { out[step] = 'hsl(' + hue(digit) + ' ' + s + '% ' + lightAt(i) + '%)' })
+    return out
+  }
+  const neutral = scale(BASE - coins(), fdiv(sat, BASE))
+  neutral[0] = 'hsl(0 0% 100%)'
+  const green = scale(HEART, sat), amber = scale(TRINITY, sat), red = scale(coins(), sat)
+  return {
+    primary: scale(BASE - coins(), sat),
+    secondary: green,
+    tertiary: amber,
+    neutral,
+    status: { true: green[500] ?? '', false: red[500] ?? '', pending: amber[500] ?? '', unknown: neutral[500] ?? '' },
+  }
+}
+
 /** every variable of the matrix — colour and type in one map, the whole standard */
 export function matrixVars(): Record<string, string> {
-  return { ...sequenceVars(), ...typeScaleVars(), ...durationVars(), ...trinityVars() }
+  return { ...sequenceVars(), ...brandVars(), ...typeScaleVars(), ...durationVars(), ...trinityVars() }
 }
 
 // THE DURATION LADDER — the same vortex, read as time: the orbit digit d gives d/9 of a second (111ms, 222ms,

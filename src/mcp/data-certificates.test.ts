@@ -8,7 +8,7 @@
 // search.worldbank.org, api.apis.guru and the API it walked), `cern` and `nist` one each, every one verified.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import './families.js'
+import './families/index.js'
 import { dataOf } from './qpufused/index.js'
 
 test('a data reading names the certificates it was read under — a source that asks nobody names none, as a list', async (t) => {
