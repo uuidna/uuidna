@@ -1702,6 +1702,14 @@ const PURE_HELPERS = new Set(['api.ts', 'steady-state.ts', 'wave-supply.ts', 'he
     // That is a change in HOW it runs, never in WHETHER.
     const importPat = new RegExp(`(?:import\\(['"]\\./${base}\\.js['"]\\)|from ['"]\\./${base}\\.js['"])`)
     if (importPat.test(selfExcluded(f, siblingSrc))) continue
+    // A WORKER THREAD IS AN INVOCATION TOO (2026-12-21). `new Worker(new URL('./<name>.js', import.meta.url), …)` starts the
+    // file on its own thread exactly as `node <name>.js` starts it on a process: heat-watch.ts runs heat-watch-worker.ts
+    // this way, because the watch must keep counting while the run's thread is stuck, and the file imports nothing of
+    // the tree. The finder saw no runner token and no import, so it reported a script that runs on every test run as
+    // unrun and refused the landing. The pattern demands the Worker constructor AND the URL of this very file, so a
+    // path in a data list or a comment that only names it still does not count.
+    const workerPat = new RegExp(`new Worker\\(\\s*new URL\\(['"]\\./${base}\\.js['"]`)
+    if (workerPat.test(selfExcluded(f, siblingSrc))) continue
     // A DECLARED FINDER IS RUN BY finders.ts, WHICH SPAWNS WHAT IT DISCOVERS RATHER THAN WHAT IT NAMES. The audit's
     // chain was 63 hand-sequenced steps until 2026-09-28, when each finder began declaring `@finder phase:<n>` in its
     // own source and one runner read the directory — so the filename now appears in NO source, and invokesFile above is

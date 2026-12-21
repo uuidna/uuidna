@@ -47,7 +47,7 @@ test('no test types a published vector the catalog does not hold', () => {
 
 /**
  * THE SEAL BATCHES FIT THE DOOR (2026-12-21). qpu's edge answered a `seal` body of 65,000 bytes with 200 and one of
- * 66,000 bytes with HTTP 403 `mcp_access_denied`, and the gate had sent all 53 Lean sources, 765,189 characters, in one
+ * 66,000 bytes with HTTP 403 mcp_access_denied, and the gate had sent all 53 Lean sources, 765,189 characters, in one
  * call, so every commit was refused as "qpu was not reached". The cure cuts the texts into runs; this test is that cut's
  * witness: nothing dropped, nothing reordered, every run under the budget, and an oversize text alone and whole.
  */

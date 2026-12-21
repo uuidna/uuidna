@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './boundary.js'
-import { GENESIS, READ_MARK, casesOf, halvedCut, judgeClaims, misread, sourceOf, unitsOf, utf8Of, wingOf, witnessCost, witnessOf, type ClaimEntry, type Wing } from './claims-door.js'
+import { GENESIS, READ_MARK, SEAL_REQUEST_LIMIT, casesOf, contentsOf, halvedCut, judgeClaims, sealBytes, misread, sourceOf, unitsOf, utf8Of, wingOf, witnessCost, witnessOf, type ClaimEntry, type Wing } from './claims-door.js'
 import { SOURCE_LIMIT } from './vector-lean.js'
 import { receiptContentOf } from './vector-gate.js'
 import { sha256Hex } from './core/crypt/index.js'
@@ -130,4 +130,38 @@ test('the judgement: green only for an accepted, chained, sealed source per part
   const echoed = judgeClaims(wings, new Map(), forged, forged.entries.map((e) => ({ address: e.receipt, sha256: e.sha256 })))
   assert.equal(echoed.refusals[0]!.kind, 'tampered', JSON.stringify(echoed.refusals))
   assert.match(echoed.refusals[0]!.detail, /hashes here to/)
+})
+
+// THE GATE SAYS WHY A RECEIPT CANNOT BE CHECKED, AND KEEPS WHAT CAN (2026-12-21). qpu's edge answers HTTP 403
+// mcp_access_denied to a `seal` body past 65,000 bytes, and 233 of 526 receipt contents are that large alone. The gate
+// sent them anyway, one 403 aborted the seal of every text, and the whole census read "0 verified" under "qpu was not
+// reached" — true of no claim. A receipt the door cannot take is now named `unsealable` by its size, and the claims that
+// do seal still count.
+test('a receipt past the door\'s request limit is unsealable, named by its size, and does not blank the rest', () => {
+  const toolchain = 'leanprover/lean4:v4.33.0'
+  const small: Wing = wingOf('Small', 'def k : Nat := 1\ntheorem one : k = 1 := by decide\n')
+  const big: Wing = wingOf('Big', `def k : Nat := 1\n-- ${'x'.repeat(64_500)}\ntheorem two : k + 1 = 2 := by decide\n`)
+  const entryOf = (w: Wing, receipt: string): ClaimEntry => {
+    const p = w.parts[0]!
+    return { wing: w.name, part: p.index, cases: casesOf(w, p), after: GENESIS, ok: true, messages: [], toolchain, receipt,
+      sha256: sha256Hex(receiptContentOf({ messages: [], ok: true, source: sourceOf(w, p, GENESIS), toolchain })) }
+  }
+  const store = { entries: [entryOf(small, 'r-small'), entryOf(big, 'r-big')] }
+  const wings = new Map([['Small', small], ['Big', big]])
+  assert.ok(sealBytes(contentsOf(wings, store)[1]!) > SEAL_REQUEST_LIMIT, 'positive control: the big receipt is past the limit')
+  assert.ok(sealBytes(contentsOf(wings, store)[0]!) <= SEAL_REQUEST_LIMIT, 'positive control: the small one fits')
+  // the gate's host sends only what fits, and leaves the rest null in order (claim-host sealAll)
+  const sealed = [{ address: 'r-small', sha256: store.entries[0]!.sha256 }, null]
+  const v = judgeClaims(wings, new Map(), store, sealed)
+  assert.equal(v.refusals.length, 1, JSON.stringify(v.refusals))
+  assert.equal(v.refusals[0]!.kind, 'unsealable')
+  assert.equal(v.refusals[0]!.subject, 'Big#0')
+  assert.match(v.refusals[0]!.detail, /bytes, past the 65000 qpu's door answers/)
+  assert.equal(v.verified, 1, 'the claim that did seal still counts')
+  assert.equal(v.ok, false, 'an unchecked receipt keeps the gate RED: unsealable is a refusal, never a pass')
+  assert.deepEqual(v.valid, [true, false])
+  // CONTROL: a seal the host could not ask for at all is still `unmeasured`, never `unsealable`
+  assert.equal(judgeClaims(wings, new Map(), store, null).refusals[0]!.kind, 'unmeasured')
+  // CONTROL: a small receipt with no seal is drift, not unsealable
+  assert.equal(judgeClaims(new Map([['Small', small]]), new Map(), { entries: [entryOf(small, 'r-small')] }, [null]).refusals[0]!.kind, 'drift')
 })

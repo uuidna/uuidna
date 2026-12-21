@@ -63,7 +63,7 @@ onBeforeUnmount(() => { if (objectUrl) URL.revokeObjectURL(objectUrl) })
 <style scoped>
 .anthem-sp { margin: 1rem 0 1.4rem; }
 .sp-status { font-size: .85rem; color: var(--vp-c-text-2); }
-.sp-error { color: var(--vp-c-danger-1, #c00); }
+.sp-error { color: var(--vp-c-danger-1); }
 .sp-meta { font-size: .78rem; color: var(--vp-c-text-2); line-height: 1.5; }
 .sp-btn { font-size: .82rem; font-weight: 600; padding: .35rem .7rem; border-radius: 8px; cursor: pointer;
   background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-text-2); color: var(--vp-c-text-1); }

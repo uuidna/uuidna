@@ -72,5 +72,5 @@ onMounted(() => { /* nothing autoplays: sound is the reader's to ask for */ })
   background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-text-2); color: var(--vp-c-text-1); }
 .live-btn:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
 .live-meta { font-size: .78rem; color: var(--vp-c-text-2); line-height: 1.5; margin-top: .5rem; }
-.live-err { font-size: .8rem; color: var(--vp-c-danger-1, #c00); }
+.live-err { font-size: .8rem; color: var(--vp-c-danger-1); }
 </style>

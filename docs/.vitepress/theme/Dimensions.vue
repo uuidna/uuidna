@@ -36,10 +36,10 @@ const LABELS: Record<DimKey, string> = {
 
 <style scoped>
 .dims { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
-.dims-toggle { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); font-size: 1.05rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); transition: color .15s, border-color .15s; }
+.dims-toggle { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); font-size: 1.05rem; cursor: pointer; box-shadow: var(--vp-shadow-2); transition: color .15s, border-color .15s; }
 .dims-toggle:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); }
 .dims-toggle.folded { color: var(--seq-5, var(--vp-c-brand-1)); border-color: var(--seq-5, var(--vp-c-brand-1)); }
-.dims-panel { width: 15.5rem; padding: .8rem .9rem; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg); box-shadow: 0 6px 24px rgba(0,0,0,.16); }
+.dims-panel { width: 15.5rem; padding: .8rem .9rem; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg); box-shadow: var(--vp-shadow-3); }
 .dims-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
 .dims-head strong { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--vp-c-text-2); }
 .dims-fold { padding: .25rem .6rem; border: 1px solid var(--vp-c-brand-1); border-radius: 999px; background: transparent; color: var(--vp-c-brand-1); font-size: .78rem; cursor: pointer; }

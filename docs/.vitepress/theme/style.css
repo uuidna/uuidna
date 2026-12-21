@@ -319,18 +319,17 @@ code.rcpt {
   @page {
     margin: 20mm 18mm;
   }
-  html, body, .VPDoc, .vp-doc {
+  html, body, .vp-doc {
     background: white !important;
     color: black !important;
   }
   /* the screen-only furniture */
-  .VPNav, .VPLocalNav, .VPSidebar, .VPDocAside, .VPFooter, .VPDocFooter,
-  .VPSkipLink, .VPBackdrop, .VPSwitchAppearance, .DocSearch, .vp-doc .custom-block.tip .vp-copy-code,
+  :where(header, aside, footer, nav, [role="search"], [role="dialog"]):not(.vp-doc *), .vp-doc .custom-block.tip .vp-copy-code,
   .tray, .site-footer, .sponsor-card, .referrer-nav, .read-aloud, .object-crosslinks, .url-audit,
   button, input, select, textarea, iframe, canvas, video, audio, .vp-code-group .tabs {
     display: none !important;
   }
-  .VPDoc, .VPDoc .container, .VPDoc .content, .vp-doc {
+  .vp-doc {
     max-width: none !important;
     width: 100% !important;
     margin: 0 !important;

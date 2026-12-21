@@ -53,8 +53,8 @@ async function searchWire() {
 .search-verify:hover:not(:disabled) { background: var(--vp-c-brand-1); color: var(--vp-c-bg); }
 .search-verify:disabled { opacity: .6; cursor: wait; }
 .search-edge { font-size: .85rem; margin: .3rem 0 .6rem; }
-.search-edge.ok { color: var(--vp-c-green-1, #18794e); }
-.search-edge.bad { color: var(--vp-c-danger-1, #b8272c); }
+.search-edge.ok { color: var(--vp-c-green-1); }
+.search-edge.bad { color: var(--vp-c-danger-1); }
 .search-list { list-style: none; padding: 0; }
 .search-list li { padding: .35rem 0; border-bottom: 1px solid var(--vp-c-divider); }
 .search-meta { display: block; font-size: .74em; color: var(--vp-c-text-3); }

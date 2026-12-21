@@ -16172,7 +16172,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "args": {
     "likelihood": "all"
    },
-   "excerpt": "{\"total\":23,\"declaredDormantSkipped\":34,\"byLikelihood\":{\"high\":0,\"medium\":23,\"low\":0},\"gaps\":[{\"pattern\":\"unwired-script\",\"likelihood\":\"medium\",\"location\":\"src…"
+   "excerpt": "{\"total\":17,\"declaredDormantSkipped\":34,\"byLikelihood\":{\"high\":0,\"medium\":17,\"low\":0},\"gaps\":[{\"pattern\":\"unwired-script\",\"likelihood\":\"medium\",\"location\":\"src…"
   }
  },
  "uuidna_school_apis": {
@@ -19149,7 +19149,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"css\":\":root {\\n  --dur-1: 111ms;\\n  --dur-2: 222ms;\\n  --dur-4: 444ms;\\n  --dur-5: 555ms;\\n  --dur-7: 777ms;\\n  --dur-8: 888ms;\\n  --seq-1: hsl(336 66% 55%);…"
+   "excerpt": "{\"css\":\":root {\\n  --brand-1: hsl(72 66% 24%);\\n  --brand-2: hsl(72 66% 18%);\\n  --brand-3: hsl(72 66% 24%);\\n  --brand-dark-1: hsl(252 66% 76%);\\n  --brand-da…"
   }
  },
  "uuidna_feel": {
@@ -19622,7 +19622,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "args": {
     "input": "2 + 2 = 4"
    },
-   "excerpt": "gen-mcp-docs sandbox: writeFileSync refused while documenting (/Users/ceci/github/uuidna/uuidna-chain/lean/asked.json)"
+   "excerpt": "gen-mcp-docs sandbox: writeFileSync refused while documenting (/Users/ceci/github/uuidna/uuidna/lean/asked.json)"
   }
  },
  "uuidna_optimise": {

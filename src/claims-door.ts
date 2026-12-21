@@ -233,7 +233,22 @@ export function contentsOf(wings: ReadonlyMap<string, Wing>, store: ClaimStore):
 const contentOf = (w: Wing, p: Part, e: ClaimEntry): string =>
   receiptContentOf({ messages: e.messages, ok: e.ok, source: sourceOf(w, p, e.after), toolchain: e.toolchain })
 
-export type ClaimRefusalKind = 'unverified' | 'drift' | 'tampered' | 'chain' | 'rejected' | 'unmeasured' | 'uncut'
+/** THE LARGEST `seal` REQUEST BODY QPU'S EDGE ANSWERS, MEASURED 2026-12-21: 65,000 bytes got 200 and 66,000 got HTTP 403
+ *  mcp_access_denied, with no word about size (the vector gate was RED on every commit for it, uuidna/uuidna#26). A
+ *  text whose JSON is past this cannot be sealed whole, alone or batched: 233 of the 526 claim receipts are 65,000 to
+ *  69,011 bytes each, because the Lean door takes a source of SOURCE_LIMIT characters and the receipt wraps it. */
+export const SEAL_REQUEST_LIMIT = 65_000
+
+/** a text the door's edge refused ALONE (HTTP 403 mcp_access_denied), recorded in the seal's place with the reason. MEASURED
+ *  2026-12-21: one receipt of 18,203 characters — its 301-digit theorem `asked_26ca622d` — is refused whole at that size,
+ *  while the same digits followed by more digits are accepted. So the refusal is of the content, not of its size, and no
+ *  limit can predict it: the host asks one text at a time when a piece is refused, and keeps what that asking returns. */
+export interface DeniedSeal { denied: string }
+
+/** sealBytes(text) → the bytes this text weighs in a `seal` request body: its JSON string, UTF-8 */
+export const sealBytes = (text: string): number => new TextEncoder().encode(JSON.stringify(text)).length
+
+export type ClaimRefusalKind = 'unverified' | 'drift' | 'tampered' | 'chain' | 'rejected' | 'unmeasured' | 'uncut' | 'unsealable'
 export interface ClaimRefusal { kind: ClaimRefusalKind; subject: string; detail: string }
 export interface ClaimVerdict { ok: boolean; census: number; verified: number; refusals: ClaimRefusal[]; next: string; valid: boolean[] }
 
@@ -245,12 +260,13 @@ export const CLAIM_NEXT: Readonly<Record<ClaimRefusalKind, string>> = {
   rejected: 'read the Lean messages in lean/claims/receipts.json, fix the wing, then npm run x -- claim-receipts',
   unmeasured: 'rerun when https://qpu.uuidna.com/mcp answers: an unreachable qpu verifies nothing',
   uncut: 'read the wing named: a source that cannot fit the door cannot be checked',
+  unsealable: 'cut the wing smaller so its receipt content fits the door (SOURCE_LIMIT less the receipt wrapper), then npm run x -- claim-receipts; or raise qpu\'s request limit (qpu#2451)',
 }
 
 /** judgeClaims(wings, uncut, store, seal) → the verdict. seal is qpu's answer for contentsOf(wings, store) in order, or
  *  null when qpu could not be asked. valid[i] says whether store.entries[i] still proves its part. */
 export function judgeClaims(wings: ReadonlyMap<string, Wing>, uncut: ReadonlyMap<string, string>, store: ClaimStore,
-  seal: readonly (SealItem | null)[] | null): ClaimVerdict {
+  seal: readonly (SealItem | DeniedSeal | null)[] | null): ClaimVerdict {
   const refusals: ClaimRefusal[] = []
   for (const [w, why] of uncut) refusals.push({ kind: 'uncut', subject: w, detail: why })
   if (!seal) refusals.push({ kind: 'unmeasured', subject: 'qpu seal', detail: 'qpu was not reached, so no receipt was checked' })
@@ -278,7 +294,14 @@ export function judgeClaims(wings: ReadonlyMap<string, Wing>, uncut: ReadonlyMap
       else if (sha256Hex(contentOf(w, p, e)) !== e.sha256) refusals.push({ kind: 'tampered', subject, detail: `the store records SHA-256 ${e.sha256.slice(0, 12)}…, but the content it seals hashes here to ${sha256Hex(contentOf(w, p, e)).slice(0, 12)}…` })
       else if (seal) {
         const s = seal[i!]
-        if (!s || s.address !== e.receipt || s.sha256 !== e.sha256) refusals.push({ kind: 'drift', subject, detail: `qpu seals this source as the wing stands today to ${s?.address ?? 'nothing'}, the receipt is ${e.receipt}: the wing changed since, or the store was edited` })
+        // A RECEIPT THE DOOR CANNOT TAKE IS NOT DRIFT: it was never sealed, so qpu has nothing to disagree with. Refused
+        // by the edge alone (DeniedSeal) or past its request limit, it is named with the reason, and the claims that DO
+        // seal still count.
+        const got = s && 'address' in s ? s : null
+        const weight = s ? 0 : sealBytes(contentOf(w, p, e))
+        if (s && 'denied' in s) refusals.push({ kind: 'unsealable', subject, detail: s.denied })
+        else if (!s && weight > SEAL_REQUEST_LIMIT) refusals.push({ kind: 'unsealable', subject, detail: `its sealed content is ${weight} bytes, past the ${SEAL_REQUEST_LIMIT} qpu's door answers: ${weight - SEAL_REQUEST_LIMIT} too many` })
+        else if (!got || got.address !== e.receipt || got.sha256 !== e.sha256) refusals.push({ kind: 'drift', subject, detail: `qpu seals this source as the wing stands today to ${got?.address ?? 'nothing'}, the receipt is ${e.receipt}: the wing changed since, or the store was edited` })
         else { valid[i!] = true; for (const t of cases) verified.add(`${w.name}:${t}`) }
       }
       after = next

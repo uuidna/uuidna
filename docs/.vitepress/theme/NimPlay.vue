@@ -93,7 +93,7 @@ const cell = (a, b) => a ^ b
 .nim-heap-ctl button { width: 2rem; height: 2rem; border: 1px solid var(--vp-c-divider); border-radius: 6px; background: var(--vp-c-bg-soft); cursor: pointer; color: var(--vp-c-text-1); }
 .nim-heap-ctl button:disabled { opacity: .4; cursor: not-allowed; }
 .nim-verdict { text-align: center; margin: 1rem 0 .3rem; }
-.nim-verdict .p { color: var(--vp-c-danger-1, #d33); }
+.nim-verdict .p { color: var(--vp-c-danger-1); }
 .nim-verdict .n { color: var(--vp-c-brand-1); }
 .nim-move { text-align: center; font-size: .9rem; margin: .2rem 0; color: var(--vp-c-text-2); }
 .nim-move.p { color: var(--vp-c-text-2); }

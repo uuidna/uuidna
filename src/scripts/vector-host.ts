@@ -8,6 +8,7 @@ import { join, relative } from 'node:path'
 import { ROOT } from '../boundary.js'
 import { CATALOG_DIR, catalogFileOf, cataloguedHex, inlineVectorsOf, type CatalogFile, type InlineHit } from '../vector-catalog.js'
 import { receiptContentOf, type ReceiptStore, type SealItem } from '../vector-gate.js'
+import { SEAL_REQUEST_LIMIT, sealBytes } from '../claims-door.js'
 import { DoorError, callOnce, transportOf } from './mcp-call.js'
 
 export const QPU = process.env.UUIDNA_QPU_URL || 'https://qpu.uuidna.com/mcp'
@@ -160,8 +161,8 @@ export async function verdictOf(source: string, prover: Prover = QPU_PROVER, tri
   }
   throw new Error(`qpu's lean gave no verdict on this source in ${tries} tries — ${last}`)
 }
-/** THE DOOR'S REQUEST BODY LIMIT, MEASURED 2026-12-21 (the session that found the vector gate RED with `mcp_access_denied`):
- *  a `seal` request of 65,000 bytes is answered 200 and one of 66,000 bytes is answered HTTP 403 `mcp_access_denied`,
+/** THE DOOR'S REQUEST BODY LIMIT, MEASURED 2026-12-21 (the session that found the vector gate RED with mcp_access_denied):
+ *  a `seal` request of 65,000 bytes is answered 200 and one of 66,000 bytes is answered HTTP 403 mcp_access_denied,
  *  so the edge refuses a body past 64 KiB (65,536 bytes) with no word about size. The gate sealed every Lean source in
  *  ONE call, 765,189 characters over 53 sources, so it was refused outright; a request of 5 sources (34,536 bytes) was
  *  answered. A batch stays under this, less the envelope the JSON-RPC wrapper adds (a few hundred bytes). */
@@ -186,6 +187,9 @@ export function batchesOf(texts: readonly string[], budget: number = SEAL_BODY_B
 export async function sealBrief(texts: readonly string[]): Promise<SealItem[]> {
   const sealed: SealItem[] = []
   for (const batch of batchesOf(texts)) {
+    // a lone text past the limit is refused by the edge as mcp_access_denied, which names no cause: say it here
+    const alone = batch.length === 1 ? sealBytes(batch[0]!) : 0
+    if (alone > SEAL_REQUEST_LIMIT) throw new Error(`a text of ${alone} bytes is past the ${SEAL_REQUEST_LIMIT} the door's edge answers (it refuses a larger body as mcp_access_denied)`)
     const v = (await callOnce(door(), 'seal', { texts: batch, brief: true })).value as { items?: SealItem[] }
     if (!Array.isArray(v.items) || v.items.length !== batch.length) throw new Error(`qpu seal answered ${v.items?.length ?? 'no'} items for ${batch.length} texts`)
     for (const x of v.items) sealed.push({ address: x.address, sha256: x.sha256 })

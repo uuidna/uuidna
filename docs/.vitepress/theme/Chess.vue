@@ -275,8 +275,8 @@ const banner = computed(() => {
 .sq.legal { cursor: pointer; }
 .sq.cap { box-shadow: inset 0 0 0 3px var(--seq-1); }
 .pc { font-size: clamp(1.4rem, 7vw, 2.3rem); line-height: 1; }
-.pc.w { color: #fff; text-shadow: 0 0 2px #000, 0 1px 2px #000; }
-.pc.b { color: #111; text-shadow: 0 0 2px rgba(255,255,255,.4); }
+.pc.w { color: var(--vp-c-white); text-shadow: 0 0 2px var(--vp-c-black), 0 1px 2px var(--vp-c-black); }
+.pc.b { color: var(--vp-c-black); text-shadow: 0 0 2px color-mix(in srgb, var(--vp-c-white) 40%, transparent); }
 .dot { width: 26%; height: 26%; border-radius: 50%; background: var(--seq-center); opacity: .5; }
 .chess-promo { margin: .7rem 0; display: flex; gap: .5rem; align-items: center; font-size: .9rem; }
 .chess-promo button { font-size: 1.6rem; line-height: 1; border: 1px solid var(--vp-c-divider); border-radius: 6px; background: var(--vp-c-bg-soft); cursor: pointer; padding: .1rem .4rem; }

@@ -60,7 +60,7 @@ watch(() => route.path, () => nextTick(audit))
   position: fixed; right: 12px; bottom: 12px; z-index: 20;
   font-size: .72rem; line-height: 1; padding: .4rem .6rem; border-radius: 999px;
   background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); color: var(--vp-c-text-2);
-  box-shadow: 0 1px 4px rgba(0,0,0,.12); user-select: none; opacity: .82;
+  box-shadow: var(--vp-shadow-1); user-select: none; opacity: .82;
 }
 .link-auditor:hover { opacity: 1; }
 .la-dot { font-weight: 700; }

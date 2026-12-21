@@ -188,7 +188,7 @@ onMounted(async () => {
 .cat [data-slot="button"]:disabled, .cat [data-slot="input"]:disabled { opacity: .55; cursor: not-allowed; }
 .cat [data-slot="badge"] { font-size: .72em; font-weight: 600; padding: .1rem .45rem; border-radius: 999px; border: 1px solid var(--vp-c-divider); color: var(--vp-c-text-2); margin-left: .35rem; vertical-align: middle; }
 .cat-count { margin: .7rem 0 .4rem; font-size: .85rem; color: var(--vp-c-text-2); }
-.cat-err { color: var(--vp-c-danger-1, #b8272c); font-size: .9rem; }
+.cat-err { color: var(--vp-c-danger-1); font-size: .9rem; }
 .cat-list { list-style: none; padding: 0; margin: 0; max-height: 28rem; overflow: auto; display: grid; gap: .6rem; }
 .cat-hit-card { margin: 0; padding: .5rem .7rem; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
 .cat [data-alpine-inspect] { margin-top: 1rem; padding: .7rem .9rem; border: 1px solid var(--vp-c-divider); border-radius: 8px; }

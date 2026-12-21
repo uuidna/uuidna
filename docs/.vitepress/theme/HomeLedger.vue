@@ -91,7 +91,7 @@ const short = (u: string): string => u.slice(0, 8)
 .hero { padding: 3rem 0 2rem; text-align: center; border-bottom: 1px solid var(--vp-c-divider); }
 .hero h1 {
   font-size: 3.2rem; line-height: 1.1; margin: 0; border: 0;
-  background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+  background: linear-gradient(135deg, var(--vp-c-brand-1) 0%, var(--vp-c-green-1) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .count { font-size: 1.15rem; margin: .6rem 0; color: var(--vp-c-text-1); }

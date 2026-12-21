@@ -73,7 +73,7 @@ const depositHref = computed(() => {
   display: inline-block;
   font-weight: 600;
   /* NOT var(--seq-5), which is what this line first said, copied from Dimensions.vue. The ℤ/9 accent is
-     hsl(120 66% 55%) = #41d841, and against the light theme's own background that is 1.75:1 where WCAG AA asks
+     hsl(120 66% 55%), and against the light theme's own background that is 1.75:1 where WCAG AA asks
      4.5:1 for text — measured with this theme's own contrastRatio, not estimated. It reads fine in dark and is
      nearly invisible in light, which is exactly the failure a dark-themed author never sees. The brand var is
      6.56:1 light and 7.95:1 dark, so it is the colour, not the fallback. The pair is now in realComponentChecks

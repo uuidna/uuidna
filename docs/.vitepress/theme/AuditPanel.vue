@@ -58,19 +58,19 @@ const product = computed(() => refuters.value.map((r) => (r ? 0 : 1)).join('·')
 .ap { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1.5rem 0; }
 .ap-panel { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; align-items: stretch; }
 .ap-ref { display: flex; flex-direction: column; gap: .3rem; padding: .7rem 1rem; border: 1px solid var(--vp-c-divider); border-radius: 8px; background: var(--vp-c-bg-soft); cursor: pointer; min-width: 7.5rem; }
-.ap-ref.refuted { border-color: var(--vp-c-danger-1, #d33); background: var(--vp-c-danger-soft, rgba(221,51,51,.1)); }
+.ap-ref.refuted { border-color: var(--vp-c-danger-1); background: var(--vp-c-danger-soft); }
 .ap-ref-n { font-size: .72rem; color: var(--vp-c-text-3); text-transform: uppercase; letter-spacing: .04em; }
 .ap-ref-v { font-weight: 600; }
-.ap-ref.refuted .ap-ref-v { color: var(--vp-c-danger-1, #d33); }
+.ap-ref.refuted .ap-ref-v { color: var(--vp-c-danger-1); }
 .ap-ref:not(.refuted) .ap-ref-v { color: var(--vp-c-brand-1); }
 .ap-add { display: flex; flex-direction: column; gap: .3rem; justify-content: center; }
 .ap-add button { width: 2rem; height: 2rem; border: 1px solid var(--vp-c-divider); border-radius: 6px; background: var(--vp-c-bg-soft); cursor: pointer; color: var(--vp-c-text-1); }
 .ap-add button:disabled { opacity: .4; cursor: not-allowed; }
 .ap-verdict { text-align: center; margin: 1rem 0 .3rem; }
 .ap-verdict .clean { color: var(--vp-c-brand-1); }
-.ap-verdict .flag { color: var(--vp-c-danger-1, #d33); }
+.ap-verdict .flag { color: var(--vp-c-danger-1); }
 .ap-note { text-align: center; font-size: .85rem; color: var(--vp-c-text-2); margin: .2rem 0; }
 .ap-note .clean { color: var(--vp-c-brand-1); }
-.ap-note .flag { color: var(--vp-c-danger-1, #d33); }
+.ap-note .flag { color: var(--vp-c-danger-1); }
 .ap-coins { font-size: .82rem; color: var(--vp-c-text-2); margin: 1rem 0 0; border-top: 1px solid var(--vp-c-divider); padding-top: .8rem; }
 </style>
