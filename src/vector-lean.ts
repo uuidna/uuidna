@@ -318,6 +318,66 @@ def ctT (k n plen p olen : Nat) : Nat := word ((aeadCt (bytesOf 32 k) (bytesOf 1
 /-- the tag under key k, nonce n, the alen-byte associated data a, over the plen-byte plaintext p, as one number -/
 def tagT (k n alen a plen p : Nat) : Nat := word (aeadTag (bytesOf 32 k) (bytesOf 12 n) (bytesOf alen a) (bytesOf plen p))`
 
+/** the AES S-box, FIPS 197 §5.1.1, computed here from its definition (the multiplicative inverse in GF(2^8) over
+ *  x^8 + x^4 + x^3 + x + 1, then the affine map) and never typed: the Lean table below is this list, printed */
+const AES_SBOX: readonly number[] = (() => {
+  const mul = (a: number, b: number): number => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = (a << 1) ^ (a & 0x80 ? 0x11b : 0) } return r & 0xff }
+  const inv = (a: number): number => { if (!a) return 0; for (let x = 1; x < 256; x++) if (mul(a, x) === 1) return x; return 0 }
+  const rot = (x: number, n: number): number => ((x << n) | (x >> (8 - n))) & 0xff
+  return Array.from({ length: 256 }, (_, a) => { const x = inv(a); return x ^ rot(x, 1) ^ rot(x, 2) ^ rot(x, 3) ^ rot(x, 4) ^ 0x63 })
+})()
+
+/** AES-256-GCM with a 96-bit nonce, FIPS 197 and NIST SP 800-38D: the cipher over a state held as one number (so the
+ *  rounds fold through foldS), the key schedule as a list of words, GHASH over GF(2^128) bit by bit from the polynomial's
+ *  own definition, the counter blocks from 2, the tag from J0 = nonce ‖ 1 */
+const AESGCM_DEFS = `def sbox : List Nat := [${AES_SBOX.join(', ')}]
+def sub (x : Nat) : Nat := sbox.getD x 0
+def xtime (a : Nat) : Nat := if a * 2 < 256 then a * 2 else (a * 2) ^^^ 0x11b
+def rconOf : Nat -> Nat
+  | 0 => 1
+  | k + 1 => xtime (rconOf k)
+def subW (w : List Nat) : List Nat := w.map sub
+def expandKey : Nat -> List (List Nat) -> List (List Nat)
+  | 0, w => w
+  | n + 1, w =>
+    let i := w.length
+    let t := w.getD (i - 1) []
+    let t2 := if i % 8 = 0 then xorL (subW (t.drop 1 ++ t.take 1)) [rconOf (i / 8 - 1), 0, 0, 0] else if i % 8 = 4 then subW t else t
+    expandKey n (w ++ [xorL (w.getD (i - 8) []) t2])
+/-- the fifteen round keys of the 32-byte key, as bytes -/
+def roundKeys (key : List Nat) : List (List Nat) := chunk 16 15 ((expandKey 52 (chunk 4 8 key)).flatten)
+def shiftRows (s : List Nat) : List Nat := (List.range 16).map (fun i => s.getD (4 * ((i / 4 + i % 4) % 4) + i % 4) 0)
+def mixCol : List Nat -> List Nat
+  | [a, b, c, d] => [xtime a ^^^ (xtime b ^^^ b) ^^^ c ^^^ d, a ^^^ xtime b ^^^ (xtime c ^^^ c) ^^^ d, a ^^^ b ^^^ xtime c ^^^ (xtime d ^^^ d), (xtime a ^^^ a) ^^^ b ^^^ c ^^^ xtime d]
+  | l => l
+def mixColumns (s : List Nat) : List Nat := (chunk 4 4 s).flatMap mixCol
+def aesRound (rks : List (List Nat)) (acc r : Nat) : Nat := word (xorL (mixColumns (shiftRows ((bytesOf 16 acc).map sub))) (rks.getD (r + 1) []))
+/-- one block through AES-256: the first round key, thirteen full rounds, the last without MixColumns -/
+def encBlock (rks : List (List Nat)) (b : List Nat) : List Nat :=
+  let s := foldS (aesRound rks) (word (xorL b (rks.getD 0 []))) (List.range 13)
+  xorL (shiftRows ((bytesOf 16 s).map sub)) (rks.getD 14 [])
+/-- the product of x and y in GF(2^128), SP 800-38D section 6.3: the bits of x from the top, V halving with the reduction 0xe1 << 120 -/
+def gmulGo : Nat -> Nat -> Nat -> Nat -> Nat
+  | 0, _, z, _ => z
+  | i + 1, x, z, v =>
+    gmulGo i x (cond (Nat.testBit x i) (z ^^^ v) z) (cond (Nat.testBit v 0) ((v >>> 1) ^^^ (0xe1 <<< 120)) (v >>> 1))
+def gmul (x y : Nat) : Nat := gmulGo 128 x 0 y
+def blocksOf (l : List Nat) : List Nat := (chunk 16 ((l.length + 15) / 16) l).map (fun c => word (c ++ List.replicate (16 - c.length) 0))
+def ghash (h : Nat) (blks : List Nat) : Nat := foldS (fun y b => gmul (y ^^^ b) h) 0 blks
+def gcmCt (key iv pt : List Nat) : List Nat :=
+  let rks := roundKeys key
+  (List.range ((pt.length + 15) / 16)).flatMap (fun j => xorL (encBlock rks (iv ++ bytesOf 4 (j + 2))) ((pt.drop (16 * j)).take 16))
+def gcmTag (key iv aad pt : List Nat) : List Nat :=
+  let rks := roundKeys key
+  let ct := gcmCt key iv pt
+  let h := word (encBlock rks (List.replicate 16 0))
+  let s := ghash h (blocksOf aad ++ blocksOf ct ++ [word (bytesOf 8 (aad.length * 8) ++ bytesOf 8 (ct.length * 8))])
+  xorL (encBlock rks (iv ++ [0, 0, 0, 1])) (bytesOf 16 s)
+/-- the first olen bytes of the ciphertext under key k, nonce n, over the plen-byte plaintext p, as one number -/
+def ctT (k n plen p olen : Nat) : Nat := word ((gcmCt (bytesOf 32 k) (bytesOf 12 n) (bytesOf plen p)).take olen)
+/-- the tag under key k, nonce n, the alen-byte associated data a, over the plen-byte plaintext p, as one number -/
+def tagT (k n alen a plen p : Nat) : Nat := word (gcmTag (bytesOf 32 k) (bytesOf 12 n) (bytesOf alen a) (bytesOf plen p))`
+
 /** HKDF with HMAC-SHA256, RFC 5869 §2: extract under the salt (HashLen zeros when it is empty), expand T(1) ‖ T(2) ‖ … */
 const HKDF_DEFS = `def expandT (prk info : List Nat) : Nat -> Nat -> List Nat -> List Nat
   | 0, _, _ => []
@@ -823,6 +883,13 @@ export const PORTS: Readonly<Record<string, Port>> = {
       ? `tagT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'aad')} ${field(v, 'plaintext')} = ${lit(v.output)}`
       : `ctT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'plaintext')} ${bytes(v.output)} = ${lit(v.output)}`,
     cost: (v) => divUp(bytes(f(v, 'plaintext')), 64) * (v.options.part === 'tag' ? 2 : 1) + 1,
+  },
+  Aes256Gcm: {
+    defs: [BYTES_DEFS, AESGCM_DEFS].join('\n'),
+    statement: (v) => v.options.part === 'tag'
+      ? `tagT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'aad')} ${field(v, 'plaintext')} = ${lit(v.output)}`
+      : `ctT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'plaintext')} ${bytes(v.output)} = ${lit(v.output)}`,
+    cost: (v) => (divUp(bytes(f(v, 'plaintext')), 16) + 1) * (v.options.part === 'tag' ? 2 : 1) + 2,
   },
   XWing: {
     defs: [BYTES_DEFS, FIELD25519_DEFS, X25519_DEFS, KECCAK_DEFS, MLKEM768_DEFS, XWING_DEFS].join('\n'),

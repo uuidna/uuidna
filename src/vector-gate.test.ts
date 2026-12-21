@@ -107,11 +107,20 @@ test('a receipt qpu does not seal to the same address or SHA-256 refuses as tamp
   assert.ok(v.refusals.some((r) => r.kind === 'tampered'), JSON.stringify(v.refusals))
 })
 
-test('a broken chain — a receipt not after the one before it — refuses', () => {
+test('products chain on their own — the first receipt of each is after genesis, not after another product', () => {
+  const w = verifiedWorld()
+  const two = { ...SHA, product: { ...SHA.product, slug: 'sha-256-b', lean: 'Sha256B' } }
+  const e0 = w.store.entries[0]!
+  const first: ReceiptStore = { entries: [...w.store.entries, { ...e0, product: 'sha-256-b', file: 'lean/vectors/Sha256B.lean', after: 'genesis' }] }
+  const v = judgeVectors([SHA, two], w.inline, first, w.files, w.seal)
+  assert.ok(!v.refusals.some((r) => r.kind === 'chain'), JSON.stringify(v.refusals))
+})
+
+test('a broken chain — a receipt not after the one before it in its product — refuses', () => {
   const w = verifiedWorld()
   const two = { ...SHA, product: { ...SHA.product, slug: 'sha-256-b', lean: 'Sha256B' } }
   const v0 = verifiedWorld()
-  const store: ReceiptStore = { entries: [...v0.store.entries, { ...v0.store.entries[0]!, product: 'sha-256-b', file: 'lean/vectors/Sha256B.lean', after: 'genesis' }] }
+  const store: ReceiptStore = { entries: [...v0.store.entries, { ...v0.store.entries[0]!, product: 'sha-256-b', file: 'lean/vectors/Sha256B.lean', after: v0.store.entries[0]!.receipt }] }
   const v = judgeVectors([SHA, two], w.inline, store, w.files, w.seal)
   assert.equal(v.ok, false)
   assert.ok(v.refusals.some((r) => r.kind === 'chain'), JSON.stringify(v.refusals))

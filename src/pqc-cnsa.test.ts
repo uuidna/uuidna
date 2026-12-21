@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as native from 'node:crypto'
 import { hex } from './test-api.js'
+import { catalogProduct } from './scripts/vector-host.js'
 import {
   aes256GcmEncrypt, aes256GcmDecrypt, hkdfSha384, hmacSha384,
   kem1024Keygen, kem1024Encapsulate, kem1024Decapsulate, dsa87Keygen, dsa87Sign, dsa87Verify,
@@ -40,14 +41,18 @@ const publicOf = (sk: native.KeyObject): Uint8Array => new Uint8Array(native.cre
 
 // ── AES-256-GCM (FIPS 197, NIST SP 800-38D) ──────────────────────────────────────────────────────────────────────────
 
+// THE VECTORS ARE THE CATALOG'S (src/tests/vectors/aes-256-gcm.json, uuidna/uuidna#26): read here, and proved by the
+// Lean product generated from the same file (lean/vectors/Aes256Gcm.lean).
+const GCM = catalogProduct('aes-256-gcm')
 test('aes256Gcm answers the GCM specification\'s AES-256 test cases 13 and 14', () => {
   const key = new Uint8Array(32), nonce = new Uint8Array(12)
   const empty = aes256GcmEncrypt(key, nonce, new Uint8Array(0))
   assert.equal(hex(empty.ct), '')
-  assert.equal(hex(empty.tag), '530f8afbc74536b9a963b4f1c4cb738b')
+  const [tc13, ct14, tag14] = GCM.variants
+  assert.equal(hex(empty.tag), tc13!.output)
   const zero = aes256GcmEncrypt(key, nonce, new Uint8Array(16))
-  assert.equal(hex(zero.ct), 'cea7403d4d606b6e074ec5d3baf39d18')
-  assert.equal(hex(zero.tag), 'd0d1c8a799996bf0265b98b5d48ab919')
+  assert.equal(hex(zero.ct), ct14!.output)
+  assert.equal(hex(zero.tag), tag14!.output)
 })
 
 test('aes256Gcm agrees with the runtime\'s OpenSSL byte for byte, over every length to 70 and 1000, with and without AAD', () => {

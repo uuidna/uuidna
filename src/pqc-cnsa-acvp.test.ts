@@ -13,6 +13,7 @@ import {
   kem1024Keygen, kem1024Encapsulate, kem1024Decapsulate, dsa87Keygen, dsa87Sign, dsa87Verify,
 } from './index.js'
 import { sha384 } from './sha512.js'
+import { catalogProduct } from './scripts/vector-host.js'
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
 type Case = Record<string, string | number | boolean | null | undefined>
@@ -37,12 +38,14 @@ test('the pinned vectors name their NIST sources', () => {
   }
 })
 
-test('AES-256-GCM reproduces every pinned NIST CAVP encryption case', () => {
-  assert.ok(V.aesGcm256.encrypt.length >= 25)
-  for (const c of V.aesGcm256.encrypt) {
-    const out = aes256GcmEncrypt(un(c['key']), un(c['iv']), un(c['pt']), un(c['aad']))
-    assert.equal(hex(out.ct), lo(c['ct']), id(c))
-    assert.equal(hex(out.tag), lo(c['tag']), id(c))
+test('AES-256-GCM reproduces every NIST CAVP encryption case the catalog holds, ciphertext and tag', () => {
+  // the cases are the catalog's (src/tests/vectors/aes-256-gcm.json): the Lean product proves the same bytes
+  const held = catalogProduct('aes-256-gcm').variants.filter((v) => v.options['source']!.startsWith('NIST CAVP gcmEncryptExtIV256'))
+  assert.ok(held.length >= 25)
+  for (const v of held) {
+    const i = v.input
+    const out = aes256GcmEncrypt(un(i['key']), un(i['nonce']), un(i['plaintext']), un(i['aad']))
+    assert.equal(hex(v.options['part'] === 'tag' ? out.tag : out.ct), v.output, `${v.options['source']} ${v.options['part']}`)
   }
 })
 
@@ -56,8 +59,10 @@ test('AES-256-GCM opens every pinned NIST CAVP decryption case and refuses every
   assert.ok(forged > 0, 'the pinned cases include forged tags')
 })
 
-test('SHA-384 gives every pinned ACVP digest and the first Monte Carlo checkpoints', () => {
-  assert.ok(V.sha384.aft.length > 0)
+test('SHA-384 gives every ACVP digest the catalog holds, every pinned one and the first Monte Carlo checkpoints', () => {
+  const held = catalogProduct('sha-384').variants.filter((v) => v.options['source']!.startsWith('ACVP SHA2-384-1.0 tcId'))
+  assert.ok(held.length > 0)
+  for (const v of held) assert.equal(hex(sha384(un(v.input['message']))), v.output, v.options['source'])
   for (const c of V.sha384.aft) assert.equal(hex(sha384(un(c['msg']))), lo(c['md']), id(c))
   // the SHAVS standard Monte Carlo test: MD0 = MD1 = MD2 = seed, MDi = SHA(MDi-3 ‖ MDi-2 ‖ MDi-1), 1000 times a checkpoint
   let seed = un(V.sha384.mct.seed)

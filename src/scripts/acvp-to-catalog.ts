@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+// @non-harmonic: reads and rewrites the vector catalog files and the pinned ACVP file on disk.
+//
+// acvp-to-catalog — moves the pinned NIST cases a Lean port already decides out of src/tests/vectors-cnsa-acvp.json
+// into their product's catalog file (uuidna/uuidna#26, #35): the AES-256-GCM encrypt cases (the ciphertext and the tag,
+// by their CAVP Count) into aes-256-gcm.json, and the whole-byte SHA2-384 AFT cases (by their tcId) into sha-384.json.
+// A case enters with the document that publishes it (its source names the file and the case), a case the catalog
+// already holds is not entered twice, and what it moves leaves the pinned file, so each vector has one home. What no
+// port decides yet stays in the pinned file, owed to Lean: ML-KEM-1024, ML-DSA-87, the SHA-384 Monte Carlo
+// checkpoints and the AES-256-GCM decrypt cases. Run it once; run again it moves nothing.
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { ROOT } from '../boundary.js'
+import { recordExit } from './exit-out.js'
+
+type Json = Record<string, unknown>
+const read = (p: string): Json => JSON.parse(readFileSync(join(ROOT, p), 'utf8')) as Json
+const write = (p: string, d: Json): void => writeFileSync(join(ROOT, p), JSON.stringify(d, null, 2) + '\n')
+const text = (x: unknown): string => (typeof x === 'string' ? x : String(x ?? ''))
+
+interface Variant { options: Record<string, string>; input: Record<string, string>; output: string }
+const keyOf = (v: Variant): string => `${v.options.source}|${v.options.case}|${v.options.part ?? ''}`
+
+const PINNED = 'src/tests/vectors-cnsa-acvp.json'
+const pinned = read(PINNED)
+const aes = pinned.aesGcm256 as { encrypt: Json[]; decrypt: Json[] }
+const sha = pinned.sha384 as { aft: Json[]; mct: Json }
+
+const gcm = read('src/tests/vectors/aes-256-gcm.json')
+const gcmHeld = new Set((gcm.variants as Variant[]).map(keyOf))
+let gcmAdded = 0
+for (const c of aes.encrypt) {
+  const source = `NIST CAVP ${text(c.file)} Count ${text(c.count)}`
+  const shape = `ptLen ${text(c.ptLen)} aadLen ${text(c.aadLen)}`
+  const input = { key: text(c.key), nonce: text(c.iv), aad: text(c.aad), plaintext: text(c.pt) }
+  const parts: [string, string][] = text(c.ct) ? [['ciphertext', text(c.ct)], ['tag', text(c.tag)]] : [['tag', text(c.tag)]]
+  for (const [part, output] of parts) {
+    const v: Variant = { options: { source, case: `${shape} ${part}`, part }, input, output }
+    if (gcmHeld.has(keyOf(v))) continue
+    ;(gcm.variants as Variant[]).push(v)
+    gcmHeld.add(keyOf(v))
+    gcmAdded++
+  }
+}
+write('src/tests/vectors/aes-256-gcm.json', gcm)
+
+const sha384 = read('src/tests/vectors/sha-384.json')
+const shaHeld = new Set((sha384.variants as Variant[]).map((v) => v.options.source))
+let shaAdded = 0
+for (const c of sha.aft) {
+  const source = `ACVP SHA2-384-1.0 tcId ${text(c.tcId)}`
+  if (Number(c.len) % 8 !== 0 || shaHeld.has(source)) continue
+  ;(sha384.variants as Variant[]).push({ options: { source, case: `len ${text(c.len)} bits` }, input: { message: text(c.msg).toLowerCase() }, output: text(c.md).toLowerCase() })
+  shaHeld.add(source)
+  shaAdded++
+}
+write('src/tests/vectors/sha-384.json', sha384)
+
+// what moved leaves the pinned file: the AES-256-GCM encrypt cases and every SHA2-384 AFT case the catalog now holds
+pinned.aesGcm256 = { ...aes, encrypt: [] }
+pinned.sha384 = { ...sha, aft: sha.aft.filter((c) => Number(c.len) % 8 !== 0) }
+write(PINNED, pinned)
+recordExit('acvp-to-catalog', { aesGcmAdded: gcmAdded, sha384Added: shaAdded })
+console.log(`acvp-to-catalog: ${gcmAdded} AES-256-GCM and ${shaAdded} SHA-384 variants entered the catalog`)

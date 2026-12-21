@@ -12,7 +12,7 @@
 //     generator's proofOf is exactly the tactic Lean was given;
 //   - a receipt entry (lean/vectors/receipts.json) names the source that proves it, that source is on disk exactly as
 //     the generator writes it from the catalog today (no drift), and the entry was accepted with no messages;
-//   - the entries chain: each was checked `-- after` the receipt before it, the first after genesis;
+//   - the entries chain: each was checked `-- after` the receipt before it, each product's first after genesis;
 //   - a CHAINED variant (the owner on #26, 2026-12-08: "Split, chain receipts"), one too large for a single source, counts
 //     only when every step of its chain has such an entry, in step order, each step starting where the one before it
 //     ended, the first at the variant's start and the last at its end — for SLH-DSA, the public key's root. A missing,
@@ -102,11 +102,12 @@ export function judgeVectors(catalog: readonly CatalogFile[], inline: readonly I
   const compiled = new Set<string>()
   /** the accepted steps of each chained variant, in chain order */
   const stepsOf = new Map<string, Step[]>()
-  let expected = 'genesis'
+  // each product's receipts chain from genesis on their own, so products can be proved in parallel (uuidna/qpu#2676)
+  const heads = new Map<string, string>()
   store.entries.forEach((e, i) => {
-    const prior = expected
-    expected = e.receipt
-    if (e.after !== prior) { refusals.push({ kind: 'chain', subject: e.file, detail: `checked after ${e.after}, but the receipt before it is ${prior}` }); return }
+    const prior = heads.get(e.product) ?? 'genesis'
+    heads.set(e.product, e.receipt)
+    if (e.after !== prior) { refusals.push({ kind: 'chain', subject: e.file, detail: `checked after ${e.after}, but the receipt before it in its product is ${prior}` }); return }
     if (!e.ok || e.messages.length) { refusals.push({ kind: 'rejected', subject: e.file, detail: `qpu's lean answered ok:${e.ok} with ${e.messages.length} message(s)` }); return }
     const c = bySlug.get(e.product)
     const port = c ? ports[c.product.lean] : undefined

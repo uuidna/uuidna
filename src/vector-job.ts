@@ -7,4 +7,4 @@
 // number, so they cannot disagree (the PSG conductor, 2026-12-13, on uuidna/uuidna#35: "The budget is the limit that
 // already exists where the chain runs … If no limit is declared there, declare it once, at that job, and read it.
 // 60 minutes is acceptable as that job's value.")
-export const VECTOR_JOB = { script: 'dist/scripts/vector-receipts.js', minutes: 60 } as const
+export const VECTOR_JOB = { script: 'dist/scripts/vector-receipts.js', minutes: 60, workers: 8 } as const
