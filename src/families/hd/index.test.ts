@@ -1,4 +1,4 @@
-import { test } from '../../quantum/processing/unit/receipted/index.js'
+import { hostReadingOf, test, type HostReading } from '../../quantum/processing/unit/receipted/index.js'
 import type { TestContext } from 'node:test'
 import assert from 'node:assert/strict'
 import { hexFamiliesOf, hexRunOf, qpuHexUuidOf, contentUuidOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'

@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import assert from 'node:assert/strict'
-import { hostReadingOf, test } from '../receipted.js'
+import { hostReadingOf, test } from './index.js'
 
 /** hostReadingOf, against a host this test owns. A probe can get three kinds of answer, and each owes its own reading:
  * the unit answered, something else answered, nothing answered. Measured 2026-12-07: qpu.uuidna.com answered 404 at

@@ -21,6 +21,7 @@
 // node:child_process helper unavailable in the Workers runtime); adjudicate/address and their deps are pure.
 import { toUuid } from './dist/address.js'
 import { hmacSha256 } from './dist/sha256.js'
+import { dsa87Keygen, dsa87Sign } from './dist/pqc/mldsa/index.js'
 import { siteOwns } from './dist/site-mount.js'
 // The HOSTED MCP over HTTP (JSON-RPC 2.0, the MCP Streamable-HTTP transport) at /mcp — the Workers-safe, pure,
 // recomputable tool subset. Imports a SPECIFIC pure module (never index.js — that pulls node:child_process).
@@ -142,10 +143,34 @@ const PENTA = /^\/([0-9a-f]{8})\/([0-9a-f]{8})\/([0-9a-f]{8})\/([0-9a-f]{8})$/
 // recomputable verdict, but CANNOT produce this signature. HONEST: it is a symmetric MAC, so you verify by
 // re-requesting the same statement from uuidna.com (the signature is deterministic) or by trusting the TLS origin —
 // not a public asymmetric signature (the pure-TS lib has no Ed25519 yet). Null when no signing key is bound.
+//
+// POST-QUANTUM, PUBLIC-KEY SIGNATURE (ML-DSA-87, FIPS 204, CNSA 2.0 category 5). When the secret env.TRIAL_PQ_SEED is
+// bound (`wrangler secret put TRIAL_PQ_SEED`: 64 hex characters, the 32-byte FIPS 204 seed), the verdict is signed with
+// the keypair that seed makes, in the deterministic mode (extraEntropy: false), under the context "uuidna.com/trials".
+// The public key travels in the answer, so ANYONE verifies with dsa87Verify and no secret; and being deterministic, the
+// same statement still re-requests to the same signature. The seed never leaves the edge. With no seed bound, the
+// legacy HMAC above still answers, named as such (`alg`), so a deploy before the secret is set breaks nothing.
+// Sealed theorems cited: Nist.cnsa2_is_approved_decide (ML-DSA-87 is CNSA 2.0 approved), Nist.cnsa3_patches_all_cnsa2_spec_hazards,
+// Nist.cnsa3_grover_256_restored, textbook_ml_dsa_fips_204, textbook_pqc_standards_three, textbook_qfs_checksum_property,
+// textbook_grover_search — listed with what each says in src/pqc/mldsa/index.test.ts.
 const _enc = new TextEncoder()
 const _hex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('')
-const signTrial = (env, statement, verdict, receipt) =>
-  env && env.TRIAL_KEY ? _hex(hmacSha256(_enc.encode(env.TRIAL_KEY), _enc.encode(statement + '|' + verdict + '|' + receipt))) : null
+const _unhex = (s) => Uint8Array.from(s.match(/../g) || [], (h) => parseInt(h, 16))
+const TRIAL_CONTEXT = _enc.encode('uuidna.com/trials')
+let _pq = null // the keypair of the bound seed, made once per isolate
+const pqKeyOf = (seedHex) => {
+  if (!_pq || _pq.seed !== seedHex) _pq = { seed: seedHex, ...dsa87Keygen(_unhex(seedHex)) }
+  return _pq
+}
+const signTrial = (env, statement, verdict, receipt) => {
+  const message = _enc.encode(statement + '|' + verdict + '|' + receipt)
+  if (env && typeof env.TRIAL_PQ_SEED === 'string' && /^[0-9a-f]{64}$/i.test(env.TRIAL_PQ_SEED)) {
+    const key = pqKeyOf(env.TRIAL_PQ_SEED.toLowerCase())
+    return { alg: 'ML-DSA-87', signature: _hex(dsa87Sign(message, key.secretKey, { context: TRIAL_CONTEXT, extraEntropy: false })), publicKey: _hex(key.publicKey) }
+  }
+  if (env && env.TRIAL_KEY) return { alg: 'HMAC-SHA256', signature: _hex(hmacSha256(_enc.encode(env.TRIAL_KEY), message)), publicKey: null }
+  return null
+}
 
 // EVERY HOST NEEDS A LICENCE, INCLUDING uuidna.com (the captain, 2026-09-06). The rule and its hosts live in
 // dist/licence-host.js so they are testable without a forge, a server or a network — and so the NO-LOOP
@@ -202,15 +227,20 @@ async function handleTrials(request, url, env) {
     const { rowsForKeys, slimGate } = await ledgerLib()
     await rowsForKeys(slimGate(statement).real, ledgerFetchOf(env, url.origin))
     const verdict = (await trialLib()).adjudicate(statement)
-    const signature = signTrial(env, statement, verdict.verdict, verdict.receipt)
+    const signed = signTrial(env, statement, verdict.verdict, verdict.receipt)
+    const signature = signed ? signed.signature : null
     return json({
       id: toUuid(statement),
       statement,
       verdict,
       signature,
+      alg: signed ? signed.alg : null,
+      publicKey: signed ? signed.publicKey : null,
       signedBy: signature ? 'uuidna.com' : null,
-      valid: signature
-        ? 'signed by uuidna.com — a fork cannot forge this HMAC; verify by re-requesting the same statement here (deterministic)'
+      valid: signed
+        ? signed.alg === 'ML-DSA-87'
+          ? 'signed by uuidna.com with ML-DSA-87 (FIPS 204, post-quantum) — verify with the publicKey over statement|verdict|receipt, context "uuidna.com/trials"; or re-request the same statement (deterministic)'
+          : 'signed by uuidna.com with the legacy HMAC-SHA256 (symmetric, not post-quantum) — a fork cannot forge it; verify by re-requesting the same statement here (deterministic)'
         : 'UNSIGNED — no uuidna.com signing key is bound; a trial is authoritative only when signed by uuidna.com',
       stored: false,
       note: 'computed, not stored. To persist, seal it client-side into a 7-layer onion (uuidna_seal_onion) and POST { sealed, consent: true } — plaintext is never stored.',

@@ -3,6 +3,7 @@ import { minOf } from '../../exact.js'
 import { packageVersion } from '../../quantum/processing/unit/version/index.js'
 import { contentUuidOf, facesOf, hexRegisterOf, qpuHexUuidOf, mcpFuseOf, schemaMethodsOf, uuidReceiptOf, type QpuMethod } from '../../quantum/processing/unit/index.js'
 import { crossFormulaOf } from '../../families/cross/index.js'
+import { certificateOf, certifiedOf, type CertificateReading } from '../../certificate.js'
 
 /** EVERY PUBLIC API IS AN ADDRESS. The APIs.guru registry lists every public API with an OpenAPI document; the unit
  *  reads the registry, reads an API's document, and derives its operations (schemaMethodsOf). A request is then a

@@ -16,15 +16,15 @@
  * Without the meter this file's first test is killed at the budget and fails by name, where the suite used to stall
  * without a word.
  */
-import { test } from './receipted.js'
+import { test } from './receipted/index.js'
 import assert from 'node:assert/strict'
 import { PROBE_TIMEOUT_MS, probeOf } from '../../os/harness/killable.js'
-import { LEAN_STEPS, LeanHeat, leanArityOf, leanCallOf, leanLinksOf, leanModelOf } from './lean-eval.js'
-import { leanSource } from './lean.js'
+import { LEAN_STEPS, LeanHeat, leanArityOf, leanCallOf, leanLinksOf, leanModelOf } from './leaneval/index.js'
+import { leanSource } from './lean/index.js'
 import { hexParamMaxOf, latticeNamesOf, mintOf } from './index.js'
 
-const EVAL = new URL('./lean-eval.js', import.meta.url).href
-const SOURCE = new URL('./lean.js', import.meta.url).href
+const EVAL = new URL('./leaneval/index.js', import.meta.url).href
+const SOURCE = new URL('./lean/index.js', import.meta.url).href
 const model = leanModelOf(leanSource)
 const call = (name: string, ...args: bigint[]): bigint => leanCallOf(model, name, args)
 const refused = (name: string, ...args: bigint[]): boolean => {

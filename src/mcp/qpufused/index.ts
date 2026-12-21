@@ -11,6 +11,7 @@ import { leanSource, leanRecomputed, leanToolchain, leanPath, leanAxioms } from 
 import { packageVersion } from '../../quantum/processing/unit/version/index.js'
 import { cernCatalogsOf, cernRecordsOf, qpuCiteOf, facesOf, failureOf, foldOf, harnessesOf, hexRegisterOf, contentUuidOf, hexCatalogOf, hexFamiliesOf, hexMissOf, hexRunOf, qpuHexUuidOf, installOf, mcpDoorsOf, mcpFuseOf, mcpToolsListOf, uuidReceiptOf } from '../../quantum/processing/unit/index.js'
 import { DOORS } from '../discovery/index.js'
+import { certifiedBy, certifiedOf } from '../../certificate.js'
 import { portingOf } from '../../quantum/processing/unit/porting/index.js'
 import { crossFormulaOf, crossBridgesOf } from '../../families/cross/index.js'
 import { apiCallOf, apiOf, apiRegistryOf, apiSearchOf } from '../apidoor/index.js'

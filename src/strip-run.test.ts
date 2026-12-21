@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { stripEnd, stripStart } from './strip-run.js'
-import { applyUpdate } from './quantum/processing/unit/docdb.js'
+import { applyUpdate } from './quantum/processing/unit/docdb/index.js'
 import { hostIs } from './release-live.js'
 
 // stripEnd and stripStart answer what `s.replace(/=+$/, '')` and `s.replace(/^=+/, '')` answer, in one walk. The

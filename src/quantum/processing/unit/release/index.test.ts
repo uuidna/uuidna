@@ -1,6 +1,6 @@
 // @non-harmonic: the cold-start diagnostic times a live release against the wall clock.
 import { floorOf, minOf, roundOf } from '../../../../exact.js'
-import { test as receiptedTest } from '../receipted/index.js'
+import { hostReadingOf, test as receiptedTest, type HostReading } from '../receipted/index.js'
 import type { TestContext } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'

@@ -9,7 +9,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import './families.js'
-import { dataOf } from './qpu-fused.js'
+import { dataOf } from './qpufused/index.js'
 
 test('a data reading names the certificates it was read under — a source that asks nobody names none, as a list', async (t) => {
   const r = (await dataOf('proof')) as { kind?: string; warning?: string; certificates?: unknown; receipt?: string }

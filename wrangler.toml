@@ -34,6 +34,11 @@ id = "fffcda5a880849abb39ea17dddfb9211"
 # Trial signing key (a secret, NOT stored here). `wrangler secret put TRIAL_KEY` — the worker HMAC-SHA256s each
 # trial verdict with it, so only uuidna.com can sign an authoritative trial (a fork recomputes the same verdict but
 # cannot forge the signature). Until the secret is set, trials return unsigned (valid by recomputation only).
+#
+# Post-quantum trial signature (a secret, NOT stored here). `wrangler secret put TRIAL_PQ_SEED` with 64 hex characters
+# (the 32-byte FIPS 204 seed; the owner generates it from a secure source). With it bound the worker signs each verdict
+# with ML-DSA-87 and returns the public key, so anyone verifies with no secret; TRIAL_KEY (HMAC) is then only the fallback
+# and may be removed once clients read `alg`. The public key is published with every answer; the seed never leaves the edge.
 
 # qpu, the circuit (repo uuidna/qpu), is fused over a service binding: uuidna_fanout's calls to qpu.uuidna.com ride
 # env.QPU with no public hop, and Cloudflare bills no extra request for a service binding.
