@@ -94,32 +94,41 @@ test('SHA-384 gives every ACVP digest the catalog holds, every pinned one and th
   }
 })
 
-test('ML-KEM-1024 keyGen from d ‖ z gives every pinned ACVP key pair', () => {
-  for (const c of V.mlKem1024.keyGen) {
-    const seed = new Uint8Array([...un(c['d']), ...un(c['z'])])
-    const kp = kem1024Keygen(seed)
-    assert.equal(hex(kp.publicKey), lo(c['ek']), id(c))
-    assert.equal(hex(kp.secretKey), lo(c['dk']), id(c))
+// the ML-KEM-1024 cases are the catalog's (src/tests/vectors/ml-kem-1024.json): the Lean product proves the same bytes
+const kemParts = (part: string): ReturnType<typeof catalogProduct>['variants'] => catalogProduct('ml-kem-1024').variants.filter((v) => v.options['part'] === part)
+const kemOut = (part: string, src: Record<string, string>): string | undefined => kemParts(part).find((v) => Object.entries(src).every(([k, x]) => v.input[k] === x))?.output
+
+test('ML-KEM-1024 keyGen from d ‖ z gives every ACVP key pair the catalog holds', () => {
+  const eks = kemParts('encapsulation-key')
+  assert.ok(eks.length > 0)
+  for (const v of eks) {
+    const kp = kem1024Keygen(new Uint8Array([...un(v.input['d']), ...un(v.input['z'])]))
+    assert.equal(hex(kp.publicKey), v.output, v.options['source'])
+    assert.equal(hex(kp.secretKey), kemOut('decapsulation-key', v.input), v.options['source'])
   }
 })
 
-test('ML-KEM-1024 encapsulation with the pinned m gives every ACVP ciphertext and key, and decapsulation recovers each key', () => {
-  for (const c of V.mlKem1024.encapsulation) {
-    const out = kem1024Encapsulate(un(c['ek']), un(c['m']))
-    assert.equal(hex(out.cipherText), lo(c['c']), id(c))
-    assert.equal(hex(out.sharedSecret), lo(c['k']), id(c))
+test('ML-KEM-1024 encapsulation with the catalog m gives every ACVP ciphertext and key, and decapsulation recovers each key', () => {
+  const cts = kemParts('ciphertext')
+  assert.ok(cts.length > 0)
+  for (const v of cts) {
+    const out = kem1024Encapsulate(un(v.input['ek']), un(v.input['m']))
+    assert.equal(hex(out.cipherText), v.output, v.options['source'])
+    assert.equal(hex(out.sharedSecret), kemOut('shared-secret', v.input), v.options['source'])
   }
-  for (const c of V.mlKem1024.decapsulation) assert.equal(hex(kem1024Decapsulate(un(c['c']), un(c['dk']))), lo(c['k']), id(c))
+  const decs = kemParts('decapsulation')
+  assert.ok(decs.length > 0)
+  for (const v of decs) assert.equal(hex(kem1024Decapsulate(un(v.input['c']), un(v.input['dk']))), v.output, v.options['source'])
 })
 
 test('ML-KEM-1024 refuses every encapsulation and decapsulation key ACVP marks invalid, and takes every valid one', () => {
-  for (const c of V.mlKem1024.encapsulationKeyCheck) {
-    const run = (): unknown => kem1024Encapsulate(un(c['ek']), new Uint8Array(32))
-    if (c['testPassed']) assert.doesNotThrow(run, id(c)); else assert.throws(run, id(c))
+  for (const v of kemParts('encapsulation-key-check')) {
+    const run = (): unknown => kem1024Encapsulate(un(v.input['ek']), new Uint8Array(32))
+    if (v.output === '01') assert.doesNotThrow(run, v.options['source']); else assert.throws(run, v.options['source'])
   }
-  for (const c of V.mlKem1024.decapsulationKeyCheck) {
-    const run = (): unknown => kem1024Decapsulate(new Uint8Array(1568), un(c['dk']))
-    if (c['testPassed']) assert.doesNotThrow(run, id(c)); else assert.throws(run, id(c))
+  for (const v of kemParts('decapsulation-key-check')) {
+    const run = (): unknown => kem1024Decapsulate(new Uint8Array(1568), un(v.input['dk']))
+    if (v.output === '01') assert.doesNotThrow(run, v.options['source']); else assert.throws(run, v.options['source'])
   }
 })
 

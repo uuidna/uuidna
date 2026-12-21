@@ -691,6 +691,78 @@ def ctT (seed eseed : Nat) : Nat := word (xwingEncaps (xwingPk (bytesOf 32 seed)
 def ssT (seed eseed : Nat) : Nat := word (xwingEncaps (xwingPk (bytesOf 32 seed)) (bytesOf 64 eseed)).1`
 
 
+// ── ML-KEM-1024 (FIPS 203): the 768 core (NTT, sampling, encodings) over k = 4, du = 11, dv = 5, eta1 = eta2 = 2 ──────────
+const MLKEM_CORE = MLKEM768_DEFS.slice(0, MLKEM768_DEFS.indexOf('/-- Algorithm 13'))
+const MLKEM1024_DEFS = `${MLKEM_CORE}def decodeD (d : Nat) (b : List Nat) : List Nat :=
+  let n := leN b
+  (List.range 256).map (fun i => (n >>> (d * i)) % 2 ^ d)
+/-- sec. 4.2.1 Decompress_d: round(q y / 2^d), halves up -/
+def decompress (d y : Nat) : Nat := (3329 * y + 2 ^ (d - 1)) / 2 ^ d
+def polySub (a b : List Nat) : List Nat := List.zipWith (fun x y => (x + 3329 - y) % 3329) a b
+/-- the NTT-domain dot product of two vectors of four polynomials -/
+def dot4 (a b : List (List Nat)) : List Nat :=
+  (List.range 4).foldl (fun acc j => polyAdd acc (mulNtt (a.getD j zeroP) (b.getD j zeroP))) zeroP
+/-- the row i of A times s, in the NTT domain: A[i][j] = SampleNTT(rho || j || i) -/
+def rowS (rho : List Nat) (s : List (List Nat)) (i : Nat) : List Nat :=
+  (List.range 4).foldl (fun acc j => polyAdd acc (mulNtt (sampleNTT (rho ++ [j, i])) (s.getD j zeroP))) zeroP
+/-- the column i of A transposed times y: A[j][i] = SampleNTT(rho || i || j) -/
+def colY (rho : List Nat) (y : List (List Nat)) (i : Nat) : List Nat :=
+  (List.range 4).foldl (fun acc j => polyAdd acc (mulNtt (sampleNTT (rho ++ [i, j])) (y.getD j zeroP))) zeroP
+def secretS (sigma : List Nat) : List (List Nat) := (List.range 4).map (fun i => ntt (cbd 2 (prf 2 sigma i)))
+def tPoly (rho sigma : List Nat) (s : List (List Nat)) (i : Nat) : List Nat :=
+  polyAdd (rowS rho s i) (ntt (cbd 2 (prf 2 sigma (4 + i))))
+/-- Algorithm 13, K-PKE.KeyGen: (ek, dk_PKE) -/
+def kpkeKeygen4 (d : List Nat) : Prod (List Nat) (List Nat) :=
+  let g := sha3_512 (d ++ [4])
+  let rho := g.take 32
+  let sigma := g.drop 32
+  let s := secretS sigma
+  ((encodeV 12 ((List.range 4).map (tPoly rho sigma s))) ++ rho, encodeV 12 s)
+/-- Algorithm 16, ML-KEM.KeyGen_internal: (ek, dk) -/
+def mlkemKeyGen (d z : List Nat) : Prod (List Nat) (List Nat) :=
+  match kpkeKeygen4 d with
+  | (ek, dkp) => (ek, dkp ++ ek ++ sha3_256 ek ++ z)
+def yVec (r : List Nat) : List (List Nat) := (List.range 4).map (fun i => ntt (cbd 2 (prf 2 r i)))
+def uPoly (rho r : List Nat) (y : List (List Nat)) (i : Nat) : List Nat :=
+  polyAdd (invNtt (colY rho y i)) (cbd 2 (prf 2 r (4 + i)))
+def vPoly (ek m r : List Nat) (y : List (List Nat)) : List Nat :=
+  let t := (List.range 4).map (fun i => decode12 ((ek.drop (384 * i)).take 384))
+  let mu := (List.range 256).map (fun k => (leN m >>> k) % 2 * 1665)
+  polyAdd (polyAdd (invNtt (dot4 t y)) (cbd 2 (prf 2 r 8))) mu
+/-- Algorithm 14, K-PKE.Encrypt -/
+def kpkeEncrypt4 (ek m r : List Nat) : List Nat :=
+  let rho := ek.drop 1536
+  let y := yVec r
+  encodeV 11 (((List.range 4).map (uPoly rho r y)).map (fun p => p.map (compress 11))) ++ encodeD 5 ((vPoly ek m r y).map (compress 5))
+/-- Algorithm 17, ML-KEM.Encaps_internal: (K, c) -/
+def mlkemEncaps4 (ek m : List Nat) : Prod (List Nat) (List Nat) :=
+  let g := sha3_512 (m ++ sha3_256 ek)
+  (g.take 32, kpkeEncrypt4 ek m (g.drop 32))
+/-- Algorithm 15, K-PKE.Decrypt -/
+def kpkeDecrypt4 (dkp c : List Nat) : List Nat :=
+  let u := (List.range 4).map (fun i => (decodeD 11 ((c.drop (352 * i)).take 352)).map (decompress 11))
+  let v := (decodeD 5 (c.drop 1408)).map (decompress 5)
+  let s := (List.range 4).map (fun i => decode12 ((dkp.drop (384 * i)).take 384))
+  encodeD 1 ((polySub v (invNtt (dot4 s (u.map ntt)))).map (compress 1))
+/-- Algorithm 18, ML-KEM.Decaps_internal, with the implicit rejection key J(z || c) -/
+def mlkemDecaps4 (dk c : List Nat) : List Nat :=
+  let m := kpkeDecrypt4 (dk.take 1536) c
+  let g := sha3_512 (m ++ (dk.drop 3104).take 32)
+  if c = kpkeEncrypt4 ((dk.drop 1536).take 1568) m (g.drop 32) then g.take 32 else shake256 ((dk.drop 3136) ++ c) 32
+/-- FIPS 203 sec. 7.2 (the modulus check): the encapsulation key has 1568 bytes and ByteEncode_12(ByteDecode_12(.)) gives each block back -/
+def ekValid (ek : List Nat) : Bool :=
+  ek.length = 1568 && (List.range 4).all (fun i => (encodeD 12 (decode12 ((ek.drop (384 * i)).take 384))) = (ek.drop (384 * i)).take 384)
+/-- FIPS 203 sec. 7.3: the decapsulation key has 3168 bytes, its stored hash is H(ek), and its ek is valid -/
+def dkValid (dk : List Nat) : Bool :=
+  dk.length = 3168 && sha3_256 ((dk.drop 1536).take 1568) = (dk.drop 3104).take 32 && ekValid ((dk.drop 1536).take 1568)
+def ekT (d z : Nat) : Nat := word (mlkemKeyGen (bytesOf 32 d) (bytesOf 32 z)).1
+def dkT (d z : Nat) : Nat := word (mlkemKeyGen (bytesOf 32 d) (bytesOf 32 z)).2
+def encCtT (ek m : Nat) : Nat := word (mlkemEncaps4 (bytesOf 1568 ek) (bytesOf 32 m)).2
+def encKT (ek m : Nat) : Nat := word (mlkemEncaps4 (bytesOf 1568 ek) (bytesOf 32 m)).1
+def decKT (dk c : Nat) : Nat := word (mlkemDecaps4 (bytesOf 3168 dk) (bytesOf 1568 c))
+def ekOkT (ek : Nat) : Nat := if ekValid (bytesOf 1568 ek) then 1 else 0
+def dkOkT (dk : Nat) : Nat := if dkValid (bytesOf 3168 dk) then 1 else 0`
+
 /** compressions SHA-512 and SHA-384 spend on a message of len bytes */
 const sha512Blocks = (len: number): number => div(len + 16, 128) + 1
 /** compressions SHA-256 spends on a message of len bytes */
@@ -934,6 +1006,27 @@ export const PORTS: Readonly<Record<string, Port>> = {
         ? `(tagT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'aad')} ${bytes(f(v, 'ciphertext'))} (ctT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'ciphertext')} ${bytes(f(v, 'ciphertext'))}) == ${lit(v.output)}) = false`
         : `ctT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'plaintext')} ${bytes(v.output)} = ${lit(v.output)}`,
     cost: (v) => (divUp(bytes(f(v, v.options.part === 'forged' ? 'ciphertext' : 'plaintext')), 16) + 1) * (v.options.part === 'ciphertext' ? 1 : v.options.part === 'forged' ? 3 : 2) + 2,
+  },
+  MlKem1024: {
+    defs: [BYTES_DEFS, FIELD25519_DEFS, KECCAK_DEFS, MLKEM1024_DEFS].join('\n'),
+    statement: (v) => {
+      const lhs = {
+        'encapsulation-key': `ekT ${lit(f(v, 'd'))} ${lit(f(v, 'z'))}`,
+        'decapsulation-key': `dkT ${lit(f(v, 'd'))} ${lit(f(v, 'z'))}`,
+        ciphertext: `encCtT ${lit(f(v, 'ek'))} ${lit(f(v, 'm'))}`,
+        'shared-secret': `encKT ${lit(f(v, 'ek'))} ${lit(f(v, 'm'))}`,
+        decapsulation: `decKT ${lit(f(v, 'dk'))} ${lit(f(v, 'c'))}`,
+        'encapsulation-key-check': `ekOkT ${lit(f(v, 'ek'))}`,
+        'decapsulation-key-check': `dkOkT ${lit(f(v, 'dk'))}`,
+      }[v.options.part ?? '']
+      if (!lhs) throw new Error(`ML-KEM-1024 has no part "${v.options.part}"`)
+      return `${lhs} = ${lit(v.output)}`
+    },
+    // MEASURED 2026-12-21, local Lean 4.33 decide +kernel, vector 0: the encapsulation key in 14 s, the decapsulation key in
+    // 16 s, the shared secret in 2 s (it needs no more than the hash of m and H(ek)), the key checks in 3 s; the ciphertext
+    // in 17 s, and the decapsulation in 19 s and 21 s (the two cases)
+    cost: (v) => ({ 'encapsulation-key': 15, 'decapsulation-key': 17, ciphertext: 20, 'shared-secret': 3, decapsulation: 25, 'encapsulation-key-check': 3, 'decapsulation-key-check': 4 }[v.options.part ?? ''] ?? 25),
+    axioms: (v) => ({ 'encapsulation-key-check': [], 'decapsulation-key-check': ['propext'] }[v.options.part ?? ''] ?? ['propext']),
   },
   XWing: {
     defs: [BYTES_DEFS, FIELD25519_DEFS, X25519_DEFS, KECCAK_DEFS, MLKEM768_DEFS, XWING_DEFS].join('\n'),

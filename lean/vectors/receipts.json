@@ -341,6 +341,56 @@
       "sha256": "f6b4b668054b4c8bad7b3a20219167ee19c2d8e48bd0435f56f915d4c7bb7927"
     },
     {
+      "file": "lean/vectors/MlKem1024.lean",
+      "product": "ml-kem-1024",
+      "cases": [
+        "v_tcid_51_keygen_encapsulation_key",
+        "v_tcid_51_keygen_decapsulation_key",
+        "v_tcid_52_keygen_encapsulation_key",
+        "v_tcid_52_keygen_decapsulation_key",
+        "v_tcid_51_encapdecap_ciphertext",
+        "v_tcid_51_encapdecap_shared_secret"
+      ],
+      "after": "genesis",
+      "ok": true,
+      "messages": [],
+      "toolchain": "leanprover/lean4:v4.33.0",
+      "receipt": "a05cea5c-f0ce-6489-b76c-dde93a7f5bd2",
+      "sha256": "b3460f5cd534a532b4648fc850fddd6c08f85259f890ac7e92c03f2e8758a630"
+    },
+    {
+      "file": "lean/vectors/MlKem10242.lean",
+      "product": "ml-kem-1024",
+      "cases": [
+        "v_tcid_52_encapdecap_ciphertext",
+        "v_tcid_52_encapdecap_shared_secret",
+        "v_tcid_96_decapsulation_decapsulation",
+        "v_tcid_97_decapsulation_decapsulation",
+        "v_tcid_158_encapsulationkeycheck_encapsulation_key_check",
+        "v_tcid_156_encapsulationkeycheck_encapsulation_key_check",
+        "v_tcid_146_decapsulationkeycheck_decapsulation_key_check"
+      ],
+      "after": "a05cea5c-f0ce-6489-b76c-dde93a7f5bd2",
+      "ok": true,
+      "messages": [],
+      "toolchain": "leanprover/lean4:v4.33.0",
+      "receipt": "1ff87909-b9e4-4a5d-bd70-b861617580fa",
+      "sha256": "823d25f7ead4aa1791382f1750323fd13c3a1b023ade476459a797adbdd340ed"
+    },
+    {
+      "file": "lean/vectors/MlKem10243.lean",
+      "product": "ml-kem-1024",
+      "cases": [
+        "v_tcid_147_decapsulationkeycheck_decapsulation_key_check"
+      ],
+      "after": "1ff87909-b9e4-4a5d-bd70-b861617580fa",
+      "ok": true,
+      "messages": [],
+      "toolchain": "leanprover/lean4:v4.33.0",
+      "receipt": "723c4d4d-e8a9-5699-b2cf-af33a2f412a4",
+      "sha256": "e62c39dbc58015e766b6980ecc3d75766b4035100fe36832a9989b67f17e35d3"
+    },
+    {
       "file": "lean/vectors/Pbkdf2HmacSha256.lean",
       "product": "pbkdf2-hmac-sha256",
       "cases": [

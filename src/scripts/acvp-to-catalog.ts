@@ -93,9 +93,32 @@ if (mct.seed && mct.checkpoints) {
 }
 write('src/tests/vectors/sha-384-mct.json', mctFile)
 
+// ML-KEM-1024 (FIPS 203, ACVP ML-KEM-keyGen/encapDecap-FIPS203): a case is its published inputs and the output of each part
+const kemFile = read('src/tests/vectors/ml-kem-1024.json')
+const kemHeld = new Set((kemFile.variants as Variant[]).map(keyOf))
+const kem = pinned.mlKem1024 as Record<string, Json[]>
+let kemAdded = 0
+const kemAdd = (tc: Json, kind: string, parts: [string, Record<string, string>, string][]): void => {
+  for (const [part, input, output] of parts) {
+    const v: Variant = { options: { source: `ACVP ML-KEM-${kind}-FIPS203 tcId ${text(tc.tcId)}`, case: `tcId ${text(tc.tcId)} ${kind} ${part}`, part }, input, output }
+    if (kemHeld.has(keyOf(v))) continue
+    ;(kemFile.variants as Variant[]).push(v)
+    kemHeld.add(keyOf(v))
+    kemAdded++
+  }
+}
+const lc = (x: unknown): string => text(x).toLowerCase()
+for (const c of kem.keyGen ?? []) kemAdd(c, 'keyGen', [['encapsulation-key', { d: lc(c.d), z: lc(c.z) }, lc(c.ek)], ['decapsulation-key', { d: lc(c.d), z: lc(c.z) }, lc(c.dk)]])
+for (const c of kem.encapsulation ?? []) kemAdd(c, 'encapDecap', [['ciphertext', { ek: lc(c.ek), m: lc(c.m) }, lc(c.c)], ['shared-secret', { ek: lc(c.ek), m: lc(c.m) }, lc(c.k)]])
+for (const c of kem.decapsulation ?? []) kemAdd(c, 'decapsulation', [['decapsulation', { dk: lc(c.dk), c: lc(c.c) }, lc(c.k)]])
+for (const c of kem.encapsulationKeyCheck ?? []) kemAdd(c, 'encapsulationKeyCheck', [['encapsulation-key-check', { ek: lc(c.ek) }, c.testPassed ? '01' : '00']])
+for (const c of kem.decapsulationKeyCheck ?? []) kemAdd(c, 'decapsulationKeyCheck', [['decapsulation-key-check', { dk: lc(c.dk) }, c.testPassed ? '01' : '00']])
+write('src/tests/vectors/ml-kem-1024.json', kemFile)
+
 // what moved leaves the pinned file: the AES-256-GCM encrypt cases and every SHA2-384 AFT case the catalog now holds
 pinned.aesGcm256 = { ...aes, encrypt: [], decrypt: [] }
+pinned.mlKem1024 = Object.fromEntries(Object.keys(kem).map((k) => [k, []]))
 pinned.sha384 = { ...sha, aft: sha.aft.filter((c) => Number(c.len) % 8 !== 0), mct: {} }
 write(PINNED, pinned)
-recordExit('acvp-to-catalog', { aesGcmAdded: gcmAdded, sha384Added: shaAdded, sha384MctAdded: mctAdded })
-console.log(`acvp-to-catalog: ${gcmAdded} AES-256-GCM and ${shaAdded} SHA-384 and ${mctAdded} SHA-384 Monte Carlo variants entered the catalog`)
+recordExit('acvp-to-catalog', { aesGcmAdded: gcmAdded, sha384Added: shaAdded, sha384MctAdded: mctAdded, mlKem1024Added: kemAdded })
+console.log(`acvp-to-catalog: ${gcmAdded} AES-256-GCM and ${shaAdded} SHA-384 and ${mctAdded} SHA-384 Monte Carlo variants entered the catalog, and ${kemAdded} ML-KEM-1024`)

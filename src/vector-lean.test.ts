@@ -63,7 +63,9 @@ test('a chained variant\'s steps run from its start to its published output, eac
       assert.ok(port.stepSeconds!(v) <= STEP_SECONDS, `${c.product.slug}: ${v.options.case}: a step must keep a step's margin`)
     }
   }
-  assert.equal(chained, 1, 'SHA-512 of a million "a"; RFC 7914 §11\'s c=80000 is owed to Lean, not entered (#35)')
+  // the chained variants: SHA-512 of a million "a" and the three SHA-384 Monte Carlo checkpoints (1000 hashes each);
+  // RFC 7914 §11's c=80000 is owed to Lean, not entered (#35)
+  assert.equal(chained, 1 + catalogProduct('sha-384-mct').variants.length)
 })
 
 test('a vector its job cannot prove in one run is owed to Lean, never entered: no source, no step (#35)', () => {
