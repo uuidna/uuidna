@@ -2,14 +2,14 @@
   "timestamp": "2026-08-15T00:00:00Z",
   "trinities": {
     "sealed": {
-      "theorems": "3cb628440f3df618",
-      "principles": "12966736edb2c39e",
+      "theorems": "3565f7423eb31875",
+      "principles": "e9da90ab89fd6b18",
       "monographs": "728deedc428b4c73"
     },
     "served": {
       "packages": "068aa5b6c7f3b962",
       "exports": "0847f01814c41ea5",
-      "mcp": "6fa9b22cae0b4bb1"
+      "mcp": "a2382ecfafbd7ddd"
     },
     "proven": {
       "tests": "c9527d4896a07019",
@@ -28,31 +28,31 @@
     }
   },
   "trinity_folds": {
-    "sealed": "00d5fc25ab969649d1218559debd87a2",
-    "served": "2aa9fdf6a822d9632d07ed4dfd2155bc",
+    "sealed": "6c8e5ab1183c203ea886cd8faa7b14e9",
+    "served": "6c58d40876891d44065881d44a60c5e6",
     "proven": "65b94142221a0948f87ca3002d3d9f06",
     "record": "54a3f35738bde7db9fde0ba4ab9761c2",
     "walks": "c336492a01d0e89bc87de8516021e3d3"
   },
-  "unified_fold": "eb8545eb2eacfa68",
-  "receipt": "92e37a1670f13b5a",
+  "unified_fold": "c9fd453a12a25c29",
+  "receipt": "d3007131fecd08cc",
   "rosette_receipt": {
     "rays": [
       "26e998d2cd2777d6",
       "bf0a979de9af126f",
-      "a1c55952fe8c4d09",
+      "c630760334bf9cc0",
       "a20454282e566346",
-      "8e019c1d4b2bd8a6",
+      "c99135ec94765709",
       "a761502744407dcd",
-      "ad6307f42bc7564c"
+      "00c948318a18d846"
     ],
-    "concurrence": "755155c989044661374e2872de0ef254"
+    "concurrence": "4baadb3841849342864484fac24332ab"
   },
   "aura": {
-    "rgb": "#546bde",
-    "hsl": "hsl(230, 68%, 60%)",
+    "rgb": "#3be3c7",
+    "hsl": "hsl(170, 75%, 56%)",
     "alphabet": "4c12110e5c171d38",
-    "movie": "4b589ae1176f3610",
+    "movie": "fbf40c9486deb58b",
     "lessons": "73be39e81d9834a9",
     "report": "940001b6ff9bd2fc",
     "session": "85a3937ac29bd204",
@@ -71,13 +71,13 @@
       "md-dimension-ray-4": "VACANT by recomputation — the open seat verified empty via quantumAura over the fifteen dimension names"
     },
     "dimensions": {
-      "residue": 2,
-      "ray": 3,
-      "wave": 5,
-      "hue": 230,
-      "sat": 68,
-      "light": 60,
-      "period": 18,
+      "residue": 6,
+      "ray": 6,
+      "wave": 8,
+      "hue": 170,
+      "sat": 75,
+      "light": 56,
+      "period": 24,
       "rotation": 360,
       "glow_inner": 24,
       "glow_outer": 64
