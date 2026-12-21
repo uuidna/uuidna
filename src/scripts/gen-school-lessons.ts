@@ -10,19 +10,14 @@ import { join } from 'node:path'
 import { ROOT } from './api.js'
 import { theoremByKey } from '../theorems/index.js'
 import { courses } from '../school.js'
-import { evaluatorDigestOf, seedHolds } from '../involution/index.js'
 import { composeCourse, composeIndex, summaryOf, whyOfLean, courseSlugOf, type CourseSummary } from '../school/lesson/index.js'
 
 /** Cloudflare's static-asset ceiling per file (25 MiB) — a host fact; a course over it is refused by name */
 const ASSET_BYTES_MAX = 25 * 1024 * 1024
 const OUT = join(ROOT, 'docs', 'public', 'school')
 
-// the sealed statements' verdicts, served from the falsifier cache when it was minted by this evaluator
-const EVALUATOR = evaluatorDigestOf(readFileSync(join(ROOT, 'src', 'involution', 'index.ts'), 'utf8'))
-try {
-  const c = JSON.parse(readFileSync(join(ROOT, 'lean', 'falsifier-cache.json'), 'utf8')) as { evaluator?: string; verdicts?: Record<string, boolean | null> }
-  if (c.evaluator === EVALUATOR && c.verdicts) seedHolds(c.verdicts)
-} catch { /* no cache for this evaluator: every sealed statement is decided here once */ }
+// No falsifier-cache seed: its keys carry the wing's digest (holdsKey), and a lesson is decided without its wing, as
+// the edge re-checks an answer, so no seeded verdict was ever read (measured 2026-12-08: 0 of 6,804 keys plain).
 
 const byKey = theoremByKey()
 rmSync(OUT, { recursive: true, force: true })

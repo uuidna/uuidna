@@ -932,6 +932,8 @@ const postfix = (c: Cursor, v: Val): Val => {
       v = asFun(v).run(arg)
       continue
     }
+    // every postfix below opens with `.`, and a failed eat moves nothing: ~45 tries per atom end here
+    if (c.s[c.i] !== '.') return v
     if (eat(c, '.1') || eat(c, '.fst')) {
       if (!isPair(v)) throw new Error('proj')
       v = v.a
@@ -1139,6 +1141,12 @@ const postfix = (c: Cursor, v: Val): Val => {
 
 const atom = (c: Cursor): Val => {
   ws(c)
+  // a numeral: no token below opens with a digit (fast-paths.test), so this is the parse at atom's end, ~130 tries sooner
+  if (c.s[c.i]! >= '0' && c.s[c.i]! <= '9') {
+    const start = c.i
+    while (c.i < c.s.length && c.s[c.i]! >= '0' && c.s[c.i]! <= '9') c.i++
+    return postfix(c, numeralOf(c.s.slice(start, c.i)))
+  }
   // string literal
   if (c.s[c.i] === '"') {
     c.i++
