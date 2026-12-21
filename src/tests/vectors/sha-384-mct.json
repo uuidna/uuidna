@@ -1,0 +1,48 @@
+{
+  "category": {
+    "slug": "hash",
+    "title": "Hash function"
+  },
+  "product": {
+    "slug": "sha-384-mct",
+    "title": "SHA-384 Monte Carlo",
+    "enableVariants": true,
+    "variantTypes": [
+      "source",
+      "case"
+    ],
+    "lean": "Sha384Mct"
+  },
+  "variants": [
+    {
+      "options": {
+        "source": "ACVP SHA2-384-1.0 Monte Carlo",
+        "case": "tcId 1025 checkpoint 1"
+      },
+      "input": {
+        "seed": "19f17dc8fc0e17f79b3fa23628a5881780fd4d7bf5928de52fa174a6d51b0e2cb4ccae26b2f5c06c1c039211553497fe"
+      },
+      "output": "e76302a3d3f45fbd2b006bf4a5e3e01f4f310d14462b4e54599338432b295262bcd0564a37b776b941598a5e9e9e101a"
+    },
+    {
+      "options": {
+        "source": "ACVP SHA2-384-1.0 Monte Carlo",
+        "case": "tcId 1025 checkpoint 2"
+      },
+      "input": {
+        "seed": "e76302a3d3f45fbd2b006bf4a5e3e01f4f310d14462b4e54599338432b295262bcd0564a37b776b941598a5e9e9e101a"
+      },
+      "output": "af7e0e2eebe685b9cfd7c2d2fa120a548672c0091fdeb99bc1390f52bb3e51890c4a653fd79dc5058438c0def4acc77f"
+    },
+    {
+      "options": {
+        "source": "ACVP SHA2-384-1.0 Monte Carlo",
+        "case": "tcId 1025 checkpoint 3"
+      },
+      "input": {
+        "seed": "af7e0e2eebe685b9cfd7c2d2fa120a548672c0091fdeb99bc1390f52bb3e51890c4a653fd79dc5058438c0def4acc77f"
+      },
+      "output": "6270e62e28ae5dbd285b70ab71d7a8cc24902d9cb8b480c3f4ae5b87907cb3d2bd8d3ffa9cf4e553963f1ca5a7e00ad1"
+    }
+  ]
+}

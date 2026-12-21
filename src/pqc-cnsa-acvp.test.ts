@@ -49,14 +49,29 @@ test('AES-256-GCM reproduces every NIST CAVP encryption case the catalog holds, 
   }
 })
 
-test('AES-256-GCM opens every pinned NIST CAVP decryption case and refuses every forged one', () => {
-  let forged = 0
-  for (const c of V.aesGcm256.decrypt) {
-    const open = (): Uint8Array => aes256GcmDecrypt(un(c['key']), un(c['iv']), un(c['ct']), un(c['tag']), un(c['aad']))
-    if (c['pt'] === null) { assert.throws(open, /does not authenticate/, id(c)); forged++ }
-    else assert.equal(hex(open()), lo(c['pt']), id(c))
+test('AES-256-GCM opens every NIST CAVP decryption case the catalog holds and refuses every forged one', () => {
+  // the cases are the catalog's: an authentic case is its ciphertext and tag part, a forged one its own part
+  const held = catalogProduct('aes-256-gcm').variants.filter((v) => v.options['source']!.startsWith('NIST CAVP gcmDecrypt256'))
+  const bySource = new Map<string, typeof held>()
+  // one case is its source and its shape (the CAVP Count repeats across the file's lengths)
+  const caseOf = (v: (typeof held)[number]): string => `${v.options['source']} ${v.options['case']!.replace(/ (ciphertext|tag|forged)$/, '')}`
+  for (const v of held) bySource.set(caseOf(v), [...(bySource.get(caseOf(v)) ?? []), v])
+  let forged = 0, opened = 0
+  for (const [source, vs] of bySource) {
+    const forgedV = vs.find((v) => v.options['part'] === 'forged')
+    if (forgedV) {
+      const i = forgedV.input
+      assert.throws(() => aes256GcmDecrypt(un(i['key']), un(i['nonce']), un(i['ciphertext']), un(forgedV.output), un(i['aad'])), /does not authenticate/, source)
+      forged++
+      continue
+    }
+    const tagV = vs.find((v) => v.options['part'] === 'tag')!
+    const ctV = vs.find((v) => v.options['part'] === 'ciphertext')
+    const i = tagV.input
+    assert.equal(hex(aes256GcmDecrypt(un(i['key']), un(i['nonce']), ctV ? un(ctV.output) : new Uint8Array(0), un(tagV.output), un(i['aad']))), i['plaintext'], source)
+    opened++
   }
-  assert.ok(forged > 0, 'the pinned cases include forged tags')
+  assert.ok(forged > 0 && opened > 0, 'the catalog holds forged and authentic decryption cases')
 })
 
 test('SHA-384 gives every ACVP digest the catalog holds, every pinned one and the first Monte Carlo checkpoints', () => {
@@ -64,16 +79,18 @@ test('SHA-384 gives every ACVP digest the catalog holds, every pinned one and th
   assert.ok(held.length > 0)
   for (const v of held) assert.equal(hex(sha384(un(v.input['message']))), v.output, v.options['source'])
   for (const c of V.sha384.aft) assert.equal(hex(sha384(un(c['msg']))), lo(c['md']), id(c))
-  // the SHAVS standard Monte Carlo test: MD0 = MD1 = MD2 = seed, MDi = SHA(MDi-3 ‖ MDi-2 ‖ MDi-1), 1000 times a checkpoint
-  let seed = un(V.sha384.mct.seed)
-  for (const expect of V.sha384.mct.checkpoints) {
+  // the SHAVS standard Monte Carlo test: MD0 = MD1 = MD2 = seed, MDi = SHA(MDi-3 ‖ MDi-2 ‖ MDi-1), 1000 times a checkpoint;
+  // the checkpoints are the catalog's (src/tests/vectors/sha-384-mct.json), each from the seed the one before ended at
+  const mct = catalogProduct('sha-384-mct').variants
+  assert.ok(mct.length >= 3)
+  for (const v of mct) {
+    const seed = un(v.input['seed'])
     let [a, b, c] = [seed, seed, seed]
     for (let i = 0; i < 1000; i++) {
       const m = new Uint8Array(a.length * 3); m.set(a); m.set(b, a.length); m.set(c, 2 * a.length)
       ;[a, b, c] = [b, c, sha384(m)]
     }
-    seed = c
-    assert.equal(hex(seed), lo(expect))
+    assert.equal(hex(c), v.output, v.options['case'])
   }
 })
 

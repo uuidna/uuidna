@@ -47,6 +47,8 @@ const priorOf = (slug: string): ReceiptEntry[] => [...prior.values()].filter((e)
 /** the store, whole, in catalog order: a product reached keeps what this run has proved, one not reached keeps its prior */
 const flat = (): ReceiptEntry[] => catalog.flatMap((c) => done.get(c.product.slug) ?? priorOf(c.product.slug))
 let halted = false
+/** how often and how long (ms, times the try) a worker waits on prover_unavailable before the run stops */
+const PROVER_TRIES = 6, PROVER_WAIT_MS = 20_000
 
 async function chainOf(c: (typeof catalog)[number]): Promise<void> {
   const mine: ReceiptEntry[] = []
@@ -80,7 +82,17 @@ async function chainOf(c: (typeof catalog)[number]): Promise<void> {
       }
       const t0 = Date.now()
       let a: Awaited<ReturnType<typeof verdictOf>>
-      try { a = await verdictOf(source) } catch (err) {
+      // a cold or busy prover answers prover_unavailable (qpu's container pool is the limit uuidna/qpu#2676 asks to lift):
+      // the worker waits and asks again, a little longer each time, before the run stops on it
+      let tries = 0
+      const ask = async (): Promise<Awaited<ReturnType<typeof verdictOf>>> => {
+        try { return await verdictOf(source) } catch (err) {
+          if (noVerdictOf(err).code !== 'prover_unavailable' || ++tries >= PROVER_TRIES || halted) throw err
+          await new Promise((r) => setTimeout(r, PROVER_WAIT_MS * tries))
+          return ask()
+        }
+      }
+      try { a = await ask() } catch (err) {
         // no verdict on this source (time_limit, an unreachable or cold prover): the run stops, and its exit record
         // says why and what to run next, rather than a crash with no next command
         const why = noVerdictOf(err)

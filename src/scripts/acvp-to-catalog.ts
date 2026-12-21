@@ -42,6 +42,24 @@ for (const c of aes.encrypt) {
     gcmAdded++
   }
 }
+// the decryption cases: an authentic one is the same statement as its encryption (the plaintext's ciphertext and tag);
+// a forged one (no plaintext) is a tag the ciphertext does not authenticate, a statement of its own: part 'forged'
+for (const c of aes.decrypt) {
+  const source = `NIST CAVP ${text(c.file)} Count ${text(c.count)}`
+  const shape = `ptLen ${text(c.ptLen)} aadLen ${text(c.aadLen)}`
+  const key = text(c.key), nonce = text(c.iv), aad = text(c.aad)
+  const authentic = typeof c.pt === 'string'
+  const entries: [string, Record<string, string>, string][] = authentic
+    ? [...(text(c.ct) ? [['ciphertext', { key, nonce, aad, plaintext: text(c.pt) }, text(c.ct)] as [string, Record<string, string>, string]] : []), ['tag', { key, nonce, aad, plaintext: text(c.pt) }, text(c.tag)]]
+    : [['forged', { key, nonce, aad, ciphertext: text(c.ct) }, text(c.tag)]]
+  for (const [part, input, output] of entries) {
+    const v: Variant = { options: { source, case: `decrypt count ${text(c.count)} ${shape} ${part}`, part }, input, output }
+    if (gcmHeld.has(keyOf(v))) continue
+    ;(gcm.variants as Variant[]).push(v)
+    gcmHeld.add(keyOf(v))
+    gcmAdded++
+  }
+}
 write('src/tests/vectors/aes-256-gcm.json', gcm)
 
 const sha384 = read('src/tests/vectors/sha-384.json')
@@ -56,9 +74,28 @@ for (const c of sha.aft) {
 }
 write('src/tests/vectors/sha-384.json', sha384)
 
+// the SHA2-384 Monte Carlo checkpoints: each checkpoint is a variant that starts from the seed the one before it ended
+// at (the first from the test's seed), so a checkpoint is a published output a port proves from a published input
+const mctFile = read('src/tests/vectors/sha-384-mct.json')
+const mctHeld = new Set((mctFile.variants as Variant[]).map((v) => v.options.case))
+const mct = sha.mct as { tcId?: number; seed?: string; checkpoints?: string[] }
+let mctAdded = 0
+if (mct.seed && mct.checkpoints) {
+  let seed = text(mct.seed).toLowerCase()
+  mct.checkpoints.forEach((cp, i) => {
+    const caseName = `tcId ${text(mct.tcId)} checkpoint ${i + 1}`
+    if (!mctHeld.has(caseName)) {
+      ;(mctFile.variants as Variant[]).push({ options: { source: 'ACVP SHA2-384-1.0 Monte Carlo', case: caseName }, input: { seed }, output: text(cp).toLowerCase() })
+      mctAdded++
+    }
+    seed = text(cp).toLowerCase()
+  })
+}
+write('src/tests/vectors/sha-384-mct.json', mctFile)
+
 // what moved leaves the pinned file: the AES-256-GCM encrypt cases and every SHA2-384 AFT case the catalog now holds
-pinned.aesGcm256 = { ...aes, encrypt: [] }
-pinned.sha384 = { ...sha, aft: sha.aft.filter((c) => Number(c.len) % 8 !== 0) }
+pinned.aesGcm256 = { ...aes, encrypt: [], decrypt: [] }
+pinned.sha384 = { ...sha, aft: sha.aft.filter((c) => Number(c.len) % 8 !== 0), mct: {} }
 write(PINNED, pinned)
-recordExit('acvp-to-catalog', { aesGcmAdded: gcmAdded, sha384Added: shaAdded })
-console.log(`acvp-to-catalog: ${gcmAdded} AES-256-GCM and ${shaAdded} SHA-384 variants entered the catalog`)
+recordExit('acvp-to-catalog', { aesGcmAdded: gcmAdded, sha384Added: shaAdded, sha384MctAdded: mctAdded })
+console.log(`acvp-to-catalog: ${gcmAdded} AES-256-GCM and ${shaAdded} SHA-384 and ${mctAdded} SHA-384 Monte Carlo variants entered the catalog`)

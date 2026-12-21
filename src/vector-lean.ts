@@ -19,7 +19,7 @@
 // compressions overflow its stack; a lazy byte-level PBKDF2 of 256 iterations is killed for memory). The SHA-2 ports
 // below decide each new word before the next is asked for, and 512 SHA-256 compressions then take 47 s. A port's cost
 // is in seconds of kernel time, measured. Pure: the chained ports' walks compute midstates, which Lean checks.
-import { createHmac } from 'node:crypto'
+import { createHash, createHmac } from 'node:crypto'
 import { theoremOf, type CatalogFile, type Variant } from './vector-catalog.js'
 import { VECTOR_JOB } from './vector-job.js'
 
@@ -817,6 +817,45 @@ function sha512Port(h0: 'H384' | 'H512', h0N: readonly bigint[]): Port {
   }
 }
 
+// ── SHA-384's Monte Carlo test (SHAVS): MD0 = MD1 = MD2 = seed, MDi = SHA(MDi-3 || MDi-2 || MDi-1), a checkpoint every 1000 ──
+/** the state is the last three digests; one iteration hashes their 144 bytes and shifts */
+const MCT384_DEFS = `def mctStep (st : Prod Nat (Prod Nat Nat)) : Prod Nat (Prod Nat Nat) :=
+  (st.2.1, st.2.2, sha512T H384 144 (st.1 * 2 ^ 768 + st.2.1 * 2 ^ 384 + st.2.2) 1 48)
+/-- n iterations from the state, each decided before the next -/
+def mctGo : Nat -> Prod Nat (Prod Nat Nat) -> Prod Nat (Prod Nat Nat)
+  | 0, st => st
+  | n + 1, st => let st' := mctStep st; if st' = st' then mctGo n st' else st`
+/** iterations to a checkpoint (the standard's 1000), two compressions each (144 bytes and its padding) */
+const MCT_ITERS = 1000
+const MCT_UNITS = div(STEP_SECONDS * 1000, 2 * SHA512_MS)
+const mctTriple = (a: string, b: string, c: string): string => `(${lit(a)}, ${lit(b)}, ${lit(c)})`
+const mctCost = (): number => seconds(2 * MCT_ITERS, SHA512_MS)
+const mctPort: Port = {
+  defs: [BYTES_DEFS, SHA512_DEFS, MCT384_DEFS].join('\n'),
+  statement: (v) => `(mctGo ${MCT_ITERS} ${mctTriple(f(v, 'seed'), f(v, 'seed'), f(v, 'seed'))}).2.2 = ${lit(v.output)}`,
+  cost: () => mctCost(),
+  chain: (v) => (mctCost() > KERNEL_BUDGET ? { steps: divUp(MCT_ITERS, MCT_UNITS), start: mctTriple(f(v, 'seed'), f(v, 'seed'), f(v, 'seed')), end: lit(v.output) } : null),
+  step: (v, s) => {
+    const go = `mctGo ${least(MCT_UNITS, MCT_ITERS - s.index * MCT_UNITS)} ${arg(s.from)}`
+    return s.index === s.of - 1 ? `(${go}).2.2 = ${s.to}` : `${go} = ${s.to}`
+  },
+  walk: (v) => {
+    const seed = f(v, 'seed')
+    let [a, b, c] = [seed, seed, seed]
+    const states = [mctTriple(a, b, c)]
+    for (let i = 0; i < MCT_ITERS;) {
+      for (const end = least(i + MCT_UNITS, MCT_ITERS); i < end; i++) {
+        ;[a, b, c] = [b, c, createHash('sha384').update(Buffer.from(a + b + c, 'hex')).digest('hex')]
+      }
+      states.push(i === MCT_ITERS ? lit(v.output) : mctTriple(a, b, c))
+    }
+    // the last digest, in JS too, so a wrong iteration is caught here rather than by a rejected step
+    if (c !== v.output) throw new Error(`SHA-384 Monte Carlo ${v.options.case}: the walk ends at ${c}, not the published checkpoint`)
+    return states
+  },
+  stepSeconds: () => seconds(MCT_UNITS * 2, SHA512_MS),
+}
+
 export const PORTS: Readonly<Record<string, Port>> = {
   Sha256: {
     defs: [BYTES_DEFS, SHA256_DEFS].join('\n'),
@@ -829,6 +868,7 @@ export const PORTS: Readonly<Record<string, Port>> = {
     cost: (v) => seconds(sha256Blocks(bytes(f(v, 'message'))), SHA256_MS),
   },
   Sha384: sha512Port('H384', H384N),
+  Sha384Mct: mctPort,
   Sha512: sha512Port('H512', H512N),
   HkdfSha256: {
     defs: [BYTES_DEFS, SHA256_DEFS, HMAC_DEFS, HKDF_DEFS].join('\n'),
@@ -886,10 +926,14 @@ export const PORTS: Readonly<Record<string, Port>> = {
   },
   Aes256Gcm: {
     defs: [BYTES_DEFS, AESGCM_DEFS].join('\n'),
+    // part 'forged': a decryption case whose tag does not authenticate. The ciphertext opens to the plaintext the
+    // keystream gives, and the tag GCM computes over that ciphertext is not the tag the case carries (output).
     statement: (v) => v.options.part === 'tag'
       ? `tagT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'aad')} ${field(v, 'plaintext')} = ${lit(v.output)}`
-      : `ctT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'plaintext')} ${bytes(v.output)} = ${lit(v.output)}`,
-    cost: (v) => (divUp(bytes(f(v, 'plaintext')), 16) + 1) * (v.options.part === 'tag' ? 2 : 1) + 2,
+      : v.options.part === 'forged'
+        ? `(tagT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'aad')} ${bytes(f(v, 'ciphertext'))} (ctT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'ciphertext')} ${bytes(f(v, 'ciphertext'))}) == ${lit(v.output)}) = false`
+        : `ctT ${lit(f(v, 'key'))} ${lit(f(v, 'nonce'))} ${field(v, 'plaintext')} ${bytes(v.output)} = ${lit(v.output)}`,
+    cost: (v) => (divUp(bytes(f(v, v.options.part === 'forged' ? 'ciphertext' : 'plaintext')), 16) + 1) * (v.options.part === 'ciphertext' ? 1 : v.options.part === 'forged' ? 3 : 2) + 2,
   },
   XWing: {
     defs: [BYTES_DEFS, FIELD25519_DEFS, X25519_DEFS, KECCAK_DEFS, MLKEM768_DEFS, XWING_DEFS].join('\n'),
