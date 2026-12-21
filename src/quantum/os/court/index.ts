@@ -16,6 +16,7 @@ const fsModule = (): FsModule => {
   return fs
 }
 import { callTool } from '../../../mcp.js'
+import { servedOS } from '../index.js'
 import { gateCommitMessage, refusalOf } from '../../../sign.js'
 import { receiptCovers, coversPrimed } from '../../../gate.js'
 import { HEXBIT_STATES, UUID_HEXBITS, hexbitDoorOf } from '../../../hexbit/index.js'
@@ -131,7 +132,7 @@ export function needJobs(plan: NeedPlan = {}): WaveJob[] {
   if (hex) {
     jobs.push({
       name: 'uuidna_os',
-      run: () => ({ ok: evalHex(callTool('uuidna_os', {})).ok }),
+      run: () => ({ ok: evalHex(servedOS()).ok }),
     })
   }
   if (court) jobs.push(...courtWaveJobs())
@@ -170,7 +171,9 @@ function runOne(name: string, label: string, fails: NeedFail[], ctx: { receipt: 
     let ok: boolean
     let detail: string
     if (name === 'uuidna_os') {
-      const h = evalHex(callTool('uuidna_os', args))
+      // the hex boot is the pure served world: the uuidna_os door adds qpu's register over the network, and a commit
+      // gate must not wait on (or fail with) qpu; the boot image it verifies is the same either way
+      const h = evalHex(servedOS())
       ok = h.ok
       detail = h.detail
       if (h.receipt) ctx.receipt = h.receipt

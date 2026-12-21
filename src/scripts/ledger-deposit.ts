@@ -20,6 +20,8 @@ import { ROOT } from './api.js'
 import { LEAN_LEDGER } from '../theorems/generated.js'
 import { THEOREMS, ledgerFactsOf, skillSummaryOf, theoremCountByFile } from '../theorems/index.js'
 import { callTool, bakeableDoors } from '../mcp.js'
+import { isDoorTool } from '../mcp-door.js'
+import { EDGE_ABSENT } from '../mcp-http.js'
 import type { LedgerFacts } from '../theorems/ledger-shape.js'
 import { runTrial } from '../trial-run.js'
 import { creditsSummary } from '../captain/credits/index.js'
@@ -70,18 +72,40 @@ const DOOR_BYTES = 256 * 1024
 const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x)
   ? Object.fromEntries(Object.keys(x as Record<string, unknown>).sort().map((k) => [k, (x as Record<string, unknown>)[k]])) : x))
 
-/** bakeDoors() → every zero-argument door, run twice on this host; kept only when the two runs agree and the answer
- *  fits the budget. The host is where the rows are affordable; the edge is where they are not, and it reads this. */
-const bakeDoors = (): NonNullable<LedgerFacts['doors']> => {
+/** bakeDoors() → every zero-argument pure ledger door, awaited and run twice on this host; kept only when the two
+ *  runs agree, never reach the network, never return empty/error objects, and fit the bundle budget. */
+const bakeDoors = async (): Promise<NonNullable<LedgerFacts['doors']>> => {
   const out: Record<string, { bytes: number; answer: unknown } | { bytes: number; unmeasured: string }> = {}
   let kept = 0, skipped = 0, bytes = 0
-  for (const name of bakeableDoors()) {
-    let a: string, b: string, answer: unknown
-    try { answer = callTool(name, {}); a = stable(answer); b = stable(callTool(name, {})) }
-    catch (e) { out[name] = { bytes: 0, unmeasured: `the host threw: ${String((e as Error)?.message ?? e).slice(0, 160)}` }; skipped++; continue }
-    if (a !== b) { out[name] = { bytes: a.length, unmeasured: 'two bare runs on the host disagreed — this door reads a machine or a clock, not the ledger, and one reading must not be served as the ledger\'s' }; skipped++; continue }
-    if (a.length > DOOR_BYTES) { out[name] = { bytes: a.length, unmeasured: `the bare answer is ${a.length} bytes and the bundle budget for one door is ${DOOR_BYTES}` }; skipped++; continue }
-    out[name] = { bytes: a.length, answer }; kept++; bytes += a.length
+  let fetched = false
+  const realFetch = globalThis.fetch
+  globalThis.fetch = ((...args: Parameters<typeof fetch>) => {
+    fetched = true
+    return realFetch(...args)
+  }) as typeof fetch
+  try {
+    for (const name of bakeableDoors()) {
+      if (isDoorTool(name)) { out[name] = { bytes: 0, unmeasured: 'door tool is built per surface from its own served catalogue' }; skipped++; continue }
+      if (name in EDGE_ABSENT) { out[name] = { bytes: 0, unmeasured: 'declared EDGE_ABSENT — not served at the hosted edge' }; skipped++; continue }
+      if (name === 'uuidna_driver_state') { out[name] = { bytes: 0, unmeasured: 'reads host hardware (src/drivers) — must not bake build-host silicon into the edge' }; skipped++; continue }
+      let a: string, b: string, answer: unknown
+      fetched = false
+      try {
+        answer = await Promise.resolve(callTool(name, {}))
+        a = stable(answer)
+        const second = await Promise.resolve(callTool(name, {}))
+        b = stable(second)
+      } catch (e) { out[name] = { bytes: 0, unmeasured: `the host threw: ${String((e as Error)?.message ?? e).slice(0, 160)}` }; skipped++; continue }
+      if (fetched) { out[name] = { bytes: 0, unmeasured: 'the bare call reaches the network — left live at the edge rather than frozen at build time' }; skipped++; continue }
+      if (a !== b) { out[name] = { bytes: 0, unmeasured: 'two bare runs on the host disagreed — this door reads a machine or a clock, not the ledger, and one reading must not be served as the ledger\'s' }; skipped++; continue }
+      if (a === '{}' || (answer && typeof answer === 'object' && !Array.isArray(answer) && 'error' in (answer as Record<string, unknown>))) {
+        out[name] = { bytes: 0, unmeasured: `the bare call returned ${a === '{}' ? 'an empty object' : 'an error payload'} rather than a baked ledger answer` }; skipped++; continue
+      }
+      if (a.length > DOOR_BYTES) { out[name] = { bytes: a.length, unmeasured: `the bare answer is ${a.length} bytes and the bundle budget for one door is ${DOOR_BYTES}` }; skipped++; continue }
+      out[name] = { bytes: a.length, answer }; kept++; bytes += a.length
+    }
+  } finally {
+    globalThis.fetch = realFetch
   }
   console.log(`  doors: ${kept} baked (${(bytes / 1024).toFixed(0)} KB), ${skipped} recorded unmeasured with a reason, of ${bakeableDoors().length} zero-argument doors`)
   for (const [n, d] of Object.entries(out)) if ('unmeasured' in d) console.log(`    ○ ${n}: ${d.unmeasured.slice(0, 120)}`)
@@ -89,7 +113,7 @@ const bakeDoors = (): NonNullable<LedgerFacts['doors']> => {
 }
 
 /** bake() → write src/theorems/edge-root.ts for the current ledger; offline */
-const bake = (): { root: string; count: number; pieces: number } => {
+const bake = async (): Promise<{ root: string; count: number; pieces: number }> => {
   const { pieces, root } = ledgerPlan()
   // THE TRIAL RUNS HERE, WHERE IT FITS. dueProcess needs four numbers off a trial that walks every theorem; running
   // that walk in a 128 MB isolate is what it could not do. The bake already holds the whole ledger, so it walks once
@@ -97,7 +121,7 @@ const bake = (): { root: string; count: number; pieces: number } => {
   const t = runTrial()
   // digest and skillWitness: two more pure functions of the ledger the edge cannot fold without every row — the receipt
   // identity every baked receipt is keyed by, and each skill's witness theorem (ledger-shape.ts LedgerFacts)
-  const facts = { ...ledgerFactsOf(THEOREMS), trial: { count: t.count, verified: t.verified, unverified: t.unverified, receipt: t.receipt }, credits: creditsSummary(), skills: skillSummaryOf(), countByFile: Object.fromEntries(theoremCountByFile()), doors: bakeDoors(), digest: ledgerDigest(), skillWitness: skillWitnesses() }
+  const facts = { ...ledgerFactsOf(THEOREMS), trial: { count: t.count, verified: t.verified, unverified: t.unverified, receipt: t.receipt }, credits: creditsSummary(), skills: skillSummaryOf(), countByFile: Object.fromEntries(theoremCountByFile()), doors: await bakeDoors(), digest: ledgerDigest(), skillWitness: skillWitnesses() }
   writeFileSync(join(ROOT, 'src', 'theorems', 'edge-root.ts'), edgeRootSourceOf({ ...edgeRootOf(THEOREMS, root, GATE_THEOREMS), facts }))
   return { root, count: THEOREMS.length, pieces: pieces.length }
 }
@@ -163,8 +187,9 @@ export const depositLedger = async (fetchImpl: typeof fetch = fetch): Promise<{ 
 const IS_CLI = (process.argv[1] ?? '').endsWith('ledger-deposit.js')
 if (IS_CLI) {
   if (process.argv.includes('--bake')) {
-    const b = bake()
-    console.log(`✓ ledger-deposit --bake — root ${b.root}: ${b.count} keys in ${b.pieces} pieces → src/theorems/edge-root.ts; build and ship, then deposit`)
+    bake().then((b) => {
+      console.log(`✓ ledger-deposit --bake — root ${b.root}: ${b.count} keys in ${b.pieces} pieces → src/theorems/edge-root.ts; build and ship, then deposit`)
+    }, (e: unknown) => { console.error(`✗ ledger-deposit --bake — ${String((e as Error)?.message ?? e)}`); process.exit(1) })
   } else {
     depositLedger().then((r) => {
       console.log(r.ok

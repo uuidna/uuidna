@@ -46,7 +46,6 @@ const pow2 = (n: number): number => {
 export function quantumAdvantagePlaybook(): QuantumAdvantagePlaybook {
   const ghz4 = HEXBIT_BITS
   const nestQubits = HANDLE_HEXBITS + HEXBIT_BITS
-  const servedQubits = HEXBIT_BITS * HEXBIT_BITS
   const cur = advantageCurriculum()
 
   const channelAddr = toUuid('channel-playbook')
@@ -56,7 +55,7 @@ export function quantumAdvantagePlaybook(): QuantumAdvantagePlaybook {
       tool: 'uuidna_os',
       arguments: {},
       theorem: 'usable_gap_is_two_to_eighty',
-      reads: `capacity.uuidBits=${UUID_BITS}, capacity.servedQubits=${servedQubits} — usable address column before any state-vector call`,
+      reads: `capacity.uuidBits=${UUID_BITS}, capacity.nestQubits=${nestQubits}; capacity.qubitsFree, qubitsUsed, qubitsLeft and qubitsGate as qpu serves them (null when qpu did not answer) — usable address column before any state-vector call`,
     },
     {
       order: 2,

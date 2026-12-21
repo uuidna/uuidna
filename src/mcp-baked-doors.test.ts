@@ -10,6 +10,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { callTool, bakeableDoors } from './mcp.js'
+import { isDoorTool } from './mcp-door.js'
+import { EDGE_ABSENT } from './mcp-http.js'
 import { EDGE_ROOT } from './theorems/edge-root.js'
 
 test('bakeable is derived from the schemas: no required key, and nothing else', () => {
@@ -38,6 +40,12 @@ test('what the bake kept, if a bake has run: every entry is an answer or a state
     const hasAnswer = 'answer' in d, hasWhy = 'unmeasured' in d
     assert.ok(hasAnswer !== hasWhy, `${name}: exactly one of answer / unmeasured`)
     assert.ok(Number.isInteger(d.bytes) && d.bytes >= 0, `${name}: bytes is a count`)
+    if (hasAnswer) {
+      assert.notDeepEqual(d.answer, {}, `${name}: baked answer must not be an empty {} (unawaited Promise or empty payload)`)
+      assert.ok(!isDoorTool(name), `${name}: door tools are built per surface, never baked`)
+      assert.ok(!(name in EDGE_ABSENT), `${name}: EDGE_ABSENT tools must not be baked`)
+      assert.notEqual(name, 'uuidna_driver_state', 'uuidna_driver_state reads host silicon and must not be baked')
+    }
   }
   // THE CONTROL — a door that requires an argument is never in the bake
   assert.ok(!('uuidna_search' in doors), 'a required-argument door is not baked')

@@ -8,7 +8,7 @@
     },
     "served": {
       "packages": "068aa5b6c7f3b962",
-      "exports": "8ff8e334497362de",
+      "exports": "0847f01814c41ea5",
       "mcp": "6fa9b22cae0b4bb1"
     },
     "proven": {
@@ -29,28 +29,28 @@
   },
   "trinity_folds": {
     "sealed": "00d5fc25ab969649d1218559debd87a2",
-    "served": "f033dc804921b47a317c4fe6123e4df1",
+    "served": "2aa9fdf6a822d9632d07ed4dfd2155bc",
     "proven": "65b94142221a0948f87ca3002d3d9f06",
     "record": "54a3f35738bde7db9fde0ba4ab9761c2",
     "walks": "c336492a01d0e89bc87de8516021e3d3"
   },
-  "unified_fold": "f2f5eac27c951b66",
-  "receipt": "35b207cd35de06a4",
+  "unified_fold": "eb8545eb2eacfa68",
+  "receipt": "92e37a1670f13b5a",
   "rosette_receipt": {
     "rays": [
       "26e998d2cd2777d6",
       "bf0a979de9af126f",
       "a1c55952fe8c4d09",
       "a20454282e566346",
-      "63631c8fb3d6b5da",
+      "8e019c1d4b2bd8a6",
       "a761502744407dcd",
       "ad6307f42bc7564c"
     ],
-    "concurrence": "1574b54e5a47935a56eb7da9a69a9b15"
+    "concurrence": "755155c989044661374e2872de0ef254"
   },
   "aura": {
-    "rgb": "#58da69",
-    "hsl": "hsl(128, 64%, 60%)",
+    "rgb": "#546bde",
+    "hsl": "hsl(230, 68%, 60%)",
     "alphabet": "4c12110e5c171d38",
     "movie": "4b589ae1176f3610",
     "lessons": "73be39e81d9834a9",
@@ -72,12 +72,12 @@
     },
     "dimensions": {
       "residue": 2,
-      "ray": 1,
+      "ray": 3,
       "wave": 5,
-      "hue": 128,
-      "sat": 64,
+      "hue": 230,
+      "sat": 68,
       "light": 60,
-      "period": 14,
+      "period": 18,
       "rotation": 360,
       "glow_inner": 24,
       "glow_outer": 64

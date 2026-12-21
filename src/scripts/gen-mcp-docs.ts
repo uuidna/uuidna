@@ -50,6 +50,10 @@ export const EXAMPLES: Readonly<Record<string, { args: Record<string, unknown>; 
     why: 'step names a real program, and the sandbox refuses the spawn, so the example documents the door without running a CI step' },
   uuidna_handle: { args: { address: 'cc9c0011-0000-8000-8000-000000000000' },
     why: 'address is optional, and with none the tool answers about whatever the live tree offers — an example that moves with every stamp cannot be reproduced by the reader it is written for' },
+  uuidna_engine: { args: { op: 'uuidna_spin', args: { content: 'hello' } },
+    why: 'op must name a real catalogue tool rather than a synthesized placeholder string' },
+  uuidna_exec: { args: { line: 'ls' },
+    why: 'line must name a real uuidnaOS applet such as ls rather than a placeholder string' },
 }
 
 type Schema = { type?: string | string[]; enum?: unknown[]; minimum?: number; default?: unknown; description?: string; items?: Schema; properties?: Record<string, Schema>; required?: string[] }

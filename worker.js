@@ -489,13 +489,17 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 ui-sans-serif,
       // grants no write anything: there is nothing here to write.
       const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type' }
       const mjson = (obj, status = 200) =>
-        new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...cors } })
+        new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', vary: 'Accept', ...cors } })
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
       if (request.method === 'GET') {
         // SERVED THROUGH THE ONE PATH. This returned the asset raw, so the page came out with no policy, no
         // rel=mcp link and no cache rule — a second way to answer a built file, which is the thing servedAsset
-        // exists to prevent.
-        if ((request.headers.get('accept') || '').includes('text/html')) return servedAsset(await env.ASSETS.fetch(request), url.pathname)
+        // exists to prevent. Vary: Accept + no-store on JSON prevent CDN cache poisoning between browsers and MCP clients.
+        if ((request.headers.get('accept') || '').includes('text/html')) {
+          const res = servedAsset(await env.ASSETS.fetch(request), url.pathname)
+          res.headers.set('vary', 'Accept')
+          return res
+        }
         return mjson(await discovery())
       }
       if (request.method !== 'POST')

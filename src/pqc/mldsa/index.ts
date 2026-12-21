@@ -59,30 +59,3 @@ export function dsa65Verify(
 }
 
 export type Dsa87KeyPair = Dsa65KeyPair
-
-/** dsa87Keygen(seed?) → ML-DSA-87 keypair (2592-byte public key); the 32-byte seed ξ fixes both keys. */
-export function dsa87Keygen(seed?: Uint8Array): Dsa87KeyPair {
-  return ml_dsa87.keygen(seed)
-}
-
-/**
- * dsa87Sign(message, secretKey, opts?) → 4627-byte signature. extraEntropy false is FIPS 204's deterministic variant
- * (rnd = 0^32); left out, the signature is hedged with fresh randomness.
- */
-export function dsa87Sign(
-  message: Uint8Array,
-  secretKey: Uint8Array,
-  opts?: { context?: Uint8Array; extraEntropy?: Uint8Array | false },
-): Uint8Array {
-  return ml_dsa87.sign(message, secretKey, opts)
-}
-
-/** dsa87Verify(signature, message, publicKey, opts?) → true when valid. */
-export function dsa87Verify(
-  signature: Uint8Array,
-  message: Uint8Array,
-  publicKey: Uint8Array,
-  opts?: { context?: Uint8Array },
-): boolean {
-  return ml_dsa87.verify(signature, message, publicKey, opts)
-}
