@@ -16,7 +16,7 @@
 // THE DAY IS HANDED IN (--day, ISO 8601): this tree reads no clock, and the document says the day was declared.
 // A READING, NOT A GENERATOR, AND NAMED SO. The generate chain is recomputable and every gen-* that writes belongs in
 // it (derived-attribute.test); this reads hosts that answer in their own time, so two runs differ whenever a source
-// or a certificate moved, and it cannot ride that chain. What the chain would have held is held otherwise: the
+// or a certificate moved, and it cannot ride that chain: the chain holds only what two runs reproduce. What the chain would have held is held otherwise: the
 // document's shape by certified-readings.test (byte for byte what the code renders from its own figures), and its
 // content by --check below.
 // ALL OR NOTHING: a source that gave no sealed reading (out of reach, refused, unknown) stops the run before

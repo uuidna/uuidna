@@ -51,7 +51,7 @@ the hard gate of the corroboration law.
 | `f090fa42` | en.wikipedia.org | Wikipedia: Topological quantum computer | UNVERIFIED | VERIFIED |
 | `c1ddf95a` | en.wikipedia.org | Wikipedia: Post-quantum cryptography | UNVERIFIED | VERIFIED |
 | `57f9c329` | en.wikipedia.org | Wikipedia: Trapped-ion quantum computer | UNVERIFIED | VERIFIED |
-| `707b86be` | en.wikipedia.org | Wikipedia: Quantum Supremacy | UNVERIFIED | VERIFIED |
+| `707b86be` | en.wikipedia.org | Wikipedia: Quantum Supremacy (external Wikipedia topic reference, not a QPU claim of quantum supremacy) | UNVERIFIED | VERIFIED |
 | `818206ce` | en.wikipedia.org | Wikipedia: Timeline of quantum computing and communication | UNVERIFIED | VERIFIED |
 | `f2698d4c` | en.wikipedia.org | Wikipedia: Kane quantum computer | UNVERIFIED | VERIFIED |
 | `32570c6a` | en.wikinews.org | Wikinews: First quantum byte created | UNVERIFIED | VERIFIED |

@@ -112,7 +112,7 @@ export const stripAscriptions = (s: string): string => {
  *  `true`/`false`, `&&`/`||`, `if/then/else`, `.foldl`/`.foldr` (dot / fun / Nat.min·max), `.flatMap`/`.zipWith`/`.flatten`,
  *  and bounded `fun` (multi-binder) with `.all`/`.map`/`.filter`/`.any`. Sealed Legal/Audit/Command/Editor mirrors
  *  (`lp`/`flag`/`accept`/`dfold`/…) stay name-gated. Admitted names are stripped before the character gate. */
-const NAMED_OP = /\b(?:Int\.toNat|Nat\.gcd|Nat\.lcm|Nat\.min|Nat\.max|Nat\.ble|Nat\.blt|Int\.ofNat|List\.foldl|List\.foldr|List\.zipWith|List\.Pairwise|List\.map|List\.sum|List\.reverse|List\.range'|List\.range|List\.replicate|List|mergeIdx|lxor|pop|wt|commission|unverified|verified|dzMin|dz|dbl|res|rowsOf|preOf|reverse|length|contains|sum|take|drop|set|eraseDups|Nodup|nthI|nth|nthI|nthR|nthS|foldl|foldr|flatMap|zipWith|flatten|scanl|headD|head|tail|countP|all|map|filter|any|zip|getLastD|getLast|find|fun|true|false|if|then|else|decide|Int|Nat|let|some|divZero|ap|tour|units9|units|carries9|polar|saltConv|saltSeq|invB|sig|tau|kap|caps|agl|words|av|bv|comp|fibCycle|lp|lr|lnp|lrem|flag|accept|dfold|max|min|ble|blt|ofNat|forged|cleanAudit|claimsOf|doubleSpent|voteOk|lists|andB|orB|notB|nandB|mul9|isSub|gap|dist|fullest|orbits|seatCases|VE|n2|dd|fst|snd|Pairwise|installEdges|installNames|installRoutes|installMeanings|bfsOrder|invOrder|bootPages|rootfsNibbles|releaseAddress|modelContextRows|modelTransientRows|modelUuidCountRows|replicate|lcm|∀)\b/g
+const NAMED_OP = /\b(?:Int\.toNat|Nat\.gcd|Nat\.lcm|Nat\.min|Nat\.max|Nat\.ble|Nat\.blt|Int\.ofNat|List\.foldl|List\.foldr|List\.zipWith|List\.Pairwise|List\.map|List\.sum|List\.reverse|List\.range'|List\.range|List\.replicate|List|mergeIdx|lxor|pop|wt|commission|unverified|verified|dzMin|dz|dbl|res|rowsOf|preOf|reverse|length|contains|sum|take|drop|set|eraseDups|Nodup|nthI|nth|nthI|nthR|nthS|foldl|foldr|flatMap|zipWith|flatten|scanl|headD|head|tail|countP|isEmpty|natAbs|all|map|filter|any|zip|getLastD|getLast|find|fun|true|false|if|then|else|decide|Bool|Int|Nat|let|some|divZero|ap|tour|units9|units|carries9|polar|saltConv|saltSeq|invB|sig|tau|kap|caps|agl|words|av|bv|comp|fibCycle|lp|lr|lnp|lrem|flag|accept|dfold|max|min|ble|blt|ofNat|forged|cleanAudit|claimsOf|doubleSpent|voteOk|lists|andB|orB|notB|nandB|mul9|isSub|gap|dist|fullest|orbits|seatCases|VE|n2|dd|fst|snd|Pairwise|installEdges|installNames|installRoutes|installMeanings|bfsOrder|invOrder|bootPages|rootfsNibbles|releaseAddress|modelContextRows|modelTransientRows|modelUuidCountRows|replicate|lcm|∀)\b/g
 /** Drop Lean line comments so sealed theorems with `-- …` stay reachable.
  *  Mid-statement commentary stops at `∧`/`∨`/newline — or at `(` when a proposition follows (`List`, `Nat`, …). */
 const stripComments = (s: string): string => {
@@ -148,8 +148,11 @@ const stripFunBinders = (s: string): string => {
     for (const id of ids) if (!TYPEISH.has(id)) binders.push(id)
     return ' '
   })
-  out = out.replace(/\blet\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?::[^:=]+)?\s*:=/g, (_, id: string) => {
+  out = out.replace(/\blet\s+([A-Za-z_][A-Za-z0-9_]*)([^;=]*?):=/g, (_full, id: string, mid: string) => {
     binders.push(id)
+    const paramsPart = mid.replace(/:\s*[^()]*$/, '')
+    const pids = paramsPart.match(/\b[A-Za-z_][A-Za-z0-9_]*\b/g) || []
+    for (const p of pids) if (!TYPEISH.has(p)) binders.push(p)
     return ' '
   })
   out = out.replace(/∀\s+([A-Za-z_][A-Za-z0-9_]*)/g, (_, id: string) => {
@@ -1135,6 +1138,8 @@ const postfix = (c: Cursor, v: Val): Val => {
       v = opt(xs.length ? xs[xs.length - 1]! : null)
       continue
     }
+    if (eat(c, '.isEmpty')) { v = asLst(v).length === 0; continue }
+    if (eat(c, '.natAbs')) { const x = forceScalar(v); v = x < 0 ? -x : x; continue }
     return v
   }
 }
@@ -1600,12 +1605,45 @@ function sum(c: Cursor): Val {
   }
 }
 
-/** `&&` is Lean Bool and — sealed publish_gate_is_conjunction. */
-function junction(c: Cursor): Val {
-  ws(c)
-  if (eat(c, 'let')) {
-    const name = readIdent(c)
+const parseLetBinders = (c: Cursor): string[] => {
+  const names: string[] = []
+  for (;;) {
     ws(c)
+    if (c.s.startsWith(':=', c.i) || c.s.startsWith(':', c.i)) break
+    if (eat(c, '(')) {
+      for (;;) {
+        ws(c)
+        if (eat(c, ')')) break
+        if (eat(c, ':')) {
+          let d = 1
+          while (c.i < c.s.length && d > 0) {
+            const ch = c.s[c.i]!
+            if (ch === '(' || ch === '[') d++
+            else if (ch === ')') {
+              d--
+              if (d === 0) break
+            } else if (ch === ']') d--
+            c.i++
+          }
+          if (!eat(c, ')')) throw new Error('let binder)')
+          break
+        }
+        names.push(readBinderName(c))
+      }
+      continue
+    }
+    if (c.i < c.s.length && /[A-Za-z_]/.test(c.s[c.i]!)) {
+      names.push(readBinderName(c))
+      continue
+    }
+    break
+  }
+  return names
+}
+
+const parseLetValue = (c: Cursor): Val => {
+  ws(c)
+  if (c.s.startsWith(':=', c.i) || c.s.startsWith(':', c.i)) {
     if (!eat(c, ':=')) {
       if (!eat(c, ':')) throw new Error('let :=')
       skipType(c)
@@ -1613,8 +1651,56 @@ function junction(c: Cursor): Val {
     }
     const saveBool = c.expectBool
     c.expectBool = false
-    let val: Val
-    try { val = junction(c) } finally { c.expectBool = saveBool }
+    try { return junction(c) } finally { c.expectBool = saveBool }
+  }
+  const params = parseLetBinders(c)
+  if (!params.length) throw new Error('let binders')
+  ws(c)
+  let retType = ''
+  if (!c.s.startsWith(':=', c.i) && eat(c, ':')) {
+    ws(c)
+    const typeStart = c.i
+    skipType(c)
+    retType = c.s.slice(typeStart, c.i).trim()
+  }
+  if (!eat(c, ':=')) throw new Error('let :=')
+  const isBool = retType === 'Bool'
+  const fnRing: Ring = retType === 'Int' ? 'Int' : c.ring
+  ws(c)
+  const bodyStart = c.i
+  const probeEnv: Env = new Map(c.env)
+  for (const p of params) if (p !== '_') probeEnv.set(p, 0)
+  const probe: Cursor = { s: c.s, i: bodyStart, env: probeEnv, ring: fnRing, expectBool: isBool }
+  const atBoundary = (cur: Cursor): boolean => {
+    ws(cur)
+    return cur.i >= cur.s.length || cur.s[cur.i] === ';' || cur.s[cur.i] === ')'
+  }
+  let end = -1
+  try {
+    if (isBool) {
+      boolProp(probe)
+      if (!atBoundary(probe)) {
+        probe.i = bodyStart
+        probe.env = new Map(probeEnv)
+        junction(probe)
+      }
+    } else {
+      junction(probe)
+    }
+    if (probe.i > bodyStart && atBoundary(probe)) end = probe.i
+  } catch { /* fall back to scanFunBody below */ }
+  if (end < 0) end = scanFunBody(c.s, bodyStart)
+  const body = c.s.slice(bodyStart, end)
+  c.i = end
+  return mkFun(params, body, new Map(c.env), fnRing, isBool ? 'bool' : 'val')
+}
+
+/** `&&` is Lean Bool and — sealed publish_gate_is_conjunction. */
+function junction(c: Cursor): Val {
+  ws(c)
+  if (eat(c, 'let')) {
+    const name = readIdent(c)
+    const val = parseLetValue(c)
     if (!eat(c, ';') && !letSemiOptional(c)) throw new Error('let ;')
     c.env.set(name, val)
     ws(c)
@@ -1749,16 +1835,7 @@ function boolProp(c: Cursor): boolean {
     ws(c)
     if (eat(c, 'let')) {
       const name = readIdent(c)
-      ws(c)
-      if (!eat(c, ':=')) {
-        if (!eat(c, ':')) throw new Error('let :=')
-        skipType(c)
-        if (!eat(c, ':=')) throw new Error('let :=')
-      }
-      const saveBool = c.expectBool
-      c.expectBool = false
-      let val: Val
-      try { val = junction(c) } finally { c.expectBool = saveBool }
+      const val = parseLetValue(c)
       if (!eat(c, ';') && !letSemiOptional(c)) throw new Error('let ;')
       c.env.set(name, val)
       return boolProp(c)

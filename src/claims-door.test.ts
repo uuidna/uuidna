@@ -96,6 +96,9 @@ test('every wing on disk cuts, every source fits the door, every theorem is in e
     for (const p of w.parts) {
       const s = sourceOf(w, p, RECEIPT)
       assert.ok(s.length <= SOURCE_LIMIT, `${f}#${p.index} is ${s.length} characters`)
+      // and its receipt, which the seal door takes in one body: the source with the wrapper a receipt adds
+      const body = sealBytes(receiptContentOf({ messages: [], ok: true, source: s, toolchain: 'leanprover/lean4:v4.33.0' }))
+      assert.ok(body <= SEAL_REQUEST_LIMIT, `${f}#${p.index}: its receipt is ${body} bytes, past the ${SEAL_REQUEST_LIMIT} the seal door answers`)
       sources++
     }
     theorems += placed.length + w.always.length
@@ -125,7 +128,7 @@ test('the judgement: green only for an accepted, chained, sealed source per part
   assert.equal(judgeClaims(wings, new Map(), unchained, sealed).refusals[0]!.kind, 'chain')
   assert.equal(judgeClaims(wings, new Map([['Big', 'too large']]), store, sealed).refusals[0]!.kind, 'uncut')
   // checked, never trusted: the hash is recomputed here over the sealed content, so a seal answer that only echoes the
-  // store cannot pass a hash written by hand (the owner's word relayed 2026-12-11)
+  // store cannot pass a hash written by hand: the recomputed hash differs from the written one (the owner's word relayed 2026-12-11)
   const forged = { entries: store.entries.map((e, i) => (i ? e : { ...e, sha256: 'f'.repeat(64) })) }
   const echoed = judgeClaims(wings, new Map(), forged, forged.entries.map((e) => ({ address: e.receipt, sha256: e.sha256 })))
   assert.equal(echoed.refusals[0]!.kind, 'tampered', JSON.stringify(echoed.refusals))
@@ -135,12 +138,13 @@ test('the judgement: green only for an accepted, chained, sealed source per part
 // THE GATE SAYS WHY A RECEIPT CANNOT BE CHECKED, AND KEEPS WHAT CAN (2026-12-21). qpu's edge answers HTTP 403
 // mcp_access_denied to a `seal` body past 65,000 bytes, and 233 of 526 receipt contents are that large alone. The gate
 // sent them anyway, one 403 aborted the seal of every text, and the whole census read "0 verified" under "qpu was not
-// reached" — true of no claim. A receipt the door cannot take is now named `unsealable` by its size, and the claims that
+// reached" — true of no claim. A receipt the door cannot take (because the host refuses its size with a 403) is now named `unsealable` by its size, and the claims that
 // do seal still count.
 test('a receipt past the door\'s request limit is unsealable, named by its size, and does not blank the rest', () => {
   const toolchain = 'leanprover/lean4:v4.33.0'
   const small: Wing = wingOf('Small', 'def k : Nat := 1\ntheorem one : k = 1 := by decide\n')
-  const big: Wing = wingOf('Big', `def k : Nat := 1\n-- ${'x'.repeat(64_500)}\ntheorem two : k + 1 = 2 := by decide\n`)
+  // cut at the Lean door's own limit, as the wings were before the receipt's room was left (an old receipt that is past the seal door)
+  const big: Wing = wingOf('Big', `def k : Nat := 1\n-- ${'x'.repeat(64_500)}\ntheorem two : k + 1 = 2 := by decide\n`, SOURCE_LIMIT)
   const entryOf = (w: Wing, receipt: string): ClaimEntry => {
     const p = w.parts[0]!
     return { wing: w.name, part: p.index, cases: casesOf(w, p), after: GENESIS, ok: true, messages: [], toolchain, receipt,

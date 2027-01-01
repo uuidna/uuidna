@@ -1,0 +1,19 @@
+{
+  "@type": "DigitalDocument",
+  "standard": "ISO/IEC 9834-8",
+  "cnsaProfile": "CNSA-2.0",
+  "algorithms": [
+    "ML-KEM-1024",
+    "ML-DSA-87",
+    "HSS/LMS",
+    "SHA-384",
+    "SHA-512",
+    "AES-256-GCM"
+  ],
+  "uuid": "e5baec08-d799-83b1-9ef4-3ddfe45bee3d",
+  "canonicalUrl": "https://github.com/uuidna/uuidna",
+  "qubitBitsHex": "396ebb0235e64ec5ef43ddfe45bee3d",
+  "particleCount": 170,
+  "shellCount": 7,
+  "certificateSha384": "4031e3f67c8e2346bd25b0238149bdf5a206cb88d5da17d532247fe7c428dc80f25580bc45e0052ff87e9f9454c7cf4d"
+}

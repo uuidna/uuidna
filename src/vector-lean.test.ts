@@ -9,8 +9,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { type CatalogFile, type Variant } from './vector-catalog.js'
 import { catalogProduct, readCatalog } from './scripts/vector-host.js'
-import { CHAIN_BUDGET, KERNEL_BUDGET, PB_UNITS, PORTS, STEP_SECONDS, overBudgetOf, partsOf, proofOf, sourceOf, stepFileOf, stepPartsOf,
+import { CHAIN_BUDGET, KERNEL_BUDGET, PB_UNITS, PORTS, STEP_SECONDS, overBudgetOf, partsOf, proofOf, pruneDefs, sourceOf, stepFileOf, stepPartsOf,
   stepsOf } from './vector-lean.js'
+import { SEAL_REQUEST_LIMIT, sealBytes } from './claims-door.js'
 import { VECTOR_JOB } from './vector-job.js'
 import { pbkdf2Sha256 } from './sha256.js'
 
@@ -54,7 +55,7 @@ test('a chained variant\'s steps run from its start to its published output, eac
       assert.equal(steps.length, chain.steps)
       assert.equal(steps[0]!.from, chain.start)
       assert.equal(steps.at(-1)!.to, chain.end)
-      assert.equal(chain.end, `0x${v.output}`, 'the last step reaches the published output itself')
+      assert.equal(chain.end.replace(/^\[|\]$/g, ''), `0x${v.output}`, 'the last step reaches the published output itself (a staged state holds it in a list)')
       steps.forEach((s, i) => {
         assert.equal(s.index, i)
         assert.equal(s.of, chain.steps)
@@ -63,9 +64,9 @@ test('a chained variant\'s steps run from its start to its published output, eac
       assert.ok(port.stepSeconds!(v) <= STEP_SECONDS, `${c.product.slug}: ${v.options.case}: a step must keep a step's margin`)
     }
   }
-  // the chained variants: SHA-512 of a million "a" and the three SHA-384 Monte Carlo checkpoints (1000 hashes each);
-  // RFC 7914 §11's c=80000 is owed to Lean, not entered (#35)
-  assert.equal(chained, 1 + catalogProduct('sha-384-mct').variants.length)
+  // the chained variants: SHA-512 of a million "a", the three SHA-384 Monte Carlo checkpoints (1000 hashes each) and the
+  // ML-DSA-87 signatures (a signing attempt is cut into stages); RFC 7914 §11's c=80000 is owed to Lean, not entered (#35)
+  assert.equal(chained, 1 + catalogProduct('sha-384-mct').variants.length + catalogProduct('ml-dsa-87').variants.filter((v) => v.options['part'] === 'signature' || v.options['part'] === 'verification').length)
 })
 
 test('a vector its job cannot prove in one run is owed to Lean, never entered: no source, no step (#35)', () => {
@@ -134,4 +135,25 @@ test('the receipts script checks a chained variant step by step, each step a sou
   assert.deepEqual(parts[0], { file: stepFileOf(c, a, 0), variants: [a], step: stepsOf(c, a)[0] })
   assert.deepEqual(parts.at(-1), { file: stepFileOf(c, b, stepsOf(c, b).length - 1), variants: [b], step: stepsOf(c, b).at(-1) })
   assert.ok(partsOf(c).every((p) => p.variants.every((v) => v !== a && v !== b)), 'a chained variant is never in a single-check source')
+})
+
+// THE DOOR'S EDGE REFUSES A REQUEST BODY PAST 64 KiB as mcp_access_denied (measured 2026-12-21: ML-DSA-87 signing steps of 70 to 169 KB
+// were refused, deterministically, on every retry). A step source therefore carries only the slots its stage reads and the
+// definitions its statement reaches, and every one of them fits the door.
+test('every ML-DSA-87 step source fits the door\'s request body', () => {
+  const c = catalogProduct('ml-dsa-87')
+  const parts = stepPartsOf(c)
+  assert.ok(parts.length >= 60, 'the signing and verification chains are steps')
+  for (const p of parts) {
+    const size = sealBytes(sourceOf(c, p, 'x'.repeat(36)))
+    assert.ok(size <= SEAL_REQUEST_LIMIT, `${p.file} is ${size} bytes, past the ${SEAL_REQUEST_LIMIT} the door answers`)
+  }
+})
+test('a step source holds the definitions its statement reaches and not the rest of the port', () => {
+  const defs = 'def a : Nat := 1\n/-- b doc -/\ndef b : Nat := a + 1\ndef c : Nat := 3\nopen Nat\ndef d (x : Nat) : Nat := c + x'
+  const kept = pruneDefs(defs, 'theorem t : b = 2')
+  assert.ok(kept.includes('def a') && kept.includes('def b') && kept.includes('b doc'), 'b and what b names stay')
+  assert.ok(!kept.includes('def c') && !kept.includes('def d'), 'what nothing reaches goes')
+  assert.ok(kept.includes('open Nat'), 'a line that declares nothing stays')
+  assert.ok(pruneDefs(defs, 'theorem t : d 1 = 4').includes('def c'), 'what d names comes with it')
 })

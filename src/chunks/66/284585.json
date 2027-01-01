@@ -1,0 +1,12 @@
+{
+  "handle": "66284585",
+  "address": "66284585-e05b-8d72-bd3f-a90ef2114fc4",
+  "statement": "let fVec := (List.range 4).map (fun k => ((List.range 32).filter (fun m => ((List.range 5).filter (fun i => (m / (2 ^ i)) % 2 == 1)).length == k + 1)).length); let chi : Int := (fVec.foldl (fun (acc : Int × Int) fk => (acc.1 + acc.2 * Int.ofNat fk, -acc.2)) (0, 1)).1; fVec = [5, 10, 10, 5] ∧ chi = 0",
+  "tactic": "decide",
+  "keys": [
+    "four_simplex_boundary_euler_is_zero"
+  ],
+  "files": [
+    "Clay.lean"
+  ]
+}

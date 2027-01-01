@@ -16,7 +16,7 @@
 //    on any disrespect"; how it wakes: "hooks"). If the court records a disrespect no wave has investigated
 //    (trial-refusals courtOrders), the hook refuses the stop and hands the session the order to launch the 2×7 wave on
 //    exactly those. A clean court stops and spends nothing; the hook's stop_hook_active field keeps it from blocking twice in a row.
-import { mkdirSync, rmdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, rmdirSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT, DRAIN_PATHS } from './api.js'
 import { auditCallSaved } from '../legal-audit.js'
@@ -167,6 +167,7 @@ const guardBypass = async (call: HookInput): Promise<void> => {
   })()
   const verdict = await judge({
     command, cwd: call.cwd ?? ROOT, root: ROOT, protectedPaths: DRAIN_PATHS, scripts,
+    topLevel: ((): string[] => { try { return readdirSync(ROOT) } catch { return [] } })(),
     readFile: (p) => { try { return readFileSync(p, 'utf8') } catch { return null } },
     address: toUuid,
     suggest: async (words, tools) => {

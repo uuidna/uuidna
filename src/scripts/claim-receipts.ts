@@ -60,19 +60,19 @@ let unreachable = false
  *  NOT CAUGHT BY ANY SEAL, measured 2026-12-08: the same 20,056-character Cipher#0 source was rejected once ("expected
  *  token" at 20:82, on a `∧`) and accepted once, and BOTH receipts seal to it exactly. The receipt binds the text sent,
  *  not the text Lean read, so the verdict itself can be wrong; qpu lead lean-door-checks-its-own-text. */
-async function check(source: string): Promise<(LeanAnswer & { sha256: string }) | 'time_limit' | null> {
+async function check(source: string, where: string): Promise<(LeanAnswer & { sha256: string }) | 'time_limit' | null> {
   for (let i = 0; ; i++) {
     try { return await verdictOf(source) } catch (e) {
       const why = (e as Error).message.slice(0, 300)
       const none = noVerdictOf(e)
       if (none.code === 'time_limit') return 'time_limit'
       if (none.retryable && i < WAITS.length) {
-        process.stdout.write(`  no verdict (${none.code}), asking again in ${WAITS[i]} s: ${why}\n`)
+        process.stdout.write(`  ${where}: no verdict (${none.code}), asking again in ${WAITS[i]} s: ${why}\n`)
         await new Promise((r) => setTimeout(r, WAITS[i]! * 1000))
         continue
       }
       unreachable = none.retryable
-      process.stdout.write(`  no verdict: ${why}\n`)
+      process.stdout.write(`  ${where}: no verdict (${none.code}): ${why}\n`)
       return null
     }
   }
@@ -107,14 +107,14 @@ async function throughWing(w: Wing): Promise<void> {
       const source = sourceOf(w, p, after)
       if (dump) { mkdirSync(dump, { recursive: true }); writeFileSync(join(dump, `${w.name}-${p.index}.lean`), source) }
       const t0 = Date.now()
-      let a = await check(source)
+      let a = await check(source, `${w.name}#${p.index}`)
       meta.checked++
       // Lean's read check failed: it checked another text than the one sent (the door split a character), so the
       // answer is reported with its receipt and the source is asked again
       for (let k = 0; a && a !== 'time_limit' && misread(a.messages ?? []) && k < MISREADS; k++) {
         meta.misread.push(`${w.name}#${p.index} → ${a.receipt.address}`)
         process.stdout.write(`  MISREAD ${w.name}#${p.index} → ${a.receipt.address}: ${(a.messages ?? []).map((m) => JSON.stringify(m).slice(0, 300)).join(' | ')}\n`)
-        a = await check(source)
+        a = await check(source, `${w.name}#${p.index}`)
         meta.checked++
       }
       if (a && a !== 'time_limit' && misread(a.messages ?? [])) {

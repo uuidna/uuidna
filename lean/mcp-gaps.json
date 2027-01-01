@@ -1,8 +1,8 @@
 {
   "kind": "mcp-gap-census",
-  "records": 0,
-  "distinct": 2015,
-  "loadBearing": 215,
+  "records": 499,
+  "distinct": 2174,
+  "loadBearing": 252,
   "honest": "a gap recorded once is an escape nobody needed again; recorded more than once, the tree has stated the door is load-bearing. Only the repeated ones open a lead.",
   "gaps": [
     {
@@ -53,6 +53,22 @@
       ]
     },
     {
+      "gap": "no door reads qpu source",
+      "hits": 11,
+      "forms": [
+        "cd",
+        "export"
+      ]
+    },
+    {
+      "gap": "no door times a local Lean kernel check of a generated source",
+      "hits": 11,
+      "forms": [
+        "export",
+        "mkdir"
+      ]
+    },
+    {
       "gap": "$G",
       "hits": 10,
       "forms": [
@@ -88,11 +104,11 @@
       ]
     },
     {
-      "gap": "no door reads qpu source",
+      "gap": "no door edits the os Payload app",
       "hits": 8,
       "forms": [
-        "cd",
-        "export"
+        "UUIDNA_MCP_GAP",
+        "cat"
       ]
     },
     {
@@ -147,6 +163,14 @@
       "hits": 6,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads lines of a source",
+      "hits": 6,
+      "forms": [
+        "export",
+        "ls"
       ]
     },
     {
@@ -225,6 +249,14 @@
       ]
     },
     {
+      "gap": "no door finds qpu docs generator",
+      "hits": 5,
+      "forms": [
+        "cd",
+        "export"
+      ]
+    },
+    {
       "gap": "no door greps a local qpu worktree",
       "hits": 5,
       "forms": [
@@ -254,10 +286,24 @@
       ]
     },
     {
+      "gap": "no door commits a named set of paths; the shared tree requires commit by pathspec",
+      "hits": 4,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door compiles a draft Lean module",
       "hits": 4,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door compiles a qpu lean module",
+      "hits": 4,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -274,6 +320,21 @@
       "hits": 4,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door edits qpu applications tool",
+      "hits": 4,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu readers",
+      "hits": 4,
+      "forms": [
+        "UUIDNA_MCP_GAP",
+        "export"
       ]
     },
     {
@@ -304,6 +365,13 @@
         "UUIDNA_MCP_GAP",
         "export",
         "ls"
+      ]
+    },
+    {
+      "gap": "no door reads the qpu lean gate",
+      "hits": 4,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -406,6 +474,13 @@
       ]
     },
     {
+      "gap": "genstep.mjs writes only scratchpad files outside the repository; the hook cannot see the write target",
+      "hits": 3,
+      "forms": [
+        "node genstep.mjs"
+      ]
+    },
+    {
       "gap": "no door bisects a rejected source chunk",
       "hits": 3,
       "forms": [
@@ -456,6 +531,13 @@
       ]
     },
     {
+      "gap": "no door edits qpu iso tool",
+      "hits": 3,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door edits source files; replacing literal verdicts with computed or undecided ones",
       "hits": 3,
       "forms": [
@@ -474,6 +556,15 @@
       "hits": 3,
       "forms": [
         "node --input-type=module -e"
+      ]
+    },
+    {
+      "gap": "no door measures receipt overhead against source size",
+      "hits": 3,
+      "forms": [
+        "cat",
+        "node /private/tmp/claude-501/s/947313445518/scratchpad/overhead.mjs",
+        "node /private/tmp/claude-501/s/947313445518/scratchpad/overhead.mjs`, `sed -i"
       ]
     },
     {
@@ -496,6 +587,13 @@
       "hits": 3,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads qpu generators",
+      "hits": 3,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -574,6 +672,13 @@
       "hits": 3,
       "forms": [
         "node --input-type=module -e"
+      ]
+    },
+    {
+      "gap": "no door times local Lean kernel checks",
+      "hits": 3,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -714,6 +819,13 @@
       ]
     },
     {
+      "gap": "no door appends qpu tests",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door asks the kernel for axioms in a local qpu worktree",
       "hits": 2,
       "forms": [
@@ -739,6 +851,21 @@
       "hits": 2,
       "forms": [
         "cd"
+      ]
+    },
+    {
+      "gap": "no door commits a pathspec in splits",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP",
+        "git"
+      ]
+    },
+    {
+      "gap": "no door commits a pathspec with a staged add",
+      "hits": 2,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -810,6 +937,34 @@
       ]
     },
     {
+      "gap": "no door edits connector repos",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu core and reader",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door edits qpu iso lean",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu simulator",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door edits qpu's theorems-index generator",
       "hits": 2,
       "forms": [
@@ -839,6 +994,14 @@
       ]
     },
     {
+      "gap": "no door emits one vector's Lean source",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP",
+        "cd"
+      ]
+    },
+    {
       "gap": "no door explains uuid programs",
       "hits": 2,
       "forms": [
@@ -851,6 +1014,13 @@
       "forms": [
         "cat",
         "export"
+      ]
+    },
+    {
+      "gap": "no door finds qpu lead source",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -896,6 +1066,13 @@
       ]
     },
     {
+      "gap": "no door lists every sealed theorem whose name or statement concerns CNSA",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door lists source references to a removed module",
       "hits": 2,
       "forms": [
@@ -907,6 +1084,13 @@
       "hits": 2,
       "forms": [
         "export"
+      ]
+    },
+    {
+      "gap": "no door lists vector scripts",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -931,10 +1115,24 @@
       ]
     },
     {
+      "gap": "no door measures a local Lean check's memory",
+      "hits": 2,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door pairs textbook and module theorems",
       "hits": 2,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door prepares connector repositories",
+      "hits": 2,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -996,6 +1194,42 @@
       ]
     },
     {
+      "gap": "no door reads qpu iso lean",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu iso tool",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu licence source",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu prose",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP",
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu test sources",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door reads the separate qpu checkout or uuidna reference source for development",
       "hits": 2,
       "forms": [
@@ -1007,6 +1241,13 @@
       "hits": 2,
       "forms": [
         "cd"
+      ]
+    },
+    {
+      "gap": "no door reads upstream Payload templates",
+      "hits": 2,
+      "forms": [
+        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -1028,6 +1269,14 @@
       "hits": 2,
       "forms": [
         "S"
+      ]
+    },
+    {
+      "gap": "no door replays the vector gate's seal call with its real payload",
+      "hits": 2,
+      "forms": [
+        "S",
+        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -1318,10 +1567,24 @@
       ]
     },
     {
+      "gap": "no door writes qpu prose lean",
+      "hits": 2,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door writes the regenerated theorems-index in qpu-strict",
       "hits": 2,
       "forms": [
         "S"
+      ]
+    },
+    {
+      "gap": "no MCP door compares uuidna branch containment",
+      "hits": 2,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -1336,6 +1599,13 @@
       "hits": 2,
       "forms": [
         "cat"
+      ]
+    },
+    {
+      "gap": "no MCP door removes idle clean uuidna worktrees",
+      "hits": 2,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -2180,6 +2450,20 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "benchmark: read vector and claim receipt stores to measure coverage",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "benchmark: sum covered cases in qpu receipt stores against the full sets",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -3856,6 +4140,13 @@
       ]
     },
     {
+      "gap": "git branch inventory: no door lists remote branch reachability",
+      "hits": 1,
+      "forms": [
+        "git"
+      ]
+    },
+    {
       "gap": "giving the new page its sealed anchor, and reading the unreached def I left",
       "hits": 1,
       "forms": [
@@ -4668,6 +4959,13 @@
       ]
     },
     {
+      "gap": "no door amends connector commits",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door answers 'which theorem, if any, owns handle cc9c0011' or full-text searches the tree for a handle literal; court investigator checking lead ca852b53's killed_by figure",
       "hits": 1,
       "forms": [
@@ -4738,6 +5036,13 @@
       ]
     },
     {
+      "gap": "no door bisects the request size at which qpu answers mcp_access_denied",
+      "hits": 1,
+      "forms": [
+        "S"
+      ]
+    },
+    {
       "gap": "no door builds a local qpu worktree's Lean",
       "hits": 1,
       "forms": [
@@ -4763,6 +5068,20 @@
       "hits": 1,
       "forms": [
         "node --input-type=module -e"
+      ]
+    },
+    {
+      "gap": "no door checks a branch's chunk index against the chunk files it commits",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door checks network reachability",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -4836,6 +5155,20 @@
       ]
     },
     {
+      "gap": "no door commits a pathspec of generated docs",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door commits a pathspec through the hooks",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door commits a pathspec with a sealed citation",
       "hits": 1,
       "forms": [
@@ -4871,7 +5204,21 @@
       ]
     },
     {
+      "gap": "no door commits qpu",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door commits the derived layer by pathspec",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door commits the os repository",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -5053,6 +5400,13 @@
       ]
     },
     {
+      "gap": "no door counts quantum-hardware claims (ISO/IEC 4879 3.4.10, 3.4.8, 3.3.3) in repo text",
+      "hits": 1,
+      "forms": [
+        "time"
+      ]
+    },
+    {
       "gap": "no door counts re-namings at a historical commit by an independent rule",
       "hits": 1,
       "forms": [
@@ -5120,6 +5474,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door cross-checks the vendored ML-DSA-87 against Node's native OpenSSL implementation",
+      "hits": 1,
+      "forms": [
+        "node /private/tmp/claude-501/s/947313445518/scratchpad/crosscheck.mjs"
       ]
     },
     {
@@ -5235,6 +5596,13 @@
       ]
     },
     {
+      "gap": "no door dry-runs a merge of a branch with main (and readsOf matches clean as lean, uuidna#28)",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door edits a candidate",
       "hits": 1,
       "forms": [
@@ -5305,7 +5673,106 @@
       ]
     },
     {
+      "gap": "no door edits qpu circuit door",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu core prose",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door edits qpu docs",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu examples and prose",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu gitignore",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door edits qpu prose",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP",
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu prose and readers",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu prose and stim reader",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door edits qpu prose lean",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu quil reader",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door edits qpu reader",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door edits qpu readers and widget",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu readme generator",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu repository gate",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door edits qpu tests",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -5368,6 +5835,13 @@
       ]
     },
     {
+      "gap": "no door edits the cirq connector draft",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door edits the dispatch",
       "hits": 1,
       "forms": [
@@ -5403,6 +5877,13 @@
       ]
     },
     {
+      "gap": "no door edits the os package metadata",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door edits the Payload config",
       "hits": 1,
       "forms": [
@@ -5421,6 +5902,20 @@
       "hits": 1,
       "forms": [
         "node worker.js"
+      ]
+    },
+    {
+      "gap": "no door edits uuidna analytics page",
+      "hits": 1,
+      "forms": [
+        "node --input-type=module -e"
+      ]
+    },
+    {
+      "gap": "no door edits uuidna seo",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -5487,10 +5982,73 @@
       ]
     },
     {
+      "gap": "no door files an issue on another repository",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door files an issue on qpu",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door finds a sentence in the source",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door finds qpu agent rules generator",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "no door finds qpu workflow generator",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "no door finds the qpu licence table source",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door finds whether HueAxioms, hueVariants, lobeHues or dt-a432-hue exist in the source and Lean",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door finds which qpu program generates its .claude/settings.json and README",
       "hits": 1,
       "forms": [
         "cd"
+      ]
+    },
+    {
+      "gap": "no door finds which wing a refusal names",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door finds which wing holds a theorem",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -5648,6 +6206,13 @@
       ]
     },
     {
+      "gap": "no door inventories duplicate quantum logic (MCP calls, receipt checks, quantum-word tests) for migration to qpu",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
       "gap": "no door joins hot-path operation words to Alpine catalogue descriptions; counting rows for a settlement measurement",
       "hits": 1,
       "forms": [
@@ -5718,10 +6283,24 @@
       ]
     },
     {
+      "gap": "no door lists catalog categories",
+      "hits": 1,
+      "forms": [
+        "python3"
+      ]
+    },
+    {
       "gap": "no door lists deployPathRecomputeGaps on the tree",
       "hits": 1,
       "forms": [
         "node --input-type=module -e"
+      ]
+    },
+    {
+      "gap": "no door lists exports of moved modules to repoint imports",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -5736,6 +6315,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists meaningSourceGaps findings",
+      "hits": 1,
+      "forms": [
+        "node -e"
       ]
     },
     {
@@ -5774,6 +6360,48 @@
       ]
     },
     {
+      "gap": "no door lists qpu lean theorems by word",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists qpu novelty theorems",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists qpu runner actions",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists qpu worktree changes",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door lists qpu-iso unwitnessed standards",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists quantum-hardware claims by file for an ISO/IEC 4879 fix",
+      "hits": 1,
+      "forms": [
+        "time"
+      ]
+    },
+    {
       "gap": "no door lists sealed coin, coil and clay involution theorems",
       "hits": 1,
       "forms": [
@@ -5799,6 +6427,20 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists the claim parts without a receipt",
+      "hits": 1,
+      "forms": [
+        "cat"
+      ]
+    },
+    {
+      "gap": "no door lists the conflicts of a three-way merge",
+      "hits": 1,
+      "forms": [
+        "S"
       ]
     },
     {
@@ -5872,6 +6514,13 @@
       ]
     },
     {
+      "gap": "no door lists the parts of a product",
+      "hits": 1,
+      "forms": [
+        "node /private/tmp/claude-501/s/947313445518/scratchpad/dbg.mjs"
+      ]
+    },
+    {
       "gap": "no door lists the pending orders compactly for claiming",
       "hits": 1,
       "forms": [
@@ -5935,10 +6584,45 @@
       ]
     },
     {
+      "gap": "no door lists the vector ports and Lean vector files",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists the wings missing a receipt",
+      "hits": 1,
+      "forms": [
+        "cat"
+      ]
+    },
+    {
+      "gap": "no door lists the working tree status",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door lists unbuilt qpu lean files",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists uuidna novelty claims",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists vendor example programs",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -5950,6 +6634,13 @@
     },
     {
       "gap": "no door lists where a config value (the Node version) is defined across workflows and package manifests",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door lists where an MCP server name is referenced",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -5974,6 +6665,20 @@
       "hits": 1,
       "forms": [
         "node /private/tmp/claude-501/-Users-ceci-github-uuidna-uuidna/360c56c8-8d48-475a-bfbe-b28478f8817f/scratchpad/nf.mjs"
+      ]
+    },
+    {
+      "gap": "no door lists who mentions heat-watch",
+      "hits": 1,
+      "forms": [
+        "sed"
+      ]
+    },
+    {
+      "gap": "no door lists wings whose receipts name other theorems",
+      "hits": 1,
+      "forms": [
+        "cat"
       ]
     },
     {
@@ -6107,6 +6812,13 @@
       "hits": 1,
       "forms": [
         "node -e`, `UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door measures local kernel seconds and peak memory of a source",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -6299,6 +7011,13 @@
       ]
     },
     {
+      "gap": "no door posts a GitHub issue comment; the word match also refuses prose containing the letters l-e-a-n (clean, Clay ledger names)",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door prints a docket record by line",
       "hits": 1,
       "forms": [
@@ -6345,6 +7064,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door prints axioms of a qpu module",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -6579,6 +7305,13 @@
       ]
     },
     {
+      "gap": "no door reads a diff of a source",
+      "hits": 1,
+      "forms": [
+        "node /private/tmp/claude-501/s/947313445518/scratchpad/genstep.mjs`, `export"
+      ]
+    },
+    {
       "gap": "no door reads a doc article",
       "hits": 1,
       "forms": [
@@ -6597,6 +7330,13 @@
       "hits": 1,
       "forms": [
         "node --input-type=module -e`, `export"
+      ]
+    },
+    {
+      "gap": "no door reads a generated source",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -6698,10 +7438,24 @@
       ]
     },
     {
+      "gap": "no door reads a receipts log and a generated source",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door reads a single lean/leads.json row by its computed handle (handleOf(toUuid(row.lead))) — witness rosetta needs lead+killed_by verbatim",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads a source file by pattern",
+      "hits": 1,
+      "forms": [
+        "python3"
       ]
     },
     {
@@ -6796,7 +7550,21 @@
       ]
     },
     {
+      "gap": "no door reads lines by pattern",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door reads or bumps a sibling repo's version surfaces",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu applications tool",
       "hits": 1,
       "forms": [
         "export"
@@ -6817,10 +7585,122 @@
       ]
     },
     {
+      "gap": "no door reads qpu iso open data source",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu lakefile",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu lead history",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads qpu lean",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu lean bridges",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu lean namespace",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads qpu lean tables",
+      "hits": 1,
+      "forms": [
+        "cat"
+      ]
+    },
+    {
+      "gap": "no door reads qpu lean theorems",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads qpu lean tools",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu meaning lean",
+      "hits": 1,
+      "forms": [
+        "L"
+      ]
+    },
+    {
+      "gap": "no door reads qpu patent drafts",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu prose keys",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads qpu prose lean",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu readers",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door reads qpu sources",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads qpu workflow rules",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door reads qpu worktree state",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -6860,6 +7740,13 @@
     },
     {
       "gap": "no door reads the authored citation",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads the baked edge root",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -6971,6 +7858,13 @@
       ]
     },
     {
+      "gap": "no door reads the ratchet's source",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door reads the refuted leads' settlements in lean/leads.json",
       "hits": 1,
       "forms": [
@@ -7052,6 +7946,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reads uuidna seo source",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -7483,6 +8384,13 @@
     },
     {
       "gap": "no door reports every writer of lean/leads.json",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reports git working-tree provenance (diff vs a branch, file mtimes) for committing uncommitted work",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -8287,6 +9195,13 @@
       ]
     },
     {
+      "gap": "no door reports whether untracked chunk files are referenced by the chunk index",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door reports which artifact feeds the index's wing-def map",
       "hits": 1,
       "forms": [
@@ -8414,6 +9329,13 @@
     },
     {
       "gap": "no door reports which skills participate in a cross-skill identity and which do not",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door reports which source files a tsc build error names are tracked, missing, or stale (qpu-fused, receipted, lean-eval, docdb, HostReading)",
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
@@ -8833,6 +9755,13 @@
       ]
     },
     {
+      "gap": "no door rewrites qpu licence wording",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door runs a bare Lean 4 kernel over an investigator's candidate involution file outside lean/ (run_trial only seals repo wings)",
       "hits": 1,
       "forms": [
@@ -9029,6 +9958,13 @@
       ]
     },
     {
+      "gap": "no door runs the os catalogue program",
+      "hits": 1,
+      "forms": [
+        "cat"
+      ]
+    },
+    {
       "gap": "no door runs the sibling qpu repository's index build that writes its archive record",
       "hits": 1,
       "forms": [
@@ -9050,6 +9986,20 @@
       ]
     },
     {
+      "gap": "no door runs uuidna seo tests",
+      "hits": 1,
+      "forms": [
+        "node --input-type=module -e`, `export"
+      ]
+    },
+    {
+      "gap": "no door runs uuidna vocab audit",
+      "hits": 1,
+      "forms": [
+        "node --input-type=module -e`, `export"
+      ]
+    },
+    {
       "gap": "no door runs uuidna's finders over a SIBLING repository's files — cross-repo folding of a lesson has no door, and that is the gap this measurement names",
       "hits": 1,
       "forms": [
@@ -9061,6 +10011,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door says whether a given door is baked in edge-root",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -9082,6 +10039,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door scans test exclusions",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -9358,6 +10322,13 @@
       ]
     },
     {
+      "gap": "no door shows a qpu theorem's source line",
+      "hits": 1,
+      "forms": [
+        "ls"
+      ]
+    },
+    {
       "gap": "no door shows a settlement's missing files",
       "hits": 1,
       "forms": [
@@ -9376,6 +10347,13 @@
       "hits": 1,
       "forms": [
         "cd"
+      ]
+    },
+    {
+      "gap": "no door shows a source line",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
       ]
     },
     {
@@ -9439,6 +10417,20 @@
       "hits": 1,
       "forms": [
         "cd"
+      ]
+    },
+    {
+      "gap": "no door shows the build script",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no door shows the denial detail",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -9533,6 +10525,13 @@
       ]
     },
     {
+      "gap": "no door shows where an MCP server name is referenced",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door shows where the handle and hexagram bit constants are defined in source",
       "hits": 1,
       "forms": [
@@ -9617,6 +10616,13 @@
       ]
     },
     {
+      "gap": "no door stages and commits a pathspec through the hooks",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door stages files in the separate qpu checkout",
       "hits": 1,
       "forms": [
@@ -9687,6 +10693,13 @@
       ]
     },
     {
+      "gap": "no door surveys seeds and novelty sources",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door tallies a witness wave journal into faces and dissent",
       "hits": 1,
       "forms": [
@@ -9719,6 +10732,13 @@
       "hits": 1,
       "forms": [
         "cat"
+      ]
+    },
+    {
+      "gap": "no door times a local Lean check of a generated source",
+      "hits": 1,
+      "forms": [
+        "cd"
       ]
     },
     {
@@ -9841,6 +10861,13 @@
       ]
     },
     {
+      "gap": "no door writes a notes file; readsOf matches packages and lean as substrings of prose (uuidna#28)",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "no door writes a runner",
       "hits": 1,
       "forms": [
@@ -9890,10 +10917,31 @@
       ]
     },
     {
+      "gap": "no door writes ISO open definitions locally",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no door writes qpu lean prose",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no door writes source",
       "hits": 1,
       "forms": [
         "export"
+      ]
+    },
+    {
+      "gap": "no door writes step sources to a scratch folder",
+      "hits": 1,
+      "forms": [
+        "node /private/tmp/claude-501/s/947313445518/scratchpad/genstep.mjs`, `rm"
       ]
     },
     {
@@ -9915,6 +10963,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no MCP door commits a stranded worktree's work onto its branch",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -9953,6 +11008,13 @@
       ]
     },
     {
+      "gap": "no MCP door describes uncommitted files in merged uuidna worktrees",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no MCP door diffs a wing's quoted defs against their Sequence.lean source",
       "hits": 1,
       "forms": [
@@ -9978,6 +11040,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no MCP door lists uuidna scripts that duplicate qpu's prover",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -10016,6 +11085,13 @@
       ]
     },
     {
+      "gap": "no MCP door reads the padding ratchet's sealed floor",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
       "gap": "no MCP door recompiles a single involution wing and prints its axiom dependencies for an independent witness",
       "hits": 1,
       "forms": [
@@ -10034,6 +11110,27 @@
       "hits": 1,
       "forms": [
         "W"
+      ]
+    },
+    {
+      "gap": "no MCP door removes a clean uuidna worktree",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no MCP door reports the formula-duplication and padding receipts' sizes",
+      "hits": 1,
+      "forms": [
+        "export"
+      ]
+    },
+    {
+      "gap": "no MCP door restores a failed reconcile's half-written derived files in a temp worktree",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -10132,6 +11229,13 @@
       "hits": 1,
       "forms": [
         "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
+      "gap": "no MCP door summarises the formula-duplication and padding receipts",
+      "hits": 1,
+      "forms": [
+        "export"
       ]
     },
     {
@@ -11934,6 +13038,20 @@
       ]
     },
     {
+      "gap": "survey: find the #25 claims door already built in the hook-chain worktree",
+      "hits": 1,
+      "forms": [
+        "cd"
+      ]
+    },
+    {
+      "gap": "survey: map callers of the local Lean axiom/kernel scripts that qpu's door would replace",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
+      ]
+    },
+    {
       "gap": "surveying the calendar wing and any harmonic calendar",
       "hits": 1,
       "forms": [
@@ -12043,6 +13161,13 @@
       "hits": 1,
       "forms": [
         "node --input-type=module -e"
+      ]
+    },
+    {
+      "gap": "the bypass hook's readsOf matches drain paths as raw substrings, so this issue's own title is refused (the issue being filed)",
+      "hits": 1,
+      "forms": [
+        "UUIDNA_MCP_GAP"
       ]
     },
     {

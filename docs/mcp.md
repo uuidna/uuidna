@@ -50,7 +50,7 @@ curl -s -X POST https://uuidna.com/mcp -H 'content-type: application/json' \
 
 ## The grid <Badge type="tip" :text="`257`" />
 
-257 tools, **ranked by usability — the reusable at the top** (fewest required keys first; the 123 zero-arg tools lead). The order EMERGES from `uuidna_mcp_benchmark`, not a hand-kept list. Each links to its entry below.
+257 tools, **ranked by usability — the reusable at the top** (fewest required keys first; the 121 zero-arg tools lead). The order EMERGES from `uuidna_mcp_benchmark`, not a hand-kept list. Each links to its entry below.
 
 <div class="mcp-grid">
 <a href="#uuidna-aas"><code>fetch_aas</code></a>
@@ -118,7 +118,7 @@ curl -s -X POST https://uuidna.com/mcp -H 'content-type: application/json' \
 <a href="#uuidna-missions"><code>get_missions</code></a>
 <a href="#uuidna-oeapi"><code>get_oeapi</code></a>
 <a href="#uuidna-open-leads"><code>open_leads</code></a>
-<a href="#uuidna-os"><code>get_os</code></a>
+<a href="#uuidna-os"><code>fetch_os</code></a>
 <a href="#uuidna-package"><code>get_package</code></a>
 <a href="#uuidna-pairs"><code>get_pairs</code></a>
 <a href="#uuidna-payload"><code>get_payload</code></a>
@@ -133,8 +133,6 @@ curl -s -X POST https://uuidna.com/mcp -H 'content-type: application/json' \
 <a href="#uuidna-quantum-advantage"><code>get_quantum_advantage</code></a>
 <a href="#uuidna-quantum-message-demo"><code>get_quantum_message_demo</code></a>
 <a href="#uuidna-quantum-profile"><code>get_quantum_profile</code></a>
-<a href="#uuidna-quantum-sailing-cross-book"><code>get_quantum_sailing_cross_book</code></a>
-<a href="#uuidna-quantum-sailing-weather"><code>get_quantum_sailing_weather</code></a>
 <a href="#uuidna-refusals"><code>get_refusals</code></a>
 <a href="#uuidna-registry"><code>get_registry</code></a>
 <a href="#uuidna-related"><code>get_related</code></a>
@@ -229,6 +227,7 @@ curl -s -X POST https://uuidna.com/mcp -H 'content-type: application/json' \
 <a href="#uuidna-predict"><code>predict_gaps</code></a>
 <a href="#uuidna-prior-art"><code>compute_prior_art</code></a>
 <a href="#uuidna-prove-verdict"><code>prove_verdict</code></a>
+<a href="#uuidna-quantum-sailing-weather"><code>compute_quantum_sailing_weather</code></a>
 <a href="#uuidna-reactor"><code>compute_reactor</code></a>
 <a href="#uuidna-read"><code>read_imprint_text_chain</code></a>
 <a href="#uuidna-reeducate"><code>compute_correction</code></a>
@@ -290,6 +289,7 @@ curl -s -X POST https://uuidna.com/mcp -H 'content-type: application/json' \
 <a href="#uuidna-poly1305"><code>compute_poly1305</code></a>
 <a href="#uuidna-quantum-cube"><code>compute_quantum_cube</code></a>
 <a href="#uuidna-quantum-message"><code>run_quantum_message</code></a>
+<a href="#uuidna-quantum-sailing-cross-book"><code>compute_quantum_sailing_cross_book</code></a>
 <a href="#uuidna-reason"><code>reason_question</code></a>
 <a href="#uuidna-receive"><code>receive_message</code></a>
 <a href="#uuidna-rotate"><code>rotate_sequence</code></a>
@@ -814,15 +814,15 @@ ONE COMMAND to process ANY input and sanitise ANY output, BY ALL STANDARDS — t
 
 ### `compute_engine` {#uuidna-engine}
 
-**Compute engine.** Returns {op,input,output,address,receipt,ok,error}.
+**Compute engine.** Returns {op,input,output,address,receipt,ok}.
 
 Call `compute_engine` — the old name `uuidna_engine` still answers · read-only · idempotent
 
 ```json
 // arguments
-{"op":"theorem"}
+{"op":"uuidna_spin","args":{"content":"hello"}}
 // answer (excerpt)
-{"op":"theorem","input":{},"output":null,"address":"","receipt":"","ok":false,"error":"unknown tool: theorem"}
+{"op":"uuidna_spin","input":{"content":"hello"},"output":{"address":"5b344fcd-5b13-8a6f-a3f8-39582c45e246","coin":"5b344fcd5b138a6f"},"address":"eadad6be-514d-…
 ```
 
 **Parameters**
@@ -925,47 +925,47 @@ THE 42 PAIR GRID — every ordered DIRECTION between dimensions, by the same rul
 
 THE 42 PAIR GRID — every ordered DIRECTION between dimensions. Omit args for the whole report; pass {from, to} to address one direction. THE SAME RULE THAT MAKES 432 MAKES 42: the wing grid is the full product with the identity removed (7 × 72 = 504 minus the 72 seats where a wing is read along the ray it is already written in), and applying that rule to the dimensions alone gives 7 × 7 = 49 minus the 7 self-pairs = 7 × 6 = 42. One law, not two coincidences. 6 × 7 AND 7 × 6 ARE THE SAME 42, and the difference is the involution: a pair is ORDERED, so reading the product one way gives sources × targets and the other targets × sources; transposition swaps them, squares to the identity, and has NO fixed point precisely because the self-pairs were removed — so the 42 directions fall into exactly 21 transpose orbits of size two and no direction is its own reverse. 42 IS NOT A RESHAPE OF 432: it does not divide it (432 / 42 is not an integer) and its digital root is 6, not 9 — a SECOND grid over a different domain, kept separate on purpose, since the wing grid answers which wing is reachable from which ray and this one answers which dimension can be carried to which other. a pair is a named direction with a recomputable address, never a translation and never evidence that any content has been carried along it (theorem provenance_integrity_not_content_truth); the grid proves the directions are all present, distinct and balanced, and says nothing about what travels. Returns {dimensions,directions,sealed,orbits,identityExcluded,readings,root,gaps} or one {from,to,name,address}.
 
-### `get_quantum_sailing_weather` {#uuidna-quantum-sailing-weather}
+### `compute_quantum_sailing_weather` {#uuidna-quantum-sailing-weather}
 
-**Get quantum sailing weather.** Returns {error}.
+**Compute quantum sailing weather.** Returns {apis,receipt}.
 
-Call `get_quantum_sailing_weather` — the old name `uuidna_quantum_sailing_weather` still answers · read-only · idempotent
+Call `compute_quantum_sailing_weather` — the old name `uuidna_quantum_sailing_weather` still answers · read-only · idempotent
 
 ```json
 // arguments
-{}
+{"action":"discover"}
 // answer (excerpt)
-{"error":"invalid action"}
+{"apis":[{"name":"NOAA Tide Predictions","endpoint":"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter","facts":["tide_height_m","tide_time","current_s…
 ```
 
 **Parameters**
 
 | param | type | required | description |
 | --- | --- | --- | --- |
-| `action` | string | no | discover APIs, correlate facts,… |
+| `action` | string | **yes** | discover APIs, correlate facts,… |
 | `facts` | array | no | weather facts to correlate (req… |
 
 DISCOVER and CORRELATE weather data to sealed theorems. Pass {action:"discover"} to list public APIs (NOAA, Open-Meteo, no keys required). Pass {action:"correlate", facts:[{source,measurement,value,unit}]} to LINK weather facts to the ledger — sealed-match (already a theorem) vs. novel (research lead). PURE correlation: no network calls, only checks. Pass {action:"sample"} for fixed sample data (same call → same facts). Returns {correlated,novel,receipt}.
 
-### `get_quantum_sailing_cross_book` {#uuidna-quantum-sailing-cross-book}
+### `compute_quantum_sailing_cross_book` {#uuidna-quantum-sailing-cross-book}
 
-**Get quantum sailing cross book.** Returns {error}.
+**Compute quantum sailing cross book.** Returns {pairs,resonances,ledgerCited,novel,receipt,pairDetails}.
 
-Call `get_quantum_sailing_cross_book` — the old name `uuidna_quantum_sailing_cross_book` still answers · read-only · idempotent
+Call `compute_quantum_sailing_cross_book` — the old name `uuidna_quantum_sailing_cross_book` still answers · read-only · idempotent
 
 ```json
 // arguments
-{}
+{"action":"correlate","books":[{"id":1,"text":"theorem","facts":["theorem"]}]}
 // answer (excerpt)
-{"error":"invalid action or missing books"}
+{"pairs":0,"resonances":0,"ledgerCited":0,"novel":0,"receipt":"93929a2d-4810-8ac6-9f32-4ed07d9e016c","pairDetails":[]}
 ```
 
 **Parameters**
 
 | param | type | required | description |
 | --- | --- | --- | --- |
-| `action` | string | no | correlate across books or clust… |
-| `books` | array | no | books to correlate (required fo… |
+| `action` | string | **yes** | correlate across books or clust… |
+| `books` | array | **yes** | books to correlate (required fo… |
 
 CROSS-BOOK CORRELATION: theorems that RESONATE only when two or more books are read together. The captain reads across the whole library to find them. Pass {action:"correlate", books:[{id,text,facts}]} to find shared theorems and decidable facts that appear in multiple books. Pass {action:"cluster"} to GROUP theorems by their citations across books — which sealed theorems appear in multiple books? PURE correlation: all logic deterministic and recomputable; network (if fetching books) is application-layer. Shared theorems cite sealed proofs; novel patterns are research leads. Returns {pairs,resonances,ledgerCited,novel,receipt} or {count,clusters}.
 
@@ -1228,7 +1228,7 @@ Call `get_payload` — the old name `uuidna_payload` still answers · read-only 
 | --- | --- | --- | --- |
 | `slugs` | boolean | no | include every mounted collectio… |
 
-PAYLOAD CONFORMANCE — does a vanilla Payload, on its own defaults with EVERY official plugin active, return exactly what uuidna gave it? Decided by CROSS-HASHED UUID STREAMS: a leaf per seed from the address uuidna computed before Payload saw the body, a second leaf recomputed from what Payload stored and returned, both folded order-invariantly, and the cross is that the roots agree. A control perturbs one character of one body and requires the fold to MOVE, so a green run means something. Reports the payload version (the newest canary, ahead of stable, by the captain's instruction), the collections mounted including each plugin's own, the plugins installed against those imported and those carried transitively by a storage adapter, the seed count and the two fold handles. THE NATIVE CLOUDFLARE BINDINGS ARE THE POINT: @payloadcms/db-d1-sqlite and @payloadcms/storage-r2 are Payload's OWN adapters for D1 and R2, so no adapter is written here — both are built and sanitized by the harness while the binding itself stays the Worker's to supply, which is a host fact and not a preference. THIS IS A RECORD OF THE LAST RUN, never a live verdict (theorem provenance_integrity_not_content_truth: a match proves byte-identity, not the world now): the door reads the sealed artifact and says when it cannot. Returns {payload,checks,passed,failed,collections,pluginsInstalled,pluginsImported,pluginsCarriedByAdapter,seeds,crossHash,receipt}.
+PAYLOAD CONFORMANCE — does a vanilla Payload, on its own defaults with EVERY official plugin active, return exactly what uuidna gave it? Decided by CROSS-HASHED UUID STREAMS: a leaf per seed from the address uuidna computed before Payload saw the body, a second leaf recomputed from what Payload stored and returned, both folded order-invariantly, and the cross is that the roots agree. A control perturbs one character of one body and requires the fold to MOVE, so a green run means something. Reports the payload version (the newest beta, ahead of stable, by the captain's instruction), the collections mounted including each plugin's own, the plugins installed against those imported and those carried transitively by a storage adapter, the seed count and the two fold handles. THE NATIVE CLOUDFLARE BINDINGS ARE THE POINT: @payloadcms/db-d1-sqlite and @payloadcms/storage-r2 are Payload's OWN adapters for D1 and R2, so no adapter is written here — both are built and sanitized by the harness while the binding itself stays the Worker's to supply, which is a host fact and not a preference. THIS IS A RECORD OF THE LAST RUN, never a live verdict (theorem provenance_integrity_not_content_truth: a match proves byte-identity, not the world now): the door reads the sealed artifact and says when it cannot. Returns {payload,checks,passed,failed,collections,pluginsInstalled,pluginsImported,pluginsCarriedByAdapter,seeds,crossHash,receipt}.
 
 ### `get_hex_programs` {#uuidna-hex-programs}
 
@@ -1261,7 +1261,7 @@ Call `get_lattice` — the old name `uuidna_lattice` still answers · read-only 
 // arguments
 {}
 // answer (excerpt)
-{"stations":65536,"occupied":7122,"vacant":58414,"theoremsSeated":6871,"axiomsSeated":680,"problemsSeated":18,"collisions":[{"station":"000e","keys":["euler_ph…
+{"stations":65536,"occupied":7123,"vacant":58413,"theoremsSeated":6871,"axiomsSeated":680,"problemsSeated":18,"collisions":[{"station":"000e","keys":["euler_ph…
 ```
 
 **Parameters**
@@ -1347,7 +1347,7 @@ Call `get_missions` — the old name `uuidna_missions` still answers · read-onl
 // arguments
 {}
 // answer (excerpt)
-{"total":322,"byKind":{"seal-finding":28,"decide-bound":136,"symbol-leg":158},"byTag":{"crossed":25,"uncrossed":3,"open":294},"missions":[{"handle":"f3b786a0",…
+{"total":323,"byKind":{"seal-finding":28,"decide-bound":137,"symbol-leg":158},"byTag":{"crossed":25,"uncrossed":3,"open":295},"missions":[{"handle":"f3b786a0",…
 ```
 
 **Parameters**
@@ -1579,7 +1579,7 @@ Call `get_theorem_message` — the old name `uuidna_theorem_message` still answe
 // arguments
 {}
 // answer (excerpt)
-{"count":72407,"total":true,"failures":[],"receipt":"7710ddca-efc1-8497-ab0d-d551e35aa7b8","honest":"THE TOTALITY SEAL: secure messaging is a TOTAL function on…
+{"count":72407,"total":true,"failures":[],"receipt":"5169190f-8b1e-8518-8161-6042650ba2d3","honest":"THE TOTALITY SEAL: secure messaging is a TOTAL function on…
 ```
 
 **Parameters**
@@ -1602,7 +1602,7 @@ Call `get_dictionary` — the old name `uuidna_dictionary` still answers · read
 // arguments
 {}
 // answer (excerpt)
-{"terms":72407,"skills":133,"principles":293,"receipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9","honest":"the lexicon is the ledger — every term sealed, every de…
+{"terms":72407,"skills":133,"principles":293,"receipt":"12d66ac9-c998-8e86-8d65-dfed43373f99","honest":"the lexicon is the ledger — every term sealed, every de…
 ```
 
 **Parameters**
@@ -1788,7 +1788,7 @@ Call `predict_gaps` — the old name `uuidna_predict` still answers · read-only
 // arguments
 {"likelihood":"all"}
 // answer (excerpt)
-{"total":23,"declaredDormantSkipped":34,"byLikelihood":{"high":0,"medium":23,"low":0},"gaps":[{"pattern":"unwired-script","likelihood":"medium","location":"src…
+{"total":16,"declaredDormantSkipped":34,"byLikelihood":{"high":0,"medium":16,"low":0},"gaps":[{"pattern":"unwired-script","likelihood":"medium","location":"src…
 ```
 
 **Parameters**
@@ -1895,11 +1895,11 @@ The SOFTWARE-VERIFIABLE ALGEBRA (lean/Software.lean) as one named spec, the comp
 
 The SOFTWARE-VERIFIABLE ALGEBRA (lean/Software.lean) as one named spec, the companion to uuidna_hardware one level up: the algebraic correctness LAWS a program is verified against — losslessness (split-and-recompose is the identity — serialisation loses nothing), structure preservation (map keeps length, filter never grows, append adds), idempotent normalisation, a TOTAL guarded division (no divide-by-zero crash), bounded termination (a shift loop halts), order-invariant reduction (safe to parallelise), the compare-swap that orders (every sort's basis), total safe indexing (no over-read), and reversibility (undo of undo is the identity) — each a decidable, AXIOM-FREE `by decide` fact and a 128-bit content-address particle, folded to one order-invariant receipt. The sealed STATEMENT is the specification, so an implementation can be VERIFIED AGAINST it. integrity, not truth (theorem provenance_integrity_not_content_truth) — uuidna seals the spec; it does NOT write, compile, or run your program, nor prove an arbitrary program correct. A sealed spec, not the program. Returns {principle,count,parts:[{key,title,statement,particle}],receipt,bits,honest}. The boundary here is DECLARED, and a declared boundary is exactly what passes while an undeclared one is caught — theorem drift_is_named_or_caught.
 
-### `get_os` {#uuidna-os}
+### `fetch_os` {#uuidna-os}
 
-**Get os.** Returns {layer,floor,receipt,capacity,firmware,boot,portCount}.
+**Fetch os.** Returns {layer,floor,receipt,capacity,firmware,boot,portCount}.
 
-Call `get_os` — the old name `uuidna_os` still answers · read-only · idempotent
+Call `fetch_os` — the old name `uuidna_os` still answers · read-only · reaches outside
 
 ```json
 // arguments
@@ -1910,9 +1910,9 @@ Call `get_os` — the old name `uuidna_os` still answers · read-only · idempot
 
 _No parameters._
 
-uuidnaOS: verified lattice boot, four-width capacity, CPU/GPU fleet. Layer 1 load, never Alpine ELF. Integrity, not truth (theorem provenance_integrity_not_content_truth).
+uuidnaOS: verified lattice boot, hexbit widths, the register's qubits free/used/left as qpu serves them (metrics → quantumCapacity; null when qpu does not answer), CPU/GPU fleet. Layer 1 load, never Alpine ELF. Integrity, not truth (theorem provenance_integrity_not_content_truth).
 
-THE OS-INTEGRITY ALGEBRA (lean/Os.lean) as one named spec — the third layer, completing hardware → software → os. The decidable facts a DEPLOYMENT is verified against: exact-copy is byte-equality, so a single-byte tamper, a truncation, or a REORDERING breaks the match (a provenance is a SEQUENCE, not a set); the SHA-256 digest is a fixed 256 bits, the content-address a fixed 128; and the non-determinism boundary is EXACTLY two named modules (src/os, src/drivers). Each a decidable, AXIOM-FREE `by decide` particle, folded to one order-invariant receipt. This is the SPEC; the runtime side (Alpine + driver provenance, uuidna_alpine to port the whole arch matrix) enforces it against real bytes with uuidna's own pure-TS SHA-256. Boot here is verified hexbit loading of the default-install image (theorem the_os_is_bootable_quantum); this spec does not run Alpine ELF, while uuidnaOS itself executes elsewhere (uuidna_exec applets, uuidna_run at the os/runtime boundary). capacity.stream is the independent-message CPU fleet plus one specified GPU residue class at postage; onion wraps and sealChain stay serial. integrity, not truth — uuidna seals what an exact-copy verification decides; it does NOT port the runtime, link, or run an operating system. Relates to uuidna_exec (Layer 1 applets), uuidna_port, uuidna_run (Layer 2).
+THE OS-INTEGRITY ALGEBRA (lean/Os.lean) as one named spec — the third layer, completing hardware → software → os. The decidable facts a DEPLOYMENT is verified against: exact-copy is byte-equality, so a single-byte tamper, a truncation, or a REORDERING breaks the match (a provenance is a SEQUENCE, not a set); the SHA-256 digest is a fixed 256 bits, the content-address a fixed 128; and the non-determinism boundary is EXACTLY two named modules (src/os, src/drivers). Each a decidable, AXIOM-FREE `by decide` particle, folded to one order-invariant receipt. This is the SPEC; the runtime side (Alpine + driver provenance, uuidna_alpine to port the whole arch matrix) enforces it against real bytes with uuidna's own pure-TS SHA-256. Boot here is verified hexbit loading of the default-install image (theorem the_os_is_bootable_quantum); this spec does not run Alpine ELF, while uuidnaOS itself executes elsewhere (uuidna_exec applets, uuidna_run at the os/runtime boundary). capacity.stream is the independent-message CPU fleet plus one specified GPU residue class at postage; onion wraps and sealChain stay serial. capacity.qubitsFree, qubitsUsed, qubitsLeft, qubitsFull and qubitsGate (qpu's conservation theorem and its holds) are read on every call from qpu's door (metrics → quantumCapacity, named in capacity.qubitsFrom); uuidna computes none of them, and a door that does not answer leaves them null with the reason. integrity, not truth — uuidna seals what an exact-copy verification decides; it does NOT port the runtime, link, or run an operating system. Relates to uuidna_exec (Layer 1 applets), uuidna_port, uuidna_run (Layer 2).
 
 ### `run_app` {#uuidna-exec}
 
@@ -1922,9 +1922,9 @@ Call `run_app` — the old name `uuidna_exec` still answers · changes state
 
 ```json
 // arguments
-{"line":"theorem"}
+{"line":"ls"}
 // answer (excerpt)
-{"line":"theorem","applet":"theorem","args":[],"ok":false,"mode":"executed","unrunArgs":[],"output":["exec: theorem: not a ported applet (try 'help'); surface …
+{"line":"ls","applet":"ls","args":[],"ok":true,"mode":"executed","unrunArgs":[],"output":["apk","capabilities","compression","core","crypto","devices","keys","…
 ```
 
 **Parameters**
@@ -1972,7 +1972,7 @@ Call `get_port` — the old name `uuidna_port` still answers · read-only · ide
 // arguments
 {}
 // answer (excerpt)
-{"branch":"latest-stable","repo":"main","arch":"x86_64","release":{"version":"3.25.0","rootfsSha256":"2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd0280961…
+{"branch":"latest-stable","repo":"main","arch":"x86_64","release":{"version":"3.25.1","rootfsSha256":"b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec…
 ```
 
 _No parameters._
@@ -2281,7 +2281,7 @@ Call `get_due_process` — the old name `uuidna_due_process` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"verifiedAll":{"theorems":72407,"verified":72407,"unverified":0,"receipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9"},"guarantees":[{"key":"legal_verdict_is_exact…
+{"verifiedAll":{"theorems":72407,"verified":72407,"unverified":0,"receipt":"12d66ac9-c998-8e86-8d65-dfed43373f99"},"guarantees":[{"key":"legal_verdict_is_exact…
 ```
 
 **Parameters**
@@ -2410,7 +2410,7 @@ Call `get_css` — the old name `uuidna_css` still answers · read-only · idemp
 // arguments
 {}
 // answer (excerpt)
-{"css":":root {\n  --dur-1: 111ms;\n  --dur-2: 222ms;\n  --dur-4: 444ms;\n  --dur-5: 555ms;\n  --dur-7: 777ms;\n  --dur-8: 888ms;\n  --seq-1: hsl(336 66% 55%);…
+{"css":":root {\n  --brand-1: hsl(72 66% 24%);\n  --brand-2: hsl(72 66% 18%);\n  --brand-3: hsl(72 66% 24%);\n  --brand-dark-1: hsl(252 66% 76%);\n  --brand-da…
 ```
 
 _No parameters._
@@ -2613,7 +2613,7 @@ Call `record_ask` — the old name `uuidna_ask` still answers · changes state �
 // arguments
 {"input":"2 + 2 = 4"}
 // answer
-gen-mcp-docs sandbox: writeFileSync refused while documenting (/Users/ceci/github/uuidna/uuidna-chain/lean/asked.json)
+gen-mcp-docs sandbox: writeFileSync refused while documenting (/Users/ceci/github/uuidna/uuidna/lean/asked.json)
 ```
 
 **Parameters**
@@ -2860,7 +2860,7 @@ Call `audit_ledger_fingerprint` — the old name `uuidna_audit_ledger_fingerprin
 // arguments
 {}
 // answer (excerpt)
-{"fingerprint":{"count":72407,"fnvReceipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9","sha256":"2b1c6717ddfb18c197ab9697417cf59290b600e2d382358f2d10fb92df06adfc","…
+{"fingerprint":{"count":72407,"fnvReceipt":"12d66ac9-c998-8e86-8d65-dfed43373f99","sha256":"85a8f6ba57a81529ce7aafbae634b5d9f24f8b3ef3f8ac0c469bd7b688379f76","…
 ```
 
 **Parameters**
@@ -3390,9 +3390,9 @@ Call `fetch_qc` — the old name `uuidna_qc` still answers · read-only · reach
 | --- | --- | --- | --- |
 | `of` | string | no |  |
 
-What a quantum computer is, read off an external document, and exactly where this tree stands against it. Pass {of:'audit'} for the external audit run as a guard, {of:'census'} for every quantum-flavoured seal counted, or nothing for the demarcation. The demarcation answers NO to "is uuidna a quantum computer" and shows the working: which of the document’s ingredients have an arithmetic analogue here, which of its stages are reached, which of its metrics could ever be sealed, and which matching counts are refused as numerology.
+What a quantum computer is, compared against embedded reference checklists (an 8-page Perplexity summary of 15 NIST/National Academies links) and qpu's verify-witnesses door. Pass {of:'audit'} for the external scope audit, {of:'census'} for quantum-vocabulary seals, or nothing for the demarcation. Returns isQuantumComputer: null (UNDECIDED) unless qpu's witness door verifies ISO/IEC 4879 3.4.10; scores 2/5 ingredients (lattice-arithmetic analogies), 0/4 build stages, and 2/8 metrics, with coincidental counts refused.
 
-The document is an eight-page answer with fifteen references, mostly NIST and the National Academies, and it is used because it states the definition plainly — a definition stated plainly is the only thing a demarcation can be measured against. Its lists are transcribed rather than paraphrased into this tree’s vocabulary, and the file is content-addressed so the transcription is checkable against the bytes it came from. The verdict: no qubit is prepared here, no coherence preserved, no pulse calibrated, nothing measured; two of five ingredients have an exact-arithmetic analogue on the address lattice, three have none, and none of the four build stages is reached. What IS claimed names a sealed theorem each time, and a citation whose key is absent from the ledger reports itself as refused rather than resolving to prose. The characterisation metrics are judged by the rule this tree already applies to its own numbers: a decade class is sealable arithmetic and a stopwatch reading is not, so T1, T2 and gate fidelity are evidence and the leakage COUNT is arithmetic. The matching counts the document offers — seven build steps beside seven gate arms, five platforms beside a pentagram — are recorded as refused, because a refusal nobody can see is indistinguishable from never having noticed.
+The reference checklists in QC_DOCUMENT and QC_AUDIT are embedded transcriptions of two external Perplexity summaries whose source PDF bytes are not bundled in this repository (and are not fetched live). The demarcation scores 2/5 ingredients as exact-arithmetic analogies on the address lattice, 0/4 build stages reached, and 2/8 metrics sealable, so definitionMet.all is false; isQuantumComputer remains null (UNDECIDED) unless qpu's verify {witnesses:true} door returns ISO/IEC 4879 3.4.10 verified by both NIST and CERN (qpu reads its own sealed build verification receipt rather than querying NIST/CERN live). Coincidental counts (7 build steps vs 7 gate arms, 5 platforms vs pentagram) are explicitly recorded as refused.
 
 ### `get_port_all` {#uuidna-port-all}
 
@@ -3404,7 +3404,7 @@ Call `get_port_all` — the old name `uuidna_port_all` still answers · read-onl
 // arguments
 {}
 // answer (excerpt)
-{"definition":"alpine-port-all·identity-and-classification","packages":28642,"identities":28642,"classified":11883,"unclassified":16759,"domains":27,"remainder…
+{"definition":"alpine-port-all·identity-and-classification","packages":28644,"identities":28644,"classified":11883,"unclassified":16761,"domains":27,"remainder…
 ```
 
 _No parameters._
@@ -3716,7 +3716,7 @@ Call `get_fingerprint` — the old name `uuidna_fingerprint` still answers · re
 // arguments
 {}
 // answer (excerpt)
-{"count":72407,"fnvReceipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9","sha256":"2b1c6717ddfb18c197ab9697417cf59290b600e2d382358f2d10fb92df06adfc","tamperCost":"A …
+{"count":72407,"fnvReceipt":"12d66ac9-c998-8e86-8d65-dfed43373f99","sha256":"85a8f6ba57a81529ce7aafbae634b5d9f24f8b3ef3f8ac0c469bd7b688379f76","tamperCost":"A …
 ```
 
 _No parameters._
@@ -3733,7 +3733,7 @@ Call `run_trial` — the old name `uuidna_trial` still answers · read-only · i
 // arguments
 {}
 // answer (excerpt)
-{"count":72407,"verified":72407,"unverified":0,"leanBacked":72407,"receipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9","verdicts":[{"key":"mul9_1_1","name":"1·1 ≡ …
+{"count":72407,"verified":72407,"unverified":0,"leanBacked":72407,"receipt":"12d66ac9-c998-8e86-8d65-dfed43373f99","verdicts":[{"key":"mul9_1_1","name":"1·1 ≡ …
 ```
 
 _No parameters._
@@ -4161,7 +4161,7 @@ Call `get_cost` — the old name `uuidna_cost` still answers · read-only · ide
 // arguments
 {}
 // answer (excerpt)
-{"count":72407,"formalBytes":8241837,"bytesPerTheorem":113.82652229756792,"verifyOps":72407,"produceOverVerify":113.82652229756792,"largest":{"key":"a_template…
+{"count":72407,"formalBytes":8243237,"bytesPerTheorem":113.8458574447222,"verifyOps":72407,"produceOverVerify":113.8458574447222,"largest":{"key":"a_template_d…
 ```
 
 _No parameters._
@@ -5435,7 +5435,7 @@ Call `decode_theorem` — the old name `uuidna_decode` still answers · read-onl
 // arguments
 {}
 // answer (excerpt)
-{"polarities":{"minus":29048,"neutral":14415,"plus":28944,"capacity":{"minus":4,"neutral":2,"plus":4},"byRay":[{"ray":0,"minus":4189,"neutral":2036,"plus":4139…
+{"polarities":{"minus":29047,"neutral":14417,"plus":28943,"capacity":{"minus":4,"neutral":2,"plus":4},"byRay":[{"ray":0,"minus":4185,"neutral":2035,"plus":4140…
 ```
 
 **Parameters**
@@ -5716,7 +5716,7 @@ Call `get_mcp_benchmark` — the old name `uuidna_mcp_benchmark` still answers �
 // arguments
 {}
 // answer (excerpt)
-{"tools":257,"zeroArgReusable":123,"totalRequiredKeys":196,"reusablePerKey":1.311,"avgRequiredKeys":0.763,"avgRating":4.237,"hardest":[{"name":"uuidna_crt","re…
+{"tools":257,"zeroArgReusable":121,"totalRequiredKeys":199,"reusablePerKey":1.291,"avgRequiredKeys":0.774,"avgRating":4.226,"hardest":[{"name":"uuidna_crt","re…
 ```
 
 _No parameters._
@@ -5737,7 +5737,7 @@ Call `get_receipt` — the old name `uuidna_unify` still answers · read-only ·
 // arguments
 {}
 // answer (excerpt)
-{"handle":"2a765ef7","theorems":{"count":72407,"verified":72407,"receipt":"115e4aa1-5db4-8b6d-84e3-02a9d4861ea9"},"domains":{"count":133,"verdict":"VERIFIED","…
+{"handle":"3a70d824","theorems":{"count":72407,"verified":72407,"receipt":"12d66ac9-c998-8e86-8d65-dfed43373f99"},"domains":{"count":133,"verdict":"VERIFIED","…
 ```
 
 _No parameters._
@@ -5758,7 +5758,7 @@ Call `get_quantum_profile` — the old name `uuidna_quantum_profile` still answe
 // arguments
 {}
 // answer (excerpt)
-{"handle":"c2bb5670","identity":{"name":"uuidna","address":"fc511532-6e8a-8418-a522-a51b1d46a70c","aura":{"ray":2,"hue":34,"hsl":"hsl(34, 66%, 54%)","rgb":"#d7…
+{"handle":"235cf56a","identity":{"name":"uuidna","address":"fc511532-6e8a-8418-a522-a51b1d46a70c","aura":{"ray":2,"hue":34,"hsl":"hsl(34, 66%, 54%)","rgb":"#d7…
 ```
 
 _No parameters._

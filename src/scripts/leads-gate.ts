@@ -24,6 +24,8 @@ import { ROOT } from './api.js'
 import { leadCensus, renderCensus, read, unread, type Lead, type SourceReading } from '../leads.js'
 import { doorOfProgram } from '../hex-programs.js'
 import { API_LEAD_READERS } from '../api-leads.js'
+import { leadsPass } from '../lead-cross.js'
+import { readCatalog } from './vector-host.js'
 import { sealedKeysIn, involutionOf, leadVerdictOf, type KernelOk, type SealedStatement } from '../refusal-trials.js'
 import { buildTrialRecord, reopenedBecause, kernelCheckOf } from './trial-refusals.js'
 import { handleOf } from '../handle.js'
@@ -427,6 +429,12 @@ if (process.argv[1]?.endsWith('leads-gate.js')) {
     process.exit(1)
   }
   const census = leadCensus(gatherLeads(), doorOfProgram)
+  // THE PRODUCT COMBINATIONS FIRST (src/lead-products.ts, read through the one pass of src/lead-cross.ts): which leads name
+  // catalog products, and which combinations of them. A grouping and a question, never a verdict.
+  const pass = leadsPass(census.open.map((l) => ({ source: l.source, what: l.what, owes: l.owes })), readCatalog().map((c) => ({ slug: c.product.slug, title: c.product.title })))
+  console.log(`leads by product combination — ${pass.combinations.reduce((n, c) => n + c.leads.length, 0)} of ${census.open.length} open lead(s) name catalog products, in ${pass.combinations.length} combination(s)`)
+  for (const c of pass.combinations.slice(0, 5)) console.log(`  ${String(c.leads.length).padStart(3)} on ${c.key}`)
+  console.log()
   console.log('leads — A LEAD IS ANYTHING NOT VERIFIED. No release ships while one is open.\n')
   for (const line of renderCensus(census)) console.log(line)
   console.log(`\n  receipt ${census.receipt}`)

@@ -1,0 +1,10 @@
+#!/bin/sh
+# EVERY COMMIT CARRIES THE RECEIPT OF THE TREE IT CREATES.
+# PSG-QUANTUM-CERT-V1, computed over the index's tree — the tree this very commit will have — so the trailer can be
+# recomputed from the commit itself and refused if it lies. A merge or squash message is left alone.
+case "$2" in merge|squash) exit 0 ;; esac
+[ -f scripts/quantum-receipt.mjs ] || exit 0
+grep -q '^Quantum-Receipt:' "$1" 2>/dev/null && exit 0
+T=$(node scripts/quantum-receipt.mjs --trailer 2>/dev/null) || exit 0
+[ -n "$T" ] || exit 0
+printf '\n%s\n' "$T" >> "$1"

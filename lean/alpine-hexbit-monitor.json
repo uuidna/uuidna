@@ -93,8 +93,8 @@
  },
  "all": {
   "repo": "all",
-  "total": 28638,
-  "ported": 28638,
+  "total": 28640,
+  "ported": 28640,
   "missing": []
  },
  "man": {
@@ -119,23 +119,74 @@
  },
  "selfTest": {
   "definition": "package-self-test",
-  "total": 28642,
-  "passed": 28632,
-  "failed": 10,
-  "upstreamGaps": 10,
+  "total": 28644,
+  "passed": 28592,
+  "failed": 52,
+  "upstreamGaps": 25,
   "missing": [
+   "chamo-dev",
+   "coqide-server",
    "ocaml-arp",
+   "ocaml-astring",
+   "ocaml-bisect_ppx",
+   "ocaml-bitstring",
+   "ocaml-bos",
+   "ocaml-camlp4",
+   "ocaml-cohttp",
+   "ocaml-containers-top",
+   "ocaml-cstruct",
+   "ocaml-ctypes",
    "ocaml-dns",
+   "ocaml-down",
+   "ocaml-findlib",
+   "ocaml-fmt",
+   "ocaml-fpath",
    "ocaml-happy-eyeballs-lwt",
-   "ocaml-mirage-time",
-   "ocaml-ocp-indent",
-   "ocaml-reason",
-   "ocaml-tcpip",
-   "ocaml-utop",
-   "pandoc-cli-pdf-extra",
-   "reason-rtop"
+   "ocaml-higlo",
+   "ocaml-integers",
+   "ocaml-ipaddr",
+   "ocaml-logs",
+   "ocaml-lwt_ppx",
+   "ocaml-merlin-extend",
+   "ocaml-mikmatch"
   ],
   "gaps": [
+   {
+    "name": "chamo-dev",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Typedtree:e0fc72e326dc2fcbc4a4d456440c64cb",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Untypeast:98ce4206f9cd802d4c42de1f46155257",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "coqide-server",
+    "unresolved": [
+     "ocaml4-impl:Stateid:84a17ca3e1d79bc14b48c23ad2bfa991",
+     "ocaml4-impl:Util:48e9f378233d9fcb84e26207188a6c06",
+     "ocaml4-intf:CArray:f410c2618f34ce325f49dd835055c3a3",
+     "ocaml4-intf:CList:60c5eb57b0a1530bbe0b098036c9d6c5",
+     "ocaml4-intf:CMap:0557e85e5d519f0fbe33d59fb9fed5f2",
+     "ocaml4-intf:CSet:da4904f20355d3d5e9010ebec5ae9913",
+     "ocaml4-intf:CSig:d380e1deb725a8dc7e18833d7065a4a2",
+     "ocaml4-intf:CString:e320aa336a54e3d596cd3bc05e0b3274",
+     "ocaml4-intf:Exninfo:05f15e3d92bfba910269ee465c7bfa2b",
+     "ocaml4-intf:Feedback:42dbcdd1ffe5f85aa19b5a039617a170",
+     "ocaml4-intf:Hashcons:a4b8214224054c2dc32c7ab8cb34b92e",
+     "ocaml4-intf:Hashset:b5af2da2ba0f0aa4ffcd46fea97b6074",
+     "ocaml4-intf:Loc:007b1d751c2f86c9b1509c0c0ed251ce",
+     "ocaml4-intf:Option:624f7602db95eee5ad3da4451124598d",
+     "ocaml4-intf:Pp:7daccc9e0669e611fa7fb762b58ff63a",
+     "ocaml4-intf:Predicate:e10f527c1e68b4fcf4187c345bdd22e5",
+     "ocaml4-intf:Quickfix:dfe5e0b1fa0f1de3d5c4de312647217b",
+     "ocaml4-intf:Stateid:ab051d61d51d1037519a2331cd7e2643",
+     "ocaml4-intf:Util:ea288e7c5d5e9744e7601f28c32d8b93",
+     "ocaml4-intf:Xml_datatype:e419aae791e14a9e40ee634429531000"
+    ]
+   },
    {
     "name": "ocaml-arp",
     "unresolved": [
@@ -151,6 +202,84 @@
      "ocaml4-impl:Stdlib__Format:4eb26b454f876b6c736f035ca734474c",
      "ocaml4-impl:Stdlib__List:3312a7ef7979b9ba637b596a2ee4aaaf",
      "ocaml4-impl:Stdlib__Map:c7e88038def45c1c11d03438583c6e3b"
+    ]
+   },
+   {
+    "name": "ocaml-astring",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-bisect_ppx",
+    "unresolved": [
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-bitstring",
+    "unresolved": [
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-bos",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-camlp4",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-cohttp",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-containers-top",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-cstruct",
+    "unresolved": [
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-ctypes",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
     ]
    },
    {
@@ -214,6 +343,42 @@
     ]
    },
    {
+    "name": "ocaml-down",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-findlib",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-fmt",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
+    "name": "ocaml-fpath",
+    "unresolved": [
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
+    ]
+   },
+   {
     "name": "ocaml-happy-eyeballs-lwt",
     "unresolved": [
      "ocaml4-impl:Domain_name:9dbefd5a153c8fd5de105f4e3ea2f10d",
@@ -236,133 +401,64 @@
     ]
    },
    {
-    "name": "ocaml-mirage-time",
+    "name": "ocaml-higlo",
     "unresolved": [
-     "ocaml4-impl:Duration:3ef7424764f675bf42b8e783d9186f9e",
-     "ocaml4-impl:Lwt_unix:764f984019c72b65fda5d0715be65412",
-     "ocaml4-intf:Unix:d81af7730241956ddaf1c2d19ed2cb1c"
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
     ]
    },
    {
-    "name": "ocaml-ocp-indent",
+    "name": "ocaml-integers",
     "unresolved": [
-     "ocaml4-intf:Findlib:d44b73d9d87aa8a2a740a3e7f738599b"
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
     ]
    },
    {
-    "name": "ocaml-reason",
+    "name": "ocaml-ipaddr",
     "unresolved": [
-     "ocaml4-impl:Build_info:b3fceec49a94a769cee8bf60e596ec5e",
-     "ocaml4-impl:CamlinternalFormat:5ebcdddc0de11d4faa66027219bf3b96",
-     "ocaml4-impl:CamlinternalLazy:048d754cb2c0461d339cd1f6376b6340",
-     "ocaml4-impl:CamlinternalMod:89dde70bd1429812c28e8519b163e70b",
-     "ocaml4-impl:CamlinternalOO:ccf414a99ba8bd5ba333233b355df4b9",
-     "ocaml4-impl:Clflags:c88660457198cd0607c6ded16a756739",
-     "ocaml4-impl:Cmdliner:39cafa24aa40131b5ec3de325410a863",
-     "ocaml4-impl:Config:745e060e910346c53e1a388e34cf638f",
-     "ocaml4-impl:Lexer:ada32bb667c7472e2bcf4622b2a1b97f",
-     "ocaml4-impl:Load_path:fd4e356ac2a9c28575f1edb12d1a0b7b",
-     "ocaml4-impl:Location:cb375d3d298f1b91b4b4a75336c5d15b",
-     "ocaml4-impl:Parser:f758364d866c812e9c0e401efe01530a",
-     "ocaml4-impl:Pprintast:f5985ac73a9ec27629011b1ff669b53d",
-     "ocaml4-impl:Ppxlib__Ast_traverse:5779e2c55c925de79feba6cc11a5c420",
-     "ocaml4-impl:Ppxlib__Location:157c999438bd26c3e1b5321a05c6dd41",
-     "ocaml4-impl:Ppxlib__Longident:50b3e691a38b791bfa7a73b642bf20f3",
-     "ocaml4-impl:Ppxlib__Utils:32a7615cccb27f68c03e30681b6a307d",
-     "ocaml4-impl:Ppxlib_ast__Ast_helper_lite:d5ec8e235c37943eabacc4937b28858b",
-     "ocaml4-impl:Ppxlib_ast__Import:aba785ebaabbfc5328efff3f65f00fc5",
-     "ocaml4-impl:Ppxlib_ast__Versions:f20ec858ea685a876c63cf33373bbdbb",
-     "ocaml4-impl:Printast:fd6ecb67d84e0e8fe9c53b375c9742d2",
-     "ocaml4-impl:Stdlib__Array:71316a4bed1dfca427af694d8fa13f30",
-     "ocaml4-impl:Stdlib__ArrayLabels:c15e59a9db4e4febc2c7e77be51b1d03",
-     "ocaml4-impl:Stdlib__Buffer:351bbcd723fb0bb6210a31e971e57df9",
-     "ocaml4-impl:Stdlib__Bytes:50f51ee2f9b2a7289cc3bf0f46ab6395",
-     "ocaml4-impl:Stdlib__BytesLabels:ae936b6f756143311ca391fc1fa2aa09",
-     "ocaml4-impl:Stdlib__Filename:86265432097936a72ce744c861901cfd",
-     "ocaml4-impl:Stdlib__Float:26e0c262163376b40de9ff40b8abc33b",
-     "ocaml4-impl:Stdlib__Format:4eb26b454f876b6c736f035ca734474c",
-     "ocaml4-impl:Stdlib__Hashtbl:07838c94604e3f76fe2870023c054c2e",
-     "ocaml4-impl:Stdlib__Lexing:1eeedd17952344279af7e359017ef646",
-     "ocaml4-impl:Stdlib__List:3312a7ef7979b9ba637b596a2ee4aaaf",
-     "ocaml4-impl:Stdlib__ListLabels:f467af1436b446bea2495b7a61b90c4f",
-     "ocaml4-impl:Stdlib__Option:084fc4bdaf8454d75da579756928510b",
-     "ocaml4-impl:Stdlib__Parsing:57f79494989c6f913b0033eeb08ab022",
-     "ocaml4-impl:Stdlib__Printexc:aa2f968e118a30bf0189b3bb3becdbf5",
-     "ocaml4-impl:Stdlib__Printf:8c5702c36eb72935ca7ad73bd0e5393b",
-     "ocaml4-impl:Stdlib__Seq:8b34b24a0ec4731c0c3cf086b8bfdf25",
-     "ocaml4-impl:Stdlib__Set:74fd1187184e37b47861f46946c35526",
-     "ocaml4-impl:Stdlib__String:8d53b0cfbde7753f22f165fc12cfa061",
-     "ocaml4-impl:Stdlib__StringLabels:eae87c8c936643dfa7d11da5651dfe64",
-     "ocaml4-impl:Stdlib__Sys:b3870fd7bf0f7ac7c9818d9acb07a69d"
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
     ]
    },
    {
-    "name": "ocaml-tcpip",
+    "name": "ocaml-logs",
     "unresolved": [
-     "ocaml4-impl:Cstruct:60d0181e5fd82f5703243aaad7c9d515",
-     "ocaml4-impl:Duration:3ef7424764f675bf42b8e783d9186f9e",
-     "ocaml4-impl:Ethernet:c0e34d254633e21e78810d749fe8f507",
-     "ocaml4-impl:Fmt:9135eb04bd2b3d1260f0297663d4255a",
-     "ocaml4-impl:Ipaddr:3ac0f2a393dad20cf758627e3d384c7d",
-     "ocaml4-impl:Ipaddr_unix:b5829fb91006d69ce82c9acadd0f20c0",
-     "ocaml4-impl:Logs:362c959a577df044bd148e8dc1291af3",
-     "ocaml4-impl:Lru:a20468166f6de501155ab6e8b5bbef11",
-     "ocaml4-impl:Lwt:9565e556879171cf34a89f5edd1c5ff4",
-     "ocaml4-impl:Lwt_cstruct:52236f08d4310b11705ea6cd916691bd",
-     "ocaml4-impl:Lwt_list:3a0150881a7f096cb8af5970946d142c",
-     "ocaml4-impl:Lwt_mvar:27908992fd365948f4268df4c8fe1d87",
-     "ocaml4-impl:Lwt_result:0bb85444e35ba862a90828687ef09732",
-     "ocaml4-impl:Lwt_unix:764f984019c72b65fda5d0715be65412",
-     "ocaml4-impl:MProf:60ea106b270201f82afdfcc9e848be93",
-     "ocaml4-impl:Macaddr:34cad580863f1b6fcab23cab581d9249",
-     "ocaml4-impl:Macaddr_cstruct:5dbbe746b861243be7086c09b24c3766",
-     "ocaml4-impl:Metrics:d814edb413fe4c3eeed73dab43bb2386",
-     "ocaml4-impl:Mirage_flow:fe233e27381f3731b59fc545c94bb3ee",
-     "ocaml4-impl:Randomconv:f31feca4eb3336084eee3ffc695d8e30",
-     "ocaml4-impl:Stdlib__Buffer:351bbcd723fb0bb6210a31e971e57df9",
-     "ocaml4-impl:Stdlib__Bytes:50f51ee2f9b2a7289cc3bf0f46ab6395",
-     "ocaml4-impl:Stdlib__Format:4eb26b454f876b6c736f035ca734474c",
-     "ocaml4-impl:Stdlib__Gc:6f2a716a51b79c86596a680a752625e3",
-     "ocaml4-impl:Stdlib__Hashtbl:07838c94604e3f76fe2870023c054c2e",
-     "ocaml4-impl:Stdlib__Int32:9426e9d7b571a87d599bd290ae32bd47",
-     "ocaml4-impl:Stdlib__List:3312a7ef7979b9ba637b596a2ee4aaaf",
-     "ocaml4-impl:Stdlib__Map:c7e88038def45c1c11d03438583c6e3b",
-     "ocaml4-impl:Stdlib__Printexc:aa2f968e118a30bf0189b3bb3becdbf5",
-     "ocaml4-impl:Stdlib__Printf:8c5702c36eb72935ca7ad73bd0e5393b",
-     "ocaml4-impl:Stdlib__Result:ffe722e5c374c7eafa8becf8cfe8bfd6",
-     "ocaml4-impl:Stdlib__Set:74fd1187184e37b47861f46946c35526",
-     "ocaml4-impl:Stdlib__String:8d53b0cfbde7753f22f165fc12cfa061",
-     "ocaml4-impl:Stdlib__Sys:b3870fd7bf0f7ac7c9818d9acb07a69d",
-     "ocaml4-impl:Unix:6ad958f5fc3606e1ce1a19bb744939cb",
-     "ocaml4-intf:Unix:d81af7730241956ddaf1c2d19ed2cb1c"
+     "ocaml4-intf:Toploop:bd94fffe0b1d633d0635d312f2aef092",
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
     ]
    },
    {
-    "name": "ocaml-utop",
+    "name": "ocaml-lwt_ppx",
     "unresolved": [
-     "ocaml4-intf:Findlib:d44b73d9d87aa8a2a740a3e7f738599b",
-     "ocaml4-intf:Fl_metascanner:e1b1d3fe0eca562f5e9dc0e0f04eee51",
-     "ocaml4-intf:Fl_package_base:04c54a48fe2e7875409d82f50323d9b9",
-     "ocaml4-intf:Unix:d81af7730241956ddaf1c2d19ed2cb1c"
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Types:6c92ac95b66d8794b63f94c688fe1688",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
     ]
    },
    {
-    "name": "pandoc-cli-pdf-extra",
+    "name": "ocaml-merlin-extend",
     "unresolved": [
-     "pandoc-pdf-minimal=3.14-r0"
+     "ocaml4-intf:Type_immediacy:64565e32358a6229bf90cc93d486536a",
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
     ]
    },
    {
-    "name": "reason-rtop",
+    "name": "ocaml-mikmatch",
     "unresolved": [
-     "ocaml4-intf:Unix:d81af7730241956ddaf1c2d19ed2cb1c"
+     "ocaml4-intf:Warnings:1c10e6007aca64cda69b6b055565b124"
     ]
    }
   ],
   "byCheck": {
    "identity": 0,
    "provenance": 0,
-   "closure": 10,
+   "closure": 52,
    "compile": 0
   },
   "pct": 99
@@ -370,18 +466,18 @@
  "time": {
   "communityCompileNsDecade": 10000000,
   "communityNsPerDecade": 100,
-  "manCompileNsDecade": 1000000,
-  "manNsPerDecade": 100
+  "manCompileNsDecade": 10000000,
+  "manNsPerDecade": 1000
  },
  "scale": {
   "usableAddressesPow2": 128,
   "seals": "handle_capacity_is_quantum_by_architecture"
  },
- "receipt": "95cf13d9-857f-8531-b094-6cc052c892cb",
+ "receipt": "a2cc6d2f-2e5f-8860-a259-0919989bad05",
  "honest": "Port completeness is man pages testing the apps, folded into hexbits (manDrivenPortCoverage) — package-count compile tables are provenance, not the 100% witness. MCP exposure is mcpManDrivenCoverage through uuidna_exec (one wire door, not one tool per app). Orphan -doc rows are named. Each theorem unlocks what it seals by decide.",
  "crossed": {
-  "sorted": "95cf13d9-857f-8531-b094-6cc052c892cb",
-  "reversed": "95cf13d9-857f-8531-b094-6cc052c892cb",
+  "sorted": "a2cc6d2f-2e5f-8860-a259-0919989bad05",
+  "reversed": "a2cc6d2f-2e5f-8860-a259-0919989bad05",
   "agrees": true
  }
 }

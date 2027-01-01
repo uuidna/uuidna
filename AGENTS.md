@@ -34,6 +34,35 @@ Everything a session needs to remember lives in this repository, which is public
   "continue autonomously fixing every exit to pass metadata to next command" (2026-12-08). The hook chain does all
   three (issue #22): see Before you act.
 
+## No codemods
+
+"the rules are to land all in main and deploy from there via ci. make sure noone violates via codemod!!!" and "refuse only if
+technically proven impossible" (2026-12-21). A tracked file is changed by the Edit or Write tool (an exact, unique match) or by a
+generator the tree declares (`npm run …`, `node dist/scripts/<name>.js`), then lands through the hook chain. The PreToolUse hook
+(`src/scripts/mcp-bypass.ts` `codemodsOf`) refuses a scripted rewrite of repository files (`sed -i`, `perl -pi`, a python or node
+program that opens a repository path for writing, jscodeshift, ast-grep) until the command states, in `UUIDNA_MCP_GAP="…"`, what the
+lawful ways cannot do; the statement runs it and is recorded as a door request. A script that writes only outside the repository is
+not a codemod. One measured cost of ignoring this: a python replace anchored on a line two ports shared cut a third of the ports table.
+
+## Batches are folded by content, never repeated
+
+"use cypto logic to handle massive batches for minimum time and costs at all times saved in AGENTS" (2026-12-21). A
+batch is handled by what a hash already settles:
+
+- A source is proved once per content. `vector-receipts` keeps every receipt whose source is unchanged and sends qpu only
+  the new or changed ones; it never re-proves what its address already holds.
+- Each product's receipts chain from `genesis` on their own, so products run in parallel workers
+  (`VECTOR_JOB.workers`), and the batch is one fold in hex (`meta.fold`), never a list to compare by eye.
+- A worker that finds the prover unavailable waits and asks again; it does not fail the batch or start over.
+- A variant too heavy for one kernel check (time, or memory: a 12 GB verification was killed at qpu) is cut into chained
+  steps, each from the literal state before it, so every step stays small (ML-DSA-87 signing and verification:
+  `src/pqc/mldsa/sign-walk.ts` proposes the states, the Lean stages check them). The walk is JS, the check is the kernel.
+- A source must fit the prover's door: its edge refuses a request body past 64 KiB as `mcp_access_denied`, which names no
+  cause (measured 2026-12-22: ML-DSA-87 step sources of 70 to 169 KB were refused on every retry). A step is handed only the
+  state slots its stage reads and states only what the stage adds, and carries only the definitions its statement reaches
+  (`pruneDefs`); a test holds every step source under the limit.
+- Measure before you set a cost: kernel seconds and peak memory of the real source, one source at a time.
+
 ## House commands
 
 - `npm run state`: laws, ledger, sync, every blocking finder, and the next exact command, in one call.

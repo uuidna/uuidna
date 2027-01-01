@@ -157,7 +157,7 @@ export function witnessCost(count: number, nameChars: number): number {
 /** wingOf(name, src, limit, most) → the wing cut into parts that each fit the door and keep at most `most` theorems
  *  beyond those every part keeps (theorems that name each other still travel together), or an Error naming what
  *  cannot fit */
-export function wingOf(name: string, src: string, limit = SOURCE_LIMIT, most = Infinity): Wing {
+export function wingOf(name: string, src: string, limit = WING_LIMIT, most = Infinity): Wing {
   if (/^import\s/m.test(src)) throw new Error(`${name}: a wing with its own imports is not cut yet (each source opens with import Lean)`)
   const units = unitsOf(src)
   const names = units.flatMap((u) => (u.theorem ? [u.theorem] : []))
@@ -239,6 +239,14 @@ const contentOf = (w: Wing, p: Part, e: ClaimEntry): string =>
  *  69,011 bytes each, because the Lean door takes a source of SOURCE_LIMIT characters and the receipt wraps it. */
 export const SEAL_REQUEST_LIMIT = 65_000
 
+/** WHAT A RECEIPT ADDS TO ITS SOURCE IN A `seal` BODY, MEASURED 2026-12-22 over all 526 stored receipts: at most 3,537 bytes (the
+ *  receipt's own fields, and the JSON escapes of the source's newlines and quotes), rounded up to 4,000. A wing is cut so that
+ *  source plus this fits SEAL_REQUEST_LIMIT, since the Lean door takes SOURCE_LIMIT characters and the seal door less: with the
+ *  cut at SOURCE_LIMIT, 233 receipts of 65,000 to 69,011 bytes were refused alone (uuidna/uuidna#25, uuidna/qpu#2788). */
+export const RECEIPT_ROOM = 4_000
+/** the most characters a wing's source holds: what the Lean door takes, and what leaves room for the receipt in the seal door */
+export const WING_LIMIT = Math.min(SOURCE_LIMIT, SEAL_REQUEST_LIMIT - RECEIPT_ROOM)
+
 /** a text the door's edge refused ALONE (HTTP 403 mcp_access_denied), recorded in the seal's place with the reason. MEASURED
  *  2026-12-21: one receipt of 18,203 characters — its 301-digit theorem `asked_26ca622d` — is refused whole at that size,
  *  while the same digits followed by more digits are accepted. So the refusal is of the content, not of its size, and no
@@ -290,7 +298,7 @@ export function judgeClaims(wings: ReadonlyMap<string, Wing>, uncut: ReadonlyMap
       else if (!e.ok || e.messages.length) refusals.push({ kind: 'rejected', subject, detail: `qpu's lean answered ok:${e.ok} with ${e.messages.length} message(s)` })
       else if (e.cases.join() !== cases.join()) refusals.push({ kind: 'drift', subject, detail: 'the receipt names other theorems than the wing keeps in this source today' })
       // checked, never trusted: the hash is recomputed HERE over the content the receipt seals, so a seal answer that
-      // only echoes the store cannot pass a hash written by hand (the owner's word relayed 2026-12-11)
+      // only echoes the store cannot pass a hash written by hand: the recomputed hash differs from the written one (the owner's word relayed 2026-12-11)
       else if (sha256Hex(contentOf(w, p, e)) !== e.sha256) refusals.push({ kind: 'tampered', subject, detail: `the store records SHA-256 ${e.sha256.slice(0, 12)}…, but the content it seals hashes here to ${sha256Hex(contentOf(w, p, e)).slice(0, 12)}…` })
       else if (seal) {
         const s = seal[i!]

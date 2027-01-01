@@ -326,12 +326,6 @@
    "of": 3
   },
   {
-   "key": "four_simplex_boundary_euler_is_zero",
-   "file": "Clay.lean",
-   "conjunct": "((5:Int) - 10 + 10 - 5 = 0)",
-   "of": 2
-  },
-  {
    "key": "residue_returns_step_does_not",
    "file": "Clock.lean",
    "conjunct": "((0:Nat) ≠ 6)",
@@ -460,7 +454,7 @@
   {
    "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
    "file": "CrossFormulas.lean",
-   "conjunct": "(145805 < 766060)",
+   "conjunct": "(140301 < 760720)",
    "of": 2
   },
   {
@@ -514,7 +508,7 @@
   {
    "key": "the_third_level_already_shares",
    "file": "Cyber.lean",
-   "conjunct": "(72936 < 73096)",
+   "conjunct": "(72935 < 73095)",
    "of": 3
   },
   {
@@ -544,13 +538,13 @@
   {
    "key": "air_ppO2_in_window_at_surface",
    "file": "Diving.lean",
-   "conjunct": "(16 <= 21)",
+   "conjunct": "(16 <= 21 * 1)",
    "of": 2
   },
   {
    "key": "air_ppO2_in_window_at_surface",
    "file": "Diving.lean",
-   "conjunct": "(21 <= 160)",
+   "conjunct": "(21 * 1 <= 160)",
    "of": 2
   },
   {
@@ -604,13 +598,13 @@
   {
    "key": "the_key_index_fits_where_the_rows_do_not",
    "file": "DoorSurface.lean",
-   "conjunct": "(1622862 * 83 > 134217728)",
+   "conjunct": "(1622837 * 83 > 134217728)",
    "of": 2
   },
   {
    "key": "the_keys_are_a_small_fraction_of_the_rows",
    "file": "DoorSurface.lean",
-   "conjunct": "(1622862 * 26 > 41943040)",
+   "conjunct": "(1622837 * 26 > 41943040)",
    "of": 3
   },
   {
@@ -994,8 +988,8 @@
   {
    "key": "the_terminal_is_the_toolbox",
    "file": "Installs.lean",
-   "conjunct": "((6 : Nat) = 6)",
-   "of": 13
+   "conjunct": "((5 : Nat) = 5)",
+   "of": 11
   },
   {
    "key": "symmetry_with_content_is_not_emptiness",
@@ -1184,34 +1178,10 @@
    "of": 4
   },
   {
-   "key": "mombh_quantum_n2_population_needs_density",
-   "file": "MoMBHStar1.lean",
-   "conjunct": "(29 < 100)",
-   "of": 2
-  },
-  {
-   "key": "mombh_quantum_n2_population_needs_density",
-   "file": "MoMBHStar1.lean",
-   "conjunct": "(9 <= 11)",
-   "of": 2
-  },
-  {
    "key": "mombh_variability_is_four_sigma",
    "file": "MoMBHStar1.lean",
    "conjunct": "(30 < 5 * 7)",
    "of": 2
-  },
-  {
-   "key": "mombh_verified_ne_solved",
-   "file": "MoMBHStar1.lean",
-   "conjunct": "(3 >= 1)",
-   "of": 3
-  },
-  {
-   "key": "mombh_verified_ne_solved",
-   "file": "MoMBHStar1.lean",
-   "conjunct": "(0 < 1)",
-   "of": 3
   },
   {
    "key": "a_window_exhausts_only_itself",
@@ -2026,7 +1996,7 @@
   {
    "key": "cubes_partition_ledger",
    "file": "Software.lean",
-   "conjunct": "(292 < 72392)",
+   "conjunct": "(292 < 72391)",
    "of": 3
   },
   {
@@ -2948,10 +2918,10 @@
    "of": 4
   }
  ],
- "receipt": "eed5577f-5ddb-8341-881d-b7549a0604af",
+ "receipt": "84cc2710-03ab-899d-a1e1-ef6954e20f74",
  "crossed": {
-  "sorted": "eed5577f-5ddb-8341-881d-b7549a0604af",
-  "reversed": "eed5577f-5ddb-8341-881d-b7549a0604af",
+  "sorted": "84cc2710-03ab-899d-a1e1-ef6954e20f74",
+  "reversed": "84cc2710-03ab-899d-a1e1-ef6954e20f74",
   "agrees": true
  }
 }

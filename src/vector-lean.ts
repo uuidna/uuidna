@@ -22,6 +22,7 @@
 import { createHash, createHmac } from 'node:crypto'
 import { theoremOf, type CatalogFile, type Variant } from './vector-catalog.js'
 import { VECTOR_JOB } from './vector-job.js'
+import { signStates, verifyStates, PREP_STEPS, STAGES_PER_ATTEMPT, VERIFY_STEPS } from './pqc/mldsa/sign-walk.js'
 
 /** the most source text qpu's `lean` tool accepts in one call (qpu PROVER_LIMITS.source) */
 export const SOURCE_LIMIT = 65536
@@ -61,6 +62,9 @@ export interface Port {
   /** the states a chained variant passes through, chain.start first and chain.end last: a proposal each step's theorem
    *  checks, never trusted by itself; and the kernel seconds its largest step is estimated to cost */
   walk?: (v: Variant) => string[]; stepSeconds?: (v: Variant) => number
+  /** a step's source carries only the definitions its statement reaches (pruneDefs): the prover's edge refuses a request
+   *  body past 64 KiB, and a step holds literals of several kilobytes already */
+  prune?: boolean
 }
 /** a chained variant's shape: its step count, where the first step starts, and where the last must end (for SLH-DSA,
  *  the public key's root) */
@@ -763,6 +767,328 @@ def decKT (dk c : Nat) : Nat := word (mlkemDecaps4 (bytesOf 3168 dk) (bytesOf 15
 def ekOkT (ek : Nat) : Nat := if ekValid (bytesOf 1568 ek) then 1 else 0
 def dkOkT (dk : Nat) : Nat := if dkValid (bytesOf 3168 dk) then 1 else 0`
 
+// ── ML-DSA-87 (FIPS 204): q = 8380417, zeta = 1753, (k, l) = (8, 7), eta = 2, gamma1 = 2^19, gamma2 = (q-1)/32, tau = 60 ──────
+/** the polynomial arithmetic, sampling, encodings and key generation; the zetas are derived from 1753 and BitRev8, never typed */
+const MLDSA87_DEFS = `def zD : List Nat := List.replicate 256 0
+def brv8 (i : Nat) : Nat := (List.range 8).foldl (fun acc j => acc * 2 + (i >>> j) % 2) 0
+def ZD : List Nat := (List.range 256).map (fun i => 1753 ^ brv8 i % 8380417)
+def addD (a b : List Nat) : List Nat := List.zipWith (fun x y => (x + y) % 8380417) a b
+def subD (a b : List Nat) : List Nat := List.zipWith (fun x y => (x + 8380417 - y) % 8380417) a b
+def mulD (a b : List Nat) : List Nat := List.zipWith (fun x y => x * y % 8380417) a b
+/-- Algorithm 41's butterflies on one block: f[j] + zeta*f[j + len] and f[j] - zeta*f[j + len] -/
+def bflyD (z : Nat) : List Nat -> List Nat -> Prod (List Nat) (List Nat)
+  | a :: as, b :: bs =>
+    let t := z * b % 8380417
+    match bflyD z as bs with
+    | (l, h) => ((a + t) % 8380417 :: l, (a + 8380417 - t) % 8380417 :: h)
+  | _, _ => ([], [])
+def nttLayerD (len : Nat) : List Nat -> List Nat -> List Nat
+  | z :: zs, f =>
+    match bflyD z (f.take len) ((f.drop len).take len) with
+    | (l, h) => l ++ h ++ nttLayerD len zs (f.drop (2 * len))
+  | [], _ => []
+/-- Algorithm 41, NTT: the layer of half-length len takes the zetas ZETA[m] for m = 128/len ... 256/len - 1 -/
+def nttD (f : List Nat) : List Nat :=
+  [128, 64, 32, 16, 8, 4, 2, 1].foldl (fun f len => nttLayerD len ((ZD.drop (128 / len)).take (128 / len)) f) f
+/-- Algorithm 42's butterflies: f[j] + f[j + len] and zeta*(f[j + len] - f[j]) (the spec's -ZETA[m] * (f[j] - f[j + len])) -/
+def ibflyD (z : Nat) : List Nat -> List Nat -> Prod (List Nat) (List Nat)
+  | a :: as, b :: bs =>
+    match ibflyD z as bs with
+    | (l, h) => ((a + b) % 8380417 :: l, z * ((b + 8380417 - a) % 8380417) % 8380417 :: h)
+  | _, _ => ([], [])
+def invLayerD (len : Nat) : List Nat -> List Nat -> List Nat
+  | z :: zs, f =>
+    match ibflyD z (f.take len) ((f.drop len).take len) with
+    | (l, h) => l ++ h ++ invLayerD len zs (f.drop (2 * len))
+  | [], _ => []
+/-- Algorithm 42, NTT^-1: the zetas in the reverse order, then the factor 256^-1 = 8347681 -/
+def invNttD (f : List Nat) : List Nat :=
+  ([1, 2, 4, 8, 16, 32, 64, 128].foldl (fun f len => invLayerD len ((ZD.drop (128 / len)).take (128 / len)).reverse f) f).map (fun x => x * 8347681 % 8380417)
+/-- the candidates of Algorithm 14, CoeffFromThreeBytes: 23 bits below q -/
+def parseD : List Nat -> List Nat
+  | c0 :: c1 :: c2 :: rest =>
+    let z := c0 + 256 * c1 + 65536 * (c2 % 128)
+    (if z < 8380417 then [z] else []) ++ parseD rest
+  | _ => []
+/-- the candidates of Algorithm 15, CoeffFromHalfByte for eta = 2: a nibble below 15 gives 2 - (nibble mod 5) -/
+def parseE : List Nat -> List Nat
+  | z :: rest =>
+    (if z % 16 < 15 then [(8380417 + 2 - z % 16 % 5) % 8380417] else []) ++ (if z / 16 < 15 then [(8380417 + 2 - z / 16 % 5) % 8380417] else []) ++ parseE rest
+  | [] => []
+def loopD (rate : Nat) (parse : List Nat -> List Nat) (need : Nat) : Nat -> List Nat -> List Nat -> List Nat
+  | 0, _, acc => acc
+  | f + 1, s, acc =>
+    let acc' := acc ++ parse (block rate s)
+    if need <= acc'.length then acc' else loopD rate parse need f (keccakF s) acc'
+/-- Algorithm 30, RejNTTPoly: SHAKE128 of rho || s || r -/
+def rejNtt (b : List Nat) : List Nat := (loopD 168 parseD 256 8 (absorbed 168 0x1F b) []).take 256
+/-- Algorithm 31, RejBoundedPoly: SHAKE256 of rho' || r (two bytes, low first) -/
+def rejBounded (b : List Nat) : List Nat := (loopD 136 parseE 256 8 (absorbed 136 0x1F b) []).take 256
+/-- row r of A (ExpandA: A[r][s] = RejNTTPoly(rho || s || r)) times the NTT-domain vector v -/
+def rowA (rho : List Nat) (v : List (List Nat)) (r : Nat) : List Nat :=
+  (List.range 7).foldl (fun acc s => addD acc (mulD (rejNtt (rho ++ [s, r])) (v.getD s zD))) zD
+/-- Algorithm 33, ExpandS: cnt polynomials from index off on -/
+def sVec (rp : List Nat) (off cnt : Nat) : List (List Nat) :=
+  (List.range cnt).map (fun r => rejBounded (rp ++ [(off + r) % 256, (off + r) / 256]))
+/-- SimpleBitPack and BitPack: the d-bit little-endian coefficients of a polynomial -/
+def encP (d : Nat) (f : List Nat) : List Nat := leOut (32 * d) (foldS (fun acc x => acc * 2 ^ d + x) 0 f.reverse)
+def encV (d : Nat) (v : List (List Nat)) : List Nat := v.foldr (fun p acc => encP d p ++ acc) []
+/-- Power2Round's high part (d = 13): the centered remainder is at most 4096 -/
+def p2r1 (r : Nat) : Nat := (r + 4095) / 8192
+/-- BitPack(s, 2, 2): the value 2 - s of a coefficient held mod q -/
+def sPack (c : Nat) : Nat := if c <= 2 then 2 - c else 2 + (8380417 - c)
+/-- Algorithm 6, ML-DSA.KeyGen_internal: (pk, sk) -/
+def settledV : List (List Nat) -> Bool
+  | [] => true
+  | p :: ps => settled p && settledV ps
+/-- Algorithm 6, ML-DSA.KeyGen_internal: (pk, sk). Each value used more than once is decided first (settled), so the
+kernel evaluates it once: without that, s1h is rebuilt for every term of A * s1 -/
+def dsaKeyGen (xi : List Nat) : Prod (List Nat) (List Nat) :=
+  let e := shake256 (xi ++ [8, 7]) 128
+  if settled e then
+  let rho := e.take 32
+  let rp := (e.drop 32).take 64
+  let kk := e.drop 96
+  let s1 := sVec rp 0 7
+  let s2 := sVec rp 7 8
+  if settledV s1 && settledV s2 then
+  let s1h := s1.map nttD
+  if settledV s1h then
+  let t := (List.range 8).map (fun r => addD (invNttD (rowA rho s1h r)) (s2.getD r zD))
+  if settledV t then
+  let t1 := t.map (fun p => p.map p2r1)
+  let t0 := (t.zip t1).map (fun q => (q.1.zip q.2).map (fun x => 4096 + 8192 * x.2 - x.1))
+  let pk := rho ++ encV 10 t1
+  (pk, rho ++ kk ++ shake256 pk 64 ++ encV 3 (s1.map (fun p => p.map sPack)) ++ encV 3 (s2.map (fun p => p.map sPack)) ++ encV 13 t0)
+  else ([], []) else ([], []) else ([], []) else ([], [])
+def dsaPkT (seed : Nat) : Nat := word (dsaKeyGen (bytesOf 32 seed)).1
+def dsaSkT (seed : Nat) : Nat := word (dsaKeyGen (bytesOf 32 seed)).2
+/-- BitUnpack / SimpleBitUnpack: the d-bit little-endian coefficients of a polynomial -/
+def decB (d : Nat) (b : List Nat) : List Nat :=
+  let n := leN b
+  (List.range 256).map (fun i => (n >>> (d * i)) % 2 ^ d)
+/-- Decompose with gamma2 = 261888 (sec. 7.4): the raw high part, 16 when r - r0 = q - 1 (then HighBits is 0, r0 one less) -/
+def hiRaw (r : Nat) : Nat := if r % 523776 > 261888 then r / 523776 + 1 else r / 523776
+def high (r : Nat) : Nat := let h := hiRaw r; if h = 16 then 0 else h
+/-- |LowBits(r)|: the centered remainder mod 2*gamma2, with the special case r - r0 = q - 1 reading r - q -/
+def lowAbs (r : Nat) : Nat :=
+  let m := r % 523776
+  if hiRaw r = 16 then 8380417 - r else if m > 261888 then 523776 - m else m
+/-- r0 > 0 in Decompose -/
+def lowPos (r : Nat) : Bool := hiRaw r != 16 && 0 < r % 523776 && r % 523776 <= 261888
+/-- Algorithm 40, UseHint -/
+def useHint (h r : Nat) : Nat :=
+  if h = 1 then (if lowPos r then (high r + 1) % 16 else (high r + 15) % 16) else high r
+/-- the coefficient c mod q has absolute value (its centered representative) below bound -/
+def normOk (bound : Nat) (p : List Nat) : Bool := p.all (fun c => Nat.min c (8380417 - c) < bound)
+def normOkV (bound : Nat) : List (List Nat) -> Bool
+  | [] => true
+  | p :: ps => normOk bound p && normOkV bound ps
+def findPos (s : List Nat) (i : Nat) : Nat -> Nat -> Nat
+  | 0, pos => pos
+  | f + 1, pos => if s.getD pos 255 <= i then pos else findPos s i f (pos + 1)
+def ballStep (s : List Nat) (signs : Nat) (st : Prod (List Nat) Nat) (k : Nat) : Prod (List Nat) Nat :=
+  let i := 196 + k
+  let pos := findPos s i 400 st.2
+  let j := s.getD pos 0
+  let c1 := st.1.set i (st.1.getD j 0)
+  (c1.set j (if (signs >>> k) % 2 = 1 then 8380416 else 1), pos + 1)
+/-- Algorithm 29, SampleInBall, tau = 60: a polynomial of 60 coefficients +-1 -/
+def sampleInBall (rho : List Nat) : List Nat :=
+  let s := shake256 rho 408
+  ((List.range 60).foldl (ballStep (s.drop 8) (leN (s.take 8))) (zD, 0)).1
+def sinc : List Nat -> Bool
+  | a :: b :: r => a < b && sinc (b :: r)
+  | _ => true
+/-- Algorithm 21's row i: the indices y[index .. y[75 + i] - 1], in strictly increasing order, with the limits checked -/
+def hintStep (y : List Nat) (i idx : Nat) : Option (Prod Nat (List Nat)) :=
+  let lim := y.getD (75 + i) 0
+  if lim < idx || 75 < lim then none else
+  let idxs := (y.drop idx).take (lim - idx)
+  if sinc idxs then some (lim, (List.range 256).map (fun j => if idxs.contains j then 1 else 0)) else none
+def hintGo (y : List Nat) : Nat -> Nat -> List (List Nat) -> Option (Prod Nat (List (List Nat)))
+  | 0, idx, acc => some (idx, acc)
+  | n + 1, idx, acc =>
+    match hintStep y (7 - n) idx with
+    | none => none
+    | some (idx', row) => hintGo y n idx' (acc ++ [row])
+/-- Algorithm 21, HintBitUnpack: the eight rows, or none for a malformed hint (a nonzero byte past the last index too) -/
+def hintRows (y : List Nat) : Option (List (List Nat)) :=
+  match hintGo y 8 0 [] with
+  | none => none
+  | some (idx, rows) => if ((y.take 75).drop idx).all (fun b => b = 0) then some rows else none
+/-- Algorithm 20, HintBitPack -/
+def hintPack (h : List (List Nat)) : List Nat :=
+  let idxs := h.map (fun row => (List.range 256).filter (fun j => row.getD j 0 = 1))
+  let flat := idxs.flatMap (fun l => l)
+  flat ++ List.replicate (75 - flat.length) 0 ++ (List.range 8).map (fun i => ((idxs.take (i + 1)).map (fun l => l.length)).foldl (fun a b => a + b) 0)
+/-- Algorithm 8, ML-DSA.Verify_internal on M' = 0 || |ctx| || ctx || M -/
+def dsaVerify (pk msg ctx sig : List Nat) : Bool :=
+  let rho := pk.take 32
+  let t1h := (List.range 8).map (fun i => nttD ((decB 10 ((pk.drop (32 + 320 * i)).take 320)).map (fun x => x * 8192 % 8380417)))
+  let ct := sig.take 64
+  let z := (List.range 7).map (fun i => (decB 20 ((sig.drop (64 + 640 * i)).take 640)).map (fun x => (524288 + 8380417 - x) % 8380417))
+  match hintRows (sig.drop 4544) with
+  | none => false
+  | some h =>
+    let mu := shake256 (shake256 pk 64 ++ [0, ctx.length] ++ ctx ++ msg) 64
+    let ch := nttD (sampleInBall ct)
+    let zh := z.map nttD
+    if settledV t1h && settledV zh && settled ch then
+    let wr := (List.range 8).map (fun r => invNttD (subD (rowA rho zh r) (mulD ch (t1h.getD r zD))))
+    if settledV wr then
+    let w1 := (wr.zip h).map (fun q => (q.1.zip q.2).map (fun x => useHint x.2 x.1))
+    normOkV 524168 z && ct = shake256 (mu ++ encV 4 w1) 64
+    else false else false
+def dsaVerifyT (pkl pk ml m cl c sl sg : Nat) : Nat := if dsaVerify (bytesOf pkl pk) (bytesOf ml m) (bytesOf cl c) (bytesOf sl sg) then 1 else 0
+def settledM : List (List (List Nat)) -> Bool
+  | [] => true
+  | r :: rs => settledV r && settledM rs
+/-- Algorithm 32, ExpandA: A[r][s] = RejNTTPoly(rho || s || r), decided once for all the attempts of a signature -/
+def expandA (rho : List Nat) : List (List (List Nat)) :=
+  (List.range 8).map (fun r => (List.range 7).map (fun s => rejNtt (rho ++ [s, r])))
+def rowM (a : List (List (List Nat))) (v : List (List Nat)) (r : Nat) : List Nat :=
+  (List.range 7).foldl (fun acc s => addD acc (mulD ((a.getD r []).getD s zD) (v.getD s zD))) zD
+/-- Algorithm 7, ML-DSA.Sign_internal, one attempt at kappa: the signature, or none when a check rejects it -/
+def dsaAttempt (a : List (List (List Nat))) (mu rpp : List Nat) (s1h s2h t0h : List (List Nat)) (kappa : Nat) : Option (List Nat) :=
+  let y := (List.range 7).map (fun r => (decB 20 (shake256 (rpp ++ [(kappa + r) % 256, (kappa + r) / 256]) 640)).map (fun x => (524288 + 8380417 - x) % 8380417))
+  if settledV y then
+  let yh := y.map nttD
+  if settledV yh then
+  let w := (List.range 8).map (fun r => invNttD (rowM a yh r))
+  if settledV w then
+  let ct := shake256 (mu ++ encV 4 (w.map (fun p => p.map high))) 64
+  let ch := nttD (sampleInBall ct)
+  if settled ch then
+  let cs1 := s1h.map (fun s => invNttD (mulD ch s))
+  let cs2 := s2h.map (fun s => invNttD (mulD ch s))
+  let ct0 := t0h.map (fun s => invNttD (mulD ch s))
+  if settledV cs1 && settledV cs2 && settledV ct0 then
+  let z := (y.zip cs1).map (fun q => addD q.1 q.2)
+  let r := (w.zip cs2).map (fun q => subD q.1 q.2)
+  let hh := (r.zip ct0).map (fun q => (q.1.zip q.2).map (fun x => if high ((x.1 + x.2) % 8380417) != high x.1 then 1 else 0))
+  if normOkV 524168 z && (r.all (fun p => p.all (fun c => lowAbs c < 261768))) && normOkV 261888 ct0 && (hh.map (fun p => p.foldl (fun a b => a + b) 0)).foldl (fun a b => a + b) 0 <= 75 then
+    some (ct ++ encV 20 (z.map (fun p => p.map (fun c => (524288 + 8380417 - c) % 8380417))) ++ hintPack hh)
+  else none
+  else none else none else none else none else none
+def dsaLoop (a : List (List (List Nat))) (mu rpp : List Nat) (s1h s2h t0h : List (List Nat)) : Nat -> Nat -> List Nat
+  | 0, _ => []
+  | f + 1, kappa =>
+    match dsaAttempt a mu rpp s1h s2h t0h kappa with
+    | some sg => sg
+    | none => dsaLoop a mu rpp s1h s2h t0h f (kappa + 7)
+/-- Algorithm 7 on the secret key sk, the message M' = 0 || |ctx| || ctx || M and the 32 bytes rnd -/
+def dsaSign (sk msg ctx rnd : List Nat) : List Nat :=
+  let rho := sk.take 32
+  let mu := shake256 ((sk.drop 64).take 64 ++ [0, ctx.length] ++ ctx ++ msg) 64
+  let rpp := shake256 ((sk.drop 32).take 32 ++ rnd ++ mu) 64
+  let s1h := (List.range 7).map (fun i => nttD ((decB 3 ((sk.drop (128 + 96 * i)).take 96)).map (fun x => (8380417 + 2 - x) % 8380417)))
+  let s2h := (List.range 8).map (fun i => nttD ((decB 3 ((sk.drop (800 + 96 * i)).take 96)).map (fun x => (8380417 + 2 - x) % 8380417)))
+  let t0h := (List.range 8).map (fun i => nttD ((decB 13 ((sk.drop (1568 + 416 * i)).take 416)).map (fun x => (8380417 + 4096 - x) % 8380417)))
+  let a := expandA rho
+  if settledM a && settledV s1h && settledV s2h && settledV t0h then dsaLoop a mu rpp s1h s2h t0h 64 0 else []
+def dsaSignT (kl sk ml m cl c rnd : Nat) : Nat := word (dsaSign (bytesOf kl sk) (bytesOf ml m) (bytesOf cl c) (bytesOf 32 rnd))`
+
+
+/** ML-DSA-87 signing in stages (src/pqc/mldsa/sign-walk.ts names the states): a state is a list of numbers, and a vector
+ *  of polynomials is ONE number, each coefficient in three bytes, so that a step's literals stay small. Every stage takes the
+ *  state before it and gives the state after: 0 mu, 1 rho'', 2 s1, 3 s2, 4 t0, 5 kappa, then the attempt's own 6 y, 7 NTT(y),
+ *  8-11 w in four pairs of rows, 12 c-tilde, 13 NTT(c), 14 c*s1, 15 c*s2, 16 c*t0 */
+const MLDSA87_STAGES = `def p3 (p : List Nat) : List Nat := p.flatMap (fun c => [c / 65536, c / 256 % 256, c % 256])
+def pv (v : List (List Nat)) : Nat := word (v.flatMap p3)
+def uv (k n : Nat) : List (List Nat) :=
+  (chunk 768 k (bytesOf (768 * k) n)).map (fun b => (chunk 3 256 b).map (fun t => t.getD 0 0 * 65536 + t.getD 1 0 * 256 + t.getD 2 0))
+def sMu (sk msg ctx : List Nat) : List Nat := shake256 ((sk.drop 64).take 64 ++ [0, ctx.length] ++ ctx ++ msg) 64
+def sRpp (sk msg ctx rnd : List Nat) : List Nat := shake256 ((sk.drop 32).take 32 ++ rnd ++ sMu sk msg ctx) 64
+def s1hOf (sk : List Nat) : List (List Nat) := (List.range 7).map (fun i => nttD ((decB 3 ((sk.drop (128 + 96 * i)).take 96)).map (fun x => (8380417 + 2 - x) % 8380417)))
+def s2hOf (sk : List Nat) : List (List Nat) := (List.range 8).map (fun i => nttD ((decB 3 ((sk.drop (800 + 96 * i)).take 96)).map (fun x => (8380417 + 2 - x) % 8380417)))
+def t0hOf (sk : List Nat) : List (List Nat) := (List.range 8).map (fun i => nttD ((decB 13 ((sk.drop (1568 + 416 * i)).take 416)).map (fun x => (8380417 + 4096 - x) % 8380417)))
+def stP1 (sk msg ctx rnd : List Nat) : List Nat := [word (sMu sk msg ctx), word (sRpp sk msg ctx rnd), pv (s1hOf sk)]
+def stP2 (sk st : List Nat) : List Nat := st ++ [pv (s2hOf sk)]
+def stP3 (sk st : List Nat) : List Nat := st ++ [pv (t0hOf sk), 0]
+def stY (st : List Nat) : List Nat :=
+  let rpp := bytesOf 64 (st.getD 1 0)
+  let k := st.getD 5 0
+  let y := (List.range 7).map (fun r => (decB 20 (shake256 (rpp ++ [(k + r) % 256, (k + r) / 256]) 640)).map (fun x => (524288 + 8380417 - x) % 8380417))
+  if settledV y then
+  let yh := y.map nttD
+  if settledV yh then st.take 6 ++ [pv y, pv yh] else st else st
+def stW (rho : List Nat) (g : Nat) (st : List Nat) : List Nat :=
+  let yh := uv 7 (st.getD 7 0)
+  if settledV yh then
+  let rows := (List.range 2).map (fun i => invNttD ((List.range 7).foldl (fun acc s => addD acc (mulD (rejNtt (rho ++ [s, 2 * g + i])) (yh.getD s zD))) zD))
+  if settledV rows then st ++ [pv rows] else st else st
+def wOf (st : List Nat) : List (List Nat) := uv 2 (st.getD 8 0) ++ uv 2 (st.getD 9 0) ++ uv 2 (st.getD 10 0) ++ uv 2 (st.getD 11 0)
+def stC1 (st : List Nat) : List Nat :=
+  let w := wOf st
+  if settledV w then
+  let ct := shake256 (bytesOf 64 (st.getD 0 0) ++ encV 4 (w.map (fun p => p.map high))) 64
+  let ch := nttD (sampleInBall ct)
+  if settled ch then
+  let s1h := uv 7 (st.getD 2 0)
+  if settledV s1h then
+  let cs1 := s1h.map (fun s => invNttD (mulD ch s))
+  if settledV cs1 then st ++ [word ct, pv [ch], pv cs1] else st else st else st else st
+def stC2 (st : List Nat) : List Nat :=
+  let ch := (uv 1 (st.getD 13 0)).getD 0 zD
+  let s2h := uv 8 (st.getD 3 0)
+  if settled ch && settledV s2h then
+  let cs2 := s2h.map (fun s => invNttD (mulD ch s))
+  if settledV cs2 then st ++ [pv cs2] else st else st
+def stC3 (st : List Nat) : List Nat :=
+  let ch := (uv 1 (st.getD 13 0)).getD 0 zD
+  let t0h := uv 8 (st.getD 4 0)
+  if settled ch && settledV t0h then
+  let ct0 := t0h.map (fun s => invNttD (mulD ch s))
+  if settledV ct0 then st ++ [pv ct0] else st else st
+def stH (st : List Nat) : List Nat :=
+  let w := wOf st
+  let cs2 := uv 8 (st.getD 15 0)
+  let ct0 := uv 8 (st.getD 16 0)
+  if settledV w && settledV cs2 && settledV ct0 then
+  let r := (w.zip cs2).map (fun q => subD q.1 q.2)
+  let hh := (r.zip ct0).map (fun q => (q.1.zip q.2).map (fun x => if high ((x.1 + x.2) % 8380417) != high x.1 then 1 else 0))
+  if (r.all (fun p => p.all (fun c => lowAbs c < 261768))) && normOkV 261888 ct0 && (hh.map (fun p => p.foldl (fun a b => a + b) 0)).foldl (fun a b => a + b) 0 <= 75 then
+    st ++ [word (hintPack hh) + 1]
+  else st ++ [0]
+  else st
+def stF (st : List Nat) : List Nat :=
+  let y := uv 7 (st.getD 6 0)
+  let cs1 := uv 7 (st.getD 14 0)
+  let ct := bytesOf 64 (st.getD 12 0)
+  let hs := st.getD 17 0
+  if settledV y && settledV cs1 then
+  let z := (y.zip cs1).map (fun q => addD q.1 q.2)
+  if normOkV 524168 z && hs != 0 then
+    [word (ct ++ encV 20 (z.map (fun p => p.map (fun c => (524288 + 8380417 - c) % 8380417))) ++ bytesOf 83 (hs - 1))]
+  else st.take 5 ++ [st.getD 5 0 + 7]
+  else st
+def zOf (sig : List Nat) : List (List Nat) := (List.range 7).map (fun i => (decB 20 ((sig.drop (64 + 640 * i)).take 640)).map (fun x => (524288 + 8380417 - x) % 8380417))
+def stV1 (pk : List Nat) : List Nat := [pv ((List.range 8).map (fun i => nttD ((decB 10 ((pk.drop (32 + 320 * i)).take 320)).map (fun x => x * 8192 % 8380417))))]
+def stV2 (sig st : List Nat) : List Nat :=
+  let zh := (zOf sig).map nttD
+  if settledV zh then
+  let ch := nttD (sampleInBall (sig.take 64))
+  if settled ch then st ++ [pv zh, pv [ch]] else st else st
+def stV3 (rho : List Nat) (g : Nat) (st : List Nat) : List Nat :=
+  let zh := uv 7 (st.getD 1 0)
+  let ch := (uv 1 (st.getD 2 0)).getD 0 zD
+  let t1h := uv 8 (st.getD 0 0)
+  if settledV zh && settled ch && settledV t1h then
+  let rows := (List.range 2).map (fun i => invNttD (subD ((List.range 7).foldl (fun acc s => addD acc (mulD (rejNtt (rho ++ [s, 2 * g + i])) (zh.getD s zD))) zD) (mulD ch (t1h.getD (2 * g + i) zD))))
+  if settledV rows then st ++ [pv rows] else st else st
+def stVF (pk msg ctx sig st : List Nat) : List Nat :=
+  match hintRows (sig.drop 4544) with
+  | none => [0]
+  | some h =>
+    let wr := uv 2 (st.getD 3 0) ++ uv 2 (st.getD 4 0) ++ uv 2 (st.getD 5 0) ++ uv 2 (st.getD 6 0)
+    if settledV wr then
+    let w1 := (wr.zip h).map (fun q => (q.1.zip q.2).map (fun x => useHint x.2 x.1))
+    let mu := shake256 (shake256 pk 64 ++ [0, ctx.length] ++ ctx ++ msg) 64
+    if normOkV 524168 (zOf sig) && sig.take 64 = shake256 (mu ++ encV 4 w1) 64 then [1] else [0]
+    else [0]`
+
+
 /** compressions SHA-512 and SHA-384 spend on a message of len bytes */
 const sha512Blocks = (len: number): number => div(len + 16, 128) + 1
 /** compressions SHA-256 spends on a message of len bytes */
@@ -928,6 +1254,52 @@ const mctPort: Port = {
   stepSeconds: () => seconds(MCT_UNITS * 2, SHA512_MS),
 }
 
+/** the walk of one ML-DSA-87 signature, computed once per variant (the whole of Algorithm 7 in JS, src/pqc/mldsa/sign-walk.ts) */
+const dsaWalks = new Map<string, { states: string[]; attempts: number }>()
+const hexBytes = (h: string): number[] => [...Buffer.from(h, 'hex')]
+const dsaWalk = (v: Variant): { states: string[]; attempts: number } => {
+  const verifying = v.options.part === 'verification'
+  const key = verifying ? `V|${f(v, 'pk')}|${f(v, 'message')}|${f(v, 'context')}|${f(v, 'signature')}` : `S|${f(v, 'sk')}|${f(v, 'message')}|${f(v, 'context')}|${f(v, 'rnd')}`
+  let w = dsaWalks.get(key)
+  if (!w) {
+    w = verifying
+      ? { states: verifyStates(hexBytes(f(v, 'pk')), hexBytes(f(v, 'message')), hexBytes(f(v, 'context')), hexBytes(f(v, 'signature'))).states, attempts: 0 }
+      : signStates(hexBytes(f(v, 'sk')), hexBytes(f(v, 'message')), hexBytes(f(v, 'context')), hexBytes(f(v, 'rnd')))
+    dsaWalks.set(key, w)
+  }
+  return w
+}
+/** listParts(list) -> the elements of a Lean list literal `[a, b, c]`, split at the commas outside any bracket */
+const listParts = (list: string): string[] => {
+  const inner = list.trim().replace(/^\[/, '').replace(/\]$/, '')
+  const out: string[] = []
+  let depth = 0, cur = ''
+  for (const ch of inner) {
+    if (ch === '(' || ch === '[') depth++
+    if (ch === ')' || ch === ']') depth--
+    if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = '' } else cur += ch
+  }
+  if (cur.trim()) out.push(cur.trim())
+  return out
+}
+/** stageReads(name) -> the state slots a stage reads: every `st.getD n` in its definition and in the definitions it names,
+ *  read from MLDSA87_STAGES itself so a slot added to a stage is handed to it the day it is read */
+const stageReads = (name: string, seen: Set<string> = new Set()): Set<number> => {
+  const out = new Set<number>()
+  if (seen.has(name)) return out
+  seen.add(name)
+  const m = new RegExp(`^def ${name}\\b[\\s\\S]*?(?=\\ndef |(?![\\s\\S]))`, 'm').exec(MLDSA87_STAGES)
+  if (!m) return out
+  for (const g of m[0].matchAll(/\bst\.getD (\d+)/g)) out.add(Number(g[1]))
+  for (const id of new Set(m[0].match(/[A-Za-z_][A-Za-z0-9_']*/g) ?? [])) if (id !== name && /^(?:wOf|zOf|[a-z]\w*Of)$/.test(id)) for (const n of stageReads(id, seen)) out.add(n)
+  return out
+}
+/** the steps of a signature (the preparation, then every attempt, the rejected ones and the accepted one, in full) or of a verification */
+const dsaSteps = (v: Variant): number => (v.options.part === 'verification' ? VERIFY_STEPS : PREP_STEPS + STAGES_PER_ATTEMPT * dsaWalk(v).attempts)
+/** kernel seconds one signing stage is held to: MEASURED 2026-12-21, local Lean 4.33 decide +kernel, the 33 steps of both
+ *  signatures took 5 to 25 s each, the last stage of an attempt (the checks and the packing) the longest */
+const DSA_STEP_SECONDS = 25
+
 export const PORTS: Readonly<Record<string, Port>> = {
   Sha256: {
     defs: [BYTES_DEFS, SHA256_DEFS].join('\n'),
@@ -1028,6 +1400,66 @@ export const PORTS: Readonly<Record<string, Port>> = {
     cost: (v) => ({ 'encapsulation-key': 15, 'decapsulation-key': 17, ciphertext: 20, 'shared-secret': 3, decapsulation: 25, 'encapsulation-key-check': 3, 'decapsulation-key-check': 4 }[v.options.part ?? ''] ?? 25),
     axioms: (v) => ({ 'encapsulation-key-check': [], 'decapsulation-key-check': ['propext'] }[v.options.part ?? ''] ?? ['propext']),
   },
+  MlDsa87: {
+    defs: [BYTES_DEFS, FIELD25519_DEFS, KECCAK_DEFS, MLDSA87_DEFS, MLDSA87_STAGES].join('\n'),
+    statement: (v) => {
+      const lhs = {
+        'public-key': `dsaPkT ${lit(f(v, 'seed'))}`,
+        'secret-key': `dsaSkT ${lit(f(v, 'seed'))}`,
+        signature: `dsaSignT ${field(v, 'sk')} ${field(v, 'message')} ${field(v, 'context')} ${lit(f(v, 'rnd'))}`,
+        verification: `dsaVerifyT ${field(v, 'pk')} ${field(v, 'message')} ${field(v, 'context')} ${field(v, 'signature')}`,
+      }[v.options.part ?? '']
+      if (!lhs) throw new Error(`ML-DSA-87 has no part "${v.options.part}"`)
+      return `${lhs} = ${lit(v.output)}`
+    },
+    // MEASURED 2026-12-21, local Lean 4.33 decide +kernel: key generation 49 s alone; a signature or a verification in one source
+    // 100 s or more and 12 GB, so those two are chained (below) and cost their steps
+    cost: (v) => (v.options.part === 'signature' || v.options.part === 'verification' ? dsaSteps(v) * DSA_STEP_SECONDS : ({ 'public-key': 50, 'secret-key': 50 }[v.options.part ?? ''] ?? 100)),
+    axioms: () => ['propext'],
+    // A SIGNATURE AND A VERIFICATION ARE CHAINED: one attempt alone costs about 40 kernel seconds, the matrix and the secret
+    // vectors about 100 more, and a verification peaked at 12 GB of memory in one source (qpu's prover killed it), so each is cut
+    // into stages, every one from the literal state before it
+    chain: (v) => (v.options.part === 'signature' || v.options.part === 'verification' ? { steps: dsaSteps(v), start: '[]', end: `[${lit(v.output)}]` } : null),
+    walk: (v) => dsaWalk(v).states,
+    step: (v, s) => {
+      const b = (k: string): string => `(bytesOf ${bytes(f(v, k))} ${lit(f(v, k))})`
+      // the first 32 bytes of a key are what a stage that takes `rho` reads: written as those bytes, not the whole key to cut
+      const head32 = (k: string): string => `(bytesOf 32 ${lit(f(v, k).slice(0, 64))})`
+      const verifying = v.options.part === 'verification'
+      const name = ((): string => {
+        if (verifying) return s.index === 0 ? 'stV1' : s.index === 1 ? 'stV2' : s.index <= 5 ? 'stV3' : 'stVF'
+        if (s.index < PREP_STEPS) return ['stP1', 'stP2', 'stP3'][s.index]!
+        const stage = (s.index - PREP_STEPS) % STAGES_PER_ATTEMPT
+        return stage === 0 ? 'stY' : stage <= 4 ? 'stW' : ['stC1', 'stC2', 'stC3', 'stH', 'stF'][stage - 5]!
+      })()
+      // THE STAGE IS HANDED ONLY THE SLOTS IT READS (the rest are 0), and the statement states only what the stage adds: the
+      // prover's edge refuses a request body past 64 KiB, and a state carries a dozen vectors of 10 KB each. The reads come
+      // from the stage's own definition (stageReads); a slot it reads that is missing makes its answer differ, and the kernel says so.
+      const from = listParts(s.from), to = listParts(s.to)
+      const reads = stageReads(name)
+      const given = `[${from.map((e, i) => (reads.has(i) ? e : '0')).join(', ')}]`
+      const go = ((): string => {
+        if (verifying) {
+          if (name === 'stV1') return `stV1 ${b('pk')}`
+          if (name === 'stV2') return `stV2 ${b('signature')} ${arg(given)}`
+          if (name === 'stV3') return `stV3 ${head32('pk')} ${s.index - 2} ${arg(given)}`
+          return `stVF ${b('pk')} ${b('message')} ${b('context')} ${b('signature')} ${arg(given)}`
+        }
+        const sk = b('sk'), rnd = `(bytesOf 32 ${lit(f(v, 'rnd'))})`
+        if (name === 'stP1') return `stP1 ${sk} ${b('message')} ${b('context')} ${rnd}`
+        if (name === 'stP2' || name === 'stP3') return `${name} ${sk} ${arg(given)}`
+        const stage = (s.index - PREP_STEPS) % STAGES_PER_ATTEMPT
+        if (name === 'stW') return `stW ${head32('sk')} ${stage - 1} ${arg(given)}`
+        return `${name} ${arg(given)}`
+      })()
+      // the kept prefix (what the stage passes on unchanged) is not restated: the statement is what follows it
+      let kept = 0
+      while (kept < from.length && kept < to.length && from[kept] === to[kept]) kept++
+      return kept === 0 ? `${go} = ${s.to}` : `(${go}).drop ${kept} = [${to.slice(kept).join(', ')}]`
+    },
+    prune: true,
+    stepSeconds: () => DSA_STEP_SECONDS,
+  },
   XWing: {
     defs: [BYTES_DEFS, FIELD25519_DEFS, X25519_DEFS, KECCAK_DEFS, MLKEM768_DEFS, XWING_DEFS].join('\n'),
     statement: (v) => {
@@ -1089,6 +1521,45 @@ export function stepsOf(c: CatalogFile, v: Variant, ports: Readonly<Record<strin
 export const stepPartsOf = (c: CatalogFile, ports: Readonly<Record<string, Port>> = PORTS): Part[] =>
   c.variants.flatMap((v) => stepsOf(c, v, ports).map((step) => ({ file: stepFileOf(c, v, step.index), variants: [v], step })))
 
+/** declarationsOf(defs) -> the definitions text cut into blocks: each declaration with the comments just before it and the
+ *  indented lines after it, and the lines that declare nothing (open, set_option) as blocks of their own with no name */
+function declarationsOf(defs: string): { name: string | null; text: string }[] {
+  const DECL = /^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|partial|noncomputable|unsafe)\s+)*(?:def|abbrev|theorem|instance|structure|inductive|opaque|example)\b\s*([^\s:({\[]*)/
+  const out: { name: string | null; lines: string[] }[] = []
+  let pending: string[] = [], inDoc = false
+  for (const line of defs.split('\n')) {
+    if (inDoc) { pending.push(line); if (line.includes('-/')) inDoc = false; continue }
+    if (line.startsWith('/-')) { pending.push(line); if (!line.includes('-/')) inDoc = true; continue }
+    if (line.startsWith('--')) { pending.push(line); continue }
+    const d = DECL.exec(line)
+    if (d) { out.push({ name: d[1] || null, lines: [...pending, line] }); pending = []; continue }
+    if (/^\S/.test(line)) { out.push({ name: null, lines: [...pending, line] }); pending = []; continue }
+    if (out.length && !pending.length) out[out.length - 1]!.lines.push(line)
+    else pending.push(line)
+  }
+  return out.map((b) => ({ name: b.name, text: b.lines.join('\n') }))
+}
+const identsOf = (text: string): string[] => text.split('\n').filter((l) => !/^\s*(?:\/-|--)/.test(l)).join('\n').match(/[A-Za-z_][A-Za-z0-9_']*/g) ?? []
+/** pruneDefs(defs, roots) -> the definitions a text reaches, in their order: every declaration whose name (or its last
+ *  segment, for a dotted name) the text names, and then every one those name, to a fixed point. Declarations with no name
+ *  stay. The reach is read from the text, so a definition added to the port is carried the day a statement uses it. */
+export function pruneDefs(defs: string, roots: string): string {
+  const blocks = declarationsOf(defs)
+  const names = new Map<string, number[]>()
+  blocks.forEach((b, i) => { if (b.name) for (const n of new Set([b.name, b.name.split('.').at(-1)!])) names.set(n, [...(names.get(n) ?? []), i]) })
+  const keep = new Set<number>(blocks.flatMap((b, i) => (b.name ? [] : [i])))
+  const queue: string[] = [...identsOf(roots)]
+  keep.forEach((i) => queue.push(...identsOf(blocks[i]!.text)))
+  const seen = new Set<string>()
+  while (queue.length) {
+    const id = queue.pop()!
+    if (seen.has(id)) continue
+    seen.add(id)
+    for (const i of names.get(id) ?? []) if (!keep.has(i)) { keep.add(i); queue.push(...identsOf(blocks[i]!.text)) }
+  }
+  return blocks.filter((_, i) => keep.has(i)).map((b) => b.text).join('\n')
+}
+
 /** sourceOf(catalog, part, after, ports) -> the Lean source of one part, opening with the chain line */
 export function sourceOf(c: CatalogFile, part: Part, after: string, ports: Readonly<Record<string, Port>> = PORTS): string {
   const port = ports[c.product.lean]
@@ -1119,7 +1590,7 @@ export function sourceOf(c: CatalogFile, part: Part, after: string, ports: Reado
     `-- vectors: ${asciiText(c.product.title)} | ${asciiText(c.file)} | ${asciiText(sources)}`,
     '-- generated by src/scripts/vector-receipts.ts; never edited by hand',
     `namespace ${ns}`,
-    port.defs,
+    step && port.prune ? pruneDefs(port.defs, theorems.join('\n')) : port.defs,
     ...theorems,
     `end ${ns}`,
     ...guards,

@@ -160,8 +160,6 @@
     "docs:dev": "npm run build && vitepress dev docs",
     "docs:build": "npm run build && node dist/scripts/gen-mcp.js && node dist/scripts/gen-apis.js && node dist/scripts/gen-latex.js && node dist/scripts/gen-captain-claims.js && node dist/scripts/gen-sequence-field.js && node dist/scripts/lean-payload-seeds.js && node dist/scripts/payload-sync.js && node --max-old-space-size=12288 ./node_modules/vitepress/bin/vitepress.js build docs && node dist/scripts/copy-lean-to-site.js",
     "gen:captain-claims": "npm run build && node dist/scripts/gen-captain-claims.js",
-    "acvp:catalog": "npm run build && node dist/scripts/acvp-to-catalog.js",
-    "pin:cnsa-acvp":"npm run build && node dist/scripts/pin-cnsa-acvp.js",
     "audit:legal": "npm run build && node dist/scripts/one-receipt.js legal",
     "audit:prose": "npm run build && node dist/scripts/one-receipt.js prose",
     "trial:mint": "npm run build && node dist/scripts/one-receipt.js mint",

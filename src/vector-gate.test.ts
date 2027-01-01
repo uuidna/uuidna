@@ -294,7 +294,7 @@ const CH: CatalogFile = {
 
 test('a recorded SHA-256 that is not the SHA-256 of its content refuses as tampered, even when qpu seals it as recorded', () => {
   // a receipt is checked, never trusted: the hash is recomputed here over the sealed content, so a seal answer that
-  // only echoes the store cannot pass a store whose hash was written by hand (the owner's word relayed 2026-12-11)
+  // only echoes the store cannot pass a store whose hash was written by hand: the recomputed hash differs from the written one (the owner's word relayed 2026-12-11)
   const w = verifiedWorld()
   const forged = 'f'.repeat(64)
   w.store.entries[0] = { ...w.store.entries[0]!, sha256: forged }

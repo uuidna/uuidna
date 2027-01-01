@@ -1,0 +1,12 @@
+{
+  "handle": "a6614c4b",
+  "address": "a6614c4b-8a51-8b87-95f1-c2737d94760e",
+  "kind": "chunk",
+  "keys": [
+    "levi_civita_nonzero_on_six_of_twentyseven"
+  ],
+  "statement": "let entries : List Int := (List.range 3).flatMap (fun i => (List.range 3).flatMap (fun j => (List.range 3).map (fun k => if i == j || j == k || i == k then 0 else if (i + 1) % 3 == j then 1 else -1))); (entries.filter (fun e => e == 1)).length = 3 ∧ (entries.filter (fun e => e == -1)).length = 3 ∧ (entries.filter (fun e => e != 0)).length = 6",
+  "files": [
+    "Clay.lean"
+  ]
+}

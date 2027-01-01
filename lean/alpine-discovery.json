@@ -1,11 +1,11 @@
 {
   "definition": "alpine-port·theorem·axiom·discovery",
-  "packages": 28642,
+  "packages": 28644,
   "origins": 15898,
   "bindings": {
-    "harmonised": 2102,
+    "harmonised": 2103,
     "crypto": 3124,
-    "port": 23416
+    "port": 23417
   },
   "bindingOrigins": {
     "harmonised": 1318,
@@ -15,7 +15,7 @@
   "theorems": [
     {
       "key": "the_os_is_bootable_quantum",
-      "packages": 23416,
+      "packages": 23417,
       "origins": 13581
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "key": "birthday_halves_the_exponent",
-      "packages": 359,
+      "packages": 360,
       "origins": 207
     },
     {
@@ -96,10 +96,10 @@
   ],
   "harvest": [
     {
-      "key": "alpine_bindings_partition_packages_28642",
-      "fragment": "2102+3124+23416=28642",
-      "lean": "theorem alpine_bindings_partition_packages_28642 : (2102 + 3124 + 23416 = 28642) := by decide",
-      "packages": 28642,
+      "key": "alpine_bindings_partition_packages_28644",
+      "fragment": "2103+3124+23417=28644",
+      "lean": "theorem alpine_bindings_partition_packages_28644 : (2103 + 3124 + 23417 = 28644) := by decide",
+      "packages": 28644,
       "origins": 15898,
       "sample": "every package holds exactly one binding — the classes are exhaustive and disjoint"
     },
@@ -107,7 +107,7 @@
       "key": "alpine_binding_origins_overcount_15898",
       "fragment": "1318+2859+13581=17758",
       "lean": "theorem alpine_binding_origins_overcount_15898 : (1318 + 2859 + 13581 = 17758) ∧ (17758 - 15898 = 1860) := by decide",
-      "packages": 28642,
+      "packages": 28644,
       "origins": 15898,
       "sample": "1860 origins ship into more than one class — origins do NOT partition"
     }
@@ -119,6 +119,6 @@
     "exposed": 0,
     "refuted": 0
   },
-  "receipt": "3bdc3970-c8ea-83ae-b542-22e9f074b6bc",
+  "receipt": "8b256cc7-10f0-8382-92b5-43f370089e11",
   "honest": "Alpine port census: harmonised skill witnesses, crypto-census bindings, port-only identities, harvest fragments decide() confirms but the ledger does not seal, and axiom-hunt exposed runtime assumptions. Integrity and meaning only — nothing installed, linked, or executed. Desk proposes; captain seals."
 }

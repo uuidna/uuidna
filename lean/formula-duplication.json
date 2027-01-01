@@ -1,7 +1,7 @@
 {
- "statements": 72408,
- "formulas": 1674,
- "forms": 1469,
+ "statements": 72407,
+ "formulas": 1671,
+ "forms": 1466,
  "restatements": 205,
  "groups": [
   {
@@ -4334,10 +4334,10 @@
  ],
  "copies": 129,
  "crosses": 15,
- "receipt": "dc1faaf1-3aeb-89c5-8d9f-cef7830135b9",
+ "receipt": "0551adf6-b64c-8799-a9d6-03763456b683",
  "crossed": {
-  "sorted": "dc1faaf1-3aeb-89c5-8d9f-cef7830135b9",
-  "reversed": "dc1faaf1-3aeb-89c5-8d9f-cef7830135b9",
+  "sorted": "0551adf6-b64c-8799-a9d6-03763456b683",
+  "reversed": "0551adf6-b64c-8799-a9d6-03763456b683",
   "agrees": true
  }
 }

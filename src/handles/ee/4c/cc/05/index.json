@@ -1,0 +1,12 @@
+{
+  "handle": "ee4ccc05",
+  "address": "ee4ccc05-c659-8672-9537-8d62cf9547c7",
+  "kind": "chunk",
+  "keys": [
+    "torus_betti_alternates_to_zero"
+  ],
+  "statement": "let bS1 (i : Nat) : Nat := if i == 0 || i == 1 then 1 else 0; let bT2 := (List.range 3).map (fun k => ((List.range 2).flatMap (fun i => (List.range 2).map (fun j => if i + j == k then bS1 i * bS1 j else 0))).foldl (· + ·) 0); let chi : Int := (bT2.foldl (fun (acc : Int × Int) bk => (acc.1 + acc.2 * Int.ofNat bk, -acc.2)) (0, 1)).1; bT2 = [1, 2, 1] ∧ chi = 0",
+  "files": [
+    "Clay.lean"
+  ]
+}

@@ -296,7 +296,7 @@
   {
    "topic": "apk list --all",
    "ok": true,
-   "detail": "catalogue 28642 packages"
+   "detail": "catalogue 28644 packages"
   },
   {
    "topic": "ls /catalogue",
@@ -495,10 +495,10 @@
  "gaps": [],
  "ok": true,
  "honest": "Honest scope: store interactive mounts + uuidnaOS terminal (man samples + catalogue census via apk/ls + driver/device) + default-install routes + manDrivenPortCoverage (man→app→hexbit). Not 28k browser sessions. Orphan -doc rows are named, never padded.",
- "receipt": "e3ea611a-954e-82f7-b190-3c1cabef6bdd",
+ "receipt": "fba2da83-6fac-83d8-aea7-1f9da767d3ff",
  "crossed": {
-  "sorted": "e3ea611a-954e-82f7-b190-3c1cabef6bdd",
-  "reversed": "e3ea611a-954e-82f7-b190-3c1cabef6bdd",
+  "sorted": "fba2da83-6fac-83d8-aea7-1f9da767d3ff",
+  "reversed": "fba2da83-6fac-83d8-aea7-1f9da767d3ff",
   "agrees": true
  }
 }

@@ -1,0 +1,12 @@
+{
+  "handle": "a3f12952",
+  "address": "a3f12952-ae7c-8ce3-bc57-16739c62bc56",
+  "kind": "chunk",
+  "keys": [
+    "hasse_bound_holds_at_four_primes"
+  ],
+  "statement": "(([5, 7, 11, 13] : List Nat).all (fun p => let prime := ((List.range (p - 2)).filter (fun d => p % (d + 2) == 0)).isEmpty; let affine := ((List.range p).flatMap (fun x => (List.range p).filter (fun y => (y * y) % p == (x * x * x + 1) % p))).length; let a : Int := Int.ofNat (p + 1) - Int.ofNat (affine + 1); prime && decide (a.natAbs * a.natAbs ≤ 4 * p))) = true",
+  "files": [
+    "Clay.lean"
+  ]
+}

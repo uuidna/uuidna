@@ -6,7 +6,7 @@
 // THE SEALED THEOREMS THIS SIGNATURE CITES — every one qpu's doors name for CNSA 2.0 / ML-DSA-87 (textbook search and
 // theorem reads, 2026-12-21); the kernel accepted each but the Mathlib-backed one is marked:
 //   Nist.cnsa2_is_approved_decide             ML-DSA-87 is CNSA 2.0 approved; RSA-2048, ML-KEM-768 and SHA-256 are not
-//   Nist.cnsa3_patches_all_cnsa2_spec_hazards every recorded CNSA 2.0 specification hazard has a CNSA 3.0 patch
+//   Nist.cnsa3_patches_all_cnsa2_spec_hazards (internal post-CNSA-2.0 draft proposal, NOT an NSA standard — NSA publishes only CNSA 1.0 and CNSA 2.0; applies to all Nist.cnsa3_* entries) every recorded CNSA 2.0 specification hazard has a draft patch
 //   Nist.cnsa3_grover_256_restored            the Grover floor is half the key bits, twice the AES-256 Grover bits
 //   textbook_ml_dsa_fips_204                  FIPS 204 sizes: key plus signature 3732 < 5261 < 7219 bytes (Mathlib-backed:
 //                                             meaning only; the sum for -87 is asserted below from the code's own sizes)

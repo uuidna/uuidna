@@ -1,0 +1,49 @@
+{
+  "note": "the NIST ACVP/CAVP files the CNSA 2.0 vectors of src/tests/vectors/ were copied from, case by case, each case keeping its NIST tcId or Count in its variant's options.source; every file is named with its upstream URL, byte count and SHA-256",
+  "retrieved": "2026-12-04",
+  "sources": {
+    "gcmtestvectors": {
+      "source": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip",
+      "bytes": 9154174,
+      "sha256": "f9fc479e134cde2980b3bb7cddbcb567b2cd96fd753835243ed067699f26a023",
+      "note": "NIST CAVP GCM response files (CAVS 14.0, 2012): AES-128, -192 and -256, encrypt and decrypt, 7875 cases each",
+      "file": "gcmtestvectors.zip"
+    },
+    "SHA2-384-1.0": {
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/master/gen-val/json-files/SHA2-384-1.0/internalProjection.json",
+      "bytes": 5836715,
+      "sha256": "b22d80da99444af78feecaaae49493ee6189f1e6675e49db8764fb77bf16e847",
+      "file": "SHA2-384-1.0.json"
+    },
+    "ML-KEM-keyGen-FIPS203": {
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/master/gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json",
+      "bytes": 558841,
+      "sha256": "1708c2d54d17a53577cd56694c002ef7a6687baaf05d567a077fee770a56d713",
+      "file": "ML-KEM-keyGen-FIPS203.json"
+    },
+    "ML-KEM-encapDecap-FIPS203": {
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/master/gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json",
+      "bytes": 1466549,
+      "sha256": "42d4cf0816c9998fd43259ffd28773944be096a94dff2140346fa3f6de75f055",
+      "file": "ML-KEM-encapDecap-FIPS203.json"
+    },
+    "ML-DSA-keyGen-FIPS204": {
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/master/gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json",
+      "bytes": 882437,
+      "sha256": "d4f2771fcb883f8cb77503b6e10416b0e2d4f7c20f5cd4998fa387a3b8ac9c8c",
+      "file": "ML-DSA-keyGen-FIPS204.json"
+    },
+    "ML-DSA-sigGen-FIPS204": {
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/master/gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json",
+      "bytes": 8959562,
+      "sha256": "ba88872cab864233a00a440bd8702fc6592ab28c46f556d608c82e36a6b0d3b6",
+      "file": "ML-DSA-sigGen-FIPS204.json"
+    },
+    "ML-DSA-sigVer-FIPS204": {
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/master/gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json",
+      "bytes": 4641144,
+      "sha256": "4854f7925098fab1a5d934ad9d18c7173588257fded326749977630d5fe9173a",
+      "file": "ML-DSA-sigVer-FIPS204.json"
+    }
+  }
+}

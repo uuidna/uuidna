@@ -92,8 +92,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "apk-tools",
-   "version": "3.0.13-r0",
-   "checksum": "Q1HJjCc0TgCaH1B8MrSLYTirZ0IUc=",
+   "version": "3.0.15-r0",
+   "checksum": "Q1+Kg7cLG3G7R2qEGkk35TgU10eZI=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "ca-certificates-bundle",
@@ -175,8 +175,8 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "libapk",
-   "version": "3.0.13-r0",
-   "checksum": "Q1x5X3hJn0a2ONzFSuiHqJamntLIM=",
+   "version": "3.0.15-r0",
+   "checksum": "Q1mwxCJ9ffRfrcYjfvXrKBmkfL1U0=",
    "desc": "Alpine Package Keeper - package manager for alpine",
    "deps": [
     "libcrypto3",
@@ -222,15 +222,15 @@ export const INSTALLS_MIRROR: InstallsMirror = {
   },
   {
    "name": "musl",
-   "version": "1.2.6-r7",
-   "checksum": "Q1VPLhJlEs16glt3PVwsn8AmZb1OI=",
+   "version": "1.2.6-r9",
+   "checksum": "Q1vbbMKj1K7vo4MVpjBKiUDwU4SD4=",
    "desc": "the musl c library (libc) implementation",
    "deps": []
   },
   {
    "name": "musl-utils",
-   "version": "1.2.6-r7",
-   "checksum": "Q1PqA0zPLDOpESxGDH2/VujEtCBx4=",
+   "version": "1.2.6-r9",
+   "checksum": "Q1hHRi+ufJoAtVnI0d7MjhM+RJiVQ=",
    "desc": "the musl c library (libc) implementation",
    "deps": [
     "musl",

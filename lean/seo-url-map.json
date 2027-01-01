@@ -1,6 +1,6 @@
 {
   "frozen": true,
-  "generated": "50a866ad-d",
+  "generated": "79405efa-e",
   "entries": [
     {
       "route": "/",
@@ -4174,9 +4174,9 @@
       "kind": "publication",
       "identity": "audit",
       "canonical": "https://uuidna.com/publications/audit",
-      "address": "8e25a617-ded1-8ab6-b426-96c5fea89f3b",
-      "handle": "8e25a617",
-      "hexbitDoor": "https://uuidna.com/8e25a617"
+      "address": "4e2cb4b5-cb08-8c19-a399-cc43a84701c6",
+      "handle": "4e2cb4b5",
+      "hexbitDoor": "https://uuidna.com/4e2cb4b5"
     },
     {
       "route": "/publications/audit-game",
@@ -4309,9 +4309,9 @@
       "kind": "publication",
       "identity": "clay",
       "canonical": "https://uuidna.com/publications/clay",
-      "address": "c21fee87-effc-869a-8626-8ca0b4554bbe",
-      "handle": "c21fee87",
-      "hexbitDoor": "https://uuidna.com/c21fee87"
+      "address": "c3cfc85d-d79a-821e-acac-5a55033ccd64",
+      "handle": "c3cfc85d",
+      "hexbitDoor": "https://uuidna.com/c3cfc85d"
     },
     {
       "route": "/publications/clock",
@@ -4399,9 +4399,9 @@
       "kind": "publication",
       "identity": "cross-formulas",
       "canonical": "https://uuidna.com/publications/cross-formulas",
-      "address": "2b8f5c62-36e0-8324-979c-4ba1a1e7b3e6",
-      "handle": "2b8f5c62",
-      "hexbitDoor": "https://uuidna.com/2b8f5c62"
+      "address": "4f331038-bdd8-844f-ade7-cea9f8e6c269",
+      "handle": "4f331038",
+      "hexbitDoor": "https://uuidna.com/4f331038"
     },
     {
       "route": "/publications/cross-proof",
@@ -4444,9 +4444,9 @@
       "kind": "publication",
       "identity": "cyber",
       "canonical": "https://uuidna.com/publications/cyber",
-      "address": "17d476f7-4f5f-8628-b502-86d0c7d4e11f",
-      "handle": "17d476f7",
-      "hexbitDoor": "https://uuidna.com/17d476f7"
+      "address": "cde81452-f699-852b-a4ab-492f5a8f8c30",
+      "handle": "cde81452",
+      "hexbitDoor": "https://uuidna.com/cde81452"
     },
     {
       "route": "/publications/decipher",
@@ -5848,18 +5848,18 @@
       "kind": "publication",
       "identity": "infinity",
       "canonical": "https://uuidna.com/publications/infinity",
-      "address": "a5bd62af-93d6-8af2-bac9-5ac2e148319c",
-      "handle": "a5bd62af",
-      "hexbitDoor": "https://uuidna.com/a5bd62af"
+      "address": "8f9ac86c-759a-8e77-a2ce-21e89261757c",
+      "handle": "8f9ac86c",
+      "hexbitDoor": "https://uuidna.com/8f9ac86c"
     },
     {
       "route": "/publications/installs",
       "kind": "publication",
       "identity": "installs",
       "canonical": "https://uuidna.com/publications/installs",
-      "address": "c98d4021-a741-8f8c-99e0-0d15d6121eb9",
-      "handle": "c98d4021",
-      "hexbitDoor": "https://uuidna.com/c98d4021"
+      "address": "4b6b4560-20b3-8d85-ab21-3123a427725d",
+      "handle": "4b6b4560",
+      "hexbitDoor": "https://uuidna.com/4b6b4560"
     },
     {
       "route": "/publications/invariance",
@@ -6019,9 +6019,9 @@
       "kind": "publication",
       "identity": "models",
       "canonical": "https://uuidna.com/publications/models",
-      "address": "96ac83ad-cf33-89d0-bfc6-eff086191309",
-      "handle": "96ac83ad",
-      "hexbitDoor": "https://uuidna.com/96ac83ad"
+      "address": "551d0def-136f-8c6c-9ab5-235c539a69be",
+      "handle": "551d0def",
+      "hexbitDoor": "https://uuidna.com/551d0def"
     },
     {
       "route": "/publications/molecular",
@@ -6469,9 +6469,9 @@
       "kind": "publication",
       "identity": "site-build",
       "canonical": "https://uuidna.com/publications/site-build",
-      "address": "de5c4662-4a2f-83d8-a8db-58ca9976c153",
-      "handle": "de5c4662",
-      "hexbitDoor": "https://uuidna.com/de5c4662"
+      "address": "d2e775aa-626a-8096-9803-24cbea1d3e51",
+      "handle": "d2e775aa",
+      "hexbitDoor": "https://uuidna.com/d2e775aa"
     },
     {
       "route": "/publications/software",
@@ -7189,9 +7189,9 @@
       "kind": "theorem",
       "identity": "a_template_distinguishes_only_by_its_variable",
       "canonical": "https://uuidna.com/theorem/a_template_distinguishes_only_by_its_variable",
-      "address": "55ae449d-8d29-85ff-8a0f-59b057b282f7",
-      "handle": "55ae449d",
-      "hexbitDoor": "https://uuidna.com/55ae449d"
+      "address": "d07d177b-790a-87c5-a60e-a9830c1981c9",
+      "handle": "d07d177b",
+      "hexbitDoor": "https://uuidna.com/d07d177b"
     },
     {
       "route": "/theorem/a_token_approximates_eight_hexbits",
@@ -14884,9 +14884,9 @@
       "kind": "theorem",
       "identity": "closed_grid_differences_sum_to_zero",
       "canonical": "https://uuidna.com/theorem/closed_grid_differences_sum_to_zero",
-      "address": "59d8439a-76c9-834e-a6e8-5353659fb7a4",
-      "handle": "59d8439a",
-      "hexbitDoor": "https://uuidna.com/59d8439a"
+      "address": "07a93160-9e9d-891a-a591-f0c9b5f73104",
+      "handle": "07a93160",
+      "hexbitDoor": "https://uuidna.com/07a93160"
     },
     {
       "route": "/theorem/closed_knight_tour_even",
@@ -15271,9 +15271,9 @@
       "kind": "theorem",
       "identity": "context_windows_are_transient_hexbits",
       "canonical": "https://uuidna.com/theorem/context_windows_are_transient_hexbits",
-      "address": "b3840955-9546-8927-9db1-ae66ecf87934",
-      "handle": "b3840955",
-      "hexbitDoor": "https://uuidna.com/b3840955"
+      "address": "2ae5b373-8d3e-81ae-861f-a9809e018368",
+      "handle": "2ae5b373",
+      "hexbitDoor": "https://uuidna.com/2ae5b373"
     },
     {
       "route": "/theorem/contour_index_every_fifth",
@@ -26413,9 +26413,9 @@
       "kind": "theorem",
       "identity": "every_context_is_finite_against_the_lattice",
       "canonical": "https://uuidna.com/theorem/every_context_is_finite_against_the_lattice",
-      "address": "0958d5f7-a2df-878b-bbaf-72fefb4d60dd",
-      "handle": "0958d5f7",
-      "hexbitDoor": "https://uuidna.com/0958d5f7"
+      "address": "c5614f6b-2b8c-8363-8999-f9fbbeaa029f",
+      "handle": "c5614f6b",
+      "hexbitDoor": "https://uuidna.com/c5614f6b"
     },
     {
       "route": "/theorem/every_digit_has_neighbours",
@@ -42703,9 +42703,9 @@
       "kind": "theorem",
       "identity": "four_simplex_boundary_euler_is_zero",
       "canonical": "https://uuidna.com/theorem/four_simplex_boundary_euler_is_zero",
-      "address": "a1448c0b-0a3c-8596-a808-cb27e1c09a96",
-      "handle": "a1448c0b",
-      "hexbitDoor": "https://uuidna.com/a1448c0b"
+      "address": "4c657a10-a941-8fe8-b2aa-7bbd7faa99b8",
+      "handle": "4c657a10",
+      "hexbitDoor": "https://uuidna.com/4c657a10"
     },
     {
       "route": "/theorem/four_subgroups_exhibited",
@@ -43558,9 +43558,9 @@
       "kind": "theorem",
       "identity": "hasse_bound_holds_at_four_primes",
       "canonical": "https://uuidna.com/theorem/hasse_bound_holds_at_four_primes",
-      "address": "943a5789-2ff1-8174-bf43-1e8c9ddb541c",
-      "handle": "943a5789",
-      "hexbitDoor": "https://uuidna.com/943a5789"
+      "address": "1492efc2-0cd5-8f08-895d-f6c8ccbcc073",
+      "handle": "1492efc2",
+      "hexbitDoor": "https://uuidna.com/1492efc2"
     },
     {
       "route": "/theorem/heartbeat_share_resolves_at_four_hexbits",
@@ -45556,9 +45556,9 @@
       "kind": "theorem",
       "identity": "levi_civita_nonzero_on_six_of_twentyseven",
       "canonical": "https://uuidna.com/theorem/levi_civita_nonzero_on_six_of_twentyseven",
-      "address": "65720e21-9698-883f-853c-cbebb206ebe1",
-      "handle": "65720e21",
-      "hexbitDoor": "https://uuidna.com/65720e21"
+      "address": "d7e34b0d-239e-8f2f-bf59-df15a2706f23",
+      "handle": "d7e34b0d",
+      "hexbitDoor": "https://uuidna.com/d7e34b0d"
     },
     {
       "route": "/theorem/light_faster_than_uuidna",
@@ -46591,9 +46591,9 @@
       "kind": "theorem",
       "identity": "mertens_squared_under_n_on_the_first_twenty",
       "canonical": "https://uuidna.com/theorem/mertens_squared_under_n_on_the_first_twenty",
-      "address": "4fe6a5f4-0434-89da-bbc9-63b70c015fec",
-      "handle": "4fe6a5f4",
-      "hexbitDoor": "https://uuidna.com/4fe6a5f4"
+      "address": "bb5e0ea5-c18d-8de1-8861-382e94d1b4ed",
+      "handle": "bb5e0ea5",
+      "hexbitDoor": "https://uuidna.com/bb5e0ea5"
     },
     {
       "route": "/theorem/message_cap_is_four_hexbits",
@@ -46942,9 +46942,9 @@
       "kind": "theorem",
       "identity": "most_of_the_unstated_remainder_stays_inside_one_wing",
       "canonical": "https://uuidna.com/theorem/most_of_the_unstated_remainder_stays_inside_one_wing",
-      "address": "9f1d68e5-483c-8c2b-82db-a8d5036ab396",
-      "handle": "9f1d68e5",
-      "hexbitDoor": "https://uuidna.com/9f1d68e5"
+      "address": "585dbd12-47b2-868c-8e36-08775fde8e14",
+      "handle": "585dbd12",
+      "hexbitDoor": "https://uuidna.com/585dbd12"
     },
     {
       "route": "/theorem/most_subsets_are_not_subgroups",
@@ -56077,9 +56077,9 @@
       "kind": "theorem",
       "identity": "prose_folds_receipt",
       "canonical": "https://uuidna.com/theorem/prose_folds_receipt",
-      "address": "1266508d-c798-875d-92b1-b66a62e5e79a",
-      "handle": "1266508d",
-      "hexbitDoor": "https://uuidna.com/1266508d"
+      "address": "2ce56f6c-60dd-847e-b7df-33068b69b731",
+      "handle": "2ce56f6c",
+      "hexbitDoor": "https://uuidna.com/2ce56f6c"
     },
     {
       "route": "/theorem/prose_round_trips",
@@ -56356,9 +56356,9 @@
       "kind": "theorem",
       "identity": "reach_window_finite",
       "canonical": "https://uuidna.com/theorem/reach_window_finite",
-      "address": "f0c5f445-c28e-8564-add7-ceeea2ad64ca",
-      "handle": "f0c5f445",
-      "hexbitDoor": "https://uuidna.com/f0c5f445"
+      "address": "b775f31e-c289-8392-a7e5-c8ff138d1bc3",
+      "handle": "b775f31e",
+      "hexbitDoor": "https://uuidna.com/b775f31e"
     },
     {
       "route": "/theorem/readings_bg_names_sixteen",
@@ -59551,9 +59551,9 @@
       "kind": "theorem",
       "identity": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
       "canonical": "https://uuidna.com/theorem/the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "address": "03441663-6799-8a8f-891d-1c11487bd483",
-      "handle": "03441663",
-      "hexbitDoor": "https://uuidna.com/03441663"
+      "address": "9f901d6b-f54f-8518-9029-2fed14b7cccc",
+      "handle": "9f901d6b",
+      "hexbitDoor": "https://uuidna.com/9f901d6b"
     },
     {
       "route": "/theorem/the_cross_tells_a_ratio_from_a_convention",
@@ -59767,9 +59767,9 @@
       "kind": "theorem",
       "identity": "the_generated_closure_partitions_into_three_kinds",
       "canonical": "https://uuidna.com/theorem/the_generated_closure_partitions_into_three_kinds",
-      "address": "33d72e7a-594e-87a2-9b8c-72fc40c53736",
-      "handle": "33d72e7a",
-      "hexbitDoor": "https://uuidna.com/33d72e7a"
+      "address": "c6840a01-b2fe-819e-b8f3-a048b8aabca8",
+      "handle": "c6840a01",
+      "hexbitDoor": "https://uuidna.com/c6840a01"
     },
     {
       "route": "/theorem/the_gregorian_cycle_counted_in_weeks",
@@ -60406,9 +60406,9 @@
       "kind": "theorem",
       "identity": "the_store_footprint_is_its_folders",
       "canonical": "https://uuidna.com/theorem/the_store_footprint_is_its_folders",
-      "address": "c93ba922-420b-889e-8bc1-e5f94239a6c8",
-      "handle": "c93ba922",
-      "hexbitDoor": "https://uuidna.com/c93ba922"
+      "address": "90ab2449-42c7-8440-9b02-ead48bd134cd",
+      "handle": "90ab2449",
+      "hexbitDoor": "https://uuidna.com/90ab2449"
     },
     {
       "route": "/theorem/the_store_holds_far_less_than_it_admits",
@@ -60478,9 +60478,9 @@
       "kind": "theorem",
       "identity": "the_third_level_already_shares",
       "canonical": "https://uuidna.com/theorem/the_third_level_already_shares",
-      "address": "cd0b4311-69b6-8b3a-a26a-ea4ce7323331",
-      "handle": "cd0b4311",
-      "hexbitDoor": "https://uuidna.com/cd0b4311"
+      "address": "a6e7b21b-dc3c-8722-a9c2-e4bb7d192fba",
+      "handle": "a6e7b21b",
+      "hexbitDoor": "https://uuidna.com/a6e7b21b"
     },
     {
       "route": "/theorem/the_twelve_neighbours_are_an_independent_set_0",
@@ -60973,9 +60973,9 @@
       "kind": "theorem",
       "identity": "torus_betti_alternates_to_zero",
       "canonical": "https://uuidna.com/theorem/torus_betti_alternates_to_zero",
-      "address": "f0198635-2b1c-8e76-9ceb-571063d8b8dc",
-      "handle": "f0198635",
-      "hexbitDoor": "https://uuidna.com/f0198635"
+      "address": "058bd148-a1d6-8cb8-af9f-e491a7d54b41",
+      "handle": "058bd148",
+      "hexbitDoor": "https://uuidna.com/058bd148"
     },
     {
       "route": "/theorem/torus_chessboard_chi_zero",
@@ -68835,6 +68835,6 @@
       "hexbitDoor": "https://uuidna.com/9ae4d228"
     }
   ],
-  "receipt": "50a866ad-d63a-8599-8bc7-91a57deb1306",
+  "receipt": "79405efa-ec71-8540-84b7-6e9c2808870c",
   "honest": "FINAL SEO FREEZE: editorial routes are sealed in lean/seo-url-map.json. Link permanence after freeze is solved ONLY via quantum hexbit doors (https://uuidna.com/<handle> = handleOf(content-address)). A route rename or identity move fails the audit; regenerate the map deliberately only when adding a NEW sealed subject, never to chase a slug edit."
 }

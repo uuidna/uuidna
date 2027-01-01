@@ -1,12 +1,12 @@
 {
   "kind": "door-receipt",
-  "digest": "80e11720ee623e686dd0dc3f6a5d1084",
+  "digest": "37ca4e7ba9ebe26bf3ce1c1eeb4795a0",
   "value": {
     "asked": 3949,
-    "invariant": 808,
-    "notational": 1241,
+    "invariant": 806,
+    "notational": 1239,
     "declared": 9,
-    "suspect": 1881,
+    "suspect": 1885,
     "unread": 10,
     "findings": [
       {
@@ -297,7 +297,7 @@
       {
         "key": "mombh_quantum_n2_population_needs_density",
         "file": "MoMBHStar1.lean",
-        "how": "base 12: 100→144, 9→11"
+        "how": "base 8: 100→64, 9→7"
       },
       {
         "key": "iso_full_stops_agree_exactly",
@@ -1387,7 +1387,7 @@
       {
         "key": "fam_airship",
         "file": "FamiliesA.lean",
-        "how": "base 8: 10000→4096, 1000→512, 100→64, 10→8"
+        "how": "base 8: 10000→4096, 100→64, 10→8"
       },
       {
         "key": "fam_alerting",
@@ -1802,7 +1802,7 @@
       {
         "key": "fam_bond",
         "file": "FamiliesB.lean",
-        "how": "base 8: 1000→512, 100→64, 10→8, 9→7"
+        "how": "base 8: 100→64, 10→8, 9→7"
       },
       {
         "key": "fam_botany",
@@ -1957,7 +1957,7 @@
       {
         "key": "fam_ceramic",
         "file": "FamiliesC.lean",
-        "how": "base 8: 100→64, 9→7"
+        "how": "base 8: 100→64"
       },
       {
         "key": "fam_ceramics",
@@ -3222,7 +3222,7 @@
       {
         "key": "fam_glider",
         "file": "FamiliesG.lean",
-        "how": "base 8: 1000→512, 100→64, 10→8"
+        "how": "base 8: 1000→512, 10→8"
       },
       {
         "key": "fam_global",
@@ -3242,7 +3242,7 @@
       {
         "key": "fam_glyphs",
         "file": "FamiliesG.lean",
-        "how": "base 8: 1000→512, 100→64, 10→8"
+        "how": "base 8: 100→64, 10→8"
       },
       {
         "key": "fam_golf",
@@ -3378,11 +3378,6 @@
         "key": "fam_hedging",
         "file": "FamiliesH.lean",
         "how": "base 8: 10000→4096, 1000→512, 100→64, 10→8"
-      },
-      {
-        "key": "fam_helicopter",
-        "file": "FamiliesH.lean",
-        "how": "base 8: 1000→512, 10→8"
       },
       {
         "key": "fam_helminthology",
@@ -4102,7 +4097,7 @@
       {
         "key": "fam_mobility",
         "file": "FamiliesM.lean",
-        "how": "base 8: 1000→512, 100→64, 10→8"
+        "how": "base 8: 1000→512, 100→64"
       },
       {
         "key": "fam_modular",
@@ -4937,7 +4932,7 @@
       {
         "key": "fam_qsec",
         "file": "FamiliesQ.lean",
-        "how": "base 8: 10000→4096, 100→64, 99→63, 10→8"
+        "how": "base 8: 100→64, 99→63, 10→8"
       },
       {
         "key": "fam_quality",
@@ -5270,11 +5265,6 @@
         "how": "base 8: 100→64, 10→8"
       },
       {
-        "key": "fam_scrabble",
-        "file": "FamiliesS.lean",
-        "how": "base 8: 100→64, 9→7"
-      },
-      {
         "key": "fam_screening",
         "file": "FamiliesS.lean",
         "how": "base 8: 100000→32768, 1000→512, 100→64, 10→8"
@@ -5382,7 +5372,7 @@
       {
         "key": "fam_sikhism",
         "file": "FamiliesS.lean",
-        "how": "base 8: 100→64, 10→8"
+        "how": "base 8: 100→64"
       },
       {
         "key": "fam_silage",
@@ -5462,7 +5452,7 @@
       {
         "key": "fam_solar",
         "file": "FamiliesS.lean",
-        "how": "base 8: 1000→512, 100→64, 10→8"
+        "how": "base 8: 100→64, 10→8"
       },
       {
         "key": "fam_solid",
@@ -6230,8 +6220,8 @@
       },
       {
         "wing": "FamiliesS.lean",
-        "notational": 96,
-        "suspect": 13,
+        "notational": 95,
+        "suspect": 14,
         "invariant": 4
       },
       {
@@ -6268,7 +6258,7 @@
         "wing": "FamiliesB.lean",
         "notational": 47,
         "suspect": 1,
-        "invariant": 3
+        "invariant": 2
       },
       {
         "wing": "FamiliesG.lean",
@@ -6289,16 +6279,16 @@
         "invariant": 2
       },
       {
-        "wing": "FamiliesH.lean",
-        "notational": 39,
-        "suspect": 3,
-        "invariant": 0
-      },
-      {
         "wing": "FamiliesL.lean",
         "notational": 39,
         "suspect": 3,
         "invariant": 1
+      },
+      {
+        "wing": "FamiliesH.lean",
+        "notational": 38,
+        "suspect": 4,
+        "invariant": 0
       },
       {
         "wing": "FermatRing12.lean",
@@ -6555,7 +6545,7 @@
       {
         "wing": "Audit.lean",
         "notational": 1,
-        "suspect": 2,
+        "suspect": 4,
         "invariant": 1
       },
       {
@@ -6766,7 +6756,7 @@
         "wing": "Clay.lean",
         "notational": 0,
         "suspect": 1,
-        "invariant": 1
+        "invariant": 0
       },
       {
         "wing": "Coins.lean",
@@ -7779,7 +7769,6 @@
       "fam_heatindex",
       "fam_heattransfer",
       "fam_hedging",
-      "fam_helicopter",
       "fam_helminthology",
       "fam_hematocrit",
       "fam_hematology",
@@ -8157,7 +8146,6 @@
       "fam_scheduling",
       "fam_scholasticism",
       "fam_science",
-      "fam_scrabble",
       "fam_screening",
       "fam_scripture",
       "fam_sculpture",

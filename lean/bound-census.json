@@ -1,11 +1,11 @@
 {
  "why": "Every bounded statement (List.range) widened by one element and re-decided: load-bearing = the bound carries the theorem; survived-widening = ONE step survived, a lower bound and never a verdict that the bound is decorative. Written by scripts/gen-bound-census, incrementally: a row keeps its verdict while its statement and the instrument are unchanged.",
- "digest": "e27f8d6f3f03597e",
+ "digest": "caf02b59259df84b",
  "instrument": "25a72de7a87d2fce",
  "census": {
-  "bounded": 970,
-  "load-bearing": 324,
-  "survived-widening": 623,
+  "bounded": 973,
+  "load-bearing": 326,
+  "survived-widening": 624,
   "base-undecidable": 15,
   "undecidable-widened": 8
  },
@@ -575,16 +575,34 @@
    "statement": "((List.range 16).filter (fun t => ((List.range 4).filter (fun i => (t / (2^i)) % 2 == 1)).length == 1)).length = 4 ∧ (2^(2^2) = 16)"
   },
   {
+   "key": "mertens_squared_under_n_on_the_first_twenty",
+   "wing": "Clay.lean",
+   "verdict": "survived-widening",
+   "statement": "let isPrime (q : Nat) : Bool := ((List.range (q - 2)).filter (fun d => q % (d + 2) == 0)).isEmpty; let mu (k : Nat) : Int := if ((List.range (k - 2)).filter (fun d => k % ((d + 2) * (d + 2)) == 0)).isEmpty then let primes := (List.range (k - 1)).filter (fun p => k % (p + 2) == 0 && isPrime (p + 2)); if primes.length % 2 == 0 then 1 else -1 else 0; let M (n : Nat) : Int := ((List.range n).map (fun j => mu (j + 1))).foldl (· + ·) 0; ((List.range 20).all (fun i => let n := i + 1; let m := M n; m.natAbs * m.natAbs ≤ n)) = true"
+  },
+  {
+   "key": "four_simplex_boundary_euler_is_zero",
+   "wing": "Clay.lean",
+   "verdict": "load-bearing",
+   "statement": "let fVec := (List.range 4).map (fun k => ((List.range 32).filter (fun m => ((List.range 5).filter (fun i => (m / (2 ^ i)) % 2 == 1)).length == k + 1)).length); let chi : Int := (fVec.foldl (fun (acc : Int × Int) fk => (acc.1 + acc.2 * Int.ofNat fk, -acc.2)) (0, 1)).1; fVec = [5, 10, 10, 5] ∧ chi = 0"
+  },
+  {
    "key": "levi_civita_nonzero_on_six_of_twentyseven",
    "wing": "Clay.lean",
    "verdict": "load-bearing",
-   "statement": "(((List.range 3).flatMap (fun i => (List.range 3).flatMap (fun j => (List.range 3).map (fun k => if i == j || j == k || i == k then 0 else 1)))).filter (fun e => e == 1)).length = 6"
+   "statement": "let entries : List Int := (List.range 3).flatMap (fun i => (List.range 3).flatMap (fun j => (List.range 3).map (fun k => if i == j || j == k || i == k then 0 else if (i + 1) % 3 == j then 1 else -1))); (entries.filter (fun e => e == 1)).length = 3 ∧ (entries.filter (fun e => e == -1)).length = 3 ∧ (entries.filter (fun e => e != 0)).length = 6"
   },
   {
    "key": "closed_grid_differences_sum_to_zero",
    "wing": "Clay.lean",
    "verdict": "load-bearing",
-   "statement": "((List.range 4).flatMap (fun i => (List.range 4).map (fun j => ((i*3 + ((j+1) % 4)*5) % 7)))).sum = ((List.range 4).flatMap (fun i => (List.range 4).map (fun j => ((i*3 + j*5) % 7)))).sum"
+   "statement": "let ux (i j : Nat) : Int := Int.ofNat ((i * 3 + j * 5) % 7); let uy (i j : Nat) : Int := Int.ofNat ((i * 2 + j * 3 + 1) % 7); ((List.range 4).flatMap (fun i => (List.range 4).map (fun j => (ux ((i + 1) % 4) j - ux i j) + (uy i ((j + 1) % 4) - uy i j)))).foldl (· + ·) 0 = 0"
+  },
+  {
+   "key": "torus_betti_alternates_to_zero",
+   "wing": "Clay.lean",
+   "verdict": "load-bearing",
+   "statement": "let bS1 (i : Nat) : Nat := if i == 0 || i == 1 then 1 else 0; let bT2 := (List.range 3).map (fun k => ((List.range 2).flatMap (fun i => (List.range 2).map (fun j => if i + j == k then bS1 i * bS1 j else 0))).foldl (· + ·) 0); let chi : Int := (bT2.foldl (fun (acc : Int × Int) bk => (acc.1 + acc.2 * Int.ofNat bk, -acc.2)) (0, 1)).1; bT2 = [1, 2, 1] ∧ chi = 0"
   },
   {
    "key": "clay_gravity_equals_rosette",

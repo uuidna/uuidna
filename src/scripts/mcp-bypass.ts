@@ -327,6 +327,74 @@ export function readsOf(command: string, protectedPaths: readonly string[], scri
   return [{ form, imports: named, ids: [], words, tools: [] }]
 }
 
+// ── THE CODEMOD IS REFUSED UNTIL THE LAWFUL WAYS ARE PROVEN IMPOSSIBLE ──────────────────────────────
+// The captain, 2026-12-21: "the rules are to land all in main and deploy from there via ci. make sure noone violates via
+// codemod!!!" A codemod is a script that rewrites tracked files in bulk: sed -i, perl -pi, a python or node program that
+// opens a repository path for writing, jscodeshift, ast-grep, comby. It skips what a change must pass before it lands: the
+// Edit tool's exact, unique match (a codemod's pattern may hit the wrong place and nothing reports it: MEASURED 2026-12-21,
+// one python replace anchored on a line that two ports shared cut a third of the ports table), the staged diff a person can
+// read, and the hooks that run on a commit. The ONLY lawful writers of a tracked file are the Edit and Write tools, and the
+// generators the tree declares (npm scripts, dist/scripts/*), which the pre-commit gate then re-derives and checks.
+//
+// NOTHING HERE IS A LIST OF FILES: the repository's own top-level entries are read from the tree, so a new directory is
+// guarded the day it exists. A script that writes only outside the repository (a scratch file) is not a codemod.
+const JS_WRITE = /\b(?:writeFileSync|writeFile|appendFileSync|appendFile|renameSync|rename|rmSync|unlinkSync|copyFileSync|cpSync|createWriteStream|execSync|spawnSync)\b/
+const PY_WRITE = /\bopen\s*\([^)]*['"](?:[wa]|r\+)b?['"]|\.write_text\s*\(|\.write_bytes\s*\(|shutil\.(?:move|copy\w*|rmtree)|os\.(?:rename|replace|remove|unlink)|fileinput|subprocess/
+const RB_WRITE = /\bFile\.(?:write|rename|delete|open\([^)]*['"][wa])|IO\.write/
+const CODEMOD_TOOLS = new Set(['jscodeshift', 'ast-grep', 'sg', 'comby', 'codemod', 'rpl', 'sd', 'rpl-cli'])
+const INPLACE = /^(?:-[a-zA-Z]*i[a-zA-Z]*|--in-place(?:=.*)?|inplace)$/
+
+/** codemodsOf(command, cwd, root, topLevel, readFile) → each place the command rewrites repository files by script, or []
+ *  `topLevel` is the repository's own top-level entries (read from the tree, never listed here) */
+export function codemodsOf(command: string, cwd: string, root: string, topLevel: readonly string[], readFile: (p: string) => string | null = () => null): Bypass[] {
+  const names = topLevel.filter((n) => n !== 'node_modules' && !n.startsWith('.git')).map(literal)
+  const reach = (text: string): string[] => {
+    const hits = new Set<string>()
+    if (text.includes(root + '/')) hits.add(root)
+    for (const n of names) if (new RegExp(`(?:^|[\\s'"=(,\\[{:/])${n}(?:/|(?=$|[\\s'"),\\]}:]))`).test(text)) hits.add(n)
+    return [...hits]
+  }
+  const found: Bypass[] = []
+  const add = (form: string, text: string): void => { const r = reach(text); if (r.length) found.push({ form, imports: r, ids: [], words: [], tools: [] }) }
+  const toks = tokenize(command)
+  let words: string[] = [], stdin: string | null = null
+  const cmds: { words: string[]; stdin: string | null }[] = []
+  for (let k = 0; k < toks.length; k++) {
+    const t = toks[k]!
+    if (t.kind === 'op') { cmds.push({ words, stdin }); words = []; stdin = null }
+    else if (t.kind === 'heredoc') stdin = t.w
+    else if (t.kind === 'redir') { const target = toks[k + 1]; if (target?.kind === 'word') { if (t.w === '<<<') stdin = target.w; k++ } }
+    else if (t.kind === 'word') words.push(t.w)
+  }
+  cmds.push({ words, stdin })
+  for (const c of cmds) {
+    const w = c.words
+    for (let i = 0; i < w.length; i++) {
+      const head = basename(w[i]!)
+      const rest = w.slice(i + 1)
+      const text = [...rest, c.stdin ?? ''].join(' ')
+      if (/^g?sed$/.test(head) && rest.some((a) => INPLACE.test(a))) add(head + ' -i', text)
+      else if (/^(?:perl|ruby)$/.test(head) && rest.some((a) => /^-[a-zA-Z]*i/.test(a))) add(head + ' -i', text)
+      else if (/^g?awk$/.test(head) && rest.some((a) => INPLACE.test(a))) add(head + ' -i inplace', text)
+      else if (CODEMOD_TOOLS.has(head)) add(head, text)
+      else if (/^(?:python[\d.]*|perl|ruby)$/.test(head)) {
+        const file = rest.find((a) => !a.startsWith('-') && /\.(?:py|pl|rb)$/.test(a))
+        const flagged = rest.indexOf('-c') >= 0 ? rest[rest.indexOf('-c') + 1] ?? '' : rest.indexOf('-e') >= 0 ? rest[rest.indexOf('-e') + 1] ?? '' : ''
+        const code = [flagged, c.stdin ?? '', file ? readFile(resolve(cwd, file)) ?? '' : ''].join('\n')
+        const writes = head.startsWith('python') ? PY_WRITE : head === 'ruby' ? RB_WRITE : /\bopen\b|\bunlink\b|\brename\b/
+        if (writes.test(code)) add(head, `${text}\n${code}`)
+      }
+    }
+  }
+  for (const s of sitesOf(command, cwd)) {
+    // the repository's own compiled or source code (a declared entry point, a test) is reviewed and gated at its commit: running it is not a rewrite by script
+    if (s.file && within(s.file, root) && TREE.test(s.file)) continue
+    const code = s.file ? readFile(s.file) ?? '' : s.code
+    if (JS_WRITE.test(code) && !/^\s*$/.test(code)) add(s.form, code)
+  }
+  return found
+}
+
 /** gapOf(command) → the missing capability the command states in UUIDNA_MCP_GAP=…, or null (absent, empty, or the
  *  placeholder copied unfilled) */
 export function gapOf(command: string): string | null {
@@ -375,6 +443,8 @@ export interface JudgeInput {
   command: string; cwd: string; root: string
   readFile?: (p: string) => string | null
   address: (s: string) => string
+  /** the repository's own top-level entries, read from the tree: where a script's write counts as a codemod */
+  topLevel?: readonly string[]
   /** every derived output the drain declares — read from DRAIN_PATHS, never listed here */
   protectedPaths?: readonly string[]
   /** the entry points package.json declares; a command running one of them is the computation path itself */
@@ -384,7 +454,20 @@ export interface JudgeInput {
 
 /** judge(o) → allow the command, record its stated gap and allow it, or refuse it with the door calls that replace it */
 export async function judge(o: JudgeInput): Promise<Verdict> {
-  const found = [...bypassesOf(o.command, o.cwd, o.root, o.readFile), ...readsOf(o.command, o.protectedPaths ?? [], o.scripts ?? [])]
+  // A CODEMOD IS REFUSED UNLESS THE COMMAND PROVES THE LAWFUL WAYS ARE IMPOSSIBLE (the captain, 2026-12-21: "refuse only if
+  // technically proven impossible"): the same escape as every other bypass, UUIDNA_MCP_GAP stating what the Edit tool and the
+  // declared generators cannot do, and the statement is recorded as a door request, never a silent rewrite
+  const codemods = codemodsOf(o.command, o.cwd, o.root, o.topLevel ?? [], o.readFile)
+  if (codemods.length && !gapOf(o.command)) {
+    return { kind: 'refuse', reason: [
+      `Refused: codemod — \`${[...new Set(codemods.map((m) => m.form))].join('`, `')}\` rewrites tracked files by script (${[...new Set(codemods.flatMap((m) => m.imports))].slice(0, 6).join(', ')}).`,
+      'The rules: land all in main and deploy from there via CI; "make sure noone violates via codemod" (the captain, 2026-12-21).',
+      'A tracked file is changed by the Edit or Write tool (an exact, unique match a person can read) or by a generator the tree declares (npm run …, node dist/scripts/<name>.js), which the pre-commit gate re-derives and checks.',
+      'A script that writes only outside the repository (a scratch file) is not refused. Refused only while the lawful ways are not proven impossible: state what they cannot do, and the command runs and is recorded as a door request in ' + GAP_FILE + ':',
+      `  ${GAP_VAR}="${PLACEHOLDER}" ${brief(o.command)}`,
+    ].join('\n') }
+  }
+  const found = [...bypassesOf(o.command, o.cwd, o.root, o.readFile), ...readsOf(o.command, o.protectedPaths ?? [], o.scripts ?? []), ...codemods]
   if (!found.length) return { kind: 'allow' }
   const all = <K extends 'imports' | 'ids' | 'words' | 'tools'>(k: K): string[] => [...new Set(found.flatMap((b) => b[k]))]
   const b: Bypass = { form: [...new Set(found.map((f) => f.form))].join('`, `'), imports: all('imports'), ids: all('ids'), words: all('words'), tools: all('tools') }

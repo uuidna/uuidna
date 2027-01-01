@@ -1,0 +1,12 @@
+{
+  "handle": "efa35dca",
+  "address": "efa35dca-26f4-8909-af26-d0b87e34a7cb",
+  "kind": "chunk",
+  "keys": [
+    "mertens_squared_under_n_on_the_first_twenty"
+  ],
+  "statement": "let isPrime (q : Nat) : Bool := ((List.range (q - 2)).filter (fun d => q % (d + 2) == 0)).isEmpty; let mu (k : Nat) : Int := if ((List.range (k - 2)).filter (fun d => k % ((d + 2) * (d + 2)) == 0)).isEmpty then let primes := (List.range (k - 1)).filter (fun p => k % (p + 2) == 0 && isPrime (p + 2)); if primes.length % 2 == 0 then 1 else -1 else 0; let M (n : Nat) : Int := ((List.range n).map (fun j => mu (j + 1))).foldl (· + ·) 0; ((List.range 20).all (fun i => let n := i + 1; let m := M n; m.natAbs * m.natAbs ≤ n)) = true",
+  "files": [
+    "Clay.lean"
+  ]
+}

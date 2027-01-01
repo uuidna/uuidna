@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2027-01-01",
   "captain_authority": "a93c01a5-64e8-8356-ab64-1b73550ce39e",
   "coins_held": 2,
   "total_claimed": 72407,
@@ -7386,46 +7386,46 @@
     },
     {
       "key": "mertens_squared_under_n_on_the_first_twenty",
-      "lineAddress": "38712eef-1ee3-86f1-9b4f-e1f55c354061",
-      "address": "4fe6a5f4-0434-89da-bbc9-63b70c015fec",
+      "lineAddress": "9b0bb566-4a49-8567-8b45-13fbdf138ff1",
+      "address": "bb5e0ea5-c18d-8de1-8861-382e94d1b4ed",
       "principle": "The seven reflected",
       "held": "formalisation",
       "factAttributedTo": "10.1515/crll.1985.357.138"
     },
     {
       "key": "hasse_bound_holds_at_four_primes",
-      "lineAddress": "a13d8283-44a4-8139-b3ef-d63c68e10924",
-      "address": "943a5789-2ff1-8174-bf43-1e8c9ddb541c",
+      "lineAddress": "9a7b9475-dbad-8921-b5ae-733d544c3dbe",
+      "address": "1492efc2-0cd5-8f08-895d-f6c8ccbcc073",
       "principle": "The seven reflected",
       "held": "formalisation",
       "factAttributedTo": "10.1515/crll.1936.175.193"
     },
     {
       "key": "four_simplex_boundary_euler_is_zero",
-      "lineAddress": "233aa2e1-c5b0-845a-801d-f045f0b347de",
-      "address": "a1448c0b-0a3c-8596-a808-cb27e1c09a96",
+      "lineAddress": "d47a2788-e360-8f60-beff-57596b62baec",
+      "address": "4c657a10-a941-8fe8-b2aa-7bbd7faa99b8",
       "principle": "The seven reflected",
       "held": "formalisation",
       "factAttributedTo": "10.48550/arXiv.math/0211159"
     },
     {
       "key": "levi_civita_nonzero_on_six_of_twentyseven",
-      "lineAddress": "f0ab06b3-8a4e-87ce-9988-1ee286a1bcea",
-      "address": "65720e21-9698-883f-853c-cbebb206ebe1",
+      "lineAddress": "e1af224d-04a0-8050-a978-281a0b2851a9",
+      "address": "d7e34b0d-239e-8f2f-bf59-df15a2706f23",
       "principle": "The seven reflected",
       "held": "discovery+formalisation"
     },
     {
       "key": "closed_grid_differences_sum_to_zero",
-      "lineAddress": "0c3eeb2e-7325-845d-a789-d759ae8ac7f6",
-      "address": "59d8439a-76c9-834e-a6e8-5353659fb7a4",
+      "lineAddress": "c5e05cf1-c7fb-84a1-8864-7c603854c106",
+      "address": "07a93160-9e9d-891a-a591-f0c9b5f73104",
       "principle": "The seven reflected",
       "held": "discovery+formalisation"
     },
     {
       "key": "torus_betti_alternates_to_zero",
-      "lineAddress": "2c8c682f-8d02-89ff-aca6-def52244a021",
-      "address": "f0198635-2b1c-8e76-9ceb-571063d8b8dc",
+      "lineAddress": "dac33c10-32eb-82a1-bcde-8dd7ec01e03d",
+      "address": "058bd148-a1d6-8cb8-af9f-e491a7d54b41",
       "principle": "The seven reflected",
       "held": "discovery+formalisation"
     },
@@ -7585,8 +7585,8 @@
     },
     {
       "key": "reach_window_finite",
-      "lineAddress": "5461db5a-31e2-84c8-99f7-7c53031d5676",
-      "address": "f0c5f445-c28e-8564-add7-ceeea2ad64ca",
+      "lineAddress": "8a0ca1b5-c501-825c-a9e0-7f71a7ad2b8f",
+      "address": "b775f31e-c289-8392-a7e5-c8ff138d1bc3",
       "principle": "The physics infinities, made finite",
       "held": "discovery+formalisation"
     },
@@ -8007,8 +8007,8 @@
     },
     {
       "key": "prose_folds_receipt",
-      "lineAddress": "e9eb2b8d-7972-89e9-bc2a-e6e9663019cd",
-      "address": "1266508d-c798-875d-92b1-b66a62e5e79a",
+      "lineAddress": "f5518b5f-9fee-8224-8165-64c1fc6da91c",
+      "address": "2ce56f6c-60dd-847e-b7df-33068b69b731",
       "principle": "The detectors, proven",
       "held": "discovery+formalisation"
     },
@@ -9951,8 +9951,8 @@
     },
     {
       "key": "a_template_distinguishes_only_by_its_variable",
-      "lineAddress": "6e78392f-ec46-8a35-a3f7-444683a149c3",
-      "address": "55ae449d-8d29-85ff-8a0f-59b057b282f7",
+      "lineAddress": "05a25618-7443-88ce-ae47-2cd66535224a",
+      "address": "d07d177b-790a-87c5-a60e-a9830c1981c9",
       "principle": "The site build as arithmetic",
       "held": "discovery+formalisation"
     },
@@ -10436,15 +10436,15 @@
     },
     {
       "key": "the_store_footprint_is_its_folders",
-      "lineAddress": "38118a84-c365-8e31-99b5-d854227c745c",
-      "address": "c93ba922-420b-889e-8bc1-e5f94239a6c8",
+      "lineAddress": "6e902925-21db-8424-961a-e474c5cbfdf7",
+      "address": "90ab2449-42c7-8440-9b02-ead48bd134cd",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_third_level_already_shares",
-      "lineAddress": "f5f790d3-b0e9-8e45-ad5b-95ab2577a4ba",
-      "address": "cd0b4311-69b6-8b3a-a26a-ea4ce7323331",
+      "lineAddress": "5f43018d-f00e-8942-8177-82b5c52d591a",
+      "address": "a6e7b21b-dc3c-8722-a9c2-e4bb7d192fba",
       "principle": "The build-host surface",
       "held": "discovery+formalisation"
     },
@@ -481569,8 +481569,8 @@
     },
     {
       "key": "context_windows_are_transient_hexbits",
-      "lineAddress": "c037f388-eecd-8a56-a263-017365688608",
-      "address": "b3840955-9546-8927-9db1-ae66ecf87934",
+      "lineAddress": "0815b872-8458-8b02-a344-ee1d2d50381b",
+      "address": "2ae5b373-8d3e-81ae-861f-a9809e018368",
       "principle": "The models",
       "held": "discovery+formalisation"
     },
@@ -481590,8 +481590,8 @@
     },
     {
       "key": "every_context_is_finite_against_the_lattice",
-      "lineAddress": "ddca61e3-57b1-87d0-b5bc-dd3138fd87a5",
-      "address": "0958d5f7-a2df-878b-bbaf-72fefb4d60dd",
+      "lineAddress": "8e8778b4-47fe-8226-938d-013e767621c2",
+      "address": "c5614f6b-2b8c-8363-8999-f9fbbeaa029f",
       "principle": "The models",
       "held": "discovery+formalisation"
     },
@@ -501682,8 +501682,8 @@
     },
     {
       "key": "the_generated_closure_partitions_into_three_kinds",
-      "lineAddress": "cf58e6c6-6b18-8777-8e81-33addcb07df5",
-      "address": "33d72e7a-594e-87a2-9b8c-72fc40c53736",
+      "lineAddress": "ae347fa3-6dcd-85fd-ad36-f1071b356a05",
+      "address": "c6840a01-b2fe-819e-b8f3-a048b8aabca8",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -501696,15 +501696,15 @@
     },
     {
       "key": "most_of_the_unstated_remainder_stays_inside_one_wing",
-      "lineAddress": "12373b44-874e-85fb-a2d7-7444ff12d38e",
-      "address": "9f1d68e5-483c-8c2b-82db-a8d5036ab396",
+      "lineAddress": "82c73f81-6111-8167-82e3-fe1593937162",
+      "address": "585dbd12-47b2-868c-8e36-08775fde8e14",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
     {
       "key": "the_corpus_has_sealed_under_a_hundredth_of_its_own_closure",
-      "lineAddress": "2b36a337-b734-83f9-ad8a-dbc9a7f68df3",
-      "address": "03441663-6799-8a8f-891d-1c11487bd483",
+      "lineAddress": "50338c76-088b-8f13-9aa0-80e5477cc133",
+      "address": "9f901d6b-f54f-8518-9029-2fed14b7cccc",
       "principle": "THE LEDGER'S OWN ALGEBRA, COUNTED (the captain, 2026-09-25",
       "held": "discovery+formalisation"
     },
@@ -509846,7 +509846,7 @@
       "held": "discovery+formalisation"
     }
   ],
-  "claim_receipt": "1644fc26-63f7-81ab-aacf-3770f06612d9",
+  "claim_receipt": "42ca62a7-96be-8c7c-bd7c-cef9ec7c7093",
   "honest_scope": {
     "proves": [
       "Every theorem is claimed — the claim unit is the theorem itself (lineAddress)",

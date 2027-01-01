@@ -5,7 +5,9 @@
 # the machine that has the memory — `npm run ship` (deploy-run.ts) builds the site, then uploads with
 # UUIDNA_SITE_BUILT=1, and keeps the contribute-first, origin-only and double-proof laws besides.
 name = "uuidna"
-compatibility_date = "2026-08-01"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["webcrypto_modern_algorithms"]
+upload_source_maps = true
 # The edge worker enforces the license domain rule: uuidna.com licenses itself and auto-licenses the first-party
 # wildcard *.uuidna.{com,net,org}; every other, unlicensed host is redirected to the canonical uuidna.com. See
 # worker.js and docs/license.md. Remove this line (and run_worker_first below) to revert to plain static assets.
@@ -83,3 +85,21 @@ run_worker_first = true # intercept EVERY request by Host first (even asset hits
 # clean URLs: /theorems resolves to ./docs/.vitepress/dist/theorems.html (cleanUrls) or its index.html
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.25
+persist = true
+
+[observability.issues]
+enabled = true

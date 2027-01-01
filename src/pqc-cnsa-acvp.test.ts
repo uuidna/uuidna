@@ -19,12 +19,8 @@ const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
 type Case = Record<string, string | number | boolean | null | undefined>
 interface Fixture {
   sources: Record<string, { source: string; sha256: string }>
-  aesGcm256: { encrypt: Case[]; decrypt: Case[] }
-  sha384: { aft: Case[]; mct: { tcId: number; seed: string; checkpoints: string[] } }
-  mlKem1024: { keyGen: Case[]; encapsulation: Case[]; decapsulation: Case[]; encapsulationKeyCheck: Case[]; decapsulationKeyCheck: Case[] }
-  mlDsa87: { keyGen: Case[]; sigGen: Case[]; sigVer: Case[] }
 }
-const V = JSON.parse(readFileSync(join(ROOT, 'src', 'tests', 'vectors-cnsa-acvp.json'), 'utf8')) as Fixture
+const V = JSON.parse(readFileSync(join(ROOT, 'src', 'pqc', 'cnsa-acvp-sources.json'), 'utf8')) as Fixture
 const un = (h: unknown): Uint8Array => new Uint8Array(Buffer.from(String(h ?? ''), 'hex'))
 const lo = (h: unknown): string => String(h ?? '').toLowerCase()
 const id = (c: Case): string => `tcId ${c['tcId'] ?? `${c['file']} Count ${c['count']}`}`
@@ -78,7 +74,6 @@ test('SHA-384 gives every ACVP digest the catalog holds, every pinned one and th
   const held = catalogProduct('sha-384').variants.filter((v) => v.options['source']!.startsWith('ACVP SHA2-384-1.0 tcId'))
   assert.ok(held.length > 0)
   for (const v of held) assert.equal(hex(sha384(un(v.input['message']))), v.output, v.options['source'])
-  for (const c of V.sha384.aft) assert.equal(hex(sha384(un(c['msg']))), lo(c['md']), id(c))
   // the SHAVS standard Monte Carlo test: MD0 = MD1 = MD2 = seed, MDi = SHA(MDi-3 ‖ MDi-2 ‖ MDi-1), 1000 times a checkpoint;
   // the checkpoints are the catalog's (src/tests/vectors/sha-384-mct.json), each from the seed the one before ended at
   const mct = catalogProduct('sha-384-mct').variants
@@ -132,30 +127,36 @@ test('ML-KEM-1024 refuses every encapsulation and decapsulation key ACVP marks i
   }
 })
 
-test('ML-DSA-87 keyGen from the seed gives every pinned ACVP key pair', () => {
-  for (const c of V.mlDsa87.keyGen) {
-    const kp = dsa87Keygen(un(c['seed']))
-    assert.equal(hex(kp.publicKey), lo(c['pk']), id(c))
-    assert.equal(hex(kp.secretKey), lo(c['sk']), id(c))
+// the ML-DSA-87 cases are the catalog's (src/tests/vectors/ml-dsa-87.json): the Lean product proves the same bytes
+const dsaParts = (part: string): ReturnType<typeof catalogProduct>['variants'] => catalogProduct('ml-dsa-87').variants.filter((v) => v.options['part'] === part)
+
+test('ML-DSA-87 keyGen from the seed gives every ACVP key pair the catalog holds', () => {
+  const pks = dsaParts('public-key')
+  assert.ok(pks.length > 0)
+  for (const v of pks) {
+    const kp = dsa87Keygen(un(v.input['seed']))
+    assert.equal(hex(kp.publicKey), v.output, v.options['source'])
+    assert.equal(hex(kp.secretKey), dsaParts('secret-key').find((w) => w.input['seed'] === v.input['seed'])?.output, v.options['source'])
   }
 })
 
-test('ML-DSA-87 signs every pinned ACVP case byte for byte, deterministic and hedged, through the pure external interface', () => {
-  for (const c of V.mlDsa87.sigGen) {
-    const sig = dsa87Sign(un(c['message']), un(c['sk']), {
-      context: un(c['context']),
-      extraEntropy: c['deterministic'] ? false : un(c['rnd']),
-    })
-    assert.equal(hex(sig), lo(c['signature']), id(c))
+test('ML-DSA-87 signs every ACVP case the catalog holds byte for byte, deterministic and hedged, through the pure external interface', () => {
+  const sigs = dsaParts('signature')
+  assert.ok(sigs.length > 0)
+  for (const v of sigs) {
+    const deterministic = /^0+$/.test(v.input['rnd']!)
+    const sig = dsa87Sign(un(v.input['message']), un(v.input['sk']), { context: un(v.input['context']), extraEntropy: deterministic ? false : un(v.input['rnd']) })
+    assert.equal(hex(sig), v.output, v.options['source'])
   }
 })
 
 test('ML-DSA-87 accepts every signature ACVP marks valid and refuses every one it marks invalid', () => {
   let refused = 0
-  for (const c of V.mlDsa87.sigVer) {
-    const ok = dsa87Verify(un(c['signature']), un(c['message']), un(c['pk']), { context: un(c['context']) })
-    assert.equal(ok, c['testPassed'], `${id(c)}: ${String(c['reason'])}`)
+  const vers = dsaParts('verification')
+  for (const v of vers) {
+    const ok = dsa87Verify(un(v.input['signature']), un(v.input['message']), un(v.input['pk']), { context: un(v.input['context']) })
+    assert.equal(ok, v.output === '01', v.options['source'])
     if (!ok) refused++
   }
-  assert.ok(refused > 0 && refused < V.mlDsa87.sigVer.length, 'the pinned cases hold both verdicts')
+  assert.ok(refused > 0 && refused < vers.length, 'the catalog cases hold both verdicts')
 })

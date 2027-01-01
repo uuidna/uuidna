@@ -175,3 +175,28 @@ test('the two sealed theorems the ledger disagreed about now agree', () => {
   assert.equal(holds('(1616255 * 3217314099569684239182554733009 + 538705 = 52 * 10 ^ 35) ∧ (538705 < 1616255)'), true)
   assert.equal(holds('(138 * 10 ^ 8 * 1739130434782608695652173 + 12600000000 = 24 * 10 ^ 33) ∧ (12600000000 < 138 * 10 ^ 8)'), true)
 })
+
+test('Clay.lean parameterized let, .isEmpty, and .natAbs decide TRUE and refuse mutations', () => {
+  const clay = readFileSync(join(ROOT, 'lean', 'Clay.lean'), 'utf8')
+  const want = [
+    'mertens_squared_under_n_on_the_first_twenty',
+    'hasse_bound_holds_at_four_primes',
+    'closed_grid_differences_sum_to_zero',
+    'torus_betti_alternates_to_zero',
+  ]
+  const stmts = new Map<string, string>()
+  for (const m of clay.matchAll(/^theorem\s+([A-Za-z0-9_]+)\s*:\s*(.+?)\s*:=\s*by decide$/gm)) {
+    stmts.set(m[1]!, m[2]!)
+  }
+  for (const key of want) {
+    const stmt = stmts.get(key)
+    assert.ok(stmt, `${key} exists in lean/Clay.lean`)
+    assert.equal(evaluable(stmt, clay), true, `${key} is evaluable`)
+    assert.equal(holds(stmt, clay), true, `${key} holds`)
+  }
+  assert.equal(holds('([5, 7, 11, 13] : List Nat).isEmpty = true'), false)
+  assert.equal(holds('(-3 : Int).natAbs = 2'), false)
+  assert.equal(holds('let f (x : Nat) : Nat := x + 1; f 2 = 4'), false)
+  const mertens = stmts.get('mertens_squared_under_n_on_the_first_twenty')!
+  assert.equal(holds(mertens.replace('m.natAbs * m.natAbs ≤ n', 'm.natAbs * m.natAbs < 0'), clay), false)
+})

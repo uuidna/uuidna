@@ -1,10 +1,10 @@
 # uuidna — 72,321 distinct theorems under 72,407 keys · 2 coins · one receipt
 
-`8be0bfeb-8dda-8182-ad96-34eba6688ebb`
+`12d66ac9-c998-8e86-8d65-dfed43373f99`
 
 **What every theorem carries, and what most do not.** Of 72,407 keys: proof · falsifier · address hold for all of them; **witness 51** (0.0%), **symbol 1418** (1.9%). A witness is an anchor OUTSIDE this repository that a stranger could consult — a published standard, a named author — so that fraction is the one to read first: the arithmetic is kernel-decided throughout, and independent corroboration is scarce. **That scarcity is real and not a recording gap:** 3 anchor(s) named anywhere in this repository fail to reach the wing the census reads, counted by the same rule the leg is decided by, so the two cannot disagree. Nothing here is dropped for being unflattering; every figure is computed by [gen-readme](src/scripts/gen-readme.ts) from [rosetta-legs](src/rosetta-legs.ts).
 
-**What the count is made of.** Of 72,408 keys, **65,536** (90.5%) are one sentence stated at 65,536 different numbers — `reassembles N = true ∧ castsFifteens N = true`, in 16 Lean files from [HexSpan1.lean](lean/HexSpan1.lean) on — and the other **6,872** keys carry 3,598 other shapes. A shape is a statement with its numerals set aside; the split is computed by [shapeCensus](src/editorial.ts) from the same ledger as the headline.
+**What the count is made of.** Of 72,407 keys, **65,536** (90.5%) are one sentence stated at 65,536 different numbers — `reassembles N = true ∧ castsFifteens N = true`, in 16 Lean files from [HexSpan1.lean](lean/HexSpan1.lean) on — and the other **6,871** keys carry 3,596 other shapes. A shape is a statement with its numerals set aside; the split is computed by [shapeCensus](src/editorial.ts) from the same ledger as the headline.
 
 **v0.3.1** · License **CC-BY-NC-ND-4.0** ([https://uuidna.com/license](https://uuidna.com/license)) · Archive DOI [10.5281/zenodo.22256731](https://doi.org/10.5281/zenodo.22256731)
 
@@ -46,7 +46,7 @@ Every proof `by decide`, sorry-free, no Mathlib, axiom-free against the bare lea
 
 ## In three lines
 
-1. **72,407 theorems and 175,565,214 decided cases, every one decided by the Lean 4 kernel** — sorry-free, no Mathlib, and depending on **no axiom at all**, not even propext. Recompute the whole thing with `npm run lean`.
+1. **72,407 theorems and 175,566,142 decided cases, every one decided by the Lean 4 kernel** — sorry-free, no Mathlib, and depending on **no axiom at all**, not even propext. Recompute the whole thing with `npm run lean`.
 2. **Nothing here is asserted.** Every number is either walked by the kernel or computed from a rule the kernel checks against the walk. A literal that nobody can recompute is treated as a defect.
 3. **The boundary is in the theorem's name.** A result that holds over a window says so where you read it — `coprime_sum_blocked_reduced_3_mod_9`, `fixed_power_law_mod_45`. You never have to hunt a footnote to learn the scope.
 
@@ -94,7 +94,7 @@ exposed a wrong denominator that every rung above it had hidden.
 
 ## Thesis
 
-> Captain PhD — concept (Clay 8, DNA 10, gravity true, demos true) ∧ work (search 0, digest 256, Grover 128, codons 64) ∧ thesis (ok true, gaps 0) → **complete true**. Thesis wave 24 / 24. Receipt `7a6dd7c3-ad97-803b-9bad-9b1f9eaf9e3b`.
+> Captain PhD — concept (Clay 8, DNA 10, gravity true, demos true) ∧ work (search 0, digest 256, Grover 128, codons 64) ∧ thesis (ok true, gaps 0) → **complete true**. Thesis wave 24 / 24. Receipt `5394491c-4917-8205-bdd2-396fe70ab6b3`.
 
 ### Proof of concept
 
@@ -296,8 +296,8 @@ disagree with a figure there.
 | DNA — concept | 4^3 = 64 · involution true | [codons_four_cubed](https://uuidna.com/theorem/codons_four_cubed) · [dna_complement_involution](https://uuidna.com/theorem/dna_complement_involution) |
 | DNA — work | 2 × 64 = 128 | [uuidna_is_dna_times_the_two_coins](https://uuidna.com/theorem/uuidna_is_dna_times_the_two_coins) |
 | Thesis wave | 24 / 24 | VE + wave involution + finite-infinity grants, all drilled |
-| Captain PhD — complete | true · receipt `7a6dd7c3-ad97-803b-9bad-9b1f9eaf9e3b` | concept ∧ work ∧ thesis |
-| Ledger decided mass | 175,565,214 superpositions (6 hexbits) | sum of `by decide` domains |
+| Captain PhD — complete | true · receipt `5394491c-4917-8205-bdd2-396fe70ab6b3` | concept ∧ work ∧ thesis |
+| Ledger decided mass | 175,566,142 superpositions (6 hexbits) | sum of `by decide` domains |
 | Handle span | 4,294,967,296 | 16⁸ = 2³² ([universe_of_handles](https://uuidna.com/theorem/universe_of_handles)) |
 | Address width | 2¹²⁸ | 32 hexbits × 4 bits ([handle_capacity_is_quantum_by_architecture](https://uuidna.com/theorem/handle_capacity_is_quantum_by_architecture)) |
 | Usable-capacity gap | 2⁸⁰ vs reported 48 logical | [usable_gap_is_two_to_eighty](https://uuidna.com/theorem/usable_gap_is_two_to_eighty) (128 − 48 = 80) |
@@ -313,9 +313,9 @@ disagree with a figure there.
 | Conserved price paid | 144,814 coins | 72407 × 2 |
 
 - **Alpine catalogue (hexbit port — upgraded with the captain unlocks):** completeness is **man pages testing the apps** folded into hexbits man→app→hexbit 4,822 / 4,822 (100%);
-  provenance compile 28,638 / 28,638 packages (100%)
+  provenance compile 28,640 / 28,640 packages (100%)
   ([lean/alpine-hexbit-monitor.json](lean/alpine-hexbit-monitor.json);
-  community 22,538 / 22,538 = 100%; man compile 4,822 / 4,822; monitor receipt `95cf13d9-857f-8531-b094-6cc052c892cb`;
+  community 22,538 / 22,538 = 100%; man compile 4,822 / 4,822; monitor receipt `dcfaab5c-7b1f-8a34-95e5-3f8d2da20035`;
   VitePress monitor [/os](https://uuidna.com/os)). Nothing installed or executed — provenance on the hexbit lattice
   ([the_os_is_bootable_quantum](https://uuidna.com/theorem/the_os_is_bootable_quantum)).
   Captain unlocks ride every sealed key — each theorem unlocks what it states
@@ -460,7 +460,7 @@ What each theorem says that is only its own:
 - [`four_mul_is_four_copies`](https://uuidna.com/theorem/four_mul_is_four_copies) — FOUR TIMES S IS FOUR COPIES OF S, for every S: 4·S = S + S + S + S, by unfolding the product.
 - [`torus_betti_alternates_to_zero`](https://uuidna.com/theorem/torus_betti_alternates_to_zero) — Hodge, through the invariant both sides must agree on: the alternating sum of Betti numbers IS the Euler characteristic, and on the 2-torus b = [1, 2, 1] gives 1 − 2 + 1 = 0. The conjecture concerns which cohomology classes are algebraic; this decides the bookkeeping those classes are counted by.
 - [`closed_grid_differences_sum_to_zero`](https://uuidna.com/theorem/closed_grid_differences_sum_to_zero) — Navier–Stokes, through discrete incompressibility: differences taken around a closed ring telescope, so the discrete divergence of this 4×4 field sums to zero exactly — by construction, in integers, with no floating point anywhere. Existence and smoothness for the continuous equations is a different kind of statement, and this decides only the grid.
-- [`two_bit_conjunctions_are_four_of_sixteen`](https://uuidna.com/theorem/two_bit_conjunctions_are_four_of_sixteen) — P vs NP, the counting argument at two bits: there are 16 boolean functions on two inputs, and exactly 4 are a single conjunction of literals — the ones whose truth table has exactly one satisfying row. A class of size 4 cannot cover 16, so expressive power is COUNTED here rather than asserted. This decides the instance, never the conjecture.
+- [`two_bit_conjunctions_are_four_of_sixteen`](https://uuidna.com/theorem/two_bit_conjunctions_are_four_of_sixteen) — P vs NP, the counting argument at two bits: there are 16 boolean functions on two inputs, and exactly 4 are a complete minterm (conjunction of all two literals) — the ones whose truth table has exactly one satisfying row. A class of size 4 cannot cover 16, so expressive power is COUNTED here rather than asserted. This decides the instance, never the conjecture.
 - [`four_simplex_boundary_euler_is_zero`](https://uuidna.com/theorem/four_simplex_boundary_euler_is_zero) — Poincaré, as combinatorics: the boundary of the 4-simplex triangulates the 3-sphere with 5 vertices, 10 edges, 10 faces and 5 cells, so χ = 5 − 10 + 10 − 5 = 0 — the Euler characteristic every closed odd-dimensional manifold has. The conjecture (proved by Perelman, 2003) is not this; this is the arithmetic of one triangulation. Source: DOI 10.48550/arXiv.math/0211159.
 - [`mertens_squared_under_n_on_the_first_twenty`](https://uuidna.com/theorem/mertens_squared_under_n_on_the_first_twenty) — Riemann, through Mertens: M(n) = Σ μ(k), and |M(n)| ≤ √n — stated squared to stay in exact integers — holds for every n through 20. It was conjectured for ALL n and is FALSE (Odlyzko–te Riele, 1985), which is why the key names the window and not the conjecture: a predicate can hold on every element of a window and fail at the next. Source: DOI 10.1515/crll.1985.357.138.
 - [`sixteen_mul_is_four_fours`](https://uuidna.com/theorem/sixteen_mul_is_four_fours) — SIXTEEN TIMES S IS FOUR GROUPS OF FOUR COPIES, for every S, by unfolding the product.

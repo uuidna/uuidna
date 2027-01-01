@@ -1,10 +1,10 @@
 {
  "kind": "base-invariance-census",
  "asked": 3949,
- "invariant": 808,
- "notational": 1241,
+ "invariant": 806,
+ "notational": 1239,
  "declared": 9,
- "suspect": 1881,
+ "suspect": 1885,
  "unread": 10,
  "honest": "notational means the statement is TRUE and depends on base-ten writing; it must declare that, never be deleted. A one-digit artefact cannot convict, so those are suspect and a reader decides.",
  "wings": [
@@ -22,8 +22,8 @@
   },
   {
    "wing": "FamiliesS.lean",
-   "notational": 96,
-   "suspect": 13,
+   "notational": 95,
+   "suspect": 14,
    "invariant": 4
   },
   {
@@ -60,7 +60,7 @@
    "wing": "FamiliesB.lean",
    "notational": 47,
    "suspect": 1,
-   "invariant": 3
+   "invariant": 2
   },
   {
    "wing": "FamiliesG.lean",
@@ -81,16 +81,16 @@
    "invariant": 2
   },
   {
-   "wing": "FamiliesH.lean",
-   "notational": 39,
-   "suspect": 3,
-   "invariant": 0
-  },
-  {
    "wing": "FamiliesL.lean",
    "notational": 39,
    "suspect": 3,
    "invariant": 1
+  },
+  {
+   "wing": "FamiliesH.lean",
+   "notational": 38,
+   "suspect": 4,
+   "invariant": 0
   },
   {
    "wing": "FermatRing12.lean",
@@ -347,7 +347,7 @@
   {
    "wing": "Audit.lean",
    "notational": 1,
-   "suspect": 2,
+   "suspect": 4,
    "invariant": 1
   },
   {
@@ -558,7 +558,7 @@
    "wing": "Clay.lean",
    "notational": 0,
    "suspect": 1,
-   "invariant": 1
+   "invariant": 0
   },
   {
    "wing": "Coins.lean",
@@ -1571,7 +1571,6 @@
   "fam_heatindex",
   "fam_heattransfer",
   "fam_hedging",
-  "fam_helicopter",
   "fam_helminthology",
   "fam_hematocrit",
   "fam_hematology",
@@ -1949,7 +1948,6 @@
   "fam_scheduling",
   "fam_scholasticism",
   "fam_science",
-  "fam_scrabble",
   "fam_screening",
   "fam_scripture",
   "fam_sculpture",
@@ -2302,10 +2300,10 @@
   "vertical_exaggeration",
   "wgs84_polar_shorter"
  ],
- "receipt": "2cea497f-f9d7-846c-86d6-2b6625cd74d9",
+ "receipt": "5ec460e6-a40a-86b0-89e9-fa12cf2e87b5",
  "crossed": {
-  "sorted": "2cea497f-f9d7-846c-86d6-2b6625cd74d9",
-  "reversed": "2cea497f-f9d7-846c-86d6-2b6625cd74d9",
+  "sorted": "5ec460e6-a40a-86b0-89e9-fa12cf2e87b5",
+  "reversed": "5ec460e6-a40a-86b0-89e9-fa12cf2e87b5",
   "agrees": true
  }
 }

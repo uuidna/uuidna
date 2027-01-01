@@ -3,27 +3,27 @@ title: Missions
 description: The mission board, derived — open work with an exact deliverable, one row per record a person can close, claimed through the served doors.
 ---
 
-# Missions <Badge type="tip" :text="'322 open'" />
+# Missions <Badge type="tip" :text="'323 open'" />
 
 > **Silence never refutes** ([`silence_never_refutes`](/theorem/silence_never_refutes)): an open record is a
 > notice, not a defeat. Each row below is one — a finding nothing seals, a bound one step short of a verdict, a
 > theorem without its symbol leg — with the deliverable that closes it and the door the deposit goes through
 > ([`denial_drains_to_the_last_coin`](/theorem/denial_drains_to_the_last_coin)).
 
-**322 missions** — 28 seal-finding · 136 decide-bound · 158 symbol-leg — derived from the
-rosetta mirror, the sealed bound census (`e27f8d6f3f03597e`) and the research ledger. The captain of every mission
+**323 missions** — 28 seal-finding · 137 decide-bound · 158 symbol-leg — derived from the
+rosetta mirror, the sealed bound census (`caf02b59259df84b`) and the research ledger. The captain of every mission
 is the paying handle `a93c01a5-64e8-8356-ab64-1b73550ce39e`: a mission is claimed by DEPOSITING, never by a form — run
 [`uuidna_trial`](/mcp#uuidna-trial) on your statement, contribute the seal through
 [`uuidna_agent_contribute`](/mcp#uuidna-agent-contribute), and the board regrows without the row on the next pass.
 The same board is served live as [`uuidna_missions`](/mcp#uuidna-missions).
 
-**No lead remains untagged** — 25 crossed · 3 uncrossed · 294 open.
+**No lead remains untagged** — 25 crossed · 3 uncrossed · 295 open.
 Each row carries the verdict of its own cross formula, decided by the doors this tree serves and fused to one receipt:
 _crossed_ reads the same from the other side; _uncrossed_ failed a leg after the effort the record shows (a primary
 source that could not be read, a forensic violation, an address that does not recompute) — the class to distrust, kept
 and marked rather than deleted; _open_ owes its second leg, and that leg is the mission.
 
-## From skill to open work — 76 skills lead to a mission
+## From skill to open work — 77 skills lead to a mission
 
 _Practise a skill at [the school](/school), then take a mission in a wing that skill lives in: that is how a learner
 becomes a contributor. Each row is derived from the ledger by skill and from this board, meeting at the wing. The
@@ -58,6 +58,7 @@ Ask for one skill's missions with [`uuidna_missions`](/mcp#uuidna-missions) and 
 | boolean | 6 | 1 | 1 | `202bf46d` |
 | calendar | 16 | 1 | 1 | `dd85bce4` |
 | cipher | 38 | 1 | 1 | `7cc74f21` |
+| clay | 33 | 2 | 1 | `e7060873` |
 | clock | 6 | 1 | 1 | `1a614db7` |
 | codes | 9 | 1 | 1 | `68c9498b` |
 | command | 7 | 1 | 1 | `e28643c9` |
@@ -226,7 +227,7 @@ _a read primary source whose value no theorem seals yet — the theorem is the d
   <br><small>deliverable: seal 47.3% vs 36.7% correct (10.6 percentage points) percentage points (measured, read source: Cepeda, Pashler, Vul, Wixted & Rohrer 2006, Psychological Bulletin 132(3):354, Discussion/Limitations) as a theorem, and point the finding at it</small>
   <br><small>door: uuidna_trial the claim, then a Lean line in the wing that owns the value; set the finding's theorem field to close it</small>
 
-## Decide a bound — 136 open
+## Decide a bound — 137 open
 
 _a finite domain that survived one widening step — a person decides whether it is the real domain (name it) or decorative (drop it); the instrument cannot._
 
@@ -284,6 +285,11 @@ _a finite domain that survived one widening step — a person decides whether it
   <br><small>○ open — ✓ address-recomputes · ✗ domain-named · fused `a5da12d9-1365…`</small>
   <br><small>deliverable: 7 statements in Cipher.lean survived one widening step: for each, either name the finite domain in the prose or restate without the bound</small>
   <br><small>covers: [`dna_complement_fixed_point_free`](/theorem/dna_complement_fixed_point_free) · [`otp_self_inverse`](/theorem/otp_self_inverse) · [`otp_key_reuse_leaks_xor`](/theorem/otp_key_reuse_leaks_xor) · [`xor_fold_is_malleable`](/theorem/xor_fold_is_malleable) · [`grover_quadratic_bound`](/theorem/grover_quadratic_bound) · [`adversarial_privacy_is_unanimous`](/theorem/adversarial_privacy_is_unanimous) · [`byte_xor_hexbit_involution`](/theorem/byte_xor_hexbit_involution)</small>
+  <br><small>door: uuidna_theorem &amp;lt;key&amp;gt;, widen the bound yourself; either NAME the domain in the prose (load-bearing by name) or restate the statement without List.range</small>
+- **`e7060873`** decide 1 surviving bound in Clay.lean
+  <br><small>○ open — ✓ address-recomputes · ✗ domain-named · fused `2a12437c-8629…`</small>
+  <br><small>deliverable: 1 statement in Clay.lean survived one widening step: for each, either name the finite domain in the prose or restate without the bound</small>
+  <br><small>covers: [`mertens_squared_under_n_on_the_first_twenty`](/theorem/mertens_squared_under_n_on_the_first_twenty)</small>
   <br><small>door: uuidna_theorem &amp;lt;key&amp;gt;, widen the bound yourself; either NAME the domain in the prose (load-bearing by name) or restate the statement without List.range</small>
 - **`1a614db7`** decide 4 surviving bounds in Clock.lean
   <br><small>○ open — ✓ address-recomputes · ✗ domain-named · fused `1537d56d-e87f…`</small>

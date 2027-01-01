@@ -1,0 +1,12 @@
+{
+  "handle": "a19326ff",
+  "address": "a19326ff-d444-813f-bf75-07a319446707",
+  "statement": "(73095 + 256 + 44020 + 72934 + 73095 + 1 = 263401) ∧ (263401 > 3 * 73095)",
+  "tactic": "decide",
+  "keys": [
+    "the_store_footprint_is_its_folders"
+  ],
+  "files": [
+    "Cyber.lean"
+  ]
+}

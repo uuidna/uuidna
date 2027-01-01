@@ -19,7 +19,8 @@ import { gatherLeads } from './leads-gate.js'
 import { doorOfProgram } from '../hex-programs.js'
 import { leadCensus } from '../leads.js'
 import { MCP_CATALOG } from '../mcp.js'
-import { commonWords, crossLeads, type LeadRow } from '../lead-cross.js'
+import { commonWords, leadsPass, type LeadRow } from '../lead-cross.js'
+import { readCatalog } from './vector-host.js'
 import { owesCensus, misfiledDoorRequests } from '../leads.js'
 import { wrArtifact } from '../artifact.js'
 
@@ -27,7 +28,8 @@ const census = leadCensus(gatherLeads(), doorOfProgram)
 const leads: LeadRow[] = census.open.map((l) => ({ source: l.source, what: l.what, owes: l.owes }))
 const tools = MCP_CATALOG.map((t) => ({ name: t.name, description: String(t.description ?? '') }))
 
-const { clusters, alone } = crossLeads(leads)
+// PRODUCT COMBINATIONS FIRST (src/lead-products.ts), then the word cross over what names no product
+const { combinations, clusters, alone } = leadsPass(leads, readCatalog().map((c) => ({ slug: c.product.slug, title: c.product.title })))
 const owes = owesCensus(census.holding)
 const misfiled = misfiledDoorRequests(census.holding)
 // REFUTATION CANDIDATES ARE NOT REPORTED, because they were measured not to work: 163 of 174 leads matched some tool,
@@ -42,7 +44,8 @@ console.log(`open leads ${leads.length} · tools served ${tools.length}`)
 console.log(`of ${owes.rows.length} holding: door ${owes.door} · corpus ${owes.corpus} · kernel ${owes.kernel} (${owes.automatable}) · source ${owes.source} · undetermined ${owes.undetermined}`)
 console.log('  A theorem generator reaches the KERNEL group and no other. DOOR owes the door its own record names;')
 console.log('  CORPUS owes new content; SOURCE owes a code change the kernel cannot see. Nothing here is settled.')
-console.log(`CROSSED INTO ${clusters.length} cluster(s) + ${alone.length} standing alone`)
+console.log(`${combinations.reduce((n, c) => n + c.leads.length, 0)} lead(s) name catalog products, in ${combinations.length} combination(s); the rest CROSSED INTO ${clusters.length} cluster(s) + ${alone.length} standing alone`)
+for (const c of combinations.slice(0, 10)) console.log(`  ${String(c.leads.length).padStart(3)} lead(s) on ${c.key}`)
 console.log('refutation by word overlap: MEASURED NOT TO WORK and not reported — 163 of 174 leads matched some tool,')
 console.log('  and the four strongest matches are coincidences on generic words. The fake leads come from the tool')
 console.log('  SEARCH failing to surface doors that exist, which is the thing to fix.')
@@ -61,6 +64,7 @@ console.log()
 wrArtifact('lean/lead-cross.json', {
   kind: 'lead-cross',
   openLeads: leads.length,
+  combinations: combinations.map((c) => ({ products: c.products, count: c.leads.length, leads: c.leads.map((l) => l.what) })),
   clusters: clusters.map((c) => ({ on: c.on, count: c.leads.length, coherence: c.coherence, leads: c.leads.map((l) => l.what) })),
   alone: alone.map((l) => l.what),
   refutationByWordOverlap: 'measured not to work: 163 of 174 leads matched some tool, and the four strongest matches '

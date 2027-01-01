@@ -109,8 +109,11 @@ function jsonInError(e: unknown): Record<string, unknown> | null {
 
 /** noVerdictOf(e) → why qpu's `lean` gave no verdict on a source, and the exact next command. "time_limit" (measured by
  *  the #25 session, 2026-12-08: 65 `by decide` theorems in 54,158 characters fit the door's 65,536 characters but not
- *  its 300 s) is the source's own cost, so asking again cannot help. Anything else — an unreachable or cold prover —
- *  is asked again by rerunning, which keeps every receipt already recorded. */
+ *  its 300 s) is the source's own cost, so asking again cannot help. Asking again is for an answer that says so: a
+ *  prover not yet there (`prover_unavailable`, which vector-receipts waits out), a network that carried nothing, or an
+ *  answer carrying `retryable: true`. Everything else is a decision, and a decision does not change by being asked
+ *  again — measured 2026-12-25: a JSON-RPC refusal carries no code at all, and the old reading called that retryable,
+ *  so one refused source spent four waits over seven and a half minutes to be refused identically each time. */
 export function noVerdictOf(e: unknown): { code: string; retryable: boolean; next: string } {
   const j = jsonInError(e)
   const code = typeof j?.code === 'string' ? j.code : e instanceof DoorError && e.kind === 'net' ? 'unreachable' : 'no-verdict'
@@ -120,7 +123,8 @@ export function noVerdictOf(e: unknown): { code: string; retryable: boolean; nex
       next: 'cut the source smaller: raise its port\'s cost in src/vector-lean.ts (partsOf sizes each source to SOURCE_SECONDS), or chain a variant too large for one source (Port.chain and Port.step), then npm run x -- vector-receipts',
     }
   }
-  return { code, retryable: j?.retryable !== false, next: `npm run x -- vector-receipts   # qpu gave no verdict (${code}); the rerun keeps every receipt recorded before it` }
+  const retryable = code === 'unreachable' || code === 'prover_unavailable' || j?.retryable === true
+  return { code, retryable, next: `npm run x -- vector-receipts   # qpu gave no verdict (${code}); the rerun keeps every receipt recorded before it` }
 }
 
 /** what verdictOf needs: the prover, qpu's seal, and a clock to wait out a busy prover — injected in tests */

@@ -1,11 +1,11 @@
 {
   "@context": "https://schema.org",
-  "@id": "urn:uuid:6bf039be-92d3-8d02-9662-80b8804a500e",
+  "@id": "urn:uuid:61121d23-5686-82f7-b1f2-49fdafae2764",
   "@type": "Dataset",
   "name": "uuidna Alpine hexbit monitor",
   "description": "TypeScript computes Alpine port completeness as man pages testing apps folded into hexbits; VitePress displays that witness plus provenance compile coverage and the compile timings measured on the build host.",
   "url": "https://uuidna.com/alpine-hexbit-monitor.jsonld",
-  "identifier": "026d02ce-7bd3-878e-9526-bb0c0ecfef4b",
+  "identifier": "db03460e-c6e0-87fa-b868-c8b2fc7d1ae3",
   "isAccessibleForFree": true,
   "variableMeasured": [
     {
@@ -99,7 +99,7 @@
     {
       "@type": "PropertyValue",
       "name": "package self-test — passed",
-      "value": 28632,
+      "value": 28592,
       "unitText": "packages",
       "measurementTechnique": "computed",
       "citation": "packageSelfTestCoverage() — every catalogue row tests itself; named gaps closed from published testing"

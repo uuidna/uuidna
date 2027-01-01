@@ -3,7 +3,7 @@
 import type { BoundSlice } from './index.js'
 
 export const BOUND_SLICE: BoundSlice = {
- "digest": "e27f8d6f3f03597e",
+ "digest": "caf02b59259df84b",
  "rows": [
   {
    "key": "z7rays_seven",
@@ -476,12 +476,27 @@ export const BOUND_SLICE: BoundSlice = {
    "verdict": "load-bearing"
   },
   {
+   "key": "mertens_squared_under_n_on_the_first_twenty",
+   "wing": "Clay.lean",
+   "verdict": "survived-widening"
+  },
+  {
+   "key": "four_simplex_boundary_euler_is_zero",
+   "wing": "Clay.lean",
+   "verdict": "load-bearing"
+  },
+  {
    "key": "levi_civita_nonzero_on_six_of_twentyseven",
    "wing": "Clay.lean",
    "verdict": "load-bearing"
   },
   {
    "key": "closed_grid_differences_sum_to_zero",
+   "wing": "Clay.lean",
+   "verdict": "load-bearing"
+  },
+  {
+   "key": "torus_betti_alternates_to_zero",
    "wing": "Clay.lean",
    "verdict": "load-bearing"
   },

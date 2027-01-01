@@ -1376,7 +1376,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"formalBytes\":8241837,\"bytesPerTheorem\":113.82652229756792,\"verifyOps\":72407,\"produceOverVerify\":113.82652229756792,\"largest\":{\"key\":\"a_template…"
+   "excerpt": "{\"count\":72407,\"formalBytes\":8243237,\"bytesPerTheorem\":113.8458574447222,\"verifyOps\":72407,\"produceOverVerify\":113.8458574447222,\"largest\":{\"key\":\"a_template_d…"
   }
  },
  "uuidna_unlocks": {
@@ -1858,7 +1858,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "deletes": false,
    "spawns": false
   },
-  "description": "Compute engine. Returns {op,input,output,address,receipt,ok,error}.",
+  "description": "Compute engine. Returns {op,input,output,address,receipt,ok}.",
   "outputSchema": {
    "type": "object",
    "properties": {
@@ -1867,10 +1867,22 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
     },
     "input": {
      "type": "object",
-     "properties": {}
+     "properties": {
+      "content": {
+       "type": "string"
+      }
+     }
     },
     "output": {
-     "type": "null"
+     "type": "object",
+     "properties": {
+      "address": {
+       "type": "string"
+      },
+      "coin": {
+       "type": "string"
+      }
+     }
     },
     "address": {
      "type": "string"
@@ -1880,18 +1892,18 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
     },
     "ok": {
      "type": "boolean"
-    },
-    "error": {
-     "type": "string"
     }
    }
   },
   "status": "documented",
   "example": {
    "args": {
-    "op": "theorem"
+    "op": "uuidna_spin",
+    "args": {
+     "content": "hello"
+    }
    },
-   "excerpt": "{\"op\":\"theorem\",\"input\":{},\"output\":null,\"address\":\"\",\"receipt\":\"\",\"ok\":false,\"error\":\"unknown tool: theorem\"}"
+   "excerpt": "{\"op\":\"uuidna_spin\",\"input\":{\"content\":\"hello\"},\"output\":{\"address\":\"5b344fcd-5b13-8a6f-a3f8-39582c45e246\",\"coin\":\"5b344fcd5b138a6f\"},\"address\":\"eadad6be-514d-…"
   }
  },
  "uuidna_pentagram_monographs": {
@@ -3005,8 +3017,8 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   }
  },
  "uuidna_quantum_sailing_weather": {
-  "name": "get_quantum_sailing_weather",
-  "title": "Get quantum sailing weather",
+  "name": "compute_quantum_sailing_weather",
+  "title": "Compute quantum sailing weather",
   "annotations": {
    "readOnlyHint": true,
    "destructiveHint": false,
@@ -3019,24 +3031,32 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "deletes": false,
    "spawns": false
   },
-  "description": "Get quantum sailing weather. Returns {error}.",
+  "description": "Compute quantum sailing weather. Returns {apis,receipt}.",
   "outputSchema": {
    "type": "object",
    "properties": {
-    "error": {
+    "apis": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "receipt": {
      "type": "string"
     }
    }
   },
   "status": "documented",
   "example": {
-   "args": {},
-   "excerpt": "{\"error\":\"invalid action\"}"
+   "args": {
+    "action": "discover"
+   },
+   "excerpt": "{\"apis\":[{\"name\":\"NOAA Tide Predictions\",\"endpoint\":\"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter\",\"facts\":[\"tide_height_m\",\"tide_time\",\"current_s…"
   }
  },
  "uuidna_quantum_sailing_cross_book": {
-  "name": "get_quantum_sailing_cross_book",
-  "title": "Get quantum sailing cross book",
+  "name": "compute_quantum_sailing_cross_book",
+  "title": "Compute quantum sailing cross book",
   "annotations": {
    "readOnlyHint": true,
    "destructiveHint": false,
@@ -3049,19 +3069,45 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "deletes": false,
    "spawns": false
   },
-  "description": "Get quantum sailing cross book. Returns {error}.",
+  "description": "Compute quantum sailing cross book. Returns {pairs,resonances,ledgerCited,novel,receipt,pairDetails}.",
   "outputSchema": {
    "type": "object",
    "properties": {
-    "error": {
+    "pairs": {
+     "type": "integer"
+    },
+    "resonances": {
+     "type": "integer"
+    },
+    "ledgerCited": {
+     "type": "integer"
+    },
+    "novel": {
+     "type": "integer"
+    },
+    "receipt": {
      "type": "string"
+    },
+    "pairDetails": {
+     "type": "array"
     }
    }
   },
   "status": "documented",
   "example": {
-   "args": {},
-   "excerpt": "{\"error\":\"invalid action or missing books\"}"
+   "args": {
+    "action": "correlate",
+    "books": [
+     {
+      "id": 1,
+      "text": "theorem",
+      "facts": [
+       "theorem"
+      ]
+     }
+    ]
+   },
+   "excerpt": "{\"pairs\":0,\"resonances\":0,\"ledgerCited\":0,\"novel\":0,\"receipt\":\"93929a2d-4810-8ac6-9f32-4ed07d9e016c\",\"pairDetails\":[]}"
   }
  },
  "uuidna_report": {
@@ -13618,7 +13664,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"stations\":65536,\"occupied\":7122,\"vacant\":58414,\"theoremsSeated\":6871,\"axiomsSeated\":680,\"problemsSeated\":18,\"collisions\":[{\"station\":\"000e\",\"keys\":[\"euler_ph…"
+   "excerpt": "{\"stations\":65536,\"occupied\":7123,\"vacant\":58413,\"theoremsSeated\":6871,\"axiomsSeated\":680,\"problemsSeated\":18,\"collisions\":[{\"station\":\"000e\",\"keys\":[\"euler_ph…"
   }
  },
  "uuidna_skills": {
@@ -14388,7 +14434,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"total\":322,\"byKind\":{\"seal-finding\":28,\"decide-bound\":136,\"symbol-leg\":158},\"byTag\":{\"crossed\":25,\"uncrossed\":3,\"open\":294},\"missions\":[{\"handle\":\"f3b786a0\",…"
+   "excerpt": "{\"total\":323,\"byKind\":{\"seal-finding\":28,\"decide-bound\":137,\"symbol-leg\":158},\"byTag\":{\"crossed\":25,\"uncrossed\":3,\"open\":295},\"missions\":[{\"handle\":\"f3b786a0\",…"
   }
  },
  "uuidna_theorem": {
@@ -15002,7 +15048,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"polarities\":{\"minus\":29048,\"neutral\":14415,\"plus\":28944,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4189,\"neutral\":2036,\"plus\":4139…"
+   "excerpt": "{\"polarities\":{\"minus\":29047,\"neutral\":14417,\"plus\":28943,\"capacity\":{\"minus\":4,\"neutral\":2,\"plus\":4},\"byRay\":[{\"ray\":0,\"minus\":4185,\"neutral\":2035,\"plus\":4140…"
   }
  },
  "uuidna_treason": {
@@ -15488,7 +15534,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"total\":true,\"failures\":[],\"receipt\":\"88d63064-53e1-82d0-b536-cfc4d5393b10\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
+   "excerpt": "{\"count\":72407,\"total\":true,\"failures\":[],\"receipt\":\"5169190f-8b1e-8518-8161-6042650ba2d3\",\"honest\":\"THE TOTALITY SEAL: secure messaging is a TOTAL function on…"
   }
  },
  "uuidna_dictionary": {
@@ -15530,7 +15576,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"terms\":72407,\"skills\":133,\"principles\":293,\"receipt\":\"8be0bfeb-8dda-8182-ad96-34eba6688ebb\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
+   "excerpt": "{\"terms\":72407,\"skills\":133,\"principles\":293,\"receipt\":\"12d66ac9-c998-8e86-8d65-dfed43373f99\",\"honest\":\"the lexicon is the ledger — every term sealed, every de…"
   }
  },
  "uuidna_quantum_voting": {
@@ -16172,7 +16218,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "args": {
     "likelihood": "all"
    },
-   "excerpt": "{\"total\":17,\"declaredDormantSkipped\":34,\"byLikelihood\":{\"high\":0,\"medium\":17,\"low\":0},\"gaps\":[{\"pattern\":\"unwired-script\",\"likelihood\":\"medium\",\"location\":\"src…"
+   "excerpt": "{\"total\":16,\"declaredDormantSkipped\":34,\"byLikelihood\":{\"high\":0,\"medium\":16,\"low\":0},\"gaps\":[{\"pattern\":\"unwired-script\",\"likelihood\":\"medium\",\"location\":\"src…"
   }
  },
  "uuidna_school_apis": {
@@ -16478,21 +16524,27 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   }
  },
  "uuidna_os": {
-  "name": "get_os",
-  "title": "Get os",
+  "name": "fetch_os",
+  "title": "Fetch os",
   "annotations": {
    "readOnlyHint": true,
    "destructiveHint": false,
-   "idempotentHint": true,
-   "openWorldHint": false
+   "idempotentHint": false,
+   "openWorldHint": true
   },
   "effects": {
-   "network": false,
+   "network": true,
    "writes": false,
    "deletes": false,
    "spawns": false
   },
-  "description": "Get os. Returns {layer,floor,receipt,capacity,firmware,boot,portCount}.",
+  "why": {
+   "network": "run"
+  },
+  "observed": [
+   "network"
+  ],
+  "description": "Fetch os. Returns {layer,floor,receipt,capacity,firmware,boot,portCount}.",
   "outputSchema": {
    "type": "object",
    "properties": {
@@ -16546,11 +16598,23 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
       "nestQubits": {
        "type": "integer"
       },
-      "servedQubits": {
-       "type": "integer"
+      "qubitsFree": {
+       "type": "null"
       },
-      "registerQubits": {
-       "type": "integer"
+      "qubitsUsed": {
+       "type": "null"
+      },
+      "qubitsLeft": {
+       "type": "null"
+      },
+      "qubitsFull": {
+       "type": "null"
+      },
+      "qubitsGate": {
+       "type": "null"
+      },
+      "qubitsFrom": {
+       "type": "object"
       },
       "uuidBits": {
        "type": "integer"
@@ -16559,12 +16623,6 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
        "type": "integer"
       },
       "handleSpan": {
-       "type": "integer"
-      },
-      "registerStates": {
-       "type": "integer"
-      },
-      "servedStates": {
        "type": "integer"
       },
       "shor": {
@@ -16702,7 +16760,37 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
     "data": {
      "type": "object",
      "properties": {
-      "error": {
+      "path": {
+       "type": "string"
+      },
+      "entries": {
+       "type": "array"
+      },
+      "count": {
+       "type": "integer"
+      },
+      "receipt": {
+       "type": "string"
+      },
+      "handle": {
+       "type": "string"
+      },
+      "hexbits": {
+       "type": "array"
+      },
+      "door": {
+       "type": "string"
+      },
+      "coin": {
+       "type": "array"
+      },
+      "place": {
+       "type": "object"
+      },
+      "sealed": {
+       "type": "string"
+      },
+      "honest": {
        "type": "string"
       }
      }
@@ -16762,9 +16850,9 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {
-    "line": "theorem"
+    "line": "ls"
    },
-   "excerpt": "{\"line\":\"theorem\",\"applet\":\"theorem\",\"args\":[],\"ok\":false,\"mode\":\"executed\",\"unrunArgs\":[],\"output\":[\"exec: theorem: not a ported applet (try `help`); surface …"
+   "excerpt": "{\"line\":\"ls\",\"applet\":\"ls\",\"args\":[],\"ok\":true,\"mode\":\"executed\",\"unrunArgs\":[],\"output\":[\"apk\",\"capabilities\",\"compression\",\"core\",\"crypto\",\"devices\",\"keys\",\"…"
   }
  },
  "uuidna_run": {
@@ -16917,7 +17005,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"branch\":\"latest-stable\",\"repo\":\"main\",\"arch\":\"x86_64\",\"release\":{\"version\":\"3.25.0\",\"rootfsSha256\":\"2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd0280961…"
+   "excerpt": "{\"branch\":\"latest-stable\",\"repo\":\"main\",\"arch\":\"x86_64\",\"release\":{\"version\":\"3.25.1\",\"rootfsSha256\":\"b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec…"
   }
  },
  "uuidna_related": {
@@ -18370,7 +18458,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"verifiedAll\":{\"theorems\":72407,\"verified\":72407,\"unverified\":0,\"receipt\":\"8be0bfeb-8dda-8182-ad96-34eba6688ebb\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
+   "excerpt": "{\"verifiedAll\":{\"theorems\":72407,\"verified\":72407,\"unverified\":0,\"receipt\":\"12d66ac9-c998-8e86-8d65-dfed43373f99\"},\"guarantees\":[{\"key\":\"legal_verdict_is_exact…"
   }
  },
  "uuidna_cloudflare_audit": {
@@ -18694,7 +18782,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"fnvReceipt\":\"8be0bfeb-8dda-8182-ad96-34eba6688ebb\",\"sha256\":\"08392e193a4e49257653e97da5b8b12a83d2266d7a867681d15a6b021b1f75de\",\"tamperCost\":\"A …"
+   "excerpt": "{\"count\":72407,\"fnvReceipt\":\"12d66ac9-c998-8e86-8d65-dfed43373f99\",\"sha256\":\"85a8f6ba57a81529ce7aafbae634b5d9f24f8b3ef3f8ac0c469bd7b688379f76\",\"tamperCost\":\"A …"
   }
  },
  "uuidna_forensics": {
@@ -19110,7 +19198,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"count\":72407,\"verified\":72407,\"unverified\":0,\"leanBacked\":72407,\"receipt\":\"8be0bfeb-8dda-8182-ad96-34eba6688ebb\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
+   "excerpt": "{\"count\":72407,\"verified\":72407,\"unverified\":0,\"leanBacked\":72407,\"receipt\":\"12d66ac9-c998-8e86-8d65-dfed43373f99\",\"verdicts\":[{\"key\":\"mul9_1_1\",\"name\":\"1·1 ≡ …"
   }
  },
  "uuidna_css": {
@@ -20179,7 +20267,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"tools\":257,\"zeroArgReusable\":123,\"totalRequiredKeys\":196,\"reusablePerKey\":1.311,\"avgRequiredKeys\":0.763,\"avgRating\":4.237,\"hardest\":[{\"name\":\"uuidna_crt\",\"re…"
+   "excerpt": "{\"tools\":257,\"zeroArgReusable\":121,\"totalRequiredKeys\":199,\"reusablePerKey\":1.291,\"avgRequiredKeys\":0.774,\"avgRating\":4.226,\"hardest\":[{\"name\":\"uuidna_crt\",\"re…"
   }
  },
  "uuidna_unify": {
@@ -20257,7 +20345,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"2071ac90\",\"theorems\":{\"count\":72407,\"verified\":72407,\"receipt\":\"8be0bfeb-8dda-8182-ad96-34eba6688ebb\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
+   "excerpt": "{\"handle\":\"3a70d824\",\"theorems\":{\"count\":72407,\"verified\":72407,\"receipt\":\"12d66ac9-c998-8e86-8d65-dfed43373f99\"},\"domains\":{\"count\":133,\"verdict\":\"VERIFIED\",\"…"
   }
  },
  "uuidna_quantum_profile": {
@@ -20372,7 +20460,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"handle\":\"4611fd47\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
+   "excerpt": "{\"handle\":\"235cf56a\",\"identity\":{\"name\":\"uuidna\",\"address\":\"fc511532-6e8a-8418-a522-a51b1d46a70c\",\"aura\":{\"ray\":2,\"hue\":34,\"hsl\":\"hsl(34, 66%, 54%)\",\"rgb\":\"#d7…"
   }
  },
  "uuidna_social_profile": {
@@ -21626,7 +21714,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"fingerprint\":{\"count\":72407,\"fnvReceipt\":\"8be0bfeb-8dda-8182-ad96-34eba6688ebb\",\"sha256\":\"08392e193a4e49257653e97da5b8b12a83d2266d7a867681d15a6b021b1f75de\",\"…"
+   "excerpt": "{\"fingerprint\":{\"count\":72407,\"fnvReceipt\":\"12d66ac9-c998-8e86-8d65-dfed43373f99\",\"sha256\":\"85a8f6ba57a81529ce7aafbae634b5d9f24f8b3ef3f8ac0c469bd7b688379f76\",\"…"
   }
  },
  "uuidna_audit_agent_statement": {
@@ -23854,7 +23942,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
    "spawns": false
   },
   "why": {
-   "network": "qcFromWitnessDoor (mcp.ts)"
+   "network": "run"
   },
   "observed": [
    "network"
@@ -24080,7 +24168,7 @@ export const MCP_DOCS: Readonly<Record<string, ToolDoc>> = {
   "status": "documented",
   "example": {
    "args": {},
-   "excerpt": "{\"definition\":\"alpine-port-all·identity-and-classification\",\"packages\":28642,\"identities\":28642,\"classified\":11883,\"unclassified\":16759,\"domains\":27,\"remainder…"
+   "excerpt": "{\"definition\":\"alpine-port-all·identity-and-classification\",\"packages\":28644,\"identities\":28644,\"classified\":11883,\"unclassified\":16761,\"domains\":27,\"remainder…"
   }
  },
  "uuidna_interface": {

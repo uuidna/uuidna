@@ -37,7 +37,7 @@ Quantum advantage at school is **12 MCP calls** on [`https://uuidna.com/mcp`](ht
 | `uuidna_decide` | `{"input":"2^4=16"}` | [`n_qubit_dimension`](/theorem/n_qubit_dimension) | `verdict="EVALUATED_TRUE"`, `kind="decided-arithmetic"` |
 | `uuidna_quantum` | `{"circuit":"bell"}` | [`n_qubit_dimension`](/theorem/n_qubit_dimension) | `circuit="bell"`, `qubits=2` |
 | `uuidna_decide` | `{"input":"2^12=4096"}` | [`served_qubit_ceiling`](/theorem/served_qubit_ceiling) | `verdict="EVALUATED_TRUE"`, `kind="decided-arithmetic"` |
-| `uuidna_os` | `{}` | [`usable_gap_is_two_to_eighty`](/theorem/usable_gap_is_two_to_eighty) | `capacity.uuidBits=128`, `capacity.nestQubits=12`, `capacity.servedQubits=16` |
+| `uuidna_os` | `{}` | [`usable_gap_is_two_to_eighty`](/theorem/usable_gap_is_two_to_eighty) | `capacity.uuidBits=128`, `capacity.nestQubits=12` |
 | `uuidna_os` | `{}` | [`handle_capacity_is_quantum_by_architecture`](/theorem/handle_capacity_is_quantum_by_architecture) | `capacity.handleHexbits=8`, `capacity.shor.handleFits=true` |
 | `uuidna_crypto` | `{}` | [`sha256_grover_margin_is_the_address`](/theorem/sha256_grover_margin_is_the_address) | `widths.groverFloorBits=128`, `widths.shor.uuidFits=true`, `widths.full.uuidChunks=16` |
 | `uuidna_theorem` | `{"key":"usable_gap_is_two_to_eighty"}` | [`usable_gap_is_two_to_eighty`](/theorem/usable_gap_is_two_to_eighty) | `key="usable_gap_is_two_to_eighty"`, `verdict="SEALED"` |
@@ -1189,7 +1189,7 @@ Credit law: that DOI is first; the captain comes next. Live clay surface: [uuidn
 
 ### P vs NP
 
-P vs NP, the counting argument at two bits: there are 16 boolean functions on two inputs, and exactly 4 are a single conjunction of literals — the ones whose truth table has exactly one satisfying row. A class of size 4 cannot cover 16, so expressive power is COUNTED here rather than asserted. This decides the instance, never the conjecture.
+P vs NP, the counting argument at two bits: there are 16 boolean functions on two inputs, and exactly 4 are a complete minterm (conjunction of all two literals) — the ones whose truth table has exactly one satisfying row. A class of size 4 cannot cover 16, so expressive power is COUNTED here rather than asserted. This decides the instance, never the conjecture.
 
 Sealed as [`two_bit_conjunctions_are_four_of_sixteen`](/theorem/two_bit_conjunctions_are_four_of_sixteen), `by decide`, axiom-free.
 
@@ -1500,12 +1500,12 @@ spends to learn what the tree already knows. Each row prices one opening questio
 
 | Question | Read (tokens) | Sealed call | Ratio | The door |
 | --- | ---: | ---: | ---: | --- |
-| how many theorems are sealed? | 6,138,338 | 6 | 1,023,056× | `theorems().length` |
-| what does the tree hold right now? | 6,166,072 | 225 | 27,404× | `npm run state` |
-| which Alpine domains are ported? | 1,742,959 | 350 | 4,979× | `portsCensus()` |
-| is the tree green to release? | 1,225,488 | 65 | 18,853× | `leads-gate + gate-receipt --verify` |
+| how many theorems are sealed? | 6,138,697 | 6 | 1,023,116× | `theorems().length` |
+| what does the tree hold right now? | 6,166,443 | 225 | 27,406× | `npm run state` |
+| which Alpine domains are ported? | 1,730,026 | 350 | 4,942× | `portsCensus()` |
+| is the tree green to release? | 1,225,502 | 65 | 18,853× | `leads-gate + gate-receipt --verify` |
 
-Median ratio **27,404×**. Tokens are estimated at four bytes each — an approximation, and
+Median ratio **27,406×**. Tokens are estimated at four bytes each — an approximation, and
 applied identically to both sides, so the RATIO survives it even where the absolute figure would not.
 A high number is not a good score. It is the cost of not knowing the door, and every one of those tokens is spent
 re-deriving something the tree already sealed.
@@ -1518,8 +1518,8 @@ fetched only if someone actually wants it.
 
 | The message is about | Payload (bytes) | Address (bytes) | Not sent |
 | --- | ---: | ---: | ---: |
-| the whole Alpine catalogue | 6,971,837 | 16 | 435,739× |
-| the sealed ledger | 24,553,354 | 16 | 1,534,584× |
+| the whole Alpine catalogue | 6,920,104 | 16 | 432,506× |
+| the sealed ledger | 24,554,788 | 16 | 1,534,674× |
 | the leads record | 98,670 | 16 | 6,166× |
 
 This is NOT compression. Nothing is made smaller — the bytes are simply not sent, and stay fetchable at request

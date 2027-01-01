@@ -1,0 +1,12 @@
+{
+  "handle": "66c4bb45",
+  "address": "66c4bb45-6d11-88f4-bda1-2a616b5925d1",
+  "statement": "(2 ^ 128 > 4194304 * 8) ∧ (modelContextRows.all (fun r => r.all (fun c => 2 ^ 128 > c * 8)))",
+  "tactic": "decide",
+  "keys": [
+    "every_context_is_finite_against_the_lattice"
+  ],
+  "files": [
+    "Models.lean"
+  ]
+}

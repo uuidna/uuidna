@@ -20,6 +20,8 @@
 // by coincidence, and a wrongly refuted lead is worse than an open one: an open lead is a question, a wrongly closed one
 // is a false answer with a receipt.
 
+import { byCombination, type Combination, type ProductRow } from './lead-products.js'
+
 /** one lead, as the gate records it */
 export interface LeadRow { source: string; what: string; owes?: string }
 
@@ -180,4 +182,15 @@ export function refutationCandidates(
     if (best !== null) out.push({ lead, servedBy: best.name, on: best.hit })
   }
   return out.sort((a, b) => b.on.length - a.on.length || a.lead.what.localeCompare(b.lead.what))
+}
+
+/**
+ * ONE PASS over the leads: the product combinations first (src/lead-products.ts: exact names, no word heuristic), then the
+ * word cross over the leads that name no product. Every lead is in exactly one of `combinations`, `clusters` or `alone`.
+ * leads-gate and the lead-cross finder both read this and nothing else, so the order cannot differ between them.
+ */
+export function leadsPass(leads: readonly LeadRow[], products: readonly ProductRow[]): { combinations: Combination[]; clusters: Cluster[]; alone: LeadRow[] } {
+  const { combinations, rest } = byCombination(leads, products)
+  const { clusters, alone } = crossLeads(rest)
+  return { combinations, clusters, alone }
 }

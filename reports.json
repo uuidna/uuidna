@@ -13,9 +13,9 @@
         "coins": 2,
         "largestPrinciple": "The four-hex span, part 1 (4096)",
         "smallestPrinciple": "The six-cube translation by 9 (1)",
-        "ledgerReceipt": "8be0bfeb-8dda-8182-ad96-34eba6688ebb"
+        "ledgerReceipt": "12d66ac9-c998-8e86-8d65-dfed43373f99"
       },
-      "address": "4b6d2758-da65-8b98-9b61-227568c71448"
+      "address": "ccb4f313-e3ce-80c2-8581-561e2ffc4b55"
     },
     {
       "title": "Heartbeat coverage",
@@ -46,13 +46,13 @@
       "source": "support-audit.json",
       "present": true,
       "facts": {
-        "modules": 3937,
-        "roots": 2167,
-        "supported": 3937,
+        "modules": 3969,
+        "roots": 2190,
+        "supported": 3969,
         "dead": 0,
-        "receipt": "23ac818c-b80c-8979-af81-600cc38840e1"
+        "receipt": "6cdec854-bf53-8a1a-bb21-edaa9e9aecb1"
       },
-      "address": "e5b93bb7-38be-8450-babf-499fc03b0a6a"
+      "address": "0b44cf1a-a099-8930-b8e4-d73291dd165a"
     },
     {
       "title": "Package inventory",
@@ -70,11 +70,11 @@
       "source": "quantum-fold.json",
       "present": true,
       "facts": {
-        "foldReceipt": "7183a302aae89810",
-        "unifiedFold": "b3fc3450dd1a63ed",
+        "foldReceipt": "bebd14632853c411",
+        "unifiedFold": "f66409205387dbb6",
         "zeroEntropy": "true"
       },
-      "address": "f2264ed0-12bf-86af-9fd5-03dca84b23bc"
+      "address": "d8ff4b88-5aa6-8f72-9fff-63a12f256f2c"
     },
     {
       "title": "Gate receipt",
@@ -102,66 +102,66 @@
       "address": "d2a7d541-d0c4-8f94-a6b0-9676b3133643"
     }
   ],
-  "receipt": "13d785d6-60b9-8c90-959f-697ff708340e",
-  "handle": "13d785d6",
+  "receipt": "5665b926-6b1b-84c6-9d91-7aaeddcf295b",
+  "handle": "5665b926",
   "hexbits": [
-    1,
-    3,
-    13,
-    7,
-    8,
     5,
-    13,
     6,
     6,
-    0,
+    5,
     11,
     9,
-    8,
-    12,
-    9,
-    0,
-    9,
-    5,
-    9,
-    15,
+    2,
     6,
-    9,
-    7,
-    15,
-    15,
-    7,
-    0,
+    6,
+    11,
+    1,
+    11,
     8,
-    3,
     4,
-    0,
-    14
-  ],
-  "door": "https://uuidna.com/13d785d6",
-  "coin": [
+    12,
+    6,
+    9,
+    13,
+    9,
     1,
-    3,
-    13,
     7,
-    8,
-    5,
+    10,
+    10,
+    14,
     13,
+    13,
+    12,
+    15,
+    2,
+    9,
+    5,
+    11
+  ],
+  "door": "https://uuidna.com/5665b926",
+  "coin": [
+    5,
     6,
     6,
-    0,
+    5,
     11,
     9,
+    2,
+    6,
+    6,
+    11,
+    1,
+    11,
     8,
+    4,
     12,
-    9,
-    0
+    6
   ],
   "place": {
-    "handle": "13d785d6",
-    "value": 332891606,
+    "handle": "5665b926",
+    "value": 1449507110,
     "span": 4294967296,
-    "residue": 2,
+    "residue": 5,
     "nilpotent": false,
     "hexbits": 8
   },

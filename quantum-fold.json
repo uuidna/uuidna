@@ -2,8 +2,8 @@
   "timestamp": "2026-08-15T00:00:00Z",
   "trinities": {
     "sealed": {
-      "theorems": "012b808477c73ff8",
-      "principles": "e1634c84e3c6d047",
+      "theorems": "e4ce125539c6ddc4",
+      "principles": "ea5f66acb1342972",
       "monographs": "728deedc428b4c73"
     },
     "served": {
@@ -28,31 +28,31 @@
     }
   },
   "trinity_folds": {
-    "sealed": "ca479a1efae5f9bd7d6272f137339525",
+    "sealed": "d9305cbacb093ac3bcb8867bc54e004b",
     "served": "6c58d40876891d44065881d44a60c5e6",
     "proven": "65b94142221a0948f87ca3002d3d9f06",
     "record": "54a3f35738bde7db9fde0ba4ab9761c2",
     "walks": "c336492a01d0e89bc87de8516021e3d3"
   },
-  "unified_fold": "72c1073c119927a8",
-  "receipt": "f2c3f5f4c454fa12",
+  "unified_fold": "f66409205387dbb6",
+  "receipt": "bebd14632853c411",
   "rosette_receipt": {
     "rays": [
       "26e998d2cd2777d6",
       "bf0a979de9af126f",
-      "8dec6661d041c884",
+      "4058ae936b45318b",
       "a20454282e566346",
-      "2e1725c071dfbd5d",
+      "88918f0c2a4329ae",
       "a761502744407dcd",
       "00c948318a18d846"
     ],
-    "concurrence": "7a445c2f22ff5cdcd05fc3ba8699e3e9"
+    "concurrence": "3ceef2806f378750547751d2f2ba3f29"
   },
   "aura": {
-    "rgb": "#38dc63",
-    "hsl": "hsl(136, 70%, 54%)",
+    "rgb": "#31b9d8",
+    "hsl": "hsl(191, 68%, 52%)",
     "alphabet": "4c12110e5c171d38",
-    "movie": "b8ed3db54f526478",
+    "movie": "db4faf6dab72a2b0",
     "lessons": "73be39e81d9834a9",
     "report": "940001b6ff9bd2fc",
     "session": "85a3937ac29bd204",
@@ -71,13 +71,13 @@
       "md-dimension-ray-4": "VACANT by recomputation — the open seat verified empty via quantumAura over the fifteen dimension names"
     },
     "dimensions": {
-      "residue": 8,
-      "ray": 4,
-      "wave": 4,
-      "hue": 136,
-      "sat": 70,
-      "light": 54,
-      "period": 20,
+      "residue": 1,
+      "ray": 3,
+      "wave": 2,
+      "hue": 191,
+      "sat": 68,
+      "light": 52,
+      "period": 18,
       "rotation": 360,
       "glow_inner": 24,
       "glow_outer": 64
