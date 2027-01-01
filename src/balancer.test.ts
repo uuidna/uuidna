@@ -8,8 +8,7 @@ import { routeOf, shares, census, routingCost, SPAN, balanceStream, jobHandles, 
 import { toUuid } from './index.js'
 import { handleOf } from './index.js'
 import { HANDLE_HEXBITS } from './index.js'
-import { callTool } from './mcp.js'
-import type { ServedOS } from './quantum/os/index.js'
+import { uuidnaOS } from './test-api.js'
 
 const handles = (n: number, tag = 'job'): string[] =>
   Array.from({ length: n }, (_, i) => handleOf(toUuid(`${tag}-${i}`)))
@@ -92,8 +91,8 @@ test('the routing cost is stated where a test can reach it: nothing shared, noth
   assert.equal(c.sharedState, 0)
 })
 
-test('stream fleet is CPU workers plus one specified GPU worker only when jobs pay postage', () => {
-  const { stream, gpu } = (callTool('uuidna_os', {}) as ServedOS).capacity
+test('stream fleet is CPU workers plus one specified GPU worker only when jobs pay postage', async () => {
+  const { stream, gpu } = (await uuidnaOS()).capacity
   assert.equal(stream.postage, gpu.breakEvenAddresses)
   assert.equal(stream.idle.cpuWorkers, HANDLE_HEXBITS)
   assert.equal(stream.idle.gpuWorkers, 0)
@@ -116,8 +115,8 @@ test('balanceStream opens concurrent capacity versus serial, and GPU stays off b
   assert.equal(b.counts.reduce((a, n) => a + n, 0), 64)
 })
 
-test('CONTROL — at postage the GPU residue class is named and the nine-worker tail is not hidden', () => {
-  const postage = (callTool('uuidna_os', {}) as ServedOS).capacity.stream.postage
+test('CONTROL — at postage the GPU residue class is named and the nine-worker tail is not hidden', async () => {
+  const postage = (await uuidnaOS()).capacity.stream.postage
   const hs = handles(postage)
   const b = balanceStream(hs)
   assert.equal(b.gpuWorkers, 1)

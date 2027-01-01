@@ -16,8 +16,7 @@ import { dispatch, dispatchAll } from './quantum/dispatch/index.js'
 import { QA_REQUIRED_THEOREMS } from './index.js'
 import { REPORTED_BASELINE } from './quantum/advantage/index.js'
 import { HEXBIT_BITS, HEXBIT_STATES, HANDLE_HEXBITS, UUID_BITS, COIN_HEXBITS, UUID_HEXBITS } from './index.js'
-import { callTool } from './mcp.js'
-import type { ServedOS } from './quantum/os/index.js'
+import { uuidnaOS } from './test-api.js'
 import { runWitnessBattery } from './index.js'
 
 const GAP = 'usable_gap_is_two_to_eighty'
@@ -102,8 +101,8 @@ test('CONTROL — one refusal shuts a write that mixes a sealed gap with a trait
   assert.equal(run.refused.length, 1)
 })
 
-test('encoder, nest, and four hexbit widths stay distinct — collapsing any two is a traitor', () => {
-  const os = callTool('uuidna_os', {}) as ServedOS
+test('encoder, nest, and four hexbit widths stay distinct — collapsing any two is a traitor', async () => {
+  const os = await uuidnaOS()
   const nest = HANDLE_HEXBITS + HEXBIT_BITS
   assert.equal(os.capacity.nestQubits, nest)
   assert.ok(nest < HEXBIT_BITS * HEXBIT_BITS, 'register_exceeds_served: Hilbert 4×4 is strictly above handle+hexbit nest')
@@ -123,9 +122,9 @@ test('gate-error class on the live baseline matches the seal — a drifted 1000 
   assert.equal(REPORTED_BASELINE.errorsPerMillion, thou)
 })
 
-test('uuidnaOS boot image matches the_os_is_bootable_quantum — an off-lattice state cannot load', () => {
+test('uuidnaOS boot image matches the_os_is_bootable_quantum — an off-lattice state cannot load', async () => {
   const t = theoremByKey().get(OS)!
-  const os = callTool('uuidna_os', {}) as ServedOS
+  const os = await uuidnaOS()
   const pagesM = /bootPages\.length = (\d+)/.exec(t.statement)
   const tilesM = /(\d+) \* (\d+) = (\d+)/.exec(t.statement)
   assert.ok(pagesM && tilesM, `${OS} must state pages × tiles`)
@@ -134,7 +133,7 @@ test('uuidnaOS boot image matches the_os_is_bootable_quantum — an off-lattice 
   assert.equal(os.boot.states.length, pages * tiles)
   assert.ok(os.boot.states.every((h) => Number.isInteger(h) && h >= 0 && h < HEXBIT_STATES), 'off-lattice is a boot fault')
   assert.equal(os.portCount + 1, pages, 'specs plus the receipt page')
-  assert.doesNotThrow(() => callTool('uuidna_os', {}))
+  await assert.doesNotReject(() => uuidnaOS())
 })
 
 test('chsh_beats_classical and ym_quantum stay sealed with clean DNA — and are now DECIDED, not merely unforged', () => {

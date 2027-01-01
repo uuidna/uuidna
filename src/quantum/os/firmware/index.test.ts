@@ -7,7 +7,7 @@ import { coinSupply } from '../../../coin-supply.js'
 import { HANDLE_HEXBITS, HANDLE_SPAN, KEY_BITS, UUID_BITS, GROVER_FLOOR_BITS } from '../../../hexbit/index.js'
 import { coins } from '../../../captain/billing/index.js'
 import { LANES } from '../../../hardware/lanes/index.js'
-import { callTool } from '../../../mcp.js'
+import { uuidnaOS } from '../../../test-api.js'
 
 test('firmware is the verified uuidnaOS image, floor first, digest already KEY_BITS', () => {
   const os = bootOS()
@@ -85,8 +85,8 @@ test('upgradeFirmware loads the live image onto every affected seat immediately'
   assert.equal(upgradeFirmware().receipt, U.receipt)
 })
 
-test('uuidna_os hooks the firmware upgrade — same image as the boot receipt', () => {
-  const os = callTool('uuidna_os', {}) as { receipt: string; firmware: ReturnType<typeof upgradeFirmware>; capacity: { shor: { encoderQubits: number } } }
+test('uuidna_os hooks the firmware upgrade — same image as the boot receipt', async () => {
+  const os = await uuidnaOS()
   const U = upgradeFirmware()
   assert.equal(os.firmware.image, os.receipt)
   assert.equal(os.firmware.receipt, U.receipt)

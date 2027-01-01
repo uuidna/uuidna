@@ -4,7 +4,7 @@
 // (primeCatalogueFrom). Node self-loads mirror/ on first catalogueState().
 import { bootOS } from '../index.js'
 import {
-  primeCatalogueFrom, catalogueState, testAllPackagesChunked, isUpstreamClosureGap, primeCatalogue,
+  primeCatalogueFrom, catalogueState, testAllPackagesChunked, primeCatalogue,
   type CatalogueState,
 } from '../catalogue/index.js'
 
@@ -27,12 +27,11 @@ export interface BrowserBootResult {
 /** runBrowserSelfTestChunked — the whole catalogue self-test without blocking the main thread past ~50 ms. */
 async function runBrowserSelfTestChunked(chunk = 1500): Promise<BrowserSelfTestSummary> {
   const suite = await testAllPackagesChunked(chunk)
-  const upstreamGaps = suite.failures.filter((f) => isUpstreamClosureGap(f.unresolved)).length
   return {
     tested: suite.tested,
     passed: suite.passed,
     failed: suite.failed,
-    upstreamGaps,
+    upstreamGaps: suite.upstreamGaps,
     present: suite.present,
   }
 }

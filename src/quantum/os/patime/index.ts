@@ -325,7 +325,7 @@ export function foldRemainingAlpine(
   const named = new Set(done)
   const fail = (name: string): void => {
     failedCount++
-    if (failed.length < 25) failed.push(name)
+    failed.push(name)
   }
   for (let i = 0; i < queue.length; i += width) {
     const end = i + width < queue.length ? i + width : queue.length

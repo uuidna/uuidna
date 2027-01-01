@@ -46,9 +46,14 @@ test('SHA-512 matches the standard test vectors, including the million-character
 })
 
 test('SHA-384 and SHA-224 match their vectors, and are truncations of the right compression', () => {
-  // RFC 6234 §8.5's TEST1, and the empty message as ACVP SHA2-384-1.0 publishes it (AFT, tcId 134, 0 bits)
-  assert.deepEqual(catalogProduct('sha-384').variants.map((v) => [v.options.source, v.options.case]),
+  // RFC 6234 §8.5's TEST1, and the empty message as ACVP SHA2-384-1.0 publishes it (AFT, tcId 134, 0 bits), plus remaining ACVP variants
+  const sha384Sources = catalogProduct('sha-384').variants.map((v) => [v.options.source, v.options.case])
+  assert.deepEqual(sha384Sources.slice(0, 2),
     [['RFC 6234 §8.5', '"abc"'], ['ACVP SHA2-384-1.0 tcId 134', '"" (empty)']])
+  assert.ok(sha384Sources.length >= 2)
+  for (const [src] of sha384Sources.slice(1)) {
+    assert.match(src ?? '', /^ACVP SHA2-384-1\.0 tcId \d+$/)
+  }
   conforms('sha-384', sha384)
   conforms('sha-224', sha224)
   assert.equal(sha384(e('x')).length, 48)

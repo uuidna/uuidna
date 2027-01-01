@@ -967,6 +967,7 @@ export function overlayManDrivenPortCoverage(): ManDrivenPortCoverage {
 
 export interface SuiteResult {
   tested: number; passed: number; failed: number
+  upstreamGaps: number
   present: boolean; why: string | null
   failures: PackageTest[]
   byCheck: Record<CheckName, number>
@@ -979,13 +980,15 @@ export function testAllPackages(limitFailures = 25): SuiteResult {
   const failures: PackageTest[] = []
   const byCheck: Record<CheckName, number> = { identity: 0, provenance: 0, closure: 0, compile: 0 }
   let passed = 0
+  let upstreamGaps = 0
   for (const p of packages) {
     const t = packageSelfTest(p)
     if (t.ok) { passed++; continue }
     for (const c of t.checks) if (!c.ok) byCheck[c.check]++
+    if (isUpstreamClosureGap(t.unresolved)) upstreamGaps++
     if (failures.length < limitFailures) failures.push(t)
   }
-  return { tested: packages.length, passed, failed: packages.length - passed, present: state.present, why: state.why, failures, byCheck }
+  return { tested: packages.length, passed, failed: packages.length - passed, upstreamGaps, present: state.present, why: state.why, failures, byCheck }
 }
 
 /** A closure failure is upstream when every unresolved dep names a package Alpine's index omits — not a uuidna bug. */
@@ -1013,7 +1016,7 @@ export interface PackageSelfTestCoverage {
 export function packageSelfTestCoverage(limitFailures = 25): PackageSelfTestCoverage {
   const r = testAllPackages(limitFailures)
   const gaps = r.failures.map((f) => ({ name: f.name, unresolved: f.unresolved }))
-  const upstreamGaps = gaps.filter((g) => isUpstreamClosureGap(g.unresolved)).length
+  const upstreamGaps = r.upstreamGaps
   const pct = r.tested === 0 ? 0 : ((r.passed * 100) - ((r.passed * 100) % r.tested)) / r.tested
   return {
     definition: 'package-self-test',
@@ -1071,15 +1074,17 @@ export async function testAllPackagesChunked(chunk = 1500, limitFailures = 25): 
   const failures: PackageTest[] = []
   const byCheck: Record<CheckName, number> = { identity: 0, provenance: 0, closure: 0, compile: 0 }
   let passed = 0
+  let upstreamGaps = 0
   for (let i = 0; i < packages.length; i++) {
     const t = packageSelfTest(packages[i]!)
     if (t.ok) passed++
     else {
       for (const c of t.checks) if (!c.ok) byCheck[c.check]++
+      if (isUpstreamClosureGap(t.unresolved)) upstreamGaps++
       if (failures.length < limitFailures) failures.push(t)
     }
     // the last chunk needs no yield: there is nothing after it to unblock
     if ((i + 1) % chunk === 0 && i + 1 < packages.length) await breathe()
   }
-  return { tested: packages.length, passed, failed: packages.length - passed, present: state.present, why: state.why, failures, byCheck }
+  return { tested: packages.length, passed, failed: packages.length - passed, upstreamGaps, present: state.present, why: state.why, failures, byCheck }
 }

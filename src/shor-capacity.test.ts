@@ -8,8 +8,7 @@ import {
   periodBits, shorChunkBits, shorCapacityFit, spanAt, prefixOccupancy,
 } from './hexbit/index.js'
 import { handleParts, reverseHandle } from './handle.js'
-import { callTool } from './mcp.js'
-import type { ServedOS } from './quantum/os/index.js'
+import { uuidnaOS } from './test-api.js'
 
 test('32-bit and 128-bit moduli exactly fit named widths — 2n is leverage and key', () => {
   const s = shorCapacityFit()
@@ -56,8 +55,8 @@ test('in reverse a prefix of k path-parts becomes a suffix of k path-parts — i
   assert.deepEqual(suffix, prefix.reverse())
 })
 
-test('uuidnaOS capacity carries Shor fit and the specified GPU lane', () => {
-  const cap = (callTool('uuidna_os', {}) as ServedOS).capacity
+test('uuidnaOS capacity carries Shor fit and the specified GPU lane', async () => {
+  const cap = (await uuidnaOS()).capacity
   assert.equal(cap.shor.handleFits, true)
   assert.equal(cap.shor.uuidFits, true)
   assert.equal(cap.gpu.seat, 'specified')

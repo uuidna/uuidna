@@ -1,7 +1,7 @@
 // vector-host — how the door's answers are read. A door that refuses a call and a prover that is not there yet are two
 // different answers, and only one of them is worth asking again. Measured against the door on 2026-12-25: the refusal
 // `team-required-for-test-integer` comes back as a JSON-RPC error in about a second, every time, warm or cold, while a
-// prover that is starting answers `prover_unavailable` with its own words. Before this test, both were retried four
+// prover that is starting answers "prover_unavailable" with its own words. Before this test, both were retried four
 // times over seven and a half minutes, because an answer carrying no code was read as retryable.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

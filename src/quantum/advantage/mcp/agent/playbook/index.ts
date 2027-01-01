@@ -131,7 +131,7 @@ export function quantumAdvantagePlaybook(): QuantumAdvantagePlaybook {
     },
     curriculum: { endpoint: cur.endpoint, receipt: cur.receipt, exampleCount: cur.examples.length },
     receipt,
-    honest: 'Classical exact state-vector computation (2^n amplitudes, exponential — theorem n_qubit_dimension). Magnitudes cite verify_beats_recompute_by_magnitudes: n merges to verify one of 2^n leaves against 2^n − 1 to recompute them (Merkle 1979). Alpine apps: provenance via uuidna_exec only.',
+    honest: 'Classical exact state-vector computation (2^n amplitudes, exponential — theorem n_qubit_dimension), not hardware supremacy. Magnitudes cite verify_beats_recompute_by_magnitudes: n merges to verify one of 2^n leaves against 2^n − 1 to recompute them (Merkle 1979). Alpine apps: provenance via uuidna_exec only.',
   }
 }
 
