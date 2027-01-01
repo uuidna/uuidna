@@ -157,3 +157,14 @@ test('the [build] hook verifies the site and never pays the SSG inside the conta
   const vpConfig = readFileSync(join(ROOT, 'docs', '.vitepress', 'config.ts'), 'utf8')
   assert.doesNotMatch(vpConfig, /ignoreDeadLinks:\s*true/, 'dead links are not ignored — a page that is linked must exist')
 })
+
+test('worker.js exposes fail-closed Payload cache refresh hooks and epoch header', () => {
+  const src = worker()
+  assert.match(src, /url\.pathname === '\/api\/cache\/epoch' && request\.method === 'GET'/)
+  assert.match(src, /url\.pathname === '\/api\/cache\/refresh' && request\.method === 'POST'/)
+  assert.match(src, /PAYLOAD_CACHE_HOOK_SECRET/)
+  assert.match(src, /constantTimeEqual/)
+  assert.match(src, /status: 503/)
+  assert.match(src, /status: 401/)
+  assert.match(src, /x-qpu-payload-cache-epoch/)
+})

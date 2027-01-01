@@ -158,6 +158,17 @@ const _enc = new TextEncoder()
 const _hex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('')
 const _unhex = (s) => Uint8Array.from(s.match(/../g) || [], (h) => parseInt(h, 16))
 const TRIAL_CONTEXT = _enc.encode('uuidna.com/trials')
+// PAYLOAD CACHE HOOK EPOCH — refreshed by Payload afterChange/afterDelete hooks via POST /api/cache/refresh.
+let payloadCacheEpoch = 0
+let payloadCacheLastRefresh = null
+const constantTimeEqual = (a, b) => {
+  const ba = _enc.encode(String(a ?? ''))
+  const bb = _enc.encode(String(b ?? ''))
+  let diff = ba.length ^ bb.length
+  const len = Math.max(ba.length, bb.length)
+  for (let i = 0; i < len; i++) diff |= (ba[i] ?? 0) ^ (bb[i] ?? 0)
+  return diff === 0 && ba.length > 0
+}
 let _pq = null // the keypair of the bound seed, made once per isolate
 const pqKeyOf = (seedHex) => {
   if (!_pq || _pq.seed !== seedHex) _pq = { seed: seedHex, ...dsa87Keygen(_unhex(seedHex)) }
@@ -314,6 +325,7 @@ export default {
       const headers = secured(new Headers(asset.headers))
       headers.set('link', `<${url.origin}/mcp>; rel="mcp"`)
       headers.set('cache-control', assetCacheControl(forPath))
+      headers.set('x-qpu-payload-cache-epoch', String(payloadCacheEpoch))
       return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers })
     }
 
@@ -334,6 +346,41 @@ export default {
     // an unlicensed host never reaches a route at all, and no route below has to remember why it is allowed to run.
     if (!mayServe(host))
       return Response.redirect(REDIRECT_TO, 302) // unlicensed → the terms it is missing
+
+    if (url.pathname === '/api/cache/epoch' && request.method === 'GET') {
+      return new Response(JSON.stringify({
+        epoch: payloadCacheEpoch,
+        lastRefresh: payloadCacheLastRefresh,
+        configured: Boolean(env && typeof env.PAYLOAD_CACHE_HOOK_SECRET === 'string' && env.PAYLOAD_CACHE_HOOK_SECRET.length > 0),
+      }), {
+        status: 200,
+        headers: secured(new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })),
+      })
+    }
+    if (url.pathname === '/api/cache/refresh' && request.method === 'POST') {
+      const expected = env && typeof env.PAYLOAD_CACHE_HOOK_SECRET === 'string' ? env.PAYLOAD_CACHE_HOOK_SECRET : ''
+      if (!expected) {
+        return new Response(JSON.stringify({ ok: false, error: 'PAYLOAD_CACHE_HOOK_SECRET not configured' }), {
+          status: 503,
+          headers: secured(new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })),
+        })
+      }
+      const auth = request.headers.get('authorization') || ''
+      const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : ''
+      const supplied = request.headers.get('x-payload-cache-secret') || bearer
+      if (!constantTimeEqual(supplied, expected)) {
+        return new Response(JSON.stringify({ ok: false, error: 'unauthorized' }), {
+          status: 401,
+          headers: secured(new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })),
+        })
+      }
+      payloadCacheEpoch += 1
+      payloadCacheLastRefresh = new Date().toISOString()
+      return new Response(JSON.stringify({ ok: true, epoch: payloadCacheEpoch, refreshedAt: payloadCacheLastRefresh }), {
+        status: 200,
+        headers: secured(new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })),
+      })
+    }
 
     // THE SITE — the Payload app (web/, the Worker uuidna-site) answers its own paths over the SITE binding, WebSocket
     // upgrades included. Until the cutover binds it, env.SITE is absent and every path stays this Worker's.

@@ -114,3 +114,15 @@ paths = ['''^src/scripts/cross-formulate\.ts$''']
 description = "the legal audit's credential-shaped control sample"
 targetRules = ["generic-api-key"]
 paths = ['''^src/legal-audit\.test\.ts$''']
+
+# NIST ACVP / SP 800-38D public cryptographic test vectors (AES-256-GCM, ML-KEM-1024, ML-DSA-87, SHA-384).
+# Each `"key"` field is a published standards vector pinned for KAT verification — never a credential — and
+# scoping to generic-api-key alone keeps every token rule (github, aws, stripe, private-key, ...) active.
+[[allowlists]]
+description = "public NIST ACVP cryptographic test vectors (generic-api-key only)"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^src/tests/vectors-cnsa-acvp\.json$''',
+  '''^src/tests/vectors/aes-256-gcm\.json$''',
+  '''^src/pqc-cnsa-acvp\.test\.ts$''',
+]
