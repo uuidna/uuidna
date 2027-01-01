@@ -122,7 +122,7 @@
   "total": 28644,
   "passed": 28592,
   "failed": 52,
-  "upstreamGaps": 25,
+  "upstreamGaps": 52,
   "missing": [
    "chamo-dev",
    "coqide-server",
@@ -473,11 +473,11 @@
   "usableAddressesPow2": 128,
   "seals": "handle_capacity_is_quantum_by_architecture"
  },
- "receipt": "a2cc6d2f-2e5f-8860-a259-0919989bad05",
+ "receipt": "bfdbbe0e-3c32-86e6-96f1-8be20c97f1b8",
  "honest": "Port completeness is man pages testing the apps, folded into hexbits (manDrivenPortCoverage) — package-count compile tables are provenance, not the 100% witness. MCP exposure is mcpManDrivenCoverage through uuidna_exec (one wire door, not one tool per app). Orphan -doc rows are named. Each theorem unlocks what it seals by decide.",
  "crossed": {
-  "sorted": "a2cc6d2f-2e5f-8860-a259-0919989bad05",
-  "reversed": "a2cc6d2f-2e5f-8860-a259-0919989bad05",
+  "sorted": "bfdbbe0e-3c32-86e6-96f1-8be20c97f1b8",
+  "reversed": "bfdbbe0e-3c32-86e6-96f1-8be20c97f1b8",
   "agrees": true
  }
 }

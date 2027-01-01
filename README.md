@@ -315,7 +315,7 @@ disagree with a figure there.
 - **Alpine catalogue (hexbit port — upgraded with the captain unlocks):** completeness is **man pages testing the apps** folded into hexbits man→app→hexbit 4,822 / 4,822 (100%);
   provenance compile 28,640 / 28,640 packages (100%)
   ([lean/alpine-hexbit-monitor.json](lean/alpine-hexbit-monitor.json);
-  community 22,538 / 22,538 = 100%; man compile 4,822 / 4,822; monitor receipt `dcfaab5c-7b1f-8a34-95e5-3f8d2da20035`;
+  community 22,538 / 22,538 = 100%; man compile 4,822 / 4,822; monitor receipt `a2cc6d2f-2e5f-8860-a259-0919989bad05`;
   VitePress monitor [/os](https://uuidna.com/os)). Nothing installed or executed — provenance on the hexbit lattice
   ([the_os_is_bootable_quantum](https://uuidna.com/theorem/the_os_is_bootable_quantum)).
   Captain unlocks ride every sealed key — each theorem unlocks what it states

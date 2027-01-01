@@ -44,7 +44,7 @@ distro membership. Provenance meters still recompute below so every published ro
 | overlay (compile) | provenance | 2 | 2 | 100% | repo=overlay |
 | **overlay · MCP · `uuidna_exec`** | **npm/curl MCP** | 1 | **1** / 1 | **100%** | same door, NOT apk |
 
-**Package self-test gaps** (52 — 25 upstream APKINDEX omissions, not uuidna): `chamo-dev`, `coqide-server`, `ocaml-arp`, `ocaml-astring`, `ocaml-bisect_ppx`, `ocaml-bitstring`, `ocaml-bos`, `ocaml-camlp4`, `ocaml-cohttp`, `ocaml-containers-top`, `ocaml-cstruct`, `ocaml-ctypes`, `ocaml-dns`, `ocaml-down`, `ocaml-findlib`, `ocaml-fmt`, `ocaml-fpath`, `ocaml-happy-eyeballs-lwt`, `ocaml-higlo`, `ocaml-integers`, `ocaml-ipaddr`, `ocaml-logs`, `ocaml-lwt_ppx`, `ocaml-merlin-extend`, `ocaml-mikmatch`.
+**Package self-test gaps** (52 — 52 upstream APKINDEX omissions, not uuidna): `chamo-dev`, `coqide-server`, `ocaml-arp`, `ocaml-astring`, `ocaml-bisect_ppx`, `ocaml-bitstring`, `ocaml-bos`, `ocaml-camlp4`, `ocaml-cohttp`, `ocaml-containers-top`, `ocaml-cstruct`, `ocaml-ctypes`, `ocaml-dns`, `ocaml-down`, `ocaml-findlib`, `ocaml-fmt`, `ocaml-fpath`, `ocaml-happy-eyeballs-lwt`, `ocaml-higlo`, `ocaml-integers`, `ocaml-ipaddr`, `ocaml-logs`, `ocaml-lwt_ppx`, `ocaml-merlin-extend`, `ocaml-mikmatch`.
 
 
 

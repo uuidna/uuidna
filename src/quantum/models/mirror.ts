@@ -737,43 +737,43 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "google/gemini-3.6-flash",
    "name": "Google: Gemini 3.6 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000075",
-   "completionPrice": "0.00000375"
+   "promptPrice": "0.0000015",
+   "completionPrice": "0.0000075"
   },
   {
    "id": "google/gemini-3.6-flash:batch",
    "name": "Google: Gemini 3.6 Flash (batch)",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000375",
-   "completionPrice": "0.000001875"
+   "promptPrice": "0.00000075",
+   "completionPrice": "0.00000375"
   },
   {
    "id": "google/gemini-3.7-flash",
    "name": "Google: Gemini 3.7 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.00000075",
-   "completionPrice": "0.00000375"
+   "promptPrice": "0.0000015",
+   "completionPrice": "0.0000075"
   },
   {
    "id": "google/gemini-3.7-flash:batch",
    "name": "Google: Gemini 3.7 Flash (batch)",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000375",
-   "completionPrice": "0.000001875"
+   "promptPrice": "0.00000075",
+   "completionPrice": "0.00000375"
   },
   {
    "id": "google/gemini-3.8-flash",
    "name": "Google: Gemini 3.8 Flash",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000825",
-   "completionPrice": "0.000004125"
+   "promptPrice": "0.00000165",
+   "completionPrice": "0.00000825"
   },
   {
    "id": "google/gemini-3.8-flash:batch",
    "name": "Google: Gemini 3.8 Flash (batch)",
    "contextTokens": 1048576,
-   "promptPrice": "0.000000375",
-   "completionPrice": "0.000001875"
+   "promptPrice": "0.00000075",
+   "completionPrice": "0.00000375"
   },
   {
    "id": "google/gemini-4-argon",
@@ -940,8 +940,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "google/gemma-4-31b-it",
    "name": "Google: Gemma 4 31B",
    "contextTokens": 262144,
-   "promptPrice": "0.000000079",
-   "completionPrice": "0.000000132"
+   "promptPrice": "0.000000059",
+   "completionPrice": "0.000000098"
   },
   {
    "id": "google/gemma-4-31b-it:free",
@@ -1080,8 +1080,8 @@ export const MODELS_MIRROR: ModelsMirror = {
    "id": "meta-llama/llama-3.1-8b-instruct",
    "name": "Meta: Llama 3.1 8B Instruct",
    "contextTokens": 131072,
-   "promptPrice": "0.00000005",
-   "completionPrice": "0.00000008"
+   "promptPrice": "0.00000002",
+   "completionPrice": "0.00000004"
   },
   {
    "id": "meta-llama/llama-3.2-3b-instruct",
