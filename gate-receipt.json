@@ -1,6 +1,6 @@
 {
   "covers": {
-    "src": "b4f6f347edc48848d14d7f81f1437ccb",
+    "src": "21b5bad71db96db627c1d4cba557a618",
     "lean": "ec9f02319dd74df72165dedf0965ba89"
   },
   "files": {
@@ -77148,7 +77148,7 @@
     "src/quantum/os/harness/tool-scope.test.ts": "0eecee6dbb1025d6",
     "src/quantum/os/harness/use-versus-mention.test.ts": "894f5eb2ffb2d672",
     "src/quantum/os/harness/waves.test.ts": "8ffd97adead8970e",
-    "src/quantum/os/harness/worker.test.ts": "ff04c9cd57c53e2f",
+    "src/quantum/os/harness/worker.test.ts": "6b512817bf68c68f",
     "src/quantum/os/harness/zenodo-publish.test.ts": "06dc95e5a5ec40aa",
     "src/quantum/os/homoglyph/index.test.ts": "2f47f340d0e2e9a0",
     "src/quantum/os/homoglyph/index.ts": "0ec24b6b7b883edf",
